@@ -17,7 +17,7 @@
       <span class="hint">Có Gemini API key thì bấm thẳng "Gemini tự viết cả tập". Dòng chữ xám dưới mỗi câu là bản dịch tiếng Việt để bạn đọc hiểu.</span></li>
     <li><b>Giọng đọc</b> (ô 3): chọn giọng (mặc định Christopher – trầm) → bấm <b>🎙️ Tạo toàn bộ giọng đọc</b>. Câu nào có ✓ xanh là xong. Muốn nghe một câu: bấm 🔊 trên thẻ câu đó.</li>
     <li><b>Xem trước</b> (ô 2): bấm ▶ xem có tiếng. Câu nào chưa ưng: sửa chữ tiếng Anh hoặc đổi cảnh ngay trên thẻ, rồi bấm ↻ để đọc lại câu đó.</li>
-    <li><b>Xuất video</b> (ô 4): bấm <b>🎬 Xuất MP4</b> → chờ thanh chạy hết → <b>⬇ Tải video</b>. Copy luôn tiêu đề + mô tả YouTube có sẵn bên dưới.</li>
+    <li><b>Xuất video</b> (ô 4): bấm <b>🎬 Xuất MP4</b> → trong lúc chờ bạn cứ chuyển sang tab khác (tên tab hiện % tiến độ, xong máy báo) → video tự tải về thư mục Downloads. Copy luôn tiêu đề + mô tả YouTube có sẵn bên dưới.</li>
   </ol>
   <p class="hint">Mọi thứ tự lưu trên trình duyệt này (kịch bản và giọng đã tạo). Dùng Chrome hoặc Edge trên máy tính.</p>
   <button id="guide-close">Đã hiểu, ẩn hướng dẫn</button>
@@ -87,6 +87,8 @@
         <h2>4. Xuất video MP4</h2>
         <label>Chất lượng <select id="bitrate"><option value="6000000">Nhẹ (6 Mbps)</option><option value="10000000" selected>Tốt (10 Mbps)</option><option value="16000000">Cao (16 Mbps)</option></select></label>
         <label class="chk"><input id="exp-subs" type="checkbox"> Giữ phụ đề trong video</label>
+        <label class="chk"><input id="exp-auto" type="checkbox" checked> Xong thì tự tải video về máy</label>
+        <p class="hint">Trong lúc xuất bạn cứ chuyển sang tab hoặc cửa sổ khác. Tên tab sẽ hiện % tiến độ và máy sẽ báo khi xong. <b>Chỉ đừng đóng tab này.</b></p>
         <div id="exp-warn" class="warn" hidden></div>
         <button id="exp-go" class="primary big">🎬 Xuất MP4</button> <button id="exp-stop" class="ghost" hidden>Huỷ</button>
         <div class="bar"><div id="exp-bar"></div></div>

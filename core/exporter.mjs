@@ -56,6 +56,8 @@ export function exportVideo({ canvas, render, frames, fps = 30, track = null, bi
 }
 
 async function realtime({ canvas, render, frames, fps, track, bitrate, onProgress, isCancelled }) {
+  // old browsers only: this path records the screen live, so the tab must stay visible
+  alert('Trình duyệt này không hỗ trợ xuất nhanh. Video sẽ được quay theo thời gian thực: hãy GIỮ tab này trên màn hình đến khi xong (nên cập nhật Chrome/Edge).');
   const types = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
   const mime = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)); if (!mime) throw new Error('Trình duyệt không hỗ trợ xuất video. Hãy dùng Chrome hoặc Edge.');
   const stream = canvas.captureStream(fps), ac = new AudioContext(); let s = null;

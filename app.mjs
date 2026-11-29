@@ -8,7 +8,7 @@ import { VOICES as KOKORO_VOICES, toWav } from './core/tts.mjs';
 import { exportVideo } from './core/exporter.mjs';
 import { createPlayer } from './engine/player.mjs';
 
-const $ = id => document.getElementById(id), LS = localStorage;
+const $ = id => document.getElementById(id), LS = localStorage, BASE_TITLE0 = document.title;
 const SCENE_VI = { office_isekai: 'Văn phòng (mở đầu)', throne_hall: 'Điện chầu', empire_map: 'Bản đồ', stats_dashboard: 'Bảng chỉ số', king_meme_closeup: 'Cận mặt vua', council_office_split: 'So sánh công sở' };
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let EP = null, BUFS = {}, FULL = null, TL = null, TRACK = null, trackDirty = true, assets, keys, sample, busy = false;
@@ -123,7 +123,7 @@ async function listen(b) { try { const buf = BUFS[b.id] || await genBeat(b); lct
   catch (e) { vmsg('Lỗi: ' + e.message); } }
 let genStop = false;
 $('gen-all').onclick = async () => {
-  if (busy) return; busy = true; genStop = false; $('gen-all').disabled = true; $('gen-stop').hidden = false; const t0 = performance.now();
+  if (busy) return; busy = true; genStop = false; askNotify(); $('gen-all').disabled = true; $('gen-stop').hidden = false; const t0 = performance.now();
   const todo = EP.beats.filter(b => !BUFS[b.id]); let done = 0, fails = 0;
   try {
     if (!todo.length) vmsg('Tất cả câu đã có giọng. Muốn đọc lại một câu: bấm ↻ trên thẻ câu đó, hoặc "Xoá hết giọng" rồi tạo lại.');
@@ -132,7 +132,8 @@ $('gen-all').onclick = async () => {
     await Promise.all([...Array(par)].map(async () => { while (queue.length && !genStop) { const b = queue.shift();
       for (let k = 0; k < 3; k++) { try { await genBeat(b); break; } catch (e) { if (k === 2) { fails++; vmsg('Lỗi câu ' + b.id + ': ' + e.message); } else await new Promise(r => setTimeout(r, 1200)); } }
       done++; $('gen-bar').style.width = (100 * done / todo.length) + '%'; const eta = (performance.now() - t0) / 1000 / done * (todo.length - done);
-      vmsg(`Đang đọc ${done}/${todo.length} câu… còn khoảng ${fmt(eta)}`); } }));
+      vmsg(`Đang đọc ${done}/${todo.length} câu… còn khoảng ${fmt(eta)} (có thể chuyển tab)`); document.title = `${Math.round(100 * done / todo.length)}% giọng đọc · Empire Studio`; } }));
+    document.title = todo.length && !genStop ? '✓ Giọng xong · Empire Studio' : BASE_TITLE0; if (todo.length && !genStop) notify('Empire Studio: giọng đọc đã xong', `${todo.length} câu`);
     if (todo.length) vmsg(genStop ? 'Đã dừng.' : fails ? `Xong, nhưng ${fails} câu bị lỗi: bấm "Tạo toàn bộ" lần nữa để thử lại.` : `✓ Xong ${todo.length} câu. Bấm ▶ ở ô 2 để xem có tiếng.`);
   } finally { busy = false; $('gen-all').disabled = false; $('gen-stop').hidden = true; }
 };
@@ -166,18 +167,23 @@ async function play() {
 function stop() { playing = false; $('play').textContent = '▶ Phát'; cancelAnimationFrame(raf); try { src && src.stop(); } catch (e) {} src = null; actx && actx.close(); actx = null; }
 
 // ---------------- export ----------------
+const BASE_TITLE = document.title;
+const setTitle = t => document.title = t ? `${t} · Empire Studio` : BASE_TITLE;
+function notify(title, body) { try { if (window.Notification && Notification.permission === 'granted' && document.hidden) new Notification(title, { body, icon: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E👑%3C/text%3E%3C/svg%3E' }); } catch (e) {} }
+const askNotify = () => { try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} };
 let job = null;
 $('exp-go').onclick = async () => {
-  stop(); await loadPlayer(); const tl = player.timeline, t = await track(); player.subtitles = $('exp-subs').checked;
+  askNotify(); stop(); await loadPlayer(); const tl = player.timeline, t = await track(); player.subtitles = $('exp-subs').checked;
   $('exp-go').disabled = true; $('exp-stop').hidden = false; $('exp-link').hidden = true; const t0 = performance.now();
   try {
     job = exportVideo({ canvas: $('screen'), render: f => player.render(f), frames: tl.frames, fps: tl.fps, track: t, bitrate: +$('bitrate').value,
-      onProgress: p => { $('exp-bar').style.width = (100 * p).toFixed(1) + '%'; const el = (performance.now() - t0) / 1000; $('exp-msg').textContent = `Đang xuất ${Math.round(100 * p)}% · còn khoảng ${fmt(p > .02 ? el / p * (1 - p) : 0)} · giữ tab này mở`; } });
+      onProgress: p => { $('exp-bar').style.width = (100 * p).toFixed(1) + '%'; const el = (performance.now() - t0) / 1000; $('exp-msg').textContent = `Đang xuất ${Math.round(100 * p)}% · còn khoảng ${fmt(p > .02 ? el / p * (1 - p) : 0)} · có thể chuyển tab, đừng đóng tab này`; setTitle(`${Math.round(100 * p)}% đang xuất`); } });
     const blob = await job.done;
     if (blob) { const ext = blob.type.includes('mp4') ? 'mp4' : 'webm', a = $('exp-link'); a.href = URL.createObjectURL(blob); a.download = `${EP.meta.episode_id || 'empire'}.${ext}`;
-      a.textContent = `⬇ Tải video (${ext.toUpperCase()}, ${(blob.size / 1e6).toFixed(0)} MB)`; a.hidden = false; $('exp-msg').textContent = `✓ Xuất xong trong ${fmt((performance.now() - t0) / 1000)}.`; }
-    else $('exp-msg').textContent = 'Đã huỷ.';
-  } catch (e) { $('exp-msg').textContent = 'Lỗi xuất video: ' + e.message; }
+      a.textContent = `⬇ Tải video (${ext.toUpperCase()}, ${(blob.size / 1e6).toFixed(0)} MB)`; a.hidden = false; $('exp-msg').textContent = `✓ Xuất xong trong ${fmt((performance.now() - t0) / 1000)}.${$('exp-auto').checked ? ' Video đã được tự tải về (xem thư mục Downloads).' : ''}`;
+      if ($('exp-auto').checked) a.click(); setTitle('✓ Video xong'); notify('Empire Studio: video đã xong', `${a.download} · ${(blob.size / 1e6).toFixed(0)} MB`); }
+    else { $('exp-msg').textContent = 'Đã huỷ.'; setTitle(''); }
+  } catch (e) { $('exp-msg').textContent = 'Lỗi xuất video: ' + e.message; setTitle('⚠ Lỗi xuất'); notify('Empire Studio: lỗi xuất video', e.message); }
   finally { job = null; $('exp-go').disabled = false; $('exp-stop').hidden = true; player.subtitles = $('subs').checked; draw(+$('seek').value); }
 };
 $('exp-stop').onclick = () => job && job.stop();
@@ -188,6 +194,8 @@ function updYT() {
   $('yt').value = `${EP.meta.title}\n\n${EP.beats.slice(0, 2).map(b => b.text).join(' ')}\n\n${ch.length > 1 ? 'Chapters:\n' + ch.join('\n') + '\n\n' : ''}${credit}\n\n#history #empire #animation`;
 }
 $('yt-copy').onclick = () => navigator.clipboard.writeText($('yt').value);
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden && /✓|⚠/.test(document.title)) setTimeout(() => document.title = BASE_TITLE0, 4000); });
 
 // ---------------- boot ----------------
 (async () => {

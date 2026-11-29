@@ -1,0 +1,65 @@
+// Voice for every beat: Edge (server, instant) or Kokoro (in the browser). Kept per beat in IndexedDB, mixed into one track.
+import { WPS } from './bake.mjs';
+export const SR = 48000, LEAD = 0.4, PAUSE = 0.45;
+export const EDGE_VOICES = [
+  ['en-US-ChristopherNeural', 'Christopher – nam, trầm, kể chuyện ★'], ['en-US-AndrewMultilingualNeural', 'Andrew – nam, ấm'], ['en-US-BrianMultilingualNeural', 'Brian – nam, trẻ trung'],
+  ['en-US-GuyNeural', 'Guy – nam, phát thanh'], ['en-US-EricNeural', 'Eric – nam'], ['en-US-RogerNeural', 'Roger – nam, lớn tuổi'], ['en-US-SteffanNeural', 'Steffan – nam'],
+  ['en-GB-RyanNeural', 'Ryan – nam, giọng Anh'], ['en-GB-ThomasNeural', 'Thomas – nam, giọng Anh'], ['en-AU-WilliamNeural', 'William – nam, giọng Úc'],
+  ['en-US-AriaNeural', 'Aria – nữ'], ['en-US-JennyNeural', 'Jenny – nữ'], ['en-US-EmmaMultilingualNeural', 'Emma – nữ, ấm'], ['en-GB-SoniaNeural', 'Sonia – nữ, giọng Anh'],
+];
+
+// ---- engines: text -> encoded bytes (mp3 / wav) ----
+export async function edgeVoice(text, voice, rate) {
+  const r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice, rate }) });
+  if (!r.ok) { const j = await r.json().catch(() => ({ error: r.statusText })); throw new Error(j.error || 'Lỗi ' + r.status); }
+  return await r.arrayBuffer();
+}
+export async function kokoroVoice(text, voice, rate, onLoad) {
+  const { loadTTS, speak, toWav } = await import('./tts.mjs'); await loadTTS(onLoad);
+  const a = await speak(text, { voice, speed: rate }); return await toWav(a.x, a.sr).arrayBuffer();
+}
+
+// ---- decode + trim silence at both ends ----
+let ac = null; const ctx = () => ac || (ac = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SR }));
+export async function decode(bytes) {
+  const buf = await ctx().decodeAudioData(bytes.slice(0)), x = buf.getChannelData(0), n = x.length, thr = 0.008;
+  let a = 0, b = n - 1; while (a < n && Math.abs(x[a]) < thr) a++; while (b > a && Math.abs(x[b]) < thr) b--;
+  a = Math.max(0, a - Math.round(SR * .02)); b = Math.min(n, b + Math.round(SR * .06));
+  const out = ctx().createBuffer(1, Math.max(1, b - a), buf.sampleRate); out.copyToChannel(x.subarray(a, b), 0); return out;
+}
+
+// ---- estimated length of a line without voice (same pace as bake) ----
+export function estDur(text) {
+  let t = 0; for (const w of text.split(/\s+/).filter(Boolean)) { t += Math.max(0.18, (w.length + 2) / (WPS * 8.4)); if (/[.,?!:]$/.test(w)) t += /[,:]$/.test(w) ? 0.12 : 0.22; } return t;
+}
+
+// ---- layout: where each line starts, and word timings for bake() ----
+export function layout(beats, bufs) {
+  let t = LEAD; const starts = [], words = [];
+  beats.forEach((b, i) => {
+    const dur = bufs[b.id] ? bufs[b.id].duration : estDur(b.text); starts.push(t);
+    const ws = b.text.split(/\s+/).filter(Boolean), wt = ws.map(w => w.length + 2 + (/[,;:]$/.test(w) ? 3 : /[.?!]$/.test(w) ? 4 : 0)), sw = wt.reduce((p, q) => p + q, 0) || 1;
+    let s = t; ws.forEach((w, k) => { const d = dur * wt[k] / sw; words.push({ word: w, start: +s.toFixed(3), end: +(s + d * .9).toFixed(3) }); s += d; });
+    t += dur + PAUSE;
+  });
+  return { starts, words, total: t + 0.5 };
+}
+
+// ---- one mixed track (mono, 48 kHz) from the per-beat buffers ----
+export async function mixTrack(beats, bufs, lay) {
+  const len = Math.ceil(lay.total * SR), oc = new OfflineAudioContext(1, len, SR);
+  beats.forEach((b, i) => { const buf = bufs[b.id]; if (!buf) return; const n = oc.createBufferSource(); n.buffer = buf; n.connect(oc.destination); n.start(lay.starts[i]); });
+  return oc.startRendering();
+}
+
+// ---- IndexedDB: keep generated voices between visits ----
+const DB = 'empire_voice', STORE = 'beats';
+const db = () => new Promise((ok, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(STORE); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const tx = async (mode, fn) => { const d = await db(); return new Promise((ok, no) => { const t = d.transaction(STORE, mode), s = t.objectStore(STORE), r = fn(s); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); };
+export const putVoice = (id, v) => tx('readwrite', s => s.put(v, id)).catch(() => {});
+export const delVoice = id => tx('readwrite', s => s.delete(id)).catch(() => {});
+export const clearVoices = () => tx('readwrite', s => s.clear()).catch(() => {});
+export async function loadVoices() {
+  try { const d = await db(); return await new Promise(ok => { const out = {}, r = d.transaction(STORE).objectStore(STORE).openCursor();
+    r.onsuccess = () => { const c = r.result; if (c) { out[c.key] = c.value; c.continue(); } else ok(out); }; r.onerror = () => ok(out); }); } catch (e) { return {}; }
+}

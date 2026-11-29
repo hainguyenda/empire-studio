@@ -85,3 +85,66 @@ export function repair(ep, assets) {
   }
   return ep;
 }
+
+// ---------- pasted JSON (from Claude / Gemini chat, or a saved file) ----------
+// whole episode -> replaces; {"beats":[...]} or {"chapter":..,"beats":[...]} -> adds / replaces that chapter of the current episode
+export function mergePasted(text, current, assets) {
+  const m = text.match(/```(?:json)?\s*([\s\S]*?)```/), raw = JSON.parse((m ? m[1] : text).trim());
+  if (raw.meta || raw.cast) return { ep: normalizeEpisode(raw, assets), kind: 'new' };
+  const beats = raw.beats || (Array.isArray(raw) ? raw : null);
+  if (!beats || !current) throw new Error('Không thấy "beats" hoặc "meta" trong JSON.');
+  const ch = raw.chapter || beats[0]?.chapter || `ch${String((current.chapters || []).length + 1).padStart(2, '0')}`;
+  const ep = JSON.parse(JSON.stringify(current));
+  ep.beats = ep.beats.filter(b => b.chapter !== ch).concat(beats.map(b => ({ ...b, chapter: b.chapter || ch })));
+  if (!ep.chapters.some(c => c.id === ch)) ep.chapters.push({ id: ch, index: ep.chapters.length + 1, title: raw.title || ch, title_vi: raw.title_vi || '' });
+  const order = ep.chapters.map(c => c.id); ep.beats.sort((a, b) => order.indexOf(a.chapter) - order.indexOf(b.chapter));
+  return { ep: normalizeEpisode(ep, assets), kind: 'chapter', chapter: ch };
+}
+
+export function normalizeEpisode(raw, assets) {
+  const ep = JSON.parse(JSON.stringify(raw));
+  ep.meta = { language: 'en', fps: 30, size: [1920, 1080], preview_subtitles: true, title: 'Untitled', ...(ep.meta || {}) };
+  ep.initial_stats = { gold: 100, food: 30, army: 500, morale: 50, ...(ep.initial_stats || {}) };
+  ep.cast = ep.cast || {}; ep.beats = ep.beats || [];
+  ep.map = ep.map || {}; ep.map.home = ep.map.home || 'home'; ep.map.regions = ep.map.regions || {}; ep.map.capitals = { ...MAP_TEMPLATE.capitals, ...(ep.map.capitals || {}) };
+  for (const [id, poly] of Object.entries(MAP_TEMPLATE.regions)) { const r = ep.map.regions[id] || {}; ep.map.regions[id] = { label: r.label || id.toUpperCase(), color: r.color || '#888', poly: r.poly || poly }; }
+  if (!ep.chapters || !ep.chapters.length) ep.chapters = [...new Set(ep.beats.map(b => b.chapter || 'ch01'))].map((id, i) => ({ id, index: i + 1, title: id }));
+  const seen = {}; ep.beats.forEach(b => { b.chapter = b.chapter || ep.chapters[0].id; seen[b.chapter] = (seen[b.chapter] || 0) + 1; b.id = `${b.chapter}_s${String(seen[b.chapter]).padStart(3, '0')}`; });
+  return repair(ep, assets);
+}
+
+// prompt to paste into Claude / Gemini chat (no API key needed); the reply is pasted back into the app
+export function buildChatPrompt(topic, chapters, assets, sample) {
+  const ex = JSON.stringify(sample.beats.slice(0, 10).map(({ id, chapter, ...b }) => b));
+  return `Bạn là biên kịch cho kênh YouTube hoạt hình "Empire POV" (tiếng Anh). Hãy viết kịch bản cho app Empire Studio theo đúng định dạng JSON bên dưới.
+
+ĐỀ TÀI: ${topic || '(bạn tự chọn một đề tài hấp dẫn)'}
+SỐ CHƯƠNG: ${chapters} (mỗi chương ~2 phút, 26-32 câu, 280-340 từ lời đọc)
+
+${RULES}
+
+${SCENE_DOC}
+
+CÁCH TRẢ LỜI:
+- Lần trả lời đầu tiên: MỘT khối \`\`\`json gồm cả tập: {"meta":{"episode_id":"snake_case","title":"English YouTube title","title_vi":"..","era_year":n,"empire_name":".."},
+  "initial_stats":{"gold":n,"food":days,"army":n,"morale":0-100},
+  "map":{"regions":{"home":{"label":"NAME (YOU)","color":"#hex"},"north":{"label":"..","color":"#hex"},"west":{..},"south":{..}}},
+  "cast":{"king":{"role":"king","name":"You (the Emperor)","form":"standard","size":"standard","outfit":"..","outfit_alt":"officeShirt","hair":"..","hat":".."}, "<id>":{"role":"..","name":"..","office_analog":"..","form":"..","size":"thin|standard|fat","outfit":"..","hair":"..","hat":"..|null","gear":"..|null"}},
+  "chapters":[{"id":"ch01","index":1,"title":"..","title_vi":".."}, ... đủ ${chapters} chương],
+  "beats":[ ...các câu của CHƯƠNG 1... ]}
+- Mỗi câu (beat): {"chapter":"ch01","scene":"..","text":"English narration","text_vi":"bản dịch tiếng Việt tự nhiên","params":{..},"characters":[..],"anchors":[..],"office_metaphor":"..(tuỳ chọn)","stats_delta":{..}(tuỳ chọn)}
+- Khi tôi nhắn "tiếp", viết chương kế tiếp thành MỘT khối \`\`\`json dạng {"chapter":"ch02","beats":[...]}. Giữ đúng nhân vật, bản đồ, chỉ số đang có.
+- Chỉ dùng các key có trong danh sách dưới đây.
+
+KEY HỢP LỆ
+forms: ${assets.forms.join(', ')}
+hair: ${assets.hair.join(', ')}
+hats: ${assets.hats.join(', ')}
+gear (mũ giáp): ${assets.gear.join(', ')}
+faces: ${assets.faces.join(', ')}
+poses: ${assets.poses.join(', ')}
+outfits: ${Object.keys(assets.outfits).join(', ')}
+
+VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
+${ex}`;
+}

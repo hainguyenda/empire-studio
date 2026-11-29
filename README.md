@@ -1,13 +1,13 @@
 # Empire Studio 👑
 
-Web app that turns a script into an animated **"You wake up as an emperor…"** YouTube video (16:9, 1080p, 30 fps), entirely in the browser.
+Web app (one page, like Kai 3D Studio) that turns a script into an animated **"You wake up as an emperor…"** YouTube video (16:9, 1080p, 30 fps).
 
-1. **Kịch bản** – write it with Gemini (free API key, stored only in your browser), open the sample, or load an `episode.json`. Edit lines, see the Vietnamese translation, and run the checks.
-2. **Giọng đọc** – copy the narration into a free TTS (e.g. giong-doc.vercel.app, Kokoro voices), drop the WAV back in; the app finds the pauses and syncs every line.
-3. **Xem trước** – play with sound, storyboard of every beat.
-4. **Xuất video** – records the canvas + voice in real time to MP4 (or WebM) in Chrome / Edge.
+1. **Kịch bản** – copy the ready-made prompt into Claude / Gemini chat and paste the JSON back (one chapter at a time), or let Gemini API write the whole episode. Every line shows its Vietnamese translation.
+2. **Giọng đọc** – free English voices: Microsoft Edge (server function `api/tts.js`, instant) or Kokoro "onyx" (runs in the browser). One click voices every line; voices are kept in IndexedDB.
+3. **Xem trước** – play with sound, jump to any line.
+4. **Xuất MP4** – WebCodecs + mp4-muxer, frame by frame (faster than real time, no dropped frames); YouTube title + description with chapter timestamps.
 
-No build step: plain ES modules, deploy as a static site (Vercel).
+Static files + one Vercel function (needs `msedge-tts` from package.json). No build step.
 
 ## Command-line tools (optional, Node 20 + ffmpeg + Playwright)
 ```
@@ -26,4 +26,4 @@ node pipeline/test_web.mjs [voice.wav]                   # headless smoke test o
 
 ## Credits
 Characters: vector puppet package by **Nur Mohammad Duari** (ricksclips-animation-skill), CC BY 4.0 – credit him in your video description.
-Font: DejaVu Sans (Bitstream Vera license).
+Font: DejaVu Sans (Bitstream Vera license). MP4 muxer: mp4-muxer by Vanilagy (MIT), in `vendor_lib/`. Optional voice: Kokoro-82M (Apache 2.0) via kokoro-js.

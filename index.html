@@ -1,116 +1,103 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Empire Studio – dựng video "Bạn là Hoàng đế"</title>
+<title>Empire Studio – video "Bạn là Hoàng đế"</title>
 <link rel="stylesheet" href="app.css">
 </head><body>
+<main>
 <header>
-  <div class="brand">👑 <b>Empire Studio</b> <span>video hoạt hình "Bạn là Hoàng đế" · 16:9 · 1080p</span></div>
-  <nav id="tabs">
-    <button data-tab="script" class="on">1 · Kịch bản</button>
-    <button data-tab="voice">2 · Giọng đọc</button>
-    <button data-tab="preview">3 · Xem trước</button>
-    <button data-tab="export">4 · Xuất video</button>
-  </nav>
+  <h1>👑 Empire Studio</h1>
+  <p class="hint">Kịch bản song ngữ → giọng tiếng Anh tự động → hoạt hình + bản đồ + bảng chỉ số → MP4 1080p 16:9</p>
+  <div class="hdr-btns"><button id="guide-btn" class="ghost">📖 Hướng dẫn</button><button id="reset-sample" class="ghost">Nạp lại tập mẫu</button></div>
 </header>
 
-<main>
-<!-- 1. SCRIPT -->
-<section id="tab-script" class="tab on">
-  <div class="card guide">
-    <h3>👋 Cách dùng – không cần biết tiếng Anh</h3>
-    <ol>
-      <li>Gõ <b>đề tài bằng tiếng Việt</b> vào ô bên dưới, dán Gemini key (chỉ làm 1 lần), bấm <b>⚡ Làm tự động</b>.</li>
-      <li>App tự viết kịch bản tiếng Anh (kèm bản dịch tiếng Việt để bạn đọc), tự đọc bằng giọng AI miễn phí, rồi mở phần <b>Xem trước</b>.</li>
-      <li>Ưng rồi thì sang <b>4 · Xuất video</b>, bấm nút, chờ xong là tải MP4 về đăng YouTube.</li>
-    </ol>
-    <p class="hint">Muốn thử ngay không cần key: bấm "Mở tập mẫu" bên phải, rồi sang tab 2 bấm "Tạo giọng cho cả tập".</p>
-  </div>
-  <div class="cards">
-    <div class="card">
-      <h3>⚡ Làm tự động</h3>
-      <label>Đề tài (tiếng Việt) <textarea id="ai-topic" rows="3" placeholder="VD: Bạn là nhân viên văn phòng xuyên không thành Hoàng đế La Mã năm 200, kho bạc rỗng, quân phản loạn khắp nơi…"></textarea></label>
-      <div class="row">
-        <label>Số chương (~2 phút/chương) <input id="ai-chapters" type="number" min="1" max="8" value="5"></label>
-        <label>Giọng đọc <select id="ai-voice"></select></label>
+<section id="guide" class="panel guide">
+  <h2>📖 Làm một video trong 4 bước</h2>
+  <ol>
+    <li><b>Kịch bản</b> (ô 1, bên trái): bấm <b>✨ AI viết</b> → gõ đề tài tiếng Việt → bấm <b>📋 Copy lệnh</b> → dán vào Claude hoặc Gemini chat → copy khối JSON nó trả lời → quay lại bấm <b>Dán JSON</b> → dán → <b>Áp dụng</b>. Kịch bản nhiều chương: nhắn "tiếp" trong chat rồi dán thêm từng chương.<br>
+      <span class="hint">Có Gemini API key thì bấm thẳng "Gemini tự viết cả tập". Dòng chữ xám dưới mỗi câu là bản dịch tiếng Việt để bạn đọc hiểu.</span></li>
+    <li><b>Giọng đọc</b> (ô 3): chọn giọng (mặc định Christopher – trầm) → bấm <b>🎙️ Tạo toàn bộ giọng đọc</b>. Câu nào có ✓ xanh là xong. Muốn nghe một câu: bấm 🔊 trên thẻ câu đó.</li>
+    <li><b>Xem trước</b> (ô 2): bấm ▶ xem có tiếng. Câu nào chưa ưng: sửa chữ tiếng Anh hoặc đổi cảnh ngay trên thẻ, rồi bấm ↻ để đọc lại câu đó.</li>
+    <li><b>Xuất video</b> (ô 4): bấm <b>🎬 Xuất MP4</b> → chờ thanh chạy hết → <b>⬇ Tải video</b>. Copy luôn tiêu đề + mô tả YouTube có sẵn bên dưới.</li>
+  </ol>
+  <p class="hint">Mọi thứ tự lưu trên trình duyệt này (kịch bản và giọng đã tạo). Dùng Chrome hoặc Edge trên máy tính.</p>
+  <button id="guide-close">Đã hiểu, ẩn hướng dẫn</button>
+</section>
+
+<div class="grid">
+  <!-- LEFT: script -->
+  <section class="panel">
+    <div class="ptitle"><h2>1. Kịch bản song ngữ (Anh – Việt)</h2>
+      <button id="mode-ai">✨ AI viết</button><button id="mode-json" class="ghost">Dán JSON</button>
+      <label class="file ghost">Mở file<input id="open-file" type="file" accept=".json,application/json"></label><button id="save-file" class="ghost">Lưu JSON</button></div>
+
+    <div id="box-ai" class="sub" hidden>
+      <label>Đề tài (tiếng Việt) <textarea id="ai-topic" rows="2" placeholder="VD: Bạn là nhân viên văn phòng xuyên không thành Hoàng đế La Mã năm 200, kho bạc rỗng, quân phản loạn khắp nơi…"></textarea></label>
+      <div class="row"><label>Số chương (~2 phút/chương) <input id="ai-chapters" type="number" min="1" max="8" value="5"></label></div>
+      <div class="two">
+        <div><b>Cách 1 · Miễn phí qua chat</b><p class="hint">Bấm copy → dán vào Claude hoặc Gemini → copy khối JSON trả về → "Dán JSON".</p>
+          <button id="copy-prompt" class="primary">📋 Copy lệnh cho Claude / Gemini</button></div>
+        <div><b>Cách 2 · Gemini API tự viết cả tập</b>
+          <input id="ai-key" type="password" placeholder="Gemini API key (AIza…)">
+          <p class="hint">Key miễn phí: <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> → Create API key.</p>
+          <button id="ai-go">Gemini tự viết cả tập</button> <select id="ai-model" class="inline"><option>gemini-2.5-flash</option><option>gemini-2.5-pro</option></select></div>
       </div>
-      <label>Gemini API key <input id="ai-key" type="password" placeholder="AIza… (lưu trên máy bạn, không gửi đi đâu khác)"></label>
-      <p class="hint">Lấy key miễn phí: vào <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> → đăng nhập Google → bấm "Create API key" → copy dán vào đây.</p>
-      <div class="row wrap"><button id="auto-go" class="primary big">⚡ Làm tự động</button><button id="ai-go">Chỉ viết kịch bản</button>
-        <label style="margin:0">Model <select id="ai-model"><option>gemini-2.5-flash</option><option>gemini-2.5-pro</option><option>gemini-2.0-flash</option></select></label></div>
       <div id="ai-log" class="log"></div>
     </div>
-    <div class="card">
-      <h3>📂 Hoặc mở kịch bản có sẵn</h3>
-      <div class="row wrap">
-        <button id="open-sample">Mở tập mẫu (năm 1142)</button>
-        <label class="file">Mở file .json<input id="open-file" type="file" accept=".json,application/json"></label>
-        <button id="save-file">Lưu kịch bản về máy</button>
-      </div>
-      <p class="hint">Kịch bản tự lưu trên trình duyệt này.</p>
-      <h3>✅ Kiểm tra trước khi dựng</h3>
-      <div id="gates"></div>
+
+    <div id="box-json" class="sub" hidden>
+      <p class="hint">Dán nguyên câu trả lời của Claude / Gemini (có hoặc không có dấu ```json). Cả tập → thay kịch bản. Chỉ {"chapter","beats"} → thêm chương đó vào.</p>
+      <textarea id="json-in" rows="8" placeholder='{"meta":…} hoặc {"chapter":"ch02","beats":[…]}'></textarea>
+      <div class="row wrap"><button id="json-apply" class="primary">Áp dụng</button><button id="json-cancel" class="ghost">Đóng</button></div>
+      <div id="json-log" class="log"></div>
+    </div>
+
+    <h3 id="ep-title"></h3>
+    <details id="gates-box"><summary id="gates-sum"></summary><div id="gates"></div></details>
+    <div id="cards"></div>
+  </section>
+
+  <!-- RIGHT -->
+  <div class="col">
+    <section class="panel">
+      <div class="ptitle"><h2>2. Xem trước (16:9)</h2><label class="chk"><input id="subs" type="checkbox" checked> Phụ đề xem thử</label></div>
+      <canvas id="screen"></canvas>
+      <div class="controls"><button id="play" class="primary">▶ Phát</button><input id="seek" type="range" min="0" value="0"><span id="time">0:00 / 0:00</span></div>
+      <div id="beat-label" class="hint"></div><div id="loading" class="log"></div>
+    </section>
+    <div class="two">
+      <section class="panel">
+        <h2>3. Giọng đọc tiếng Anh (tự động)</h2>
+        <div class="seg"><button data-eng="edge" class="on">Edge · nhanh</button><button data-eng="kokoro">Kokoro · onyx</button><button data-eng="file">File của bạn</button></div>
+        <div id="eng-ai">
+          <label>Giọng <select id="voice"></select></label>
+          <label>Tốc độ đọc: <b id="speed-v">1.00</b>x <input id="speed" type="range" min="0.8" max="1.2" step="0.05" value="1"></label>
+          <p id="eng-note" class="hint"></p>
+          <button id="gen-all" class="primary big">🎙️ Tạo toàn bộ giọng đọc</button> <button id="gen-stop" class="ghost" hidden>Dừng</button>
+        </div>
+        <div id="eng-file" hidden>
+          <p class="hint">Một file đọc cả bài (WAV/MP3), mỗi câu cách nhau một khoảng nghỉ. App tự tìm khoảng lặng để khớp từng câu.</p>
+          <button id="copy-text" class="ghost">📋 Copy toàn bộ lời đọc</button>
+          <label class="file">Chọn file giọng<input id="voice-file" type="file" accept="audio/*"></label>
+        </div>
+        <div class="bar"><div id="gen-bar"></div></div>
+        <div id="voice-msg" class="log"></div>
+        <div class="row wrap"><button id="dl-voice" class="ghost">⬇ Tải giọng cả bài (WAV)</button><button id="clear-voice" class="ghost">Xoá hết giọng</button></div>
+      </section>
+      <section class="panel">
+        <h2>4. Xuất video MP4</h2>
+        <label>Chất lượng <select id="bitrate"><option value="6000000">Nhẹ (6 Mbps)</option><option value="10000000" selected>Tốt (10 Mbps)</option><option value="16000000">Cao (16 Mbps)</option></select></label>
+        <label class="chk"><input id="exp-subs" type="checkbox"> Giữ phụ đề trong video</label>
+        <div id="exp-warn" class="warn" hidden></div>
+        <button id="exp-go" class="primary big">🎬 Xuất MP4</button> <button id="exp-stop" class="ghost" hidden>Huỷ</button>
+        <div class="bar"><div id="exp-bar"></div></div>
+        <div id="exp-msg" class="log"></div>
+        <a id="exp-link" class="btn primary" hidden>⬇ Tải video</a>
+        <details><summary>Tiêu đề + mô tả YouTube</summary>
+          <textarea id="yt" rows="9" readonly></textarea><button id="yt-copy" class="ghost">📋 Copy</button></details>
+      </section>
     </div>
   </div>
-  <h2 id="ep-title">Chưa có kịch bản</h2>
-  <p class="hint">Cột giữa là lời đọc tiếng Anh (sửa được), cột phải là bản dịch tiếng Việt để bạn hiểu nội dung.</p>
-  <div id="beats"></div>
-</section>
-
-<!-- 2. VOICE -->
-<section id="tab-voice" class="tab">
-  <div class="card narrow">
-    <h3>🎙️ Giọng đọc AI miễn phí (chạy ngay trên máy bạn)</h3>
-    <div class="row">
-      <label>Giọng <select id="tts-voice"></select></label>
-      <label>Tốc độ <select id="tts-speed"><option value="0.9">Chậm (0.9)</option><option value="1" selected>Vừa (1.0)</option><option value="1.1">Nhanh (1.1)</option></select></label>
-    </div>
-    <div class="row wrap"><button id="tts-test">▶ Nghe thử giọng</button><button id="tts-go" class="primary big">🎙️ Tạo giọng cho cả tập</button><button id="tts-stop" style="display:none">Dừng</button></div>
-    <p class="hint">Lần đầu app tải bộ giọng khoảng 90 MB (chỉ 1 lần). Tập 10 phút mất khoảng 3–15 phút tùy máy. Dùng Chrome hoặc Edge để nhanh nhất.</p>
-    <div class="bar"><div id="tts-bar"></div></div>
-    <div id="voice-status" class="log"></div>
-    <audio id="voice-audio" controls style="width:100%;display:none"></audio>
-    <div class="row wrap"><a id="voice-dl" class="btn" style="display:none">⬇ Tải file giọng (WAV)</a><button id="voice-clear">Bỏ giọng</button></div>
-    <details><summary>Dùng file giọng của bạn (nâng cao)</summary>
-      <p>Copy lời đọc, dán vào trang giọng đọc khác, tải WAV về rồi thả vào đây. App sẽ tự tìm khoảng lặng để khớp.</p>
-      <div class="row wrap"><button id="copy-text">📋 Copy lời đọc</button><a class="btn" href="https://giong-doc.vercel.app/" target="_blank">Mở giong-doc</a></div>
-      <textarea id="voice-text" rows="6" readonly></textarea>
-      <label class="drop" id="drop">Kéo thả file WAV / MP3 vào đây hoặc bấm để chọn<input id="voice-file" type="file" accept="audio/*"></label>
-    </details>
-  </div>
-</section>
-
-<!-- 3. PREVIEW -->
-<section id="tab-preview" class="tab">
-  <div class="player">
-    <canvas id="screen"></canvas>
-    <div class="controls">
-      <button id="play" class="primary">▶ Phát</button>
-      <input id="seek" type="range" min="0" value="0">
-      <span id="time">0:00 / 0:00</span>
-      <label class="chk"><input id="subs" type="checkbox" checked> Phụ đề xem thử</label>
-    </div>
-    <div id="loading" class="log"></div>
-  </div>
-  <h3>Storyboard <small>(bấm vào cảnh để nhảy tới)</small></h3>
-  <div id="board"></div>
-</section>
-
-<!-- 4. EXPORT -->
-<section id="tab-export" class="tab">
-  <div class="card narrow">
-    <h3>Xuất video</h3>
-    <p>Video được dựng ngay trên trình duyệt của bạn, chạy theo thời gian thực: video 10 phút mất khoảng 10 phút.
-       <b>Giữ tab này mở và đừng thu nhỏ cửa sổ</b> trong lúc xuất.</p>
-    <label class="chk"><input id="exp-subs" type="checkbox"> Giữ phụ đề trong video</label>
-    <label>Chất lượng <select id="exp-bitrate"><option value="8000000">Tốt (8 Mbps)</option><option value="14000000" selected>Rất tốt (14 Mbps)</option><option value="24000000">Cao nhất (24 Mbps)</option></select></label>
-    <button id="exp-go" class="primary big">🎬 Xuất video</button>
-    <button id="exp-stop" style="display:none">Dừng</button>
-    <div class="bar"><div id="exp-bar"></div></div>
-    <div id="exp-status" class="log"></div>
-    <a id="exp-link" class="btn primary" style="display:none">⬇ Tải video</a>
-    <p class="hint">Credit nhân vật: vector puppets by Nur Mohammad Duari (CC BY 4.0) – hãy ghi vào mô tả video.</p>
-  </div>
-</section>
+</div>
 </main>
 <script type="module" src="app.mjs"></script>
 </body></html>

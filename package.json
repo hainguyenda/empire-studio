@@ -1,0 +1,6 @@
+{
+  "name": "empire-studio",
+  "private": true,
+  "type": "module",
+  "dependencies": { "msedge-tts": "^2.0.0" }
+}

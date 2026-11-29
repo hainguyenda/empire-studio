@@ -39,3 +39,5 @@ canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;di
 .card .go{color:var(--gold);font-weight:700;cursor:pointer;background:none;border:none;padding:0}.card textarea{margin-top:6px;min-height:44px;font-size:14px}
 .card .vi{color:var(--mute);font-size:13px;margin-top:4px}.card .acts{margin-left:auto;display:flex;gap:4px;align-items:center}.card .acts button{padding:2px 8px;font-size:12px}
 .ok{color:var(--green)}.no{color:#6d6480}
+.chap .cid{font-weight:normal;color:var(--mute);font-size:11px;font-family:monospace}.chap .del{padding:1px 7px;font-size:12px;background:transparent;border-color:transparent;opacity:.6}.chap .del:hover{opacity:1;border-color:#e06c6c;background:#4a2030}
+#json-target{min-width:0;max-width:100%}

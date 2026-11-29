@@ -46,7 +46,10 @@
     </div>
 
     <div id="box-json" class="sub" hidden>
-      <p class="hint">Dán nguyên câu trả lời của Claude / Gemini (có hoặc không có dấu ```json). Cả tập → thay kịch bản. Chỉ {"chapter","beats"} → thêm chương đó vào.</p>
+      <p class="hint">Dán nguyên câu trả lời của Claude / Gemini (có hoặc không có dấu ```json). Chọn chương bên dưới để đưa các câu vào đúng chương bạn muốn.</p>
+      <div class="row wrap"><label>Đưa vào chương <select id="json-target"></select></label>
+        <label id="json-title-wrap" hidden>Tên chương mới <input id="json-title" placeholder="VD: The Treasury Heist"></label></div>
+      <div id="json-target-hint" class="hint"></div>
       <textarea id="json-in" rows="8" placeholder='{"meta":…} hoặc {"chapter":"ch02","beats":[…]}'></textarea>
       <div class="row wrap"><button id="json-apply" class="primary">Áp dụng</button><button id="json-cancel" class="ghost">Đóng</button></div>
       <div id="json-log" class="log"></div>

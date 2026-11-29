@@ -2,7 +2,7 @@
 import { bake } from './core/bake.mjs';
 import { align } from './core/align.mjs';
 import { validate, SCENES } from './core/validate.mjs';
-import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt } from './core/gemini.mjs';
+import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, deleteChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
 import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR } from './core/voice.mjs';
 import { VOICES as KOKORO_VOICES, toWav } from './core/tts.mjs';
 import { exportVideo } from './core/exporter.mjs';
@@ -48,7 +48,8 @@ function renderCards() {
   for (const c of EP.chapters) {
     const beats = EP.beats.map((b, i) => [b, i]).filter(([b]) => b.chapter === c.id); if (!beats.length) continue;
     const head = document.createElement('div'); head.className = 'chap'; head.dataset.ch = c.id;
-    head.innerHTML = `<span class="tw">${COLLAPSED.has(c.id) ? '▸' : '▾'}</span><span class="ct">Chương ${c.index || ''}: ${c.title || c.id}${c.title_vi ? ' · ' + c.title_vi : ''}</span><span class="cm" data-ch="${c.id}">${beats.length} câu</span>`;
+    head.innerHTML = `<span class="tw">${COLLAPSED.has(c.id) ? '▸' : '▾'}</span><span class="ct">Chương ${c.index || ''}: ${c.title || c.id}${c.title_vi ? ' · ' + c.title_vi : ''}</span><span class="cm" data-ch="${c.id}">${beats.length} câu</span><span class="cid">${c.id}</span><button class="del" title="Xoá chương này">🗑</button>`;
+    head.querySelector('.del').onclick = e => { e.stopPropagation(); removeChapter(c); };
     head.onclick = () => { COLLAPSED.has(c.id) ? COLLAPSED.delete(c.id) : COLLAPSED.add(c.id); saveCollapsed(); head.nextSibling.hidden = COLLAPSED.has(c.id); head.querySelector('.tw').textContent = COLLAPSED.has(c.id) ? '▸' : '▾'; };
     body = document.createElement('div'); body.className = 'chap-body'; body.hidden = COLLAPSED.has(c.id);
     box.append(head, body);
@@ -66,8 +67,33 @@ function renderCards() {
       body.appendChild(el);
     }
   }
-  box.scrollTop = keepScroll; updVoiceInfo();
+  box.scrollTop = keepScroll; updVoiceInfo(); fillJsonTarget();
 }
+const chapName = c => `Chương ${c.index || ''}: ${c.title || c.id}`;
+function removeChapter(c) {
+  if (EP.chapters.length <= 1) return alert('Đây là chương duy nhất, không xoá được. Muốn làm tập khác: dán JSON cả tập mới (chọn "Tự động theo JSON").');
+  const gone = EP.beats.filter(b => b.chapter === c.id);
+  if (!confirm(`Xoá ${chapName(c)}?\n\n${gone.length} câu và giọng đọc của chúng sẽ bị xoá. Các chương sau sẽ được đánh số lại.${FULL ? '\n\nFile giọng cả bài bạn đã nạp sẽ không còn khớp nên cũng bị bỏ.' : ''}`)) return;
+  for (const b of gone) { delete BUFS[b.id]; delVoice(b.id); }
+  if (FULL) FULL = null;
+  COLLAPSED.delete(c.id); saveCollapsed();
+  setEpisode(deleteChapter(EP, c.id, assets), { keepVoices: true });
+}
+// "Dán JSON" box: which chapter the pasted lines go into
+function fillJsonTarget() {
+  const sel = $('json-target'), keep = sel.value, nid = nextChapterId(EP.chapters);
+  sel.innerHTML = `<option value="">Tự động theo JSON (cả tập → thay tập; 1 chương → theo mã "chapter")</option>`
+    + EP.chapters.filter(c => EP.beats.some(b => b.chapter === c.id)).map(c => `<option value="${c.id}">Thay ${chapName(c)} (${c.id})</option>`).join('')
+    + `<option value="${NEW_CHAPTER}">+ Thêm chương mới ở cuối (${nid})</option>`;
+  sel.value = [...sel.options].some(o => o.value === keep) ? keep : ''; jsonTargetHint();
+}
+function jsonTargetHint() {
+  const t = $('json-target').value; $('json-title-wrap').hidden = t !== NEW_CHAPTER;
+  $('json-target-hint').textContent = !t ? 'App đọc mã "chapter" trong JSON để biết đưa vào đâu.'
+    : t === NEW_CHAPTER ? 'Mọi câu trong JSON sẽ thành một chương mới ở cuối tập.'
+    : `Mọi câu trong JSON sẽ THAY TOÀN BỘ câu đang có của ${chapName(EP.chapters.find(c => c.id === t))}. Giọng đọc của chương này sẽ phải tạo lại.`;
+}
+$('json-target').onchange = jsonTargetHint;
 $('fold-all').onclick = () => { EP.chapters.forEach(c => COLLAPSED.add(c.id)); saveCollapsed(); renderCards(); };
 $('open-all').onclick = () => { COLLAPSED.clear(); saveCollapsed(); renderCards(); };
 function updVoiceInfo() {
@@ -90,8 +116,10 @@ function renderGates() {
 $('mode-ai').onclick = () => { $('box-ai').hidden = !$('box-ai').hidden; $('box-json').hidden = true; };
 $('mode-json').onclick = () => { $('box-json').hidden = !$('box-json').hidden; $('box-ai').hidden = true; };
 $('json-cancel').onclick = () => $('box-json').hidden = true;
-$('json-apply').onclick = () => { try { const r = mergePasted($('json-in').value, EP, assets); setEpisode(r.ep, { keepVoices: r.kind === 'chapter' }); if (r.kind === 'chapter') { EP.chapters.forEach(c => c.id !== r.chapter && COLLAPSED.add(c.id)); COLLAPSED.delete(r.chapter); saveCollapsed(); renderCards(); }
-    $('json-log').textContent = r.kind === 'new' ? `✓ Đã nạp tập mới: ${r.ep.beats.length} câu.` : `✓ Đã thêm ${r.chapter}. Tổng ${r.ep.beats.length} câu.`; $('json-in').value = ''; }
+$('json-apply').onclick = () => { try { const target = $('json-target').value;
+    if (target && target !== NEW_CHAPTER && !confirm(`Thay toàn bộ câu của ${chapName(EP.chapters.find(c => c.id === target))} bằng JSON vừa dán?`)) return;
+    const r = mergePasted($('json-in').value, EP, assets, target, $('json-title').value); setEpisode(r.ep, { keepVoices: r.kind === 'chapter' }); if (r.kind === 'chapter') { EP.chapters.forEach(c => c.id !== r.chapter && COLLAPSED.add(c.id)); COLLAPSED.delete(r.chapter); saveCollapsed(); renderCards(); }
+    $('json-log').textContent = r.kind === 'new' ? `✓ Đã nạp tập mới: ${r.ep.beats.length} câu.` : `✓ Đã ${r.replaced ? 'thay' : 'thêm'} ${chapName(r.ep.chapters.find(c => c.id === r.chapter))} (${r.chapter}): ${r.ep.beats.filter(b => b.chapter === r.chapter).length} câu. Tổng ${r.ep.beats.length} câu.`; $('json-in').value = ''; $('json-title').value = ''; }
   catch (e) { $('json-log').textContent = 'JSON lỗi: ' + e.message + '\nHãy copy đúng khối ```json mà AI trả lời (đủ từ { đến }).'; } };
 $('copy-prompt').onclick = async () => { await navigator.clipboard.writeText(buildChatPrompt($('ai-topic').value.trim(), +$('ai-chapters').value || 5, assets, sample));
   $('ai-log').textContent = '✓ Đã copy. Mở Claude hoặc Gemini chat → dán (Ctrl+V) → gửi. Khi nó trả lời, copy khối JSON → bấm "Dán JSON" ở trên → dán → Áp dụng. Muốn chương tiếp theo: nhắn "tiếp".'; };

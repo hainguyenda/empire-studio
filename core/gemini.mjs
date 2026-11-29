@@ -1,0 +1,87 @@
+// Write an episode with Gemini (user's own free API key). Two steps: outline (cast, map, chapters), then the beats of each chapter.
+export const MAP_TEMPLATE = {
+  regions: {
+    home:  [[0.40,0.38],[0.52,0.34],[0.61,0.42],[0.60,0.58],[0.50,0.66],[0.39,0.60],[0.35,0.48]],
+    north: [[0.22,0.08],[0.78,0.06],[0.80,0.28],[0.61,0.42],[0.52,0.34],[0.40,0.38],[0.25,0.30]],
+    west:  [[0.06,0.30],[0.25,0.30],[0.40,0.38],[0.35,0.48],[0.39,0.60],[0.30,0.78],[0.08,0.72]],
+    south: [[0.39,0.60],[0.50,0.66],[0.60,0.58],[0.74,0.62],[0.80,0.86],[0.42,0.92],[0.30,0.78]],
+  },
+  capitals: { home: [0.49,0.50], north: [0.52,0.18], west: [0.18,0.52], south: [0.58,0.78] },
+};
+
+const SCENE_DOC = `SCENES (use only these ids; params exactly as listed):
+- office_isekai: the modern office before the time jump. params {phase:"desk"|"flash", kpi_text}. characters [{who:"king@alt", face, pose}]. Only at the very start of the episode. Use anchor events "flash" then "shake" in the "flash" beat.
+- throne_hall: palace hall. params {light:"morning"|"torch"|"night", zoom_to?:"king"}. characters: {who:"king", slot:"throne", pose:"sit_chair"} plus up to 2 standing: {who, slot:"left"|"right", view:"34", dir: 1 for left / -1 for right, face, pose, enter?:true, exit?:true}.
+- empire_map: parchment map with regions home/north/west/south. params {show:["home","north","west","south"], focus:"home"|"north"|"west"|"south", zoom:1.0-1.4, pulse?:[ids], tags?:{id:"SHORT TEXT"}, arrows?:[{from:id,to:id,color:"#hex",label:"2-3 WORDS",dashed?:bool}], night?:bool}. characters: [] or one portrait [{who, face}]. Events: reveal, pulse, arrow.
+- stats_dashboard: KPI board of gold, food (days), army, morale (0-100). params {focus:"gold"|"food"|"army"|"morale", caption:"OFFICE-STYLE CAPTION"}. characters [{who:"king", face}]. Put stats_delta on the beat when numbers change; event "tick" with target = the stat, anchored on the word where the number is said.
+- king_meme_closeup: huge reaction face. params {bg:"panic"|"dark"|"glory", fx:"sweat"|"stars"|"veins", pop_text:"PUNCHLINE IN 2-4 WORDS"}. characters [{who, face}]. Event "stamp" on the punch word. Max once every ~5 beats.
+- council_office_split: left = the empire, right = the same thing in a modern office. params {left_title, right_title, left_label, right_label} (labels short, CAPS). characters [{who, side:"left", face, pose}, {who, side:"right", face, pose}] (use "king@alt" for the office version of the king). Events "punch", or "stamp" with value:"2 WORDS".
+EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.`;
+
+const RULES = `STYLE: second-person ("you") narration for an English YouTube channel. The viewer is an office worker thrown back in time to rule an empire; every problem of the empire is compared with office life (tribute = client demanding a discount, coup = being replaced by a new boss, alliance = cross-team project, treasury = cash flow, granary = runway, morale = employee satisfaction...). Funny, punchy, concrete numbers, real strategy with cause and effect. Short sentences. Each beat = one narration line of 8-22 words. A new twist, number change, map move or office joke at least every 20 seconds. Never more than 3 beats in a row with the same scene. Every chapter ends on a cliffhanger. Write numbers in words in the narration ("one hundred and twenty") so text-to-speech reads them right.`;
+
+async function call(key, model, prompt) {
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.9 } }) });
+  const j = await r.json();
+  if (!r.ok) throw new Error('Gemini: ' + (j.error && j.error.message || r.status));
+  const t = j.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '';
+  try { return JSON.parse(t.replace(/^```json\s*|```\s*$/g, '')); } catch (e) { throw new Error('Gemini trả về JSON lỗi, hãy thử lại.'); }
+}
+
+export async function writeEpisode({ key, model = 'gemini-2.5-flash', topic, chapters = 5, assets, sample, log = () => {} }) {
+  const castKeys = `forms: ${assets.forms.join(', ')}\nhair: ${assets.hair.join(', ')}\nhats: ${assets.hats.join(', ')}\ngear (helmets): ${assets.gear.join(', ')}\noutfits (key = description): ${Object.entries(assets.outfits).map(([k, v]) => k + '=' + v).join('; ')}`;
+  log('Đang lên dàn ý, dàn nhân vật và bản đồ…');
+  const O = await call(key, model, `You plan an animated "Empire POV" YouTube episode.\nTOPIC (from the user, may be Vietnamese): ${topic}\n${RULES}\n
+Return JSON: {"meta":{"title":"English YouTube title","title_vi":"Vietnamese translation","era_year":number,"empire_name":"fictional name"},
+"initial_stats":{"gold":n,"food":days,"army":n,"morale":0-100},
+"map":{"home":"home","regions":{"home":{"label":"EMPIRE NAME (YOU)","color":"#hex"},"north":{"label":"CAPS NAME","color":"#hex"},"west":{...},"south":{...}}},
+"cast":{"king":{"role":"king","name":"You (the Emperor)","form":"standard","size":"standard","outfit":"<era ruler outfit>","outfit_alt":"<modern office outfit>","hair":"..","hat":"<crown or era headwear>"}, "<id>":{"role":"..","name":"..","office_analog":"CFO / Head of Sales / big client / intern...","form":"..","size":"thin|standard|fat","outfit":"..","hair":"..","hat":"..|null","gear":"..|null"}} (4-6 characters, fictional, era-correct outfits; use ONLY keys from the lists below; use either hat or gear),
+"chapters":[{"id":"ch01","index":1,"title":"..","title_vi":"..","summary":"what happens, 2-3 sentences","emotion_goal":".."}] (exactly ${chapters} chapters; chapter 1 starts in the office and ends with the first crisis; the last chapter has a funny twist that sets up a part 2)}
+KEYS:\n${castKeys}`);
+  const ep = { meta: { ...O.meta, language: 'en', fps: 30, size: [1920, 1080], preview_subtitles: true }, initial_stats: O.initial_stats, cast: O.cast, chapters: O.chapters, beats: [],
+    map: { home: 'home', regions: {}, capitals: MAP_TEMPLATE.capitals } };
+  for (const [id, poly] of Object.entries(MAP_TEMPLATE.regions)) ep.map.regions[id] = { label: O.map?.regions?.[id]?.label || id.toUpperCase(), color: O.map?.regions?.[id]?.color || '#888', poly };
+  const ex = JSON.stringify(sample.beats.slice(0, 14).map(({ text_vi, ...b }) => ({ ...b, text_vi }))).replace(/valoria/g, 'home');
+  let stats = { ...ep.initial_stats };
+  for (const ch of ep.chapters) {
+    log(`Đang viết chương ${ch.index}/${ep.chapters.length}: ${ch.title}…`);
+    const R = await call(key, model, `Write the beats of one chapter of this episode.\n${RULES}\n${SCENE_DOC}\n
+EPISODE: ${JSON.stringify({ meta: ep.meta, cast: Object.fromEntries(Object.entries(ep.cast).map(([k, c]) => [k, { role: c.role, name: c.name, office_analog: c.office_analog }])), map: Object.fromEntries(Object.entries(ep.map.regions).map(([k, r]) => [k, r.label])), chapters: ep.chapters })}
+CHAPTER TO WRITE: ${JSON.stringify(ch)}\nSTATS AT THE START OF THIS CHAPTER: ${JSON.stringify(stats)}
+${ep.beats.length ? 'LAST LINES OF THE PREVIOUS CHAPTER: ' + ep.beats.slice(-4).map(b => b.text).join(' ') : 'This is chapter 1: start with 2 office_isekai beats (desk, then flash), then the throne.'}
+Length: 26-32 beats, 280-340 words of narration. Faces only from: ${assets.faces.join(', ')}. Poses only from: ${assets.poses.join(', ')}.
+Return JSON {"beats":[...]} where each beat is {"id":"${ch.id}_s001","chapter":"${ch.id}","scene":..,"text":"English narration","text_vi":"natural Vietnamese translation","params":{..},"characters":[..],"anchors":[..],"office_metaphor"?:"short",
+"stats_delta"?:{"gold":-20}}. who = one of ${Object.keys(ep.cast).join(', ')} (or "king@alt").
+EXAMPLE BEATS (style and format only, do not copy):\n${ex}`);
+    const bs = (R.beats || R).map((b, i) => ({ ...b, id: `${ch.id}_s${String(i + 1).padStart(3, '0')}`, chapter: ch.id }));
+    for (const b of bs) for (const [k, v] of Object.entries(b.stats_delta || {})) stats[k] = (stats[k] || 0) + v;
+    ep.beats.push(...bs);
+  }
+  return repair(ep, assets);
+}
+
+// make whatever the model wrote safe to render
+export function repair(ep, assets) {
+  const faces = new Set(assets.faces), poses = new Set(assets.poses), outfits = new Set(Object.keys(assets.outfits)), hair = new Set(assets.hair), hats = new Set(assets.hats), gear = new Set(assets.gear), forms = new Set(assets.forms);
+  for (const c of Object.values(ep.cast)) {
+    if (!outfits.has(c.outfit)) c.outfit = c.role === 'king' ? 'emperor' : c.role === 'general' || c.role === 'soldier' ? 'knight' : 'peasant'; if (c.outfit_alt && !outfits.has(c.outfit_alt)) c.outfit_alt = 'officeShirt';
+    if (!hair.has(c.hair)) c.hair = 'sidePart'; if (c.hat && !hats.has(c.hat)) c.hat = null; if (c.gear && !gear.has(c.gear)) c.gear = null; if (!forms.has(c.form)) c.form = 'standard';
+    if (!['thin', 'standard', 'fat'].includes(c.size)) c.size = 'standard';
+  }
+  if (ep.cast.king && !ep.cast.king.outfit_alt) ep.cast.king.outfit_alt = 'officeShirt';
+  const SC = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split'];
+  ep.beats = ep.beats.filter(b => b && b.text);
+  for (const b of ep.beats) {
+    if (!SC.includes(b.scene)) b.scene = 'throne_hall';
+    b.params = b.params || {}; b.characters = (b.characters || []).filter(c => c && (ep.cast[(c.who || '').replace('@alt', '')]));
+    for (const c of b.characters) { if (c.face && !faces.has(c.face)) c.face = 'standard'; if (c.pose && !poses.has(c.pose)) c.pose = 'stand'; }
+    if (b.scene === 'throne_hall' && !b.characters.some(c => c.slot === 'throne') && ep.cast.king) b.characters.unshift({ who: 'king', slot: 'throne', pose: 'sit_chair', face: 'standard' });
+    const words = b.text.toLowerCase().replace(/[^a-z0-9%' ]/g, ' ').split(/\s+/).filter(Boolean);
+    b.anchors = (b.anchors || []).filter(a => a && Array.isArray(a.at)).map(a => words.includes(String(a.at[0]).toLowerCase().replace(/[^a-z0-9%']/g, '')) ? a : { ...a, at: [words[words.length - 1], 1] });
+    if (!b.anchors.length) b.anchors = [{ at: [words[Math.floor(words.length * .6)] || words[0], 1], event: 'punch' }];
+    if (b.stats_delta) for (const k of Object.keys(b.stats_delta)) { if (!['gold', 'food', 'army', 'morale'].includes(k) || typeof b.stats_delta[k] !== 'number') delete b.stats_delta[k]; }
+  }
+  return ep;
+}

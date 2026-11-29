@@ -1,0 +1,5 @@
+node_modules/
+episodes/*/out/
+episodes/*/audio/*.wav
+episodes/*/audio/*.mp3
+.DS_Store

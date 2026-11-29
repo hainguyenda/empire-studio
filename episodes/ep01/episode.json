@@ -1,0 +1,1201 @@
+{
+ "meta": {
+  "episode_id": "ep01_year_1142",
+  "title": "You Wake Up as Emperor in 1142, and the Court Runs Exactly Like Your Old Office",
+  "language": "en",
+  "fps": 30,
+  "size": [
+   1920,
+   1080
+  ],
+  "era_year": 1142,
+  "empire_name": "Valoria",
+  "preview_subtitles": true,
+  "title_vi": "Bạn tỉnh dậy làm Hoàng đế năm 1142, và triều đình vận hành y hệt công ty cũ"
+ },
+ "initial_stats": {
+  "gold": 120,
+  "food": 21,
+  "army": 800,
+  "morale": 35
+ },
+ "map": {
+  "regions": {
+   "home": {
+    "label": "VALORIA (YOU)",
+    "color": "#c8553d",
+    "poly": [
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.35,
+      0.48
+     ]
+    ]
+   },
+   "north": {
+    "label": "NORTHERN KHANATE",
+    "color": "#3d5a80",
+    "poly": [
+     [
+      0.22,
+      0.08
+     ],
+     [
+      0.78,
+      0.06
+     ],
+     [
+      0.8,
+      0.28
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.25,
+      0.3
+     ]
+    ]
+   },
+   "west": {
+    "label": "WESTERN KINGDOM",
+    "color": "#4a8c6f",
+    "poly": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.25,
+      0.3
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.35,
+      0.48
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.3,
+      0.78
+     ],
+     [
+      0.08,
+      0.72
+     ]
+    ]
+   },
+   "south": {
+    "label": "SOUTHERN PORTS",
+    "color": "#d9a441",
+    "poly": [
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.74,
+      0.62
+     ],
+     [
+      0.8,
+      0.86
+     ],
+     [
+      0.42,
+      0.92
+     ],
+     [
+      0.3,
+      0.78
+     ]
+    ]
+   }
+  },
+  "capitals": {
+   "home": [
+    0.49,
+    0.5
+   ],
+   "north": [
+    0.52,
+    0.18
+   ],
+   "west": [
+    0.18,
+    0.52
+   ],
+   "south": [
+    0.58,
+    0.78
+   ]
+  },
+  "home": "home"
+ },
+ "cast": {
+  "king": {
+   "role": "king",
+   "name": "You (the Emperor)",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "emperor",
+   "outfit_alt": "officeShirt",
+   "hair": "sidePart",
+   "hat": "crown"
+  },
+  "chancellor": {
+   "role": "minister",
+   "name": "The Chancellor",
+   "office_analog": "CFO",
+   "form": "elder",
+   "size": "thin",
+   "outfit": "hanRobe",
+   "hair": "elderGrey",
+   "hat": "fez"
+  },
+  "general": {
+   "role": "general",
+   "name": "The General",
+   "office_analog": "Head of Sales",
+   "form": "chad",
+   "size": "fat",
+   "outfit": "knight",
+   "hair": "topknot",
+   "gear": "spartan"
+  },
+  "envoy": {
+   "role": "envoy",
+   "name": "Khanate Envoy",
+   "office_analog": "Big client",
+   "form": "noodle",
+   "size": "thin",
+   "outfit": "mongol",
+   "hair": "mongolBraids",
+   "hat": "ushanka"
+  }
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "index": 1,
+   "title": "Day One on the Throne",
+   "emotion_goal": "comic shock -> dread -> small win -> cliffhanger",
+   "title_vi": "Ngày đầu trên ngai vàng"
+  }
+ ],
+ "beats": [
+  {
+   "id": "ch01_s001",
+   "chapter": "ch01",
+   "scene": "office_isekai",
+   "text": "It's nine on a Friday night, and you're still fixing a KPI report nobody will ever read.",
+   "params": {
+    "phase": "desk",
+    "kpi_text": "Q4 KPI: -18%"
+   },
+   "characters": [
+    {
+     "who": "king@alt",
+     "face": "tired"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "KPI",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "text_vi": "Chín giờ tối thứ Sáu, bạn vẫn đang sửa một bản báo cáo KPI mà chẳng ai thèm đọc."
+  },
+  {
+   "id": "ch01_s002",
+   "chapter": "ch01",
+   "scene": "office_isekai",
+   "text": "You hit send. The screen flashes white, and the whole office folds in on itself.",
+   "params": {
+    "phase": "flash",
+    "kpi_text": "Q4 KPI: -18%"
+   },
+   "characters": [
+    {
+     "who": "king@alt",
+     "face": "terrified",
+     "pose": "flinch"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "flashes",
+      1
+     ],
+     "event": "flash"
+    },
+    {
+     "at": [
+      "folds",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "text_vi": "Bạn bấm gửi. Màn hình lóe trắng, và cả văn phòng gập lại, nuốt chửng bạn."
+  },
+  {
+   "id": "ch01_s003",
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "When you open your eyes, there's a three pound crown on your head and a cold throne under you.",
+   "params": {
+    "light": "morning",
+    "zoom_to": "king"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "confused",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "crown",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "text_vi": "Mở mắt ra, trên đầu bạn là chiếc vương miện nặng gần một ký rưỡi, dưới mông là chiếc ngai lạnh ngắt."
+  },
+  {
+   "id": "ch01_s004",
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "Congratulations. It's the year eleven forty two, and you're the new emperor of a country that is going bankrupt.",
+   "params": {
+    "bg": "panic",
+    "fx": "sweat",
+    "pop_text": "NEW CEO. NO BUDGET."
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "terrified"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "bankrupt",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "text_vi": "Chúc mừng. Đây là năm 1142, và bạn là hoàng đế mới của một đất nước sắp phá sản."
+  },
+  {
+   "id": "ch01_s005",
+   "chapter": "ch01",
+   "scene": "council_office_split",
+   "text": "The last emperor ran away last night. No handover. No notes. Not even the password to the treasury.",
+   "params": {
+    "left_title": "THE EMPIRE",
+    "right_title": "YOUR OLD OFFICE",
+    "left_label": "EMPEROR FLED",
+    "right_label": "BOSS QUIT. NO HANDOVER."
+   },
+   "characters": [
+    {
+     "who": "king",
+     "side": "left",
+     "face": "confused",
+     "pose": "shrug"
+    },
+    {
+     "who": "king@alt",
+     "side": "right",
+     "face": "confused",
+     "pose": "shrug"
+    }
+   ],
+   "office_metaphor": "Emperor fled = boss quit with no handover",
+   "anchors": [
+    {
+     "at": [
+      "handover",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "text_vi": "Ông vua trước đã bỏ trốn đêm qua. Không bàn giao. Không ghi chú. Đến mật khẩu kho bạc cũng không để lại."
+  },
+  {
+   "id": "ch01_s006",
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "Your chancellor bows low and hands you the royal books.",
+   "params": {
+    "light": "morning"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "sus",
+     "pose": "sit_chair"
+    },
+    {
+     "who": "chancellor",
+     "slot": "left",
+     "view": "34",
+     "dir": 1,
+     "face": "standard",
+     "pose": "hold_out"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "books",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "text_vi": "Tể tướng cúi rạp người, dâng lên sổ sách hoàng gia."
+  },
+  {
+   "id": "ch01_s007",
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "The treasury holds one hundred and twenty gold bars.",
+   "params": {
+    "focus": "gold",
+    "caption": "CASH FLOW: CRITICAL"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "terrified"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "treasury",
+      1
+     ],
+     "event": "tick",
+     "target": "gold"
+    }
+   ],
+   "text_vi": "Ngân khố còn đúng 120 thỏi vàng."
+  },
+  {
+   "id": "ch01_s008",
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "The granaries have twenty one days of food left.",
+   "params": {
+    "focus": "food",
+    "caption": "RUNWAY: 21 DAYS"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "strain"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "food",
+      1
+     ],
+     "event": "tick",
+     "target": "food"
+    }
+   ],
+   "text_vi": "Kho lương chỉ còn đủ ăn 21 ngày."
+  },
+  {
+   "id": "ch01_s009",
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "On paper, you have eight hundred soldiers. In reality, half of them are holding sticks.",
+   "params": {
+    "focus": "army",
+    "caption": "HEADCOUNT: MOSTLY FAKE"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "deadInside"
+    }
+   ],
+   "office_metaphor": "Paper army = fake headcount",
+   "anchors": [
+    {
+     "at": [
+      "paper",
+      1
+     ],
+     "event": "tick",
+     "target": "army"
+    },
+    {
+     "at": [
+      "sticks",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "text_vi": "Trên giấy tờ, bạn có 800 lính. Thực tế, một nửa đang cầm gậy."
+  },
+  {
+   "id": "ch01_s010",
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "And your people's trust in the crown? Thirty five out of a hundred.",
+   "params": {
+    "focus": "morale",
+    "caption": "EMPLOYEE SATISFACTION: RED"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "awkward"
+    }
+   ],
+   "office_metaphor": "Public trust = employee satisfaction",
+   "anchors": [
+    {
+     "at": [
+      "trust",
+      1
+     ],
+     "event": "tick",
+     "target": "morale"
+    }
+   ],
+   "text_vi": "Còn lòng tin của dân vào triều đình? 35 trên 100."
+  },
+  {
+   "id": "ch01_s011",
+   "chapter": "ch01",
+   "scene": "council_office_split",
+   "text": "In office terms, that's no cash, no runway, and a team that's already updating their resumes.",
+   "params": {
+    "left_title": "THE EMPIRE",
+    "right_title": "YOUR OLD OFFICE",
+    "left_label": "EMPTY TREASURY",
+    "right_label": "EVERYONE JOB HUNTING"
+   },
+   "characters": [
+    {
+     "who": "chancellor",
+     "side": "left",
+     "face": "sus",
+     "pose": "hands_hips"
+    },
+    {
+     "who": "king@alt",
+     "side": "right",
+     "face": "deadInside",
+     "pose": "stand"
+    }
+   ],
+   "office_metaphor": "Low morale = staff updating resumes",
+   "anchors": [
+    {
+     "at": [
+      "resumes",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "text_vi": "Nói theo kiểu công ty: hết tiền, hết đường lùi, và cả team đang lén sửa CV."
+  },
+  {
+   "id": "ch01_s012",
+   "chapter": "ch01",
+   "scene": "empire_map",
+   "text": "Then you look at the map. Three hungry neighbors surround you.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "home",
+    "zoom": 1.0,
+    "pulse": [
+     "north",
+     "west",
+     "south"
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "map",
+      1
+     ],
+     "event": "reveal"
+    },
+    {
+     "at": [
+      "surround",
+      1
+     ],
+     "event": "pulse"
+    }
+   ],
+   "text_vi": "Rồi bạn nhìn bản đồ. Ba nước láng giềng đói khát đang vây quanh."
+  },
+  {
+   "id": "ch01_s013",
+   "chapter": "ch01",
+   "scene": "empire_map",
+   "text": "The Northern Khanate wants fifty gold in tribute by Monday.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "north",
+    "zoom": 1.35,
+    "tags": {
+     "north": "DEMANDS 50 GOLD"
+    },
+    "arrows": [
+     {
+      "from": "north",
+      "to": "home",
+      "color": "#e63946",
+      "label": "TRIBUTE"
+     }
+    ]
+   },
+   "characters": [],
+   "office_metaphor": "Tribute = a client squeezing you before quarter end",
+   "anchors": [
+    {
+     "at": [
+      "tribute",
+      1
+     ],
+     "event": "arrow"
+    }
+   ],
+   "text_vi": "Hãn quốc phương Bắc đòi cống nạp 50 vàng trước thứ Hai."
+  },
+  {
+   "id": "ch01_s014",
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "The doors slam open, and their envoy strolls in like he owns the place.",
+   "params": {
+    "light": "morning"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "sus",
+     "pose": "sit_chair"
+    },
+    {
+     "who": "envoy",
+     "slot": "right",
+     "view": "34",
+     "dir": -1,
+     "face": "sideeye",
+     "pose": "hands_hips",
+     "enter": true
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "slam",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "text_vi": "Cửa điện bật tung, sứ giả của họ thong thả bước vào như thể đây là nhà hắn."
+  },
+  {
+   "id": "ch01_s015",
+   "chapter": "ch01",
+   "scene": "council_office_split",
+   "text": "He sounds exactly like a big client threatening to walk unless you give him a discount.",
+   "params": {
+    "left_title": "THE EMPIRE",
+    "right_title": "YOUR OLD OFFICE",
+    "left_label": "PAY TRIBUTE",
+    "right_label": "GIVE US 20% OFF"
+   },
+   "characters": [
+    {
+     "who": "envoy",
+     "side": "left",
+     "face": "sideeye",
+     "pose": "point_out"
+    },
+    {
+     "who": "king@alt",
+     "side": "right",
+     "face": "deadInside",
+     "pose": "stand"
+    }
+   ],
+   "office_metaphor": "Envoy = big client threatening to cancel",
+   "anchors": [
+    {
+     "at": [
+      "discount",
+      1
+     ],
+     "event": "stamp",
+     "value": "DISCOUNT?!"
+    }
+   ],
+   "text_vi": "Hắn nói y hệt khách hàng lớn dọa bỏ đi nếu bạn không giảm giá."
+  },
+  {
+   "id": "ch01_s016",
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "Behind you, the court splits into two camps.",
+   "params": {
+    "light": "torch"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "confused",
+     "pose": "sit_chair"
+    },
+    {
+     "who": "chancellor",
+     "slot": "left",
+     "view": "34",
+     "dir": 1,
+     "face": "strain",
+     "pose": "finger_up"
+    },
+    {
+     "who": "general",
+     "slot": "right",
+     "view": "34",
+     "dir": -1,
+     "face": "rage",
+     "pose": "hands_hips"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "two",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "text_vi": "Sau lưng bạn, triều đình chia làm hai phe."
+  },
+  {
+   "id": "ch01_s017",
+   "chapter": "ch01",
+   "scene": "council_office_split",
+   "text": "Your chancellor is basically the CFO. Pay the fifty gold, cut everything, keep the peace.",
+   "params": {
+    "left_title": "THE CHANCELLOR",
+    "right_title": "THE CFO",
+    "left_label": "PAY. CUT. SURVIVE.",
+    "right_label": "BUDGET FREEZE"
+   },
+   "characters": [
+    {
+     "who": "chancellor",
+     "side": "left",
+     "face": "sus",
+     "pose": "finger_up"
+    },
+    {
+     "who": "chancellor",
+     "side": "right",
+     "face": "sus",
+     "pose": "finger_up"
+    }
+   ],
+   "office_metaphor": "Chancellor = CFO who cuts every budget",
+   "anchors": [
+    {
+     "at": [
+      "CFO",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "text_vi": "Tể tướng chính là Giám đốc Tài chính: nộp 50 vàng, cắt hết chi tiêu, giữ yên ổn."
+  },
+  {
+   "id": "ch01_s018",
+   "chapter": "ch01",
+   "scene": "council_office_split",
+   "text": "Your general is head of sales. Give him a hundred gold and he swears he'll win the war by Tuesday.",
+   "params": {
+    "left_title": "THE GENERAL",
+    "right_title": "HEAD OF SALES",
+    "left_label": "+100 GOLD. ATTACK!",
+    "right_label": "TRUST ME, BRO"
+   },
+   "characters": [
+    {
+     "who": "general",
+     "side": "left",
+     "face": "proud",
+     "pose": "point_out"
+    },
+    {
+     "who": "general",
+     "side": "right",
+     "face": "cool",
+     "pose": "cool"
+    }
+   ],
+   "office_metaphor": "General = head of sales asking for more budget",
+   "anchors": [
+    {
+     "at": [
+      "Tuesday",
+      1
+     ],
+     "event": "stamp",
+     "value": "BY TUESDAY"
+    }
+   ],
+   "text_vi": "Đại tướng là Trưởng phòng Kinh doanh: cho ông ta 100 vàng, ông ta thề thắng trận trước thứ Ba."
+  },
+  {
+   "id": "ch01_s019",
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "Then it hits you. Both of them are waiting for you to fail.",
+   "params": {
+    "bg": "dark",
+    "fx": "sweat",
+    "pop_text": "OFFICE POLITICS"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "sus"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "fail",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "text_vi": "Rồi bạn chợt hiểu: cả hai đều đang chờ bạn thất bại."
+  },
+  {
+   "id": "ch01_s020",
+   "chapter": "ch01",
+   "scene": "council_office_split",
+   "text": "Pay, and the army calls you weak. Fight, and your empire becomes a history lesson.",
+   "params": {
+    "left_title": "OPTION A: PAY",
+    "right_title": "OPTION B: FIGHT",
+    "left_label": "ARMY STAGES A COUP",
+    "right_label": "EMPIRE: DELETED"
+   },
+   "characters": [
+    {
+     "who": "general",
+     "side": "left",
+     "face": "rage",
+     "pose": "point_out"
+    },
+    {
+     "who": "envoy",
+     "side": "right",
+     "face": "troll",
+     "pose": "cheer"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Fight",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "text_vi": "Nộp tiền thì quân đội chê bạn yếu. Đánh thì đế chế của bạn thành bài học lịch sử."
+  },
+  {
+   "id": "ch01_s021",
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "But eight years of office life taught you one survival skill. Stall.",
+   "params": {
+    "bg": "glory",
+    "fx": "stars",
+    "pop_text": "LET'S CIRCLE BACK"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "troll"
+    }
+   ],
+   "office_metaphor": "Stalling = let's circle back next week",
+   "anchors": [
+    {
+     "at": [
+      "Stall",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "text_vi": "Nhưng tám năm đi làm văn phòng đã dạy bạn một kỹ năng sinh tồn: câu giờ."
+  },
+  {
+   "id": "ch01_s022",
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "You offer twenty gold as a deposit, with the rest due after a ninety day review.",
+   "params": {
+    "light": "morning"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "cool",
+     "pose": "finger_up"
+    },
+    {
+     "who": "envoy",
+     "slot": "right",
+     "view": "34",
+     "dir": -1,
+     "face": "confused",
+     "pose": "stand"
+    }
+   ],
+   "office_metaphor": "Deposit + review = splitting the payment into milestones",
+   "anchors": [
+    {
+     "at": [
+      "deposit",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "text_vi": "Bạn đưa 20 vàng đặt cọc, phần còn lại trả sau đợt \"đánh giá 90 ngày\"."
+  },
+  {
+   "id": "ch01_s023",
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "The envoy stares at you for three full seconds. Then he takes the gold and leaves.",
+   "params": {
+    "light": "morning"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "cool",
+     "pose": "sit_chair"
+    },
+    {
+     "who": "envoy",
+     "slot": "right",
+     "view": "34",
+     "dir": -1,
+     "face": "awkward",
+     "pose": "stand",
+     "exit": true
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "leaves",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "text_vi": "Sứ giả nhìn bạn trân trối ba giây. Rồi hắn cầm vàng bỏ về."
+  },
+  {
+   "id": "ch01_s024",
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "Treasury down to one hundred. But public trust jumps to forty five.",
+   "params": {
+    "focus": "morale",
+    "caption": "BOUGHT: 90 DAYS"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "proud"
+    }
+   ],
+   "stats_delta": {
+    "gold": -20,
+    "morale": 10
+   },
+   "anchors": [
+    {
+     "at": [
+      "Treasury",
+      1
+     ],
+     "event": "tick",
+     "target": "gold"
+    },
+    {
+     "at": [
+      "jumps",
+      1
+     ],
+     "event": "tick",
+     "target": "morale"
+    }
+   ],
+   "text_vi": "Ngân khố còn 100. Nhưng lòng dân vọt lên 45."
+  },
+  {
+   "id": "ch01_s025",
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "The whole court goes silent. Nobody expected the new emperor to push back.",
+   "params": {
+    "light": "morning"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "proud",
+     "pose": "sit_chair"
+    },
+    {
+     "who": "chancellor",
+     "slot": "left",
+     "view": "34",
+     "dir": 1,
+     "face": "jawdrop",
+     "pose": "stand"
+    },
+    {
+     "who": "general",
+     "slot": "right",
+     "view": "34",
+     "dir": -1,
+     "face": "sus",
+     "pose": "stand"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "silent",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "text_vi": "Cả triều im phăng phắc. Không ai ngờ ông vua mới dám cứng giọng."
+  },
+  {
+   "id": "ch01_s026",
+   "chapter": "ch01",
+   "scene": "empire_map",
+   "text": "You just bought yourself ninety days.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "home",
+    "zoom": 1.15,
+    "tags": {
+     "home": "90 DAYS LEFT"
+    },
+    "arrows": [
+     {
+      "from": "home",
+      "to": "north",
+      "color": "#457b9d",
+      "label": "20 GOLD"
+     }
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "ninety",
+      1
+     ],
+     "event": "arrow"
+    }
+   ],
+   "text_vi": "Bạn vừa mua được 90 ngày."
+  },
+  {
+   "id": "ch01_s027",
+   "chapter": "ch01",
+   "scene": "empire_map",
+   "text": "But that same night, your chancellor quietly sends a secret letter to the West.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "west",
+    "zoom": 1.3,
+    "night": true,
+    "tags": {
+     "west": "???"
+    },
+    "arrows": [
+     {
+      "from": "home",
+      "to": "west",
+      "color": "#f4a261",
+      "label": "SECRET LETTER",
+      "dashed": true
+     }
+    ]
+   },
+   "characters": [
+    {
+     "who": "chancellor",
+     "face": "evil"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "secret",
+      1
+     ],
+     "event": "arrow"
+    }
+   ],
+   "text_vi": "Nhưng ngay đêm đó, Tể tướng lặng lẽ gửi một lá thư mật sang phía Tây."
+  },
+  {
+   "id": "ch01_s028",
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "Welcome to quarter two. Save the economy, and find the traitor in your own office.",
+   "params": {
+    "bg": "dark",
+    "fx": "veins",
+    "pop_text": "FIND THE TRAITOR"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "sideeye"
+    }
+   ],
+   "office_metaphor": "Traitor = an insider leaking to a competitor",
+   "anchors": [
+    {
+     "at": [
+      "traitor",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "text_vi": "Chào mừng đến quý hai: vừa cứu kinh tế, vừa tìm kẻ phản bội ngay trong \"công ty\" mình."
+  }
+ ]
+}

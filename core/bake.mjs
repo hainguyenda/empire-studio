@@ -1,0 +1,33 @@
+// episode.json (+ optional word timings) -> timeline the player draws. Pure: runs in the browser and in node.
+// words: [{word, start, end}] in seconds for the whole episode (or the chosen chapter), e.g. from align.mjs.
+export const WPS = 2.55, PAUSE = 0.3, LEAD = 3;      // LEAD: events fire 3 frames before their word
+export const norm = w => String(w).toLowerCase().replace(/[^a-z0-9%']/g, '');
+export const splitWords = t => t.split(/\s+/).filter(Boolean);
+
+export function bake(ep, { words = null, chapter = null } = {}) {
+  const fps = ep.meta.fps || 30, beats = ep.beats.filter(b => !chapter || b.chapter === chapter);
+  let t = 0.4, wi = 0; const stats = { ...ep.initial_stats };
+  if (chapter) for (const b of ep.beats) { if (b.chapter === chapter) break; for (const [k, v] of Object.entries(b.stats_delta || {})) stats[k] = (stats[k] || 0) + v; }
+  const out = [];
+  for (const b of beats) {
+    const ws = splitWords(b.text).map(w => ({ w, n: norm(w) }));
+    let t0, t1;
+    if (words) {
+      for (const x of ws) { let j = wi; while (j < words.length && j < wi + 6 && norm(words[j].word) !== x.n) j++;
+        const r = j < words.length && norm(words[j].word) === x.n ? words[j] : words[wi] || { start: t, end: t + 1 / WPS }; wi = Math.min(words.length, (j < words.length && norm(words[j].word) === x.n ? j : wi) + 1);
+        x.s = r.start; x.e = r.end; t = r.end; }
+      t0 = ws[0].s; t1 = ws[ws.length - 1].e;
+    } else {
+      t0 = t; for (const x of ws) { const len = Math.max(0.18, (x.w.length + 2) / (WPS * 8.4)); x.s = t; x.e = t + len; t += len; if (/[.,?!:]$/.test(x.w)) t += /[,:]$/.test(x.w) ? 0.12 : 0.22; }
+      t1 = t; t += PAUSE;
+    }
+    const before = { ...stats }; for (const [k, v] of Object.entries(b.stats_delta || {})) stats[k] = (stats[k] || 0) + v;
+    const events = (b.anchors || []).map(a => { let k = 0; const hit = ws.find(x => x.n === norm(a.at[0]) && ++k === (a.at[1] || 1));
+      return { ...a, f: Math.max(0, Math.round((hit ? hit.s : t0) * fps) - LEAD), missing: !hit }; });
+    out.push({ ...b, before, after: { ...stats }, t0, t1, words: ws.map(x => ({ w: x.w, f0: Math.round(x.s * fps), f1: Math.round(x.e * fps) })), events });
+  }
+  out.forEach((b, i) => { b.f0 = i === 0 ? 0 : Math.round(b.t0 * fps) - 2; });
+  const end = out.length ? Math.round((out[out.length - 1].t1 + 0.9) * fps) : fps;
+  out.forEach((b, i) => { b.f1 = i + 1 < out.length ? out[i + 1].f0 : end; });
+  return { meta: ep.meta, fps, frames: end, chapter, timing: words ? 'audio' : 'estimate', cast: ep.cast, map: ep.map, beats: out };
+}

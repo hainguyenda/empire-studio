@@ -1,0 +1,79 @@
+// Shared drawing helpers for all scenes. Canvas is 1920 x 1080.
+export const W = 1920, H = 1080, INK = '#231218';
+export const FONT = '"DejaVu Sans", "Arial Black", Arial, sans-serif';
+export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const lerp = (a, b, u) => a + (b - a) * u;
+export const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
+export const easeOut = u => 1 - Math.pow(1 - clamp(u), 3);
+export const backOut = u => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+export const rnd = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+// time since an event (frames); Infinity if not fired yet
+export function since(S, name, target) {
+  let best = Infinity;
+  for (const e of S.beat.events) if (e.event === name && (target === undefined || e.target === target) && S.f >= e.f) best = Math.min(best, S.f - e.f);
+  return best;
+}
+export const fired = (S, name, target) => since(S, name, target) < Infinity;
+
+// camera kick from "punch" and "shake" events, applied by the player around every scene
+export function cameraFx(S) {
+  let z = 1, dx = 0, dy = 0;
+  for (const e of S.beat.events) {
+    const d = S.f - e.f; if (d < 0) continue;
+    if (e.event === 'punch' && d < 14) z *= 1 + 0.06 * Math.sin(Math.PI * Math.min(1, d / 14)) * (d < 5 ? d / 5 : 1);
+    if ((e.event === 'shake' || e.event === 'stamp') && d < (e.event === 'shake' ? 12 : 6)) { const k = (e.event === 'shake' ? 14 : 8) * (1 - d / 12); dx += (rnd(S.f * 1.3) - .5) * 2 * k; dy += (rnd(S.f * 2.1 + 9) - .5) * 2 * k; }
+  }
+  return { z, dx, dy };
+}
+
+export function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+
+// bold label with ink outline, optional box
+export function label(ctx, text, x, y, { size = 48, fill = '#fff', stroke = INK, lw = 10, align = 'center', box = null, boxPad = 22, rot = 0, scale = 1, alpha = 1, weight = 'bold' } = {}) {
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  if (box) { const w = ctx.measureText(text).width + boxPad * 2, h = size * 1.45, bx = align === 'center' ? -w / 2 : align === 'left' ? -boxPad : -w + boxPad;
+    roundRect(ctx, bx, -h / 2, w, h, 16); ctx.fillStyle = box; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); }
+  ctx.lineJoin = 'round';
+  if (stroke && lw) { ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.strokeText(text, 0, 2); }
+  ctx.fillStyle = fill; ctx.fillText(text, 0, 2); ctx.restore();
+}
+
+// a rubber stamp that slams in: big -> normal with a tilt
+export function stamp(ctx, text, x, y, d, { color = '#d62839', size = 92, rot = -0.12 } = {}) {
+  if (d < 0 || d === Infinity) return;
+  const u = clamp(d / 7), s = lerp(2.4, 1, easeOut(u)), a = clamp(d / 3);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha = a;
+  ctx.font = `bold ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const w = ctx.measureText(text).width + 70, h = size * 1.5;
+  roundRect(ctx, -w / 2, -h / 2, w, h, 18); ctx.fillStyle = 'rgba(255,250,240,.92)'; ctx.fill();
+  ctx.lineWidth = 12; ctx.strokeStyle = color; ctx.stroke();
+  ctx.fillStyle = color; ctx.fillText(text, 0, 4); ctx.restore();
+}
+
+// character card: 800 x 1500 image, feet at (400, 1440). Draws it with feet at (x, y), figure height ~h px.
+export const CARD_FIG = 1180;
+export function drawChar(ctx, img, x, y, h, { alpha = 1, pop = 0, shadow = true, flipX = false } = {}) {
+  if (!img) return;
+  const s = h / CARD_FIG * (1 + pop);
+  if (shadow) { ctx.save(); ctx.globalAlpha = .28 * alpha; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(x, y, 150 * s, 26 * s, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); if (flipX) ctx.scale(-1, 1);
+  ctx.drawImage(img, -400 * s, -1440 * s, 800 * s, 1500 * s); ctx.restore();
+}
+// a pop on face/pose change: 5 frames, peak +7 %
+export const popAt = d => (d >= 0 && d < 6 ? 0.07 * Math.sin(Math.PI * d / 6) : 0);
+
+export function vignette(ctx, k = .55, col = '0,0,0') {
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .95);
+  g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(1, `rgba(${col},${k})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+export function sky(ctx, top, bot, y0 = 0, y1 = H) { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, top); g.addColorStop(1, bot); ctx.fillStyle = g; ctx.fillRect(0, y0, W, y1 - y0); }
+
+// floating dust in light
+export function dust(ctx, f, n = 40, col = '255,240,200', seed = 1) {
+  for (let i = 0; i < n; i++) {
+    const x = (rnd(i + seed) * W + f * (0.3 + rnd(i * 3) * .6)) % W, y = (rnd(i * 7 + seed) * H - f * (0.15 + rnd(i * 5) * .3) + H * 10) % H;
+    ctx.fillStyle = `rgba(${col},${.15 + .25 * rnd(i * 11)})`; ctx.beginPath(); ctx.arc(x, y, 1.5 + 2.5 * rnd(i * 13), 0, 7); ctx.fill();
+  }
+}

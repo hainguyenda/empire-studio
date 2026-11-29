@@ -1,0 +1,63 @@
+// Player: createPlayer(canvas) -> { load(timeline), render(f), timeline }. Also exposes window.setup / window.renderFrame for the node renderer.
+import { makeCast, charImage } from './characters.mjs';
+import { W, H, cameraFx, FONT, roundRect, clamp } from './draw.mjs';
+import office_isekai from './scenes/office_isekai.mjs';
+import throne_hall from './scenes/throne_hall.mjs';
+import empire_map from './scenes/empire_map.mjs';
+import stats_dashboard from './scenes/stats_dashboard.mjs';
+import king_meme_closeup from './scenes/king_meme_closeup.mjs';
+import council_office_split from './scenes/council_office_split.mjs';
+export const SCENES = { office_isekai, throne_hall, empire_map, stats_dashboard, king_meme_closeup, council_office_split };
+export const stateOf = c => ({ view: c.view || 'front', dir: c.dir || 1, face: c.face || 'standard', pose: c.pose || 'stand' });
+const keyOf = (who, st) => who + '|' + JSON.stringify(st);
+
+export function createPlayer(canvas, opts = {}) {
+  canvas.width = W; canvas.height = H; const ctx = canvas.getContext('2d'), IMG = new Map(); let TL = null;
+  const P = {
+    get timeline() { return TL; },
+    subtitles: opts.subtitles ?? true,
+    async load(tl, onProgress) {
+      TL = tl; makeCast(tl.cast); const jobs = []; let done = 0;
+      for (const b of tl.beats) for (const c of b.characters || []) {
+        const st = stateOf(c), k = keyOf(c.who, st);
+        if (!IMG.has(k)) { IMG.set(k, null); jobs.push(charImage(c.who, st).then(im => IMG.set(k, im)).catch(e => console.error('char', k, e)).finally(() => onProgress && onProgress(++done, jobs.length))); }
+      }
+      await Promise.all(jobs); if (document.fonts) await document.fonts.ready;
+      return { beats: tl.beats.length, frames: tl.frames, images: IMG.size, missing: [...IMG.values()].filter(v => !v).length };
+    },
+    beatAt(f) { const i = TL.beats.findIndex(b => f >= b.f0 && f < b.f1); return i < 0 ? TL.beats.length - 1 : i; },
+    render(f, c2 = ctx) {
+      const bi = P.beatAt(f), beat = TL.beats[bi];
+      const S = { f, beat, prev: TL.beats[bi - 1], next: TL.beats[bi + 1], tl: TL, d: f - beat.f0, len: beat.f1 - beat.f0, fps: TL.fps };
+      S.u = clamp(S.d / S.len); S.img = c => IMG.get(keyOf(c.who, stateOf(c)));
+      const scene = SCENES[beat.scene];
+      c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.fillStyle = '#111'; c2.fillRect(0, 0, W, H);
+      const cam = cameraFx(S);
+      c2.save(); c2.translate(W / 2 + cam.dx, H / 2 + cam.dy); c2.scale(cam.z, cam.z); c2.translate(-W / 2, -H / 2);
+      try { if (scene) scene(c2, S); else throw new Error('missing scene ' + beat.scene); }
+      catch (e) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#400'; c2.fillRect(0, 0, W, H); c2.fillStyle = '#fff'; c2.font = `bold 50px ${FONT}`; c2.fillText(beat.id + ': ' + e.message, 80, 200); }
+      c2.restore();
+      if (S.d < 3) { c2.fillStyle = `rgba(0,0,0,${0.35 * (1 - S.d / 3)})`; c2.fillRect(0, 0, W, H); }
+      if (P.subtitles) subtitles(c2, S);
+    },
+  };
+  return P;
+}
+
+// narration line with the spoken word lit (preview only; switch off for the final video)
+function subtitles(ctx, S) {
+  const ws = S.beat.words; ctx.font = `bold 38px ${FONT}`; ctx.textBaseline = 'middle';
+  const lines = [[]]; let lw = 0;
+  for (const w of ws) { const wd = ctx.measureText(w.w + ' ').width; if (lw + wd > 1500) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ ...w, wd }); lw += wd; }
+  const y0 = H - 40 - lines.length * 50;
+  ctx.fillStyle = 'rgba(10,8,16,.62)'; roundRect(ctx, 160, y0 - 10, W - 320, lines.length * 50 + 18, 14); ctx.fill();
+  lines.forEach((ln, li) => { let x = W / 2 - ln.reduce((a, w) => a + w.wd, 0) / 2;
+    for (const w of ln) { ctx.fillStyle = S.f >= w.f0 && S.f < w.f1 + 4 ? '#ffd166' : S.f >= w.f1 ? '#ffffff' : 'rgba(255,255,255,.55)'; ctx.textAlign = 'left'; ctx.fillText(w.w, x, y0 + 16 + li * 50); x += w.wd; } });
+}
+
+// node renderer hook (pipeline/render.mjs opens engine/stage.html)
+if (typeof window !== 'undefined') {
+  let p = null;
+  window.setup = async tl => { p = createPlayer(document.getElementById('c'), { subtitles: tl.meta.preview_subtitles !== false }); return p.load(tl); };
+  window.renderFrame = f => p.render(f);
+}

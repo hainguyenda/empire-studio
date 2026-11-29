@@ -4,6 +4,7 @@ import { align } from './core/align.mjs';
 import { validate, SCENES } from './core/validate.mjs';
 import { writeEpisode, repair } from './core/gemini.mjs';
 import { createPlayer } from './engine/player.mjs';
+import { VOICES, speak, speakEpisode, toWav } from './core/tts.mjs';
 
 const $ = id => document.getElementById(id), LS = localStorage;
 const SCENE_VI = { office_isekai: 'Văn phòng (mở đầu)', throne_hall: 'Điện chầu', empire_map: 'Bản đồ', stats_dashboard: 'Bảng chỉ số', king_meme_closeup: 'Cận mặt vua', council_office_split: 'So sánh công sở' };
@@ -52,20 +53,51 @@ function renderGates() {
 // ---------- script tab ----------
 $('ai-key').value = LS.getItem('empire_gkey') || '';
 $('ai-key').onchange = e => LS.setItem('empire_gkey', e.target.value.trim());
-$('ai-go').onclick = async () => {
+async function writeScript() {
   const key = $('ai-key').value.trim(), topic = $('ai-topic').value.trim(), log = m => $('ai-log').textContent = m;
-  if (!key) return log('Hãy dán Gemini API key trước.'); if (!topic) return log('Hãy nhập đề tài.');
-  $('ai-go').disabled = true;
-  try { const sample = await (await fetch('samples/ep01.json')).json();
-    const ep = await writeEpisode({ key, model: $('ai-model').value, topic, chapters: +$('ai-chapters').value || 5, assets, sample, log });
-    setEpisode(ep); log(`Xong! ${ep.beats.length} câu, ${ep.chapters.length} chương. Xem và sửa bên dưới, rồi sang bước 2.`); }
-  catch (e) { log('Lỗi: ' + e.message); } finally { $('ai-go').disabled = false; }
-};
+  if (!key) { log('Hãy dán Gemini API key trước (xem hướng dẫn ngay dưới ô key).'); return false; }
+  if (!topic) { log('Hãy gõ đề tài bằng tiếng Việt.'); return false; }
+  const sample = await (await fetch('samples/ep01.json')).json();
+  const ep = await writeEpisode({ key, model: $('ai-model').value, topic, chapters: +$('ai-chapters').value || 5, assets, sample, log });
+  setEpisode(ep); log(`✔ Kịch bản xong: ${ep.beats.length} câu, ${ep.chapters.length} chương.`); return true;
+}
+const busy = on => ['ai-go', 'auto-go', 'tts-go'].forEach(id => $(id).disabled = on);
+$('ai-go').onclick = async () => { busy(true); try { await writeScript(); } catch (e) { $('ai-log').textContent = 'Lỗi: ' + e.message; } finally { busy(false); } };
+$('auto-go').onclick = async () => { busy(true);
+  try { if (!(await writeScript())) return; $('ai-log').textContent += '\nĐang đọc giọng… (xem tiến độ ở tab 2)'; showTab('voice'); await makeVoice(); showTab('preview'); }
+  catch (e) { $('ai-log').textContent = 'Lỗi: ' + e.message; } finally { busy(false); } };
 $('open-sample').onclick = async () => setEpisode(await (await fetch('samples/ep01.json')).json());
 $('open-file').onchange = async e => { const f = e.target.files[0]; if (f) { try { setEpisode(repair(JSON.parse(await f.text()), assets)); } catch (er) { alert('File không đúng định dạng: ' + er.message); } } };
 $('save-file').onclick = () => { if (!EP) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(EP, null, 1)], { type: 'application/json' })); a.download = (EP.meta.episode_id || 'episode') + '.json'; a.click(); };
 
 // ---------- voice tab ----------
+// voices
+for (const id of ['ai-voice', 'tts-voice']) { $(id).innerHTML = VOICES.map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); $(id).value = LS.getItem('empire_voice') || 'am_onyx';
+  $(id).onchange = e => { LS.setItem('empire_voice', e.target.value); ['ai-voice', 'tts-voice'].forEach(x => $(x).value = e.target.value); }; }
+const vst = m => $('voice-status').textContent = m;
+$('tts-test').onclick = async () => { $('tts-test').disabled = true;
+  try { vst('Đang chuẩn bị giọng…'); const { loadTTS } = await import('./core/tts.mjs'); await loadTTS(vst);
+    const r = await speak('Congratulations. You are now the emperor of a country that is going bankrupt.', { voice: $('tts-voice').value, speed: +$('tts-speed').value });
+    const ac = new AudioContext(), b = ac.createBuffer(1, r.x.length, r.sr); b.copyToChannel(r.x, 0); const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(); vst('▶ Đang phát giọng thử.');
+  } catch (e) { vst('Lỗi tải giọng: ' + e.message + '\nHãy dùng Chrome/Edge bản mới và kiểm tra mạng.'); } finally { $('tts-test').disabled = false; } };
+let ttsStop = false;
+async function makeVoice() {
+  if (!EP) throw new Error('Chưa có kịch bản.');
+  ttsStop = false; $('tts-stop').style.display = 'inline-block'; $('tts-bar').style.width = '0';
+  try {
+    const { loadTTS } = await import('./core/tts.mjs'); await loadTTS(vst);
+    vst('Đang đọc câu 1…');
+    const r = await speakEpisode(EP.beats, { voice: $('tts-voice').value, speed: +$('tts-speed').value, shouldStop: () => ttsStop,
+      onProgress: (i, n, eta) => { $('tts-bar').style.width = (100 * i / n).toFixed(1) + '%'; vst(`Đang đọc câu ${i}/${n} — còn khoảng ${fmt(eta)}`); } });
+    const ac = new AudioContext({ sampleRate: r.sr }), buf = ac.createBuffer(1, r.x.length, r.sr); buf.copyToChannel(r.x, 0); ac.close();
+    AUDIO = buf; WORDS = r.words; dirty = true; renderGates();
+    const url = URL.createObjectURL(toWav(r.x, r.sr)); $('voice-audio').src = url; $('voice-audio').style.display = 'block';
+    $('voice-dl').href = url; $('voice-dl').download = (EP.meta.episode_id || 'empire') + '_voice.wav'; $('voice-dl').style.display = 'inline-block';
+    vst(`✔ Xong giọng đọc: dài ${fmt(buf.duration)}. Sang tab 3 · Xem trước.`);
+  } finally { $('tts-stop').style.display = 'none'; }
+}
+$('tts-go').onclick = async () => { busy(true); try { await makeVoice(); } catch (e) { vst('Lỗi: ' + e.message); } finally { busy(false); } };
+$('tts-stop').onclick = () => ttsStop = true;
 $('copy-text').onclick = async () => { await navigator.clipboard.writeText($('voice-text').value); $('copy-text').textContent = '✔ Đã copy'; setTimeout(() => $('copy-text').textContent = '📋 Copy lời đọc', 1500); };
 const drop = $('drop');
 ['dragover', 'dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
@@ -73,7 +105,7 @@ const drop = $('drop');
 drop.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files[0]) loadVoice(e.dataTransfer.files[0]); });
 $('voice-file').onchange = e => e.target.files[0] && loadVoice(e.target.files[0]);
 $('voice-clear').onclick = () => { WORDS = null; clearAudio(); dirty = true; renderGates(); $('voice-status').textContent = 'Đang dùng thời gian ước tính.'; };
-function clearAudio() { AUDIO = null; $('voice-audio').style.display = 'none'; $('voice-audio').removeAttribute('src'); }
+function clearAudio() { AUDIO = null; $('voice-audio').style.display = 'none'; $('voice-audio').removeAttribute('src'); $('voice-dl').style.display = 'none'; }
 async function loadVoice(file) {
   if (!EP) return alert('Hãy mở hoặc tạo kịch bản trước.');
   const st = $('voice-status'); st.textContent = 'Đang đọc file…';

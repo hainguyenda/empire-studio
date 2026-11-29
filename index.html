@@ -16,17 +16,27 @@
 <main>
 <!-- 1. SCRIPT -->
 <section id="tab-script" class="tab on">
+  <div class="card guide">
+    <h3>👋 Cách dùng – không cần biết tiếng Anh</h3>
+    <ol>
+      <li>Gõ <b>đề tài bằng tiếng Việt</b> vào ô bên dưới, dán Gemini key (chỉ làm 1 lần), bấm <b>⚡ Làm tự động</b>.</li>
+      <li>App tự viết kịch bản tiếng Anh (kèm bản dịch tiếng Việt để bạn đọc), tự đọc bằng giọng AI miễn phí, rồi mở phần <b>Xem trước</b>.</li>
+      <li>Ưng rồi thì sang <b>4 · Xuất video</b>, bấm nút, chờ xong là tải MP4 về đăng YouTube.</li>
+    </ol>
+    <p class="hint">Muốn thử ngay không cần key: bấm "Mở tập mẫu" bên phải, rồi sang tab 2 bấm "Tạo giọng cho cả tập".</p>
+  </div>
   <div class="cards">
     <div class="card">
-      <h3>✨ Tạo kịch bản bằng AI (Gemini, miễn phí)</h3>
-      <label>Đề tài <textarea id="ai-topic" rows="3" placeholder="VD: Bạn là nhân viên văn phòng xuyên không thành Hoàng đế La Mã năm 200, kho bạc rỗng, quân phản loạn khắp nơi…"></textarea></label>
+      <h3>⚡ Làm tự động</h3>
+      <label>Đề tài (tiếng Việt) <textarea id="ai-topic" rows="3" placeholder="VD: Bạn là nhân viên văn phòng xuyên không thành Hoàng đế La Mã năm 200, kho bạc rỗng, quân phản loạn khắp nơi…"></textarea></label>
       <div class="row">
         <label>Số chương (~2 phút/chương) <input id="ai-chapters" type="number" min="1" max="8" value="5"></label>
-        <label>Model <select id="ai-model"><option>gemini-2.5-flash</option><option>gemini-2.5-pro</option><option>gemini-2.0-flash</option></select></label>
+        <label>Giọng đọc <select id="ai-voice"></select></label>
       </div>
       <label>Gemini API key <input id="ai-key" type="password" placeholder="AIza… (lưu trên máy bạn, không gửi đi đâu khác)"></label>
-      <p class="hint">Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>.</p>
-      <button id="ai-go" class="primary">Viết kịch bản</button>
+      <p class="hint">Lấy key miễn phí: vào <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a> → đăng nhập Google → bấm "Create API key" → copy dán vào đây.</p>
+      <div class="row wrap"><button id="auto-go" class="primary big">⚡ Làm tự động</button><button id="ai-go">Chỉ viết kịch bản</button>
+        <label style="margin:0">Model <select id="ai-model"><option>gemini-2.5-flash</option><option>gemini-2.5-pro</option><option>gemini-2.0-flash</option></select></label></div>
       <div id="ai-log" class="log"></div>
     </div>
     <div class="card">
@@ -34,7 +44,7 @@
       <div class="row wrap">
         <button id="open-sample">Mở tập mẫu (năm 1142)</button>
         <label class="file">Mở file .json<input id="open-file" type="file" accept=".json,application/json"></label>
-        <button id="save-file">Tải episode.json về máy</button>
+        <button id="save-file">Lưu kịch bản về máy</button>
       </div>
       <p class="hint">Kịch bản tự lưu trên trình duyệt này.</p>
       <h3>✅ Kiểm tra trước khi dựng</h3>
@@ -42,27 +52,30 @@
     </div>
   </div>
   <h2 id="ep-title">Chưa có kịch bản</h2>
+  <p class="hint">Cột giữa là lời đọc tiếng Anh (sửa được), cột phải là bản dịch tiếng Việt để bạn hiểu nội dung.</p>
   <div id="beats"></div>
 </section>
 
 <!-- 2. VOICE -->
 <section id="tab-voice" class="tab">
-  <div class="cards">
-    <div class="card">
-      <h3>Bước 1 · Lấy lời đọc</h3>
-      <p>Copy toàn bộ lời tiếng Anh, dán vào trang giọng đọc miễn phí.</p>
-      <div class="row wrap"><button id="copy-text" class="primary">📋 Copy lời đọc</button>
-        <a class="btn" href="https://giong-doc.vercel.app/" target="_blank">🎙️ Mở trang giọng đọc</a></div>
-      <p class="hint">Chọn giọng tiếng Anh nam trầm (onyx / ★) · Tốc độ <b>1.0</b> · Nghỉ giữa câu <b>0.4–0.6 giây</b> (đừng để 0) · Bấm Đọc → tải file WAV.</p>
-      <textarea id="voice-text" rows="12" readonly></textarea>
+  <div class="card narrow">
+    <h3>🎙️ Giọng đọc AI miễn phí (chạy ngay trên máy bạn)</h3>
+    <div class="row">
+      <label>Giọng <select id="tts-voice"></select></label>
+      <label>Tốc độ <select id="tts-speed"><option value="0.9">Chậm (0.9)</option><option value="1" selected>Vừa (1.0)</option><option value="1.1">Nhanh (1.1)</option></select></label>
     </div>
-    <div class="card">
-      <h3>Bước 2 · Thả file giọng vào đây</h3>
+    <div class="row wrap"><button id="tts-test">▶ Nghe thử giọng</button><button id="tts-go" class="primary big">🎙️ Tạo giọng cho cả tập</button><button id="tts-stop" style="display:none">Dừng</button></div>
+    <p class="hint">Lần đầu app tải bộ giọng khoảng 90 MB (chỉ 1 lần). Tập 10 phút mất khoảng 3–15 phút tùy máy. Dùng Chrome hoặc Edge để nhanh nhất.</p>
+    <div class="bar"><div id="tts-bar"></div></div>
+    <div id="voice-status" class="log"></div>
+    <audio id="voice-audio" controls style="width:100%;display:none"></audio>
+    <div class="row wrap"><a id="voice-dl" class="btn" style="display:none">⬇ Tải file giọng (WAV)</a><button id="voice-clear">Bỏ giọng</button></div>
+    <details><summary>Dùng file giọng của bạn (nâng cao)</summary>
+      <p>Copy lời đọc, dán vào trang giọng đọc khác, tải WAV về rồi thả vào đây. App sẽ tự tìm khoảng lặng để khớp.</p>
+      <div class="row wrap"><button id="copy-text">📋 Copy lời đọc</button><a class="btn" href="https://giong-doc.vercel.app/" target="_blank">Mở giong-doc</a></div>
+      <textarea id="voice-text" rows="6" readonly></textarea>
       <label class="drop" id="drop">Kéo thả file WAV / MP3 vào đây hoặc bấm để chọn<input id="voice-file" type="file" accept="audio/*"></label>
-      <div id="voice-status" class="log"></div>
-      <audio id="voice-audio" controls style="width:100%;display:none"></audio>
-      <button id="voice-clear">Bỏ giọng, dùng thời gian ước tính</button>
-    </div>
+    </details>
   </div>
 </section>
 

@@ -16,6 +16,7 @@
     <li><b>Kịch bản</b> (ô 1, bên trái): bấm <b>✨ AI viết</b> → gõ đề tài tiếng Việt → bấm <b>📋 Copy lệnh</b> → dán vào Claude hoặc Gemini chat → copy khối JSON nó trả lời → quay lại bấm <b>Dán JSON</b> → dán → <b>Áp dụng</b>. Kịch bản nhiều chương: nhắn "tiếp" trong chat rồi dán thêm từng chương.<br>
       <span class="hint">Có Gemini API key thì bấm thẳng "Gemini tự viết cả tập". Dòng chữ xám dưới mỗi câu là bản dịch tiếng Việt để bạn đọc hiểu.</span></li>
     <li><b>Giọng đọc</b> (ô 3): chọn giọng (mặc định Christopher – trầm) → bấm <b>🎙️ Tạo toàn bộ giọng đọc</b>. Câu nào có ✓ xanh là xong. Muốn nghe một câu: bấm 🔊 trên thẻ câu đó.</li>
+    <li><b>Danh sách câu dài?</b> Bấm vào thanh vàng "Chương…" để thu gọn / mở chương đó, hoặc "Thu gọn tất cả chương". Danh sách câu có thanh cuộn riêng.</li>
     <li><b>Xem trước</b> (ô 2): bấm ▶ xem có tiếng. Câu nào chưa ưng: sửa chữ tiếng Anh hoặc đổi cảnh ngay trên thẻ, rồi bấm ↻ để đọc lại câu đó.</li>
     <li><b>Xuất video</b> (ô 4): bấm <b>🎬 Xuất MP4</b> → trong lúc chờ bạn cứ chuyển sang tab khác (tên tab hiện % tiến độ, xong máy báo) → video tự tải về thư mục Downloads. Copy luôn tiêu đề + mô tả YouTube có sẵn bên dưới.</li>
   </ol>
@@ -25,7 +26,7 @@
 
 <div class="grid">
   <!-- LEFT: script -->
-  <section class="panel">
+  <section class="panel left">
     <div class="ptitle"><h2>1. Kịch bản song ngữ (Anh – Việt)</h2>
       <button id="mode-ai">✨ AI viết</button><button id="mode-json" class="ghost">Dán JSON</button>
       <label class="file ghost">Mở file<input id="open-file" type="file" accept=".json,application/json"></label><button id="save-file" class="ghost">Lưu JSON</button></div>
@@ -53,6 +54,7 @@
 
     <h3 id="ep-title"></h3>
     <details id="gates-box"><summary id="gates-sum"></summary><div id="gates"></div></details>
+    <div class="fold"><button id="fold-all" class="ghost">▸ Thu gọn tất cả chương</button><button id="open-all" class="ghost">▾ Mở tất cả</button><span class="hint">Bấm vào thanh vàng của chương để thu gọn / mở chương đó.</span></div>
     <div id="cards"></div>
   </section>
 

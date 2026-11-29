@@ -40,29 +40,43 @@ function setEpisode(ep, { keepVoices = false } = {}) {
 }
 const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {} };
 
+const COLLAPSED = new Set(JSON.parse(LS.getItem('empire_collapsed') || '[]'));
+const saveCollapsed = () => LS.setItem('empire_collapsed', JSON.stringify([...COLLAPSED]));
 function renderCards() {
   $('ep-title').textContent = EP.meta.title + (EP.meta.title_vi ? ' — ' + EP.meta.title_vi : '');
-  const box = $('cards'); box.innerHTML = ''; let ch = null;
-  EP.beats.forEach((b, i) => {
-    if (b.chapter !== ch) { ch = b.chapter; const c = EP.chapters.find(x => x.id === ch) || {}; box.insertAdjacentHTML('beforeend', `<div class="chap">Chương ${c.index || ''}: ${c.title || ch}${c.title_vi ? ' · ' + c.title_vi : ''}</div>`); }
-    const el = document.createElement('div'); el.className = 'card'; el.dataset.i = i;
-    el.innerHTML = `<div class="top"><button class="go">#${String(i + 1).padStart(2, '0')} ▶ xem</button>
-      <select>${SCENES.map(s => `<option value="${s}" ${s === b.scene ? 'selected' : ''}>${SCENE_VI[s]}</option>`).join('')}</select>
-      <span class="vstat"></span><span class="acts"><button class="listen" title="Nghe câu này">🔊</button><button class="regen" title="Đọc lại câu này">↻</button></span></div>
-      <textarea>${b.text}</textarea><div class="vi">${b.text_vi || ''}</div>`;
-    el.querySelector('.go').onclick = () => seekBeat(i);
-    el.querySelector('select').onchange = e => { b.scene = e.target.value; repair(EP, assets); persist(); changed(); };
-    el.querySelector('textarea').onchange = e => { b.text = e.target.value.trim(); repair(EP, assets); delete BUFS[b.id]; delVoice(b.id); FULL = null; persist(); changed({ voice: true }); };
-    el.querySelector('.listen').onclick = () => listen(b);
-    el.querySelector('.regen').onclick = () => genBeat(b, true).then(() => listen(b)).catch(e => vmsg('Lỗi: ' + e.message));
-    box.appendChild(el);
-  });
-  updVoiceInfo();
+  const box = $('cards'), keepScroll = box.scrollTop; box.innerHTML = ''; let body = null;
+  for (const c of EP.chapters) {
+    const beats = EP.beats.map((b, i) => [b, i]).filter(([b]) => b.chapter === c.id); if (!beats.length) continue;
+    const head = document.createElement('div'); head.className = 'chap'; head.dataset.ch = c.id;
+    head.innerHTML = `<span class="tw">${COLLAPSED.has(c.id) ? '▸' : '▾'}</span><span class="ct">Chương ${c.index || ''}: ${c.title || c.id}${c.title_vi ? ' · ' + c.title_vi : ''}</span><span class="cm" data-ch="${c.id}">${beats.length} câu</span>`;
+    head.onclick = () => { COLLAPSED.has(c.id) ? COLLAPSED.delete(c.id) : COLLAPSED.add(c.id); saveCollapsed(); head.nextSibling.hidden = COLLAPSED.has(c.id); head.querySelector('.tw').textContent = COLLAPSED.has(c.id) ? '▸' : '▾'; };
+    body = document.createElement('div'); body.className = 'chap-body'; body.hidden = COLLAPSED.has(c.id);
+    box.append(head, body);
+    for (const [b, i] of beats) {
+      const el = document.createElement('div'); el.className = 'card'; el.dataset.i = i;
+      el.innerHTML = `<div class="top"><button class="go">#${String(i + 1).padStart(2, '0')} ▶ xem</button>
+        <select>${SCENES.map(s => `<option value="${s}" ${s === b.scene ? 'selected' : ''}>${SCENE_VI[s]}</option>`).join('')}</select>
+        <span class="vstat"></span><span class="acts"><button class="listen" title="Nghe câu này">🔊</button><button class="regen" title="Đọc lại câu này">↻</button></span></div>
+        <textarea>${b.text}</textarea><div class="vi">${b.text_vi || ''}</div>`;
+      el.querySelector('.go').onclick = () => seekBeat(i);
+      el.querySelector('select').onchange = e => { b.scene = e.target.value; repair(EP, assets); persist(); changed(); };
+      el.querySelector('textarea').onchange = e => { b.text = e.target.value.trim(); repair(EP, assets); delete BUFS[b.id]; delVoice(b.id); FULL = null; persist(); changed({ voice: true }); };
+      el.querySelector('.listen').onclick = () => listen(b);
+      el.querySelector('.regen').onclick = () => genBeat(b, true).then(() => listen(b)).catch(e => vmsg('Lỗi: ' + e.message));
+      body.appendChild(el);
+    }
+  }
+  box.scrollTop = keepScroll; updVoiceInfo();
 }
+$('fold-all').onclick = () => { EP.chapters.forEach(c => COLLAPSED.add(c.id)); saveCollapsed(); renderCards(); };
+$('open-all').onclick = () => { COLLAPSED.clear(); saveCollapsed(); renderCards(); };
 function updVoiceInfo() {
   if (!EP) return;
   document.querySelectorAll('.card').forEach(el => { const b = EP.beats[+el.dataset.i], buf = BUFS[b.id];
     el.querySelector('.vstat').innerHTML = FULL ? '<span class="ok">✓ file cả bài</span>' : buf ? `<span class="ok">✓ ${buf.duration.toFixed(1)}s</span>` : '<span class="no">• chưa có giọng</span>'; });
+  const tl = TL; document.querySelectorAll('.chap .cm').forEach(el => { const bs = EP.beats.filter(b => b.chapter === el.dataset.ch), v = FULL ? bs.length : bs.filter(b => BUFS[b.id]).length;
+    let dur = ''; if (tl) { const tb = tl.beats.filter(b => b.chapter === el.dataset.ch); if (tb.length) dur = ' · ' + fmt((tb[tb.length - 1].f1 - tb[0].f0) / tl.fps); }
+    el.innerHTML = `${bs.length} câu${dur} · <span class="${v === bs.length ? 'ok' : 'no'}">giọng ${v}/${bs.length}</span>`; });
   const miss = FULL ? 0 : EP.beats.filter(b => !BUFS[b.id]).length;
   $('exp-warn').hidden = !miss; $('exp-warn').textContent = `Còn ${miss}/${EP.beats.length} câu chưa có giọng: video sẽ im lặng ở những câu đó. Bấm "Tạo toàn bộ giọng đọc" ở ô 3.`;
 }
@@ -76,7 +90,7 @@ function renderGates() {
 $('mode-ai').onclick = () => { $('box-ai').hidden = !$('box-ai').hidden; $('box-json').hidden = true; };
 $('mode-json').onclick = () => { $('box-json').hidden = !$('box-json').hidden; $('box-ai').hidden = true; };
 $('json-cancel').onclick = () => $('box-json').hidden = true;
-$('json-apply').onclick = () => { try { const r = mergePasted($('json-in').value, EP, assets); setEpisode(r.ep, { keepVoices: r.kind === 'chapter' });
+$('json-apply').onclick = () => { try { const r = mergePasted($('json-in').value, EP, assets); setEpisode(r.ep, { keepVoices: r.kind === 'chapter' }); if (r.kind === 'chapter') { EP.chapters.forEach(c => c.id !== r.chapter && COLLAPSED.add(c.id)); COLLAPSED.delete(r.chapter); saveCollapsed(); renderCards(); }
     $('json-log').textContent = r.kind === 'new' ? `✓ Đã nạp tập mới: ${r.ep.beats.length} câu.` : `✓ Đã thêm ${r.chapter}. Tổng ${r.ep.beats.length} câu.`; $('json-in').value = ''; }
   catch (e) { $('json-log').textContent = 'JSON lỗi: ' + e.message + '\nHãy copy đúng khối ```json mà AI trả lời (đủ từ { đến }).'; } };
 $('copy-prompt').onclick = async () => { await navigator.clipboard.writeText(buildChatPrompt($('ai-topic').value.trim(), +$('ai-chapters').value || 5, assets, sample));
@@ -152,8 +166,10 @@ async function loadPlayer() { const tl = timeline(); if (player.timeline !== tl)
 function draw(f) { if (!player.timeline) return; f = Math.min(f, player.timeline.frames - 1); player.render(f); $('seek').value = f;
   const tl = player.timeline, bi = player.beatAt(f), b = tl.beats[bi]; $('time').textContent = `${fmt(f / tl.fps)} / ${fmt(tl.frames / tl.fps)}`;
   $('beat-label').textContent = `Câu ${bi + 1}/${tl.beats.length} · ${SCENE_VI[b.scene]} · ${b.text_vi || b.text}`;
-  const prev = document.querySelector('.card.on'), cur = document.querySelector(`.card[data-i="${bi}"]`); if (prev !== cur) { prev && prev.classList.remove('on'); cur && cur.classList.add('on'); } }
-function seekBeat(i) { stop(); const b = timeline().beats[i]; draw(b.f0 + 6); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  const prev = document.querySelector('.card.on'), cur = document.querySelector(`.card[data-i="${bi}"]`);
+  if (prev !== cur) { prev && prev.classList.remove('on'); if (cur) { cur.classList.add('on'); if (playing) { const box = $('cards'), r = cur.offsetTop - box.offsetTop; if (cur.offsetParent && (r < box.scrollTop || r > box.scrollTop + box.clientHeight - 80)) box.scrollTo({ top: r - 40, behavior: 'smooth' }); } } }
+  document.querySelectorAll('.chap').forEach(h => h.classList.toggle('on', h.dataset.ch === b.chapter)); }
+function seekBeat(i) { stop(); const b = timeline().beats[i]; draw(b.f0 + 6); }
 $('seek').oninput = e => { const was = playing; stop(); draw(+e.target.value); if (was) play(); };
 $('subs').onchange = e => { player.subtitles = e.target.checked; draw(+$('seek').value); };
 let playing = false, raf = 0, actx = null, src = null;

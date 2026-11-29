@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 @font-face{font-family:"DejaVu Sans";src:url(fonts/DejaVuSans-Bold.ttf);font-weight:bold}
 @font-face{font-family:"DejaVu Sans";src:url(fonts/DejaVuSans.ttf);font-weight:normal}
 :root{--bg:#13111a;--panel:#1d1927;--line:#332b44;--ink:#efe8ff;--mute:#a59bbb;--gold:#f2c14e;--green:#3fbf8f;--red:#ff6b6b}
@@ -26,7 +27,13 @@ canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;di
 .controls{display:flex;gap:10px;align-items:center;margin-top:8px}.controls input{flex:1}#time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:12px}
 #gates div{display:flex;gap:8px;font-size:12px;padding:2px 0}#gates b{width:44px;flex:none}.PASS{color:#7bd389}.WARN{color:var(--gold)}.FAIL{color:var(--red)}summary{cursor:pointer;color:var(--mute);font-size:12px;margin:4px 0}
 #ep-title{margin:6px 0;font-size:15px}
-.chap{background:#2a2238;padding:6px 10px;border-radius:8px;margin:12px 0 6px;font-weight:700;color:var(--gold);font-size:13px}
+.chap{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;background:#2a2238;padding:7px 10px;border-radius:8px;margin:10px 0 6px;font-weight:700;color:var(--gold);font-size:13px;cursor:pointer;user-select:none;border:1px solid transparent}
+.chap:hover{filter:brightness(1.15)}.chap.on{border-color:var(--gold)}.chap .tw{width:12px}.chap .ct{flex:1}.chap .cm{font-weight:normal;color:var(--mute);font-size:12px;white-space:nowrap}
+.left{position:sticky;top:10px;height:calc(100vh - 20px);display:flex;flex-direction:column}
+#cards{flex:1;min-height:200px;overflow-y:auto;padding-right:6px;overscroll-behavior:contain}
+#cards::-webkit-scrollbar{width:10px}#cards::-webkit-scrollbar-thumb{background:#3a3150;border-radius:5px}#cards::-webkit-scrollbar-track{background:#16131e;border-radius:5px}
+.fold{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}.fold button{padding:3px 10px;font-size:12px}
+.left .sub textarea#json-in{max-height:30vh}@media(max-width:1100px){.left{position:static;height:auto}#cards{max-height:75vh}}
 .card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#18151f}.card.on{border-color:var(--gold)}
 .card .top{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute)}.card .top select{width:auto;padding:2px 4px;font-size:12px}
 .card .go{color:var(--gold);font-weight:700;cursor:pointer;background:none;border:none;padding:0}.card textarea{margin-top:6px;min-height:44px;font-size:14px}

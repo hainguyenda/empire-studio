@@ -7,11 +7,24 @@ import empire_map from './scenes/empire_map.mjs';
 import stats_dashboard from './scenes/stats_dashboard.mjs';
 import king_meme_closeup from './scenes/king_meme_closeup.mjs';
 import council_office_split from './scenes/council_office_split.mjs';
-import army_march from './scenes/army_march.mjs';
-import battle_clash from './scenes/battle_clash.mjs';
-import battle_topdown from './scenes/battle_topdown.mjs';
-import village_market from './scenes/village_market.mjs';
 import war_camp from './scenes/war_camp.mjs';
+import { renderDemoScene } from './scenes/demo_battle.mjs';
+
+// army_march, battle_clash, battle_topdown, village_market: the demo page's drawing; texts / numbers from params
+const up = v => String(v).toUpperCase();
+function demoScene(id) {
+  return (ctx, S) => { const p = S.beat.params || {};
+    renderDemoScene(ctx, id, S.u, {
+      banner: up(p.banner_text || 'SPQR'), clash: up(p.clash_text || 'CLASH!'),
+      king_before: up(p.king_before || 'YOU: HOLD THE LINE!'), king_after: up(p.king_after || 'YOU: ALL ACCORDING...'),
+      ally_name: up(p.ally_name || 'ROME'), enemy_name: up(p.enemy_name || 'REBELS'),
+      ally_count: +p.ally_count || 4200, enemy_count: +p.enemy_count || 6000,
+      fire_label: up(p.fire_label || '🔥 FIRE BARGES!'), enemy_camp: up(p.enemy_camp || 'ENEMY CAMP'),
+      routing: up(p.routing_text || '← ENEMY ROUTING!'), breakthrough: up(p.breakthrough_text || 'BREAKTHROUGH!'),
+      stat_label: up(p.stat_label || 'IMPERIAL EMPLOYEE MORALE'), stat_from: +(p.stat_from ?? 70), stat_to: +(p.stat_to ?? 95), stat_unit: p.stat_unit ?? '%',
+      pop_text: up(p.pop_text || 'EXCEEDS EXPECTATIONS'),
+    }); };
+}
 
 // battle / outdoor scenes use render(ctx, state); characters come from the same puppet cards as throne_hall
 const BATTLE_FIG = 220 * 1.25;   // figure height (px) of a battle hero at scale 1
@@ -28,7 +41,7 @@ function battleScene(mod) {
   };
 }
 export const SCENES = { office_isekai, throne_hall, empire_map, stats_dashboard, king_meme_closeup, council_office_split,
-  army_march: battleScene(army_march), battle_clash: battleScene(battle_clash), battle_topdown: battleScene(battle_topdown), village_market: battleScene(village_market), war_camp: battleScene(war_camp) };
+  army_march: demoScene('army_march'), battle_clash: demoScene('battle_clash'), battle_topdown: demoScene('battle_topdown'), village_market: demoScene('village_market'), war_camp: battleScene(war_camp) };
 export const stateOf = c => ({ view: c.view || 'front', dir: c.dir || 1, face: c.face || 'standard', pose: c.pose || 'stand' });
 const keyOf = (who, st) => who + '|' + JSON.stringify(st);
 

@@ -7,7 +7,8 @@ import empire_map from './scenes/empire_map.mjs';
 import stats_dashboard from './scenes/stats_dashboard.mjs';
 import king_meme_closeup from './scenes/king_meme_closeup.mjs';
 import council_office_split from './scenes/council_office_split.mjs';
-export const SCENES = { office_isekai, throne_hall, empire_map, stats_dashboard, king_meme_closeup, council_office_split };
+import { army_march, battle_clash, battle_topdown, village_market, war_camp } from './scenes/battle.mjs';
+export const SCENES = { office_isekai, throne_hall, empire_map, stats_dashboard, king_meme_closeup, council_office_split, army_march, battle_clash, battle_topdown, village_market, war_camp };
 export const stateOf = c => ({ view: c.view || 'front', dir: c.dir || 1, face: c.face || 'standard', pose: c.pose || 'stand' });
 const keyOf = (who, st) => who + '|' + JSON.stringify(st);
 

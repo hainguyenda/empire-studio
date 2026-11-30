@@ -16,7 +16,13 @@ const SCENE_DOC = `SCENES (use only these ids; params exactly as listed):
 - stats_dashboard: KPI board of gold, food (days), army, morale (0-100). params {focus:"gold"|"food"|"army"|"morale", caption:"OFFICE-STYLE CAPTION"}. characters [{who:"king", face}]. Put stats_delta on the beat when numbers change; event "tick" with target = the stat, anchored on the word where the number is said.
 - king_meme_closeup: huge reaction face. params {bg:"panic"|"dark"|"glory", fx:"sweat"|"stars"|"veins", pop_text:"PUNCHLINE IN 2-4 WORDS"}. characters [{who, face}]. Event "stamp" on the punch word. Max once every ~5 beats.
 - council_office_split: left = the empire, right = the same thing in a modern office. params {left_title, right_title, left_label, right_label} (labels short, CAPS). characters [{who, side:"left", face, pose}, {who, side:"right", face, pose}] (use "king@alt" for the office version of the king). Events "punch", or "stamp" with value:"2 WORDS".
-EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.`;
+- army_march: an army marching across the landscape. params {terrain:"plains"|"mountain"|"desert"|"snow", faction_color:"#hex", soldier_count:8-45, direction:1|-1, morale:"high"|"tired"}. characters []. Use for setting out, retreating, long marches.
+- battle_clash: two battle lines charge and collide, arrows, shaking camera, a hero duel in front. params {ally_color:"#hex", enemy_color:"#hex", arrow_volley:bool}. characters []. Event "clash" on the word where the armies hit.
+- battle_topdown: the whole battle seen from above (river, bridge, hundreds of units) with a strength bar. params {ally:{color:"#hex",count:n}, enemy:{color:"#hex",count:n}, phase:"clash"|"rout", fire_attack?:bool}. characters []. Event "fire" on the word of the fire attack.
+- village_market: the town square and its people. params {mood:"prosperous"|"famine"|"riot", crowd_count:3-14}. characters []. Shows how the people feel (pair with morale / food changes).
+- war_camp: army camp around a campfire with tents. params {lighting:"night"|"dawn"}. characters []. Use for the night before a battle, war councils, plotting.
+Battle scenes: at most 2-3 per chapter, never more than 2 in a row.
+EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow"|"clash"|"fire", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.`;
 
 const RULES = `STYLE: second-person ("you") narration for an English YouTube channel. The viewer is an office worker thrown back in time to rule an empire; every problem of the empire is compared with office life (tribute = client demanding a discount, coup = being replaced by a new boss, alliance = cross-team project, treasury = cash flow, granary = runway, morale = employee satisfaction...). Funny, punchy, concrete numbers, real strategy with cause and effect. Short sentences. Each beat = one narration line of 8-22 words. A new twist, number change, map move or office joke at least every 20 seconds. Never more than 3 beats in a row with the same scene. Every chapter ends on a cliffhanger. Write numbers in words in the narration ("one hundred and twenty") so text-to-speech reads them right.`;
 
@@ -71,7 +77,7 @@ export function repair(ep, assets) {
     if (!['thin', 'standard', 'fat'].includes(c.size)) c.size = 'standard';
   }
   if (ep.cast.king && !ep.cast.king.outfit_alt) ep.cast.king.outfit_alt = 'officeShirt';
-  const SC = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split'];
+  const SC = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split', 'army_march', 'battle_clash', 'battle_topdown', 'village_market', 'war_camp'];
   ep.beats = ep.beats.filter(b => b && b.text);
   for (const b of ep.beats) {
     if (!SC.includes(b.scene)) b.scene = 'throne_hall';

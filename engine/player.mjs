@@ -1,14 +1,34 @@
 // Player: createPlayer(canvas) -> { load(timeline), render(f), timeline }. Also exposes window.setup / window.renderFrame for the node renderer.
 import { makeCast, charImage } from './characters.mjs';
-import { W, H, cameraFx, FONT, roundRect, clamp } from './draw.mjs';
+import { W, H, cameraFx, FONT, roundRect, clamp, drawChar } from './draw.mjs';
 import office_isekai from './scenes/office_isekai.mjs';
 import throne_hall from './scenes/throne_hall.mjs';
 import empire_map from './scenes/empire_map.mjs';
 import stats_dashboard from './scenes/stats_dashboard.mjs';
 import king_meme_closeup from './scenes/king_meme_closeup.mjs';
 import council_office_split from './scenes/council_office_split.mjs';
-import { army_march, battle_clash, battle_topdown, village_market, war_camp } from './scenes/battle.mjs';
-export const SCENES = { office_isekai, throne_hall, empire_map, stats_dashboard, king_meme_closeup, council_office_split, army_march, battle_clash, battle_topdown, village_market, war_camp };
+import army_march from './scenes/army_march.mjs';
+import battle_clash from './scenes/battle_clash.mjs';
+import battle_topdown from './scenes/battle_topdown.mjs';
+import village_market from './scenes/village_market.mjs';
+import war_camp from './scenes/war_camp.mjs';
+
+// battle / outdoor scenes use render(ctx, state); characters come from the same puppet cards as throne_hall
+const BATTLE_FIG = 220 * 1.25;   // figure height (px) of a battle hero at scale 1
+function battleScene(mod) {
+  return (ctx, S) => {
+    const card = c => S.img({ face: 'standard', pose: 'stand', ...c });
+    mod.render(ctx, {
+      W, H, t: S.d / S.fps, progress: S.u, params: S.beat.params || {}, characters: S.beat.characters || [], cast: S.tl.cast, S,
+      // feet at (x, y); return false = not a cast member -> the scene draws its own warrior
+      drawCharacter: (c2, c, x, y, o = {}) => { const im = c && card(c); if (!im) return false; drawChar(c2, im, x, y, BATTLE_FIG * (o.scale || 1)); },
+      // corner picture-in-picture: head and shoulders filling the frame
+      drawPortrait: (c2, c, x, y) => { const im = c && card(c); if (!im) return false; drawChar(c2, im, x, y - 206 + 0.62 * 400, 400, { shadow: false }); },
+    });
+  };
+}
+export const SCENES = { office_isekai, throne_hall, empire_map, stats_dashboard, king_meme_closeup, council_office_split,
+  army_march: battleScene(army_march), battle_clash: battleScene(battle_clash), battle_topdown: battleScene(battle_topdown), village_market: battleScene(village_market), war_camp: battleScene(war_camp) };
 export const stateOf = c => ({ view: c.view || 'front', dir: c.dir || 1, face: c.face || 'standard', pose: c.pose || 'stand' });
 const keyOf = (who, st) => who + '|' + JSON.stringify(st);
 

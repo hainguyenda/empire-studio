@@ -9,19 +9,22 @@ export const MAP_TEMPLATE = {
   capitals: { home: [0.49,0.50], north: [0.52,0.18], west: [0.18,0.52], south: [0.58,0.78] },
 };
 
-const SCENE_DOC = `SCENES (use only these ids; params exactly as listed):
-- office_isekai: the modern office before the time jump. params {phase:"desk"|"flash", kpi_text}. characters [{who:"king@alt", face, pose}]. Only at the very start of the episode. Use anchor events "flash" then "shake" in the "flash" beat.
-- throne_hall: palace hall. params {light:"morning"|"torch"|"night", zoom_to?:"king"}. characters: {who:"king", slot:"throne", pose:"sit_chair"} plus up to 2 standing: {who, slot:"left"|"right", view:"34", dir: 1 for left / -1 for right, face, pose, enter?:true, exit?:true}.
-- empire_map: parchment map with regions home/north/west/south. params {show:["home","north","west","south"], focus:"home"|"north"|"west"|"south", zoom:1.0-1.4, pulse?:[ids], tags?:{id:"SHORT TEXT"}, arrows?:[{from:id,to:id,color:"#hex",label:"2-3 WORDS",dashed?:bool}], night?:bool}. characters: [] or one portrait [{who, face}]. Events: reveal, pulse, arrow.
+const SCENE_DOC = `SCENES (use only these ids; params exactly as listed; every text param is SHORT CAPS unless said otherwise):
+- office_isekai: the modern office before the time jump, then a white flash. params {phase:"desk"|"flash", kpi_text:"Q4 BUDGET: -42%", year_text?:"YEAR 200 AD!"}. Only at the very start of the episode. Anchor events "flash" then "shake" in the "flash" beat.
+- throne_hall: palace hall with the king on the throne and two advisers. params {light:"morning"|"torch"|"night"}.
+- council_office_split: left = the empire, right = the same thing in a modern office, with a stamp. params {left_title, right_title, left_label, right_label, stamp_text?:"SAME ENERGY!"}.
+- empire_map: map of 4 regions (home, north, west, south) with a tag on each and attack arrows. params {tags:{home:"BROKE",north:"RAIDS",west:"COUP",south:"BLOCKADE"}, arrows?:[{from,to}] (any arrows = arrows shown)}. Region names come from the episode map.
 - stats_dashboard: KPI board of gold, food (days), army, morale (0-100). params {focus:"gold"|"food"|"army"|"morale", caption:"OFFICE-STYLE CAPTION"}. characters [{who:"king", face}]. Put stats_delta on the beat when numbers change; event "tick" with target = the stat, anchored on the word where the number is said.
-- king_meme_closeup: huge reaction face. params {bg:"panic"|"dark"|"glory", fx:"sweat"|"stars"|"veins", pop_text:"PUNCHLINE IN 2-4 WORDS"}. characters [{who, face}]. Event "stamp" on the punch word. Max once every ~5 beats.
-- council_office_split: left = the empire, right = the same thing in a modern office. params {left_title, right_title, left_label, right_label} (labels short, CAPS). characters [{who, side:"left", face, pose}, {who, side:"right", face, pose}] (use "king@alt" for the office version of the king). Events "punch", or "stamp" with value:"2 WORDS".
-- army_march: Roman army marching past an aqueduct with flags and a caped commander. params {banner_text?:"SPQR"}. characters []. Use for setting out, long marches.
-- battle_clash: two battle lines charge and collide, arrows, sparks, enemies sent flying, a "CLASH!" stamp and the king reacting in a corner circle. params {clash_text?:"CLASH!", king_before?:"YOU: 2-4 WORDS" (king's panicked line), king_after?:"YOU: 2-4 WORDS" (king's smug line once it turns)}. characters [].
-- battle_topdown: the whole battle seen from above: river, bridge, fire barges hitting the enemy camp, the enemy routing, a strength bar with live numbers. params {ally_name:"ROME", enemy_name:"REBELS", ally_count:n, enemy_count:n, fire_label?:"🔥 SHORT CAPS", enemy_camp?:"NAME CAMP", routing_text?:"← SHORT CAPS", breakthrough_text?:"SHORT CAPS!"}. characters [].
-- village_market: festive town square, cheering citizens, a stat card counting up, a stamp banner and the king laughing. params {stat_label:"SHORT CAPS", stat_from:n, stat_to:n, stat_unit:"%"|"", pop_text:"2-3 WORDS"}. characters []. Use for celebrations and good news (pair with stats_delta).
-- war_camp: army camp around a campfire with tents. params {time:"night"|"dusk", banner_color:"#hex", label?}. characters: up to 2 [{who, slot:"left"|..., face}]. Use for the night before a battle, war councils, plotting.
-Battle scenes: at most 2-3 per chapter, never more than 2 in a row.
+- king_meme_closeup: huge king reaction face on a burst background with a stamp. params {face:"terrified"|"angry"|"rage"|"troll"|"delight"|"ko", pop_text:"PUNCHLINE IN 2-4 WORDS"}. Max once every ~5 beats.
+- diplomacy_envoy: king facing a foreign envoy holding an ultimatum scroll, then a stamp. params {title:"ULTIMATUM", line1:"GRAIN PRICE +300%", line2:"PAY 50 GOLD TODAY", stamp_text:"REJECTED!"}.
+- crisis_decree: the king chooses between 3 options A/B/C, one gets picked. params {title:"EMERGENCY DECISION:", options:[{label:"Pay 50 gold now", hint:"-50 Gold · Coup risk"}, {label, hint}, {label, hint}] (normal case, short), pick:0|1|2}.
+- war_camp: army camp at night around a campfire. params {}. Use for the night before a battle, war councils, plotting.
+- army_march: Roman army marching past an aqueduct. params {}. Use for setting out, long marches.
+- battle_clash: two battle lines collide, a "CLASH!" stamp and the king reacting in a corner circle. params {clash_text?:"CLASH!", king_before?:"YOU: HOLD!", king_after?:"YOU: PERFECT!"}.
+- battle_topdown: the whole battle seen from above, fire barges, the enemy routing, live strength bar. params {ally_name:"ROME", enemy_name:"REBELS", ally_count:n, enemy_count:n, ally_cry?:"NAME: FIRE!", enemy_cry?:"NAME: RUN!", rout_text?:"TOTAL ROUT!", phase?:"clash"|"rout"}.
+- village_market: festive town square, cheering citizens, a stat card counting up, a stamp banner and the king laughing. params {stat_label:"SHORT CAPS", stat_from:n, stat_to:n, stat_unit:"%"|"", pop_text:"2-3 WORDS"}. Use for celebrations and good news (pair with stats_delta).
+- time_transition: hourglass and a year counter rolling on (between chapters / time skips). params {year_from:n, year_to:n, subtitle:"CHAPTER 2 · NEW FISCAL QUARTER"}.
+Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.`;
 
 const RULES = `STYLE: second-person ("you") narration for an English YouTube channel. The viewer is an office worker thrown back in time to rule an empire; every problem of the empire is compared with office life (tribute = client demanding a discount, coup = being replaced by a new boss, alliance = cross-team project, treasury = cash flow, granary = runway, morale = employee satisfaction...). Funny, punchy, concrete numbers, real strategy with cause and effect. Short sentences. Each beat = one narration line of 8-22 words. A new twist, number change, map move or office joke at least every 20 seconds. Never more than 3 beats in a row with the same scene. Every chapter ends on a cliffhanger. Write numbers in words in the narration ("one hundred and twenty") so text-to-speech reads them right.`;
@@ -77,7 +80,7 @@ export function repair(ep, assets) {
     if (!['thin', 'standard', 'fat'].includes(c.size)) c.size = 'standard';
   }
   if (ep.cast.king && !ep.cast.king.outfit_alt) ep.cast.king.outfit_alt = 'officeShirt';
-  const SC = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split', 'army_march', 'battle_clash', 'battle_topdown', 'village_market', 'war_camp'];
+  const SC = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split', 'army_march', 'battle_clash', 'battle_topdown', 'village_market', 'war_camp', 'diplomacy_envoy', 'crisis_decree', 'time_transition'];
   ep.beats = ep.beats.filter(b => b && b.text);
   for (const b of ep.beats) {
     if (!SC.includes(b.scene)) b.scene = 'throne_hall';

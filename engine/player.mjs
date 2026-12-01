@@ -1,14 +1,9 @@
 // Player: createPlayer(canvas) -> { load(timeline), render(f), timeline }. Also exposes window.setup / window.renderFrame for the node renderer.
 import { makeCast, charImage } from './characters.mjs';
-import { W, H, cameraFx, FONT, roundRect, clamp, drawChar } from './draw.mjs';
-import office_isekai from './scenes/office_isekai.mjs';
-import throne_hall from './scenes/throne_hall.mjs';
-import empire_map from './scenes/empire_map.mjs';
+import { W, H, cameraFx, FONT, roundRect, clamp } from './draw.mjs';
 import stats_dashboard from './scenes/stats_dashboard.mjs';
-import king_meme_closeup from './scenes/king_meme_closeup.mjs';
-import council_office_split from './scenes/council_office_split.mjs';
-import war_camp from './scenes/war_camp.mjs';
 import { renderDemoScene } from './scenes/demo_battle.mjs';
+import { render14 } from './scenes/gemini14.mjs';
 
 // army_march, battle_clash, battle_topdown, village_market: the demo page's drawing; texts / numbers from params
 const up = v => String(v).toUpperCase();
@@ -26,22 +21,20 @@ function demoScene(id) {
     }); };
 }
 
-// battle / outdoor scenes use render(ctx, state); characters come from the same puppet cards as throne_hall
-const BATTLE_FIG = 220 * 1.25;   // figure height (px) of a battle hero at scale 1
-function battleScene(mod) {
-  return (ctx, S) => {
-    const card = c => S.img({ face: 'standard', pose: 'stand', ...c });
-    mod.render(ctx, {
-      W, H, t: S.d / S.fps, progress: S.u, params: S.beat.params || {}, characters: S.beat.characters || [], cast: S.tl.cast, S,
-      // feet at (x, y); return false = not a cast member -> the scene draws its own warrior
-      drawCharacter: (c2, c, x, y, o = {}) => { const im = c && card(c); if (!im) return false; drawChar(c2, im, x, y, BATTLE_FIG * (o.scale || 1)); },
-      // corner picture-in-picture: head and shoulders filling the frame
-      drawPortrait: (c2, c, x, y) => { const im = c && card(c); if (!im) return false; drawChar(c2, im, x, y - 206 + 0.62 * 400, 400, { shadow: false }); },
-    });
+// Gemini "All 14 Scenes V2" page: round-head puppets, every scene drawn on its own 4 s choreography (stretched to the beat)
+const REG = ['home', 'north', 'west', 'south'];
+function g14(id) {
+  return (ctx, S) => { const p = { ...(S.beat.params || {}) }, ch = (S.beat.characters || [])[0];
+    if (id === 'office_isekai' && !p.year_text && S.tl.meta?.era_year) p.year_text = `YEAR ${S.tl.meta.era_year} AD!`;
+    if (id === 'king_meme_closeup' && !p.face && ch?.face) p.face = ch.face;
+    if (id === 'empire_map') { for (const r of REG) { if (p.tags?.[r] && !p['tag_' + r]) p['tag_' + r] = p.tags[r]; const lb = S.tl.map?.regions?.[r]?.label; if (lb && !p['label_' + r]) p['label_' + r] = lb; }
+      if (p.show_arrows === undefined) p.show_arrows = Array.isArray(p.arrows) ? p.arrows.length > 0 : true; }
+    render14(ctx, id, p, S.u * 4);
   };
 }
-export const SCENES = { office_isekai, throne_hall, empire_map, stats_dashboard, king_meme_closeup, council_office_split,
-  army_march: demoScene('army_march'), battle_clash: demoScene('battle_clash'), battle_topdown: demoScene('battle_topdown'), village_market: demoScene('village_market'), war_camp: battleScene(war_camp) };
+const G = ids => Object.fromEntries(ids.map(id => [id, g14(id)]));
+export const SCENES = { stats_dashboard, village_market: demoScene('village_market'),
+  ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_clash', 'battle_topdown', 'time_transition']) };
 export const stateOf = c => ({ view: c.view || 'front', dir: c.dir || 1, face: c.face || 'standard', pose: c.pose || 'stand' });
 const keyOf = (who, st) => who + '|' + JSON.stringify(st);
 

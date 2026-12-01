@@ -1,5 +1,5 @@
 // Gates on a baked timeline before rendering. Pure. keys: { outfits, hair, hats, gear, faces } sets of known asset keys (optional).
-export const SCENES = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split', 'army_march', 'battle_clash', 'battle_topdown', 'village_market', 'war_camp', 'diplomacy_envoy', 'crisis_decree', 'time_transition'];
+export const SCENES = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split', 'army_march', 'battle_clash', 'battle_topdown', 'village_market', 'war_camp', 'diplomacy_envoy', 'crisis_decree', 'time_transition', 'map_dialogue', 'newspaper_spin', 'siege_wall', 'sea_fleet', 'senate_chaos', 'org_chart', 'gag_cutaway', 'royal_group_chat', 'treasury_vault', 'spy_alley', 'dungeon_exile', 'tech_blueprint', 'disaster_crisis', 'victory_triumph'];
 
 export function validate(ep, tl, keys = null) {
   const B = tl.beats, R = [], fps = tl.fps, gate = (id, ok, warn, msg) => R.push({ id, s: ok ? 'PASS' : warn ? 'WARN' : 'FAIL', msg });

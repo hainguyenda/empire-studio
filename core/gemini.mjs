@@ -24,6 +24,21 @@ const SCENE_DOC = `SCENES (use only these ids; params exactly as listed; every t
 - battle_topdown: the whole battle seen from above, fire barges, the enemy routing, live strength bar. params {ally_name:"ROME", enemy_name:"REBELS", ally_count:n, enemy_count:n, ally_cry?:"NAME: FIRE!", enemy_cry?:"NAME: RUN!", rout_text?:"TOTAL ROUT!", phase?:"clash"|"rout"}.
 - village_market: festive town square, cheering citizens, a stat card counting up, a stamp banner and the king laughing. params {stat_label:"SHORT CAPS", stat_from:n, stat_to:n, stat_unit:"%"|"", pop_text:"2-3 WORDS"}. Use for celebrations and good news (pair with stats_delta).
 - time_transition: hourglass and a year counter rolling on (between chapters / time skips). params {year_from:n, year_to:n, subtitle:"CHAPTER 2 · NEW FISCAL QUARTER"}.
+- EXTRA SCENES (no characters; their built-in texts can be replaced with params {texts:{"BUILT-IN TEXT":"NEW TEXT", ...}}, keep replacements about as long as the original):
+  map_dialogue: the 4-region map with leaders shouting speech bubbles. texts: "Pay up or I take Rome!", "Grain prices up 300%!", "Can we put this in an email?!".
+  newspaper_spin: spinning newspaper front page. texts: "THE ROME DAILY  ·  200 AD  ·  PRICE: 2 DENARII", "EMPIRE GOES BROKE!", "NEW CEO FORGOT TREASURY PASSWORD", "EMERGENCY AUDIT!".
+  siege_wall: enemy siege of the city walls with rams and ladders.
+  sea_fleet: harbour and fire ships burning an enemy fleet. texts: "OSTIA PORT", "SUPPLY CHAIN: LIT!".
+  senate_chaos: senators yelling at the king. texts: "Q2 ALL-HANDS", "FIRE HIM!", "NO AUDIT!", "RESIGN!".
+  org_chart: org chart of the court as a company. texts: "ROMAN ORG CHART · Q3 RESTRUCTURE", "YOU", "EMPEROR (CEO)", "CASSIUS", "CFO (TRAITOR)", "MARCUS", "VP SALES", "PTOLEMY", "SOLE VENDOR", "CLODIUS", "RIVAL VP", "PROMOTED ★".
+  gag_cutaway: quick comedy gag: someone touches the gold and gets exiled. texts: "OFFICE RULE #1:", "NEVER TOUCH THE GOLD", "EXILED!", "Just a clerical error, boss!".
+  royal_group_chat: a chat app between rulers. texts: "👑  #empire-leaders-200AD", "Rome (You) · 9:01 PM", "Hey guys, can we delay tribute to Q3?", "Germania · 9:02 PM", "Pay 50 gold or we raid Monday.", "⚠  Senator Cassius was removed from #empire-leaders", "BANNED!", "Persia (20,000 riders) is typing".
+  treasury_vault: the treasury vault from empty to full. texts: "DAY 1 · BROKE", "CASH FLOW FIXED!".
+  spy_alley: a spy leaking secrets in a dark alley. texts: "TOP SECRET", "💬 DM: LEAKING COMPANY DATA".
+  dungeon_exile: a traitor thrown in the dungeon then exiled. texts: "CLANG!", "ON PIP (PERFORMANCE PLAN)", "EXILED! (UNPAID LEAVE)".
+  tech_blueprint: blueprint of new inventions. texts: "IMPERIAL R&D BLUEPRINT · ROME v2.0", "★ TECH UNLOCKED! ★", "STONE AQUEDUCT", "ROMAN ONAGER", "TAX LEDGER ERP".
+  disaster_crisis: storm, crop failure and plague. texts: "⚠  SERVER OUTAGE  ·  CROP FAILURE -50%  ·  PANIC MODE  ⚠".
+  victory_triumph: victory parade with cheering crowds. texts: "VICTORIA · YEAR 200", "YEAR-END PARTY! ★ 99% APPROVAL".
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.`;
 
@@ -80,7 +95,7 @@ export function repair(ep, assets) {
     if (!['thin', 'standard', 'fat'].includes(c.size)) c.size = 'standard';
   }
   if (ep.cast.king && !ep.cast.king.outfit_alt) ep.cast.king.outfit_alt = 'officeShirt';
-  const SC = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split', 'army_march', 'battle_clash', 'battle_topdown', 'village_market', 'war_camp', 'diplomacy_envoy', 'crisis_decree', 'time_transition'];
+  const SC = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split', 'army_march', 'battle_clash', 'battle_topdown', 'village_market', 'war_camp', 'diplomacy_envoy', 'crisis_decree', 'time_transition', 'map_dialogue', 'newspaper_spin', 'siege_wall', 'sea_fleet', 'senate_chaos', 'org_chart', 'gag_cutaway', 'royal_group_chat', 'treasury_vault', 'spy_alley', 'dungeon_exile', 'tech_blueprint', 'disaster_crisis', 'victory_triumph'];
   ep.beats = ep.beats.filter(b => b && b.text);
   for (const b of ep.beats) {
     if (!SC.includes(b.scene)) b.scene = 'throne_hall';

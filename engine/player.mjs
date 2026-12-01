@@ -4,6 +4,18 @@ import { W, H, cameraFx, FONT, roundRect, clamp } from './draw.mjs';
 import stats_dashboard from './scenes/stats_dashboard.mjs';
 import { renderDemoScene } from './scenes/demo_battle.mjs';
 import { render14 } from './scenes/gemini14.mjs';
+import * as OS7 from './scenes/oversimplified7.mjs';
+import * as S2228 from './scenes/scenes22_28.mjs';
+
+// 14 more Gemini scenes; params.texts = {"TEXT SHOWN": "NEW TEXT"} replaces any of their built-in texts
+const MAPLBL = { GERMANIA: 'north', 'GAUL REBELS': 'west', 'EGYPT GRAIN': 'south', 'ROME (YOU)': 'home' };
+function extra(mod, id) {
+  return (ctx, S) => { const p = S.beat.params || {}, tx = {};
+    if (id === 'map_dialogue') for (const [k, r] of Object.entries(MAPLBL)) { const lb = S.tl.map?.regions?.[r]?.label; if (lb) tx[k] = lb; }
+    mod.renderScene(ctx, id, S.u, { ...tx, ...(p.texts || {}) });
+  };
+}
+const X = (mod) => Object.fromEntries(mod.IDS.map(id => [id, extra(mod, id)]));
 
 // army_march, battle_clash, battle_topdown, village_market: the demo page's drawing; texts / numbers from params
 const up = v => String(v).toUpperCase();
@@ -33,7 +45,7 @@ function g14(id) {
   };
 }
 const G = ids => Object.fromEntries(ids.map(id => [id, g14(id)]));
-export const SCENES = { stats_dashboard, village_market: demoScene('village_market'),
+export const SCENES = { stats_dashboard, village_market: demoScene('village_market'), ...X(OS7), ...X(S2228),
   ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_clash', 'battle_topdown', 'time_transition']) };
 export const stateOf = c => ({ view: c.view || 'front', dir: c.dir || 1, face: c.face || 'standard', pose: c.pose || 'stand' });
 const keyOf = (who, st) => who + '|' + JSON.stringify(st);

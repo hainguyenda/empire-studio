@@ -9,7 +9,9 @@ import { exportVideo } from './core/exporter.mjs';
 import { createPlayer } from './engine/player.mjs';
 
 const $ = id => document.getElementById(id), LS = localStorage, BASE_TITLE0 = document.title;
-const SCENE_VI = { office_isekai: 'Văn phòng (mở đầu)', throne_hall: 'Điện chầu', empire_map: 'Bản đồ', stats_dashboard: 'Bảng chỉ số', king_meme_closeup: 'Cận mặt vua', council_office_split: 'So sánh công sở', army_march: 'Hành quân', battle_clash: 'Giáp chiến', battle_topdown: 'Trận từ trên cao', village_market: 'Phố chợ', war_camp: 'Doanh trại đêm', diplomacy_envoy: 'Ngoại giao / tối hậu thư', crisis_decree: 'Chọn quyết sách A/B/C', time_transition: 'Chuyển cảnh thời gian' };
+const SCENE_VI = { office_isekai: 'Văn phòng (mở đầu)', throne_hall: 'Điện chầu', empire_map: 'Bản đồ', stats_dashboard: 'Bảng chỉ số', king_meme_closeup: 'Cận mặt vua', council_office_split: 'So sánh công sở', army_march: 'Hành quân', battle_clash: 'Giáp chiến', battle_topdown: 'Trận từ trên cao', village_market: 'Phố chợ', war_camp: 'Doanh trại đêm', diplomacy_envoy: 'Ngoại giao / tối hậu thư', crisis_decree: 'Chọn quyết sách A/B/C', time_transition: 'Chuyển cảnh thời gian',
+  map_dialogue: 'Bản đồ đối thoại', newspaper_spin: 'Báo xoay vù', siege_wall: 'Công thành', sea_fleet: 'Thủy chiến', senate_chaos: 'Nghị viện hỗn loạn', org_chart: 'Sơ đồ phe phái', gag_cutaway: 'Cắt cảnh hài',
+  royal_group_chat: 'Nhóm chat hoàng đế', treasury_vault: 'Hầm kho bạc', spy_alley: 'Hẻm mật mưu', dungeon_exile: 'Ngục tối / lưu đày', tech_blueprint: 'Bản vẽ cải cách', disaster_crisis: 'Thiên tai / dịch bệnh', victory_triumph: 'Diễu hành khải hoàn' };
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let EP = null, BUFS = {}, FULL = null, TL = null, TRACK = null, trackDirty = true, assets, keys, sample, busy = false;
 const player = createPlayer($('screen'));

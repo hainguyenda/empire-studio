@@ -29,7 +29,7 @@ Empire Studio (https://empire-studio-opal.vercel.app/) turns a bilingual script 
 - `scene` must be one of the scene ids in section 4.
 - `params` = the scene's own settings (texts, numbers, colors). Every scene also accepts `params.texts = { "TEXT SHOWN": "NEW TEXT" }`, which replaces any text the scene draws.
 - `anchors` = camera effects on a word: `punch`, `shake`, `flash`, `stamp` (and `tick` for stats).
-- \`tone\` (optional) = how the narrator says the line: \`excited\`, \`deadpan\`, \`sarcastic\`, \`dramatic\`, \`panic\`, \`whisper\`, \`proud\` (omit = neutral). The free Edge voice reads each phrase with its own pitch/speed, pauses before the punchline and applies this tone.
+- `tone` (optional) = how the narrator says the line: `excited`, `deadpan`, `sarcastic`, `dramatic`, `panic`, `whisper`, `proud` (omit = neutral). The free Edge voice reads each phrase with its own pitch/speed, pauses before the punchline and applies this tone.
 - A beat lasts as long as its voice line (usually 3-6 s). The scene animation is **stretched to the beat**.
 
 ## 3. Scene pack contract (how to write NEW scenes)

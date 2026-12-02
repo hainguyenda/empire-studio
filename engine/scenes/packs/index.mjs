@@ -3,6 +3,7 @@
 import chapter_cards from './chapter_cards.mjs';
 import naval_siege_pack from './naval_siege_pack.mjs';
 import strategy_finale_pack from './strategy_finale_pack.mjs';
+import office_ui_pack from './office_ui_pack.mjs';
 
 // a pack scene with the id of a hidden template scene replaces it (and moves it into the scene picker)
-export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack];
+export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack];

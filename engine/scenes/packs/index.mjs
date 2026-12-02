@@ -1,0 +1,5 @@
+// Scene packs: drop-in scene files written to the contract in GEMINI_BRIEF.md (section "Scene pack contract").
+// To add a pack: put the file in this folder, import it here and add it to PACKS. Nothing else in the app needs to change.
+import chapter_cards from './chapter_cards.mjs';
+
+export const PACKS = [chapter_cards];

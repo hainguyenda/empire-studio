@@ -1,4 +1,6 @@
 import { ALL_SCENES } from './validate.mjs';
+import { PACKS } from '../engine/scenes/packs/index.mjs';
+const PACK_DOC = PACKS.flatMap(pk => pk.scenes).map(sc => `- ${sc.id}: ${sc.doc || ''} params ${JSON.stringify(sc.params || {})} (defaults; replace the texts for the episode).`).join('\n');
 // Write an episode with Gemini (user's own free API key). Two steps: outline (cast, map, chapters), then the beats of each chapter.
 export const MAP_TEMPLATE = {
   regions: {
@@ -66,6 +68,7 @@ const SCENE_DOC = `SCENES (use only these ids; params exactly as listed; every t
   post_credit_bloopers: Post-credit bloopers: Cassius and Marcus grab iced coffee on set!
   subscribe_imperial_decree: Official Imperial Decree: Hit Subscribe to join the Legion for Ep. 2!
   MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): imperial_email_inbox, kingdom_calendar, recruiting_interview, performance_review, royal_powerpoint, hr_complaint_box, salary_payday_queue, all_hands_balcony, ambush_forest, bridge_chokepoint, war_elephants_chariots, archer_rain_hill, retreat_stampede, war_room_sandtable, post_battle_field, silk_road_caravan, mint_coin_factory, blacksmith_forge, farm_harvest, gold_silver_mine, construction_wonder, tax_collector_door, bank_lender_desk, smuggler_cove, inflation_wheelbarrow, royal_banquet_poison, royal_wedding_alliance, coronation_ceremony, succession_heirs_fight, assassination_bedroom, royal_court_trial, burning_evidence, regent_puppet_strings, abdication_packing_box, treaty_signing_desk, map_trade_routes, map_frontline_sweep, map_wave_spread, map_city_popup, border_checkpoint, spy_disguise_reveal, courier_race, vassal_tribute_parade, peace_partition_cake, temple_oracle, grand_library, inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus, bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant, desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal, timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
+${PACK_DOC}
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.`;
 

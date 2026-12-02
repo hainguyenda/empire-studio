@@ -7,6 +7,20 @@ import { render14 } from './scenes/gemini14.mjs';
 import * as OS7 from './scenes/oversimplified7.mjs';
 import * as S2228 from './scenes/scenes22_28.mjs';
 import { META as HUB_META, renderHub } from './scenes/hub130.mjs';
+import { PACKS } from './scenes/packs/index.mjs';
+
+// scene packs (GEMINI_BRIEF.md): render(ctx, t, params, info) on 1920x1080, t = 0..dur seconds stretched over the beat;
+// params = the scene's defaults + the beat's params; params.texts swaps any text the scene writes
+function packScene(sc) {
+  return (ctx, S) => { const bp = S.beat.params || {}, p = { ...(sc.params || {}), ...bp }, map = bp.texts && Object.keys(bp.texts).length ? bp.texts : null;
+    const sw = s => (map && Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s), f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
+    if (map) { ctx.fillText = function (s, ...a) { return f.call(this, sw(s), ...a); }; ctx.strokeText = function (s, ...a) { return st.call(this, sw(s), ...a); }; ctx.measureText = function (s) { return mt.call(this, sw(s)); }; }
+    ctx.save();
+    try { sc.render(ctx, Math.min(0.999, S.u) * (sc.dur || 4), p, { u: S.u, frame: S.f, fps: S.fps, meta: S.tl.meta, map: S.tl.map, cast: S.tl.cast, characters: S.beat.characters || [] }); }
+    finally { ctx.restore(); if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
+  };
+}
+const PACK_SCENES = Object.fromEntries(PACKS.flatMap(pk => pk.scenes).map(sc => [sc.id, packScene(sc)]));
 const HUB = Object.fromEntries(HUB_META.filter(m => m.num >= 29).map(m => [m.id, (ctx, S) => { const p = S.beat.params || {}; renderHub(ctx, m.id, S.u, { title: p.title, texts: p.texts }); }]));
 
 // 14 more Gemini scenes; params.texts = {"TEXT SHOWN": "NEW TEXT"} replaces any of their built-in texts
@@ -47,7 +61,7 @@ function g14(id) {
   };
 }
 const G = ids => Object.fromEntries(ids.map(id => [id, g14(id)]));
-export const SCENES = { ...HUB, stats_dashboard, village_market: demoScene('village_market'), ...X(OS7), ...X(S2228),
+export const SCENES = { ...HUB, ...PACK_SCENES, stats_dashboard, village_market: demoScene('village_market'), ...X(OS7), ...X(S2228),
   ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_clash', 'battle_topdown', 'time_transition']) };
 export const stateOf = c => ({ view: c.view || 'front', dir: c.dir || 1, face: c.face || 'standard', pose: c.pose || 'stand' });
 const keyOf = (who, st) => who + '|' + JSON.stringify(st);

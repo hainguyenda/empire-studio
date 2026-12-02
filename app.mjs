@@ -2,7 +2,7 @@
 import { bake } from './core/bake.mjs';
 import { align } from './core/align.mjs';
 import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
-import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, deleteChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
+import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, deleteChapter, moveChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
 import { TONES, voiceSig } from './core/prosody.mjs';
 import { SPEAKERS, speakerVoice } from './core/speakers.mjs';
 import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR } from './core/voice.mjs';
@@ -51,13 +51,16 @@ function renderCards() {
   $('ep-title').textContent = EP.meta.title + (EP.meta.title_vi ? ' — ' + EP.meta.title_vi : '');
   const box = $('cards'), keepScroll = box.scrollTop; box.innerHTML = ''; let body = null;
   for (const c of EP.chapters) {
-    const beats = EP.beats.map((b, i) => [b, i]).filter(([b]) => b.chapter === c.id); if (!beats.length) continue;
-    const head = document.createElement('div'); head.className = 'chap'; head.dataset.ch = c.id;
-    head.innerHTML = `<span class="tw">${COLLAPSED.has(c.id) ? '▸' : '▾'}</span><span class="ct">Chương ${c.index || ''}: ${c.title || c.id}${c.title_vi ? ' · ' + c.title_vi : ''}</span><span class="cm" data-ch="${c.id}">${beats.length} câu</span><span class="cid">${c.id}</span><button class="del" title="Xoá chương này">🗑</button>`;
+    const beats = EP.beats.map((b, i) => [b, i]).filter(([b]) => b.chapter === c.id), ci = EP.chapters.indexOf(c);
+    const head = document.createElement('div'); head.className = 'chap' + (beats.length ? '' : ' empty'); head.dataset.ch = c.id;
+    head.innerHTML = `<span class="tw">${COLLAPSED.has(c.id) ? '▸' : '▾'}</span><span class="ct">Chương ${c.index || ''}: ${c.title || c.id}${c.title_vi ? ' · ' + c.title_vi : ''}</span><span class="cm" data-ch="${c.id}">${beats.length ? beats.length + ' câu' : 'chưa có câu'}</span><span class="cid">${c.id}</span>`
+      + `<button class="mv" data-d="-1" title="Đưa chương này lên trước" ${ci === 0 ? 'disabled' : ''}>▲</button><button class="mv" data-d="1" title="Đưa chương này xuống sau" ${ci === EP.chapters.length - 1 ? 'disabled' : ''}>▼</button><button class="del" title="Xoá chương này">🗑</button>`;
     head.querySelector('.del').onclick = e => { e.stopPropagation(); removeChapter(c); };
+    head.querySelectorAll('.mv').forEach(btn => btn.onclick = e => { e.stopPropagation(); setEpisode(moveChapter(EP, c.id, +btn.dataset.d, assets), { keepVoices: true }); });
     head.onclick = () => { COLLAPSED.has(c.id) ? COLLAPSED.delete(c.id) : COLLAPSED.add(c.id); saveCollapsed(); head.nextSibling.hidden = COLLAPSED.has(c.id); head.querySelector('.tw').textContent = COLLAPSED.has(c.id) ? '▸' : '▾'; };
     body = document.createElement('div'); body.className = 'chap-body'; body.hidden = COLLAPSED.has(c.id);
     box.append(head, body);
+    if (!beats.length) body.innerHTML = `<p class="hint chap-empty">Chương này AI đã lên dàn ý nhưng chưa có câu. Dán JSON của chương này vào ô "Dán JSON" và chọn "Điền ${chapName(c)}".</p>`;
     for (const [b, i] of beats) {
       const el = document.createElement('div'); el.className = 'card' + (b.speaker && b.speaker !== 'narrator' ? ' dlg' : ''); el.dataset.i = i;
       el.innerHTML = `<div class="top"><button class="go">#${String(i + 1).padStart(2, '0')} ▶ xem</button>
@@ -87,14 +90,14 @@ function removeChapter(c) {
   if (FULL) FULL = null;
   COLLAPSED.delete(c.id); saveCollapsed();
   setEpisode(deleteChapter(EP, c.id, assets), { keepVoices: true });
-  $('json-target').value = ''; jsonTargetHint(); $('json-log').textContent = `✓ Đã xoá ${chapName(c)} (${c.id}). Chương mới tiếp theo sẽ là ${nextChapterId(EP.chapters)}.`;
+  $('json-target').value = ''; jsonTargetHint(); $('json-log').textContent = `✓ Đã xoá ${chapName(c)} (${c.id}). Chương mới sẽ là Chương ${EP.chapters.length + 1}.`;
 }
 // "Dán JSON" box: which chapter the pasted lines go into
 function fillJsonTarget() {
   const sel = $('json-target'), keep = sel.value, nid = nextChapterId(EP.chapters);
   sel.innerHTML = `<option value="">Tự động theo JSON (cả tập → thay tập; 1 chương → theo mã "chapter")</option>`
     + EP.chapters.map(c => EP.beats.some(b => b.chapter === c.id) ? `<option value="${c.id}">Thay ${chapName(c)} (${c.id})</option>` : `<option value="${c.id}">Điền ${chapName(c)} (${c.id}) · chưa có câu</option>`).join('')
-    + `<option value="${NEW_CHAPTER}">+ Thêm chương mới ở cuối (${nid})</option>`;
+    + `<option value="${NEW_CHAPTER}">+ Thêm Chương ${EP.chapters.length + 1} ở cuối (${nid})</option>`;
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : ''; jsonTargetHint();
 }
 function jsonTargetHint() {
@@ -112,7 +115,7 @@ function updVoiceInfo() {
     el.querySelector('.vstat').innerHTML = FULL ? '<span class="ok">✓ file cả bài</span>' : buf ? `<span class="ok">✓ ${buf.duration.toFixed(1)}s</span>` : '<span class="no">• chưa có giọng</span>'; });
   const tl = TL; document.querySelectorAll('.chap .cm').forEach(el => { const bs = EP.beats.filter(b => b.chapter === el.dataset.ch), v = FULL ? bs.length : bs.filter(b => BUFS[b.id]).length;
     let dur = ''; if (tl) { const tb = tl.beats.filter(b => b.chapter === el.dataset.ch); if (tb.length) dur = ' · ' + fmt((tb[tb.length - 1].f1 - tb[0].f0) / tl.fps); }
-    el.innerHTML = `${bs.length} câu${dur} · <span class="${v === bs.length ? 'ok' : 'no'}">giọng ${v}/${bs.length}</span>`; });
+    el.innerHTML = bs.length ? `${bs.length} câu${dur} · <span class="${v === bs.length ? 'ok' : 'no'}">giọng ${v}/${bs.length}</span>` : 'chưa có câu'; });
   const miss = FULL ? 0 : EP.beats.filter(b => !BUFS[b.id]).length;
   $('exp-warn').hidden = !miss; $('exp-warn').textContent = `Còn ${miss}/${EP.beats.length} câu chưa có giọng: video sẽ im lặng ở những câu đó. Bấm "Tạo toàn bộ giọng đọc" ở ô 3.`;
 }

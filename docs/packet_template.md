@@ -19,6 +19,7 @@
    - **Edge voices (free, default):** 14 Microsoft neural voices; default **Christopher (deep male narrator)**, also Andrew, Brian, Guy, Eric, Roger, Steffan, Ryan (UK), Thomas (UK), William (AU), Aria, Jenny, Emma, Sonia (UK). Speed 0.8–1.2x.
    - **"Nhấn nhá" delivery (on by default):** each line is read phrase by phrase, each phrase with its own pitch/speed: lively opening, rising questions, punchy exclamations, a short pause and a slower, lower **deadpan punchline**; long sentences turn at commas.
    - **`tone` per line** (optional field in the JSON, also picked on each line card): `excited`, `deadpan`, `sarcastic`, `dramatic`, `panic`, `whisper`, `proud`. Omit for neutral lines. Use it! It is the main way to make the narrator sound like a comedy history channel.
+   - **Several voices in one video:** most lines are the narrator (voice picked in panel 3). A line with `"speaker"` is a character's own spoken line with its own voice: `you` (the king talking out loud, Andrew), `soldier` (Ryan, UK), `general` (Guy), `chancellor` (Roger, older), `envoy` (William, AU), `rebel` (Eric), `citizen` (Brian), `queen` (Sonia, UK), `woman` (Jenny). Voices per character can be changed in panel 3 ("Giọng từng nhân vật", saved in the episode as `meta.voices`). The subtitle shows the speaker's name in a blue tag.
    - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
 4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
 
@@ -40,7 +41,7 @@
 5. *Set piece:* a battle, a heist, a trial, a festival…
 6. *Cliffhanger at the end of every chapter*; the last chapter sets up the next episode.
 
-**Voice of the writing:** funny, punchy, deadpan; short sentences; one line = 8–22 words; a twist, number change, map move or office joke at least every 20 seconds; numbers written in words ("one hundred and twenty") so the voice reads them right; punchline at the END of the line (the voice slows down and drops there); use `tone` on punchlines (`deadpan`/`sarcastic`) and on panic moments (`panic`).
+**Voice of the writing:** funny, punchy, deadpan; short sentences; one line = 8–22 words; a twist, number change, map move or office joke at least every 20 seconds; numbers written in words ("one hundred and twenty") so the voice reads them right; punchline at the END of the line (the voice slows down and drops there); use `tone` on punchlines (`deadpan`/`sarcastic`) and on panic moments (`panic`); add **2–4 short in-character lines per chapter** with `speaker` (a panicking soldier, a smug envoy, the scheming chancellor, "you" muttering out loud), 3–12 words, right after the narration sets them up.
 
 **Do not:** copy real channels' scripts or characters; use real living people; write on-screen text in Vietnamese (only `text_vi` is Vietnamese); use scene ids that are not in the list.
 
@@ -117,6 +118,7 @@ Hidden ({{N_HIDDEN}}): they render if a script uses them, but are simple shared 
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-02** — Nhiều giọng trong một video: trường `speaker` cho câu thoại nhân vật (you, soldier, general, chancellor, envoy, rebel, citizen, queen, woman), mỗi nhân vật một giọng, đổi giọng ở ô 3; phụ đề hiện tên người nói.
 - **2026-12-02** — Packet gộp cho Gemini (GEMINI_PACKET.md), tự sinh từ code.
 - **2026-12-02** — Nhấn nhá cả câu một vế (tách ở dấu phẩy với câu dài, đổi nhịp từng câu); bật "Nhấn nhá" thì giọng tạo kiểu cũ bị bỏ để đọc lại.
 - **2026-12-02** — Giọng Edge "nhấn nhá": đọc từng vế với cao độ/tốc độ riêng, ngừng trước câu chốt; trường `tone` cho từng câu (chọn trên thẻ câu hoặc AI ghi trong JSON).

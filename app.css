@@ -42,3 +42,5 @@ canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;di
 .chap .cid{font-weight:normal;color:var(--mute);font-size:11px;font-family:monospace}.chap .del{padding:1px 7px;font-size:12px;background:transparent;border-color:transparent;opacity:.6}.chap .del:hover{opacity:1;border-color:#e06c6c;background:#4a2030}
 #json-target{min-width:0;max-width:100%}
 .card .top select.tone{max-width:130px}
+.card.dlg{border-left:4px solid #60a5fa}.card .top select.spk{max-width:130px}
+.spk-voices{margin:6px 0;font-size:12px}.spk-voices summary{cursor:pointer;color:var(--gold)}.spk-voices .spkrow{display:flex;gap:8px;align-items:center;margin:4px 0}.spk-voices .spkrow span{width:110px;flex:none}

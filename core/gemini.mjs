@@ -1,4 +1,5 @@
 import { ALL_SCENES } from './validate.mjs';
+import { SPEAKER_IDS } from './speakers.mjs';
 import { PACKS } from '../engine/scenes/packs/index.mjs';
 const PACK_DOC = PACKS.flatMap(pk => pk.scenes).map(sc => `- ${sc.id}: ${sc.doc || ''} params ${JSON.stringify(sc.params || {})} (defaults; replace the texts for the episode).`).join('\n');
 // Write an episode with Gemini (user's own free API key). Two steps: outline (cast, map, chapters), then the beats of each chapter.
@@ -72,7 +73,7 @@ ${PACK_DOC}
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.`;
 
-const RULES = `STYLE: second-person ("you") narration for an English YouTube channel. The viewer is an office worker thrown back in time to rule an empire; every problem of the empire is compared with office life (tribute = client demanding a discount, coup = being replaced by a new boss, alliance = cross-team project, treasury = cash flow, granary = runway, morale = employee satisfaction...). Funny, punchy, concrete numbers, real strategy with cause and effect. Short sentences. Each beat = one narration line of 8-22 words. A new twist, number change, map move or office joke at least every 20 seconds. Never more than 3 beats in a row with the same scene. Every chapter ends on a cliffhanger. Write numbers in words in the narration ("one hundred and twenty") so text-to-speech reads them right.`;
+const RULES = `STYLE: second-person ("you") narration for an English YouTube channel. The viewer is an office worker thrown back in time to rule an empire; every problem of the empire is compared with office life (tribute = client demanding a discount, coup = being replaced by a new boss, alliance = cross-team project, treasury = cash flow, granary = runway, morale = employee satisfaction...). Funny, punchy, concrete numbers, real strategy with cause and effect. Short sentences. Each beat = one narration line of 8-22 words. A new twist, number change, map move or office joke at least every 20 seconds. Never more than 3 beats in a row with the same scene. Every chapter ends on a cliffhanger. Most lines are narration ("you…"); 2-4 lines per chapter are short in-character quips spoken by a character (set "speaker"), e.g. a panicking soldier, a smug envoy, the chancellor, or "you" talking out loud: 3-12 words, funny, right after the narration sets them up. Write numbers in words in the narration ("one hundred and twenty") so text-to-speech reads them right.`;
 
 async function call(key, model, prompt) {
   const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
@@ -106,7 +107,7 @@ EPISODE: ${JSON.stringify({ meta: ep.meta, cast: Object.fromEntries(Object.entri
 CHAPTER TO WRITE: ${JSON.stringify(ch)}\nSTATS AT THE START OF THIS CHAPTER: ${JSON.stringify(stats)}
 ${ep.beats.length ? 'LAST LINES OF THE PREVIOUS CHAPTER: ' + ep.beats.slice(-4).map(b => b.text).join(' ') : 'This is chapter 1: start with 2 office_isekai beats (desk, then flash), then the throne.'}
 Length: 26-32 beats, 280-340 words of narration. Faces only from: ${assets.faces.join(', ')}. Poses only from: ${assets.poses.join(', ')}.
-Return JSON {"beats":[...]} where each beat is {"id":"${ch.id}_s001","chapter":"${ch.id}","scene":..,"text":"English narration","text_vi":"natural Vietnamese translation","tone"?:"excited"|"deadpan"|"sarcastic"|"dramatic"|"panic"|"whisper"|"proud" (how the narrator says it; omit for neutral lines),"params":{..},"characters":[..],"anchors":[..],"office_metaphor"?:"short",
+Return JSON {"beats":[...]} where each beat is {"id":"${ch.id}_s001","chapter":"${ch.id}","scene":..,"text":"English narration","text_vi":"natural Vietnamese translation","tone"?:"excited"|"deadpan"|"sarcastic"|"dramatic"|"panic"|"whisper"|"proud" (how the narrator says it; omit for neutral lines),"speaker"?:"you"|"soldier"|"general"|"chancellor"|"envoy"|"rebel"|"citizen"|"queen"|"woman" (only for a character's own spoken line, which then has its own voice; omit for narration),"params":{..},"characters":[..],"anchors":[..],"office_metaphor"?:"short",
 "stats_delta"?:{"gold":-20}}. who = one of ${Object.keys(ep.cast).join(', ')} (or "king@alt").
 EXAMPLE BEATS (style and format only, do not copy):\n${ex}`);
     const bs = (R.beats || R).map((b, i) => ({ ...b, id: `${ch.id}_s${String(i + 1).padStart(3, '0')}`, chapter: ch.id }));
@@ -129,6 +130,7 @@ export function repair(ep, assets) {
   ep.beats = ep.beats.filter(b => b && b.text);
   for (const b of ep.beats) {
     if (!SC.includes(b.scene)) b.scene = 'throne_hall';
+    if (b.speaker && (b.speaker === 'narrator' || !SPEAKER_IDS.includes(b.speaker))) delete b.speaker;
     if (b.tone && !['excited', 'deadpan', 'sarcastic', 'dramatic', 'panic', 'whisper', 'proud'].includes(b.tone)) delete b.tone;
     b.params = b.params || {}; b.characters = (b.characters || []).filter(c => c && (ep.cast[(c.who || '').replace('@alt', '')]));
     for (const c of b.characters) { if (c.face && !faces.has(c.face)) c.face = 'standard'; if (c.pose && !poses.has(c.pose)) c.pose = 'stand'; }
@@ -208,7 +210,7 @@ CÁCH TRẢ LỜI:
   "cast":{"king":{"role":"king","name":"You (the Emperor)","form":"standard","size":"standard","outfit":"..","outfit_alt":"officeShirt","hair":"..","hat":".."}, "<id>":{"role":"..","name":"..","office_analog":"..","form":"..","size":"thin|standard|fat","outfit":"..","hair":"..","hat":"..|null","gear":"..|null"}},
   "chapters":[{"id":"ch01","index":1,"title":"..","title_vi":".."}, ... đủ ${chapters} chương],
   "beats":[ ...các câu của CHƯƠNG 1... ]}
-- Mỗi câu (beat): {"chapter":"ch01","scene":"..","text":"English narration","text_vi":"bản dịch tiếng Việt tự nhiên","tone":"excited|deadpan|sarcastic|dramatic|panic|whisper|proud (cách đọc; bỏ trống nếu đọc bình thường; câu chốt hài nên dùng deadpan hoặc sarcastic)","params":{..},"characters":[..],"anchors":[..],"office_metaphor":"..(tuỳ chọn)","stats_delta":{..}(tuỳ chọn)}
+- Mỗi câu (beat): {"chapter":"ch01","scene":"..","text":"English narration","text_vi":"bản dịch tiếng Việt tự nhiên","tone":"excited|deadpan|sarcastic|dramatic|panic|whisper|proud (cách đọc; bỏ trống nếu đọc bình thường; câu chốt hài nên dùng deadpan hoặc sarcastic)","speaker":"you|soldier|general|chancellor|envoy|rebel|citizen|queen|woman (CHỈ cho câu thoại do nhân vật tự nói, có giọng riêng; câu kể thì bỏ trống)","params":{..},"characters":[..],"anchors":[..],"office_metaphor":"..(tuỳ chọn)","stats_delta":{..}(tuỳ chọn)}
 - Khi tôi nhắn "tiếp", viết chương kế tiếp thành MỘT khối \`\`\`json dạng {"chapter":"ch02","beats":[...]}. Giữ đúng nhân vật, bản đồ, chỉ số đang có.
 - Chỉ dùng các key có trong danh sách dưới đây.
 

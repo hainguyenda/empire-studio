@@ -8,6 +8,7 @@ import * as OS7 from './scenes/oversimplified7.mjs';
 import * as S2228 from './scenes/scenes22_28.mjs';
 import { META as HUB_META, renderHub } from './scenes/hub130.mjs';
 import { PACKS } from './scenes/packs/index.mjs';
+import { isDialogue, speakerName } from '../core/speakers.mjs';
 
 // scene packs (GEMINI_PACKET.md): render(ctx, t, params, info) on 1920x1080, t = 0..dur seconds stretched over the beat;
 // params = the scene's defaults + the beat's params; params.texts swaps any text the scene writes
@@ -106,6 +107,8 @@ function subtitles(ctx, S) {
   for (const w of ws) { const wd = ctx.measureText(w.w + ' ').width; if (lw + wd > 1500) { lines.push([]); lw = 0; } lines[lines.length - 1].push({ ...w, wd }); lw += wd; }
   const y0 = H - 40 - lines.length * 50;
   ctx.fillStyle = 'rgba(10,8,16,.62)'; roundRect(ctx, 160, y0 - 10, W - 320, lines.length * 50 + 18, 14); ctx.fill();
+  if (isDialogue(S.beat)) { const nm = speakerName(S.tl, S.beat.speaker).toUpperCase(); ctx.font = `bold 30px ${FONT}`; const tw = ctx.measureText(nm).width + 36;
+    ctx.fillStyle = '#60a5fa'; roundRect(ctx, W / 2 - tw / 2, y0 - 56, tw, 42, 10); ctx.fill(); ctx.fillStyle = '#0b1020'; ctx.textAlign = 'center'; ctx.fillText(nm, W / 2, y0 - 34); ctx.font = `bold 38px ${FONT}`; }
   lines.forEach((ln, li) => { let x = W / 2 - ln.reduce((a, w) => a + w.wd, 0) / 2;
     for (const w of ln) { ctx.fillStyle = S.f >= w.f0 && S.f < w.f1 + 4 ? '#ffd166' : S.f >= w.f1 ? '#ffffff' : 'rgba(255,255,255,.55)'; ctx.textAlign = 'left'; ctx.fillText(w.w, x, y0 + 16 + li * 50); x += w.wd; } });
 }

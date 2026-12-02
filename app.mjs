@@ -4,6 +4,7 @@ import { align } from './core/align.mjs';
 import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
 import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, deleteChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
 import { TONES, voiceSig } from './core/prosody.mjs';
+import { SPEAKERS, speakerVoice } from './core/speakers.mjs';
 import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR } from './core/voice.mjs';
 import { VOICES as KOKORO_VOICES, toWav } from './core/tts.mjs';
 import { exportVideo } from './core/exporter.mjs';
@@ -39,7 +40,7 @@ function setEpisode(ep, { keepVoices = false } = {}) {
   EP = ep; try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {}
   if (!keepVoices) { FULL = null; }
   for (const id of Object.keys(BUFS)) if (!EP.beats.some(b => b.id === id && b._voiceText === BUFS[id]._text)) delete BUFS[id];
-  TL = null; trackDirty = true; renderCards(); refresh();
+  TL = null; trackDirty = true; renderCards(); renderSpeakerVoices(); refresh();
 }
 const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {} };
 
@@ -57,13 +58,15 @@ function renderCards() {
     body = document.createElement('div'); body.className = 'chap-body'; body.hidden = COLLAPSED.has(c.id);
     box.append(head, body);
     for (const [b, i] of beats) {
-      const el = document.createElement('div'); el.className = 'card'; el.dataset.i = i;
+      const el = document.createElement('div'); el.className = 'card' + (b.speaker && b.speaker !== 'narrator' ? ' dlg' : ''); el.dataset.i = i;
       el.innerHTML = `<div class="top"><button class="go">#${String(i + 1).padStart(2, '0')} ▶ xem</button>
         <select>${(SCENES.includes(b.scene) ? SCENES : [...SCENES, b.scene]).map(s => `<option value="${s}" ${s === b.scene ? 'selected' : ''}>${SCENE_VI[s] || HUB_NAMES[s] || s}</option>`).join('')}</select>
+        <select class="spk" title="Ai nói câu này">${Object.entries(SPEAKERS).map(([k, s]) => `<option value="${k}" ${k === (b.speaker || 'narrator') ? 'selected' : ''}>🗣 ${s.vi}</option>`).join('')}</select>
         <select class="tone" title="Giọng điệu câu này (Edge · nhấn nhá)">${Object.entries(TONES).map(([k, t]) => `<option value="${k}" ${k === (b.tone || 'auto') ? 'selected' : ''}>🎭 ${t.vi}</option>`).join('')}</select>
         <span class="vstat"></span><span class="acts"><button class="listen" title="Nghe câu này">🔊</button><button class="regen" title="Đọc lại câu này">↻</button></span></div>
         <textarea>${b.text}</textarea><div class="vi">${b.text_vi || ''}</div>`;
       el.querySelector('.go').onclick = () => seekBeat(i);
+      el.querySelector('.spk').onchange = e => { b.speaker = e.target.value === 'narrator' ? undefined : e.target.value; el.classList.toggle('dlg', !!b.speaker); delete BUFS[b.id]; delVoice(b.id); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
       el.querySelector('.tone').onchange = e => { b.tone = e.target.value === 'auto' ? undefined : e.target.value; delete BUFS[b.id]; delVoice(b.id); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
       el.querySelector('select').onchange = e => { b.scene = e.target.value; repair(EP, assets); persist(); changed(); };
       el.querySelector('textarea').onchange = e => { b.text = e.target.value.trim(); repair(EP, assets); delete BUFS[b.id]; delVoice(b.id); FULL = null; persist(); changed({ voice: true }); };
@@ -148,7 +151,7 @@ const vmsg = m => $('voice-msg').textContent = m;
 function setEngine(e) { S.engine = e; saveCfg(); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.eng === e));
   $('eng-ai').hidden = e === 'file'; $('eng-file').hidden = e !== 'file'; $('expressive-wrap').hidden = e !== 'edge';
   const list = e === 'kokoro' ? KOKORO_VOICES : EDGE_VOICES; $('voice').innerHTML = list.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
-  $('voice').value = e === 'kokoro' ? S.kokoroVoice : S.edgeVoice;
+  $('voice').value = e === 'kokoro' ? S.kokoroVoice : S.edgeVoice; renderSpeakerVoices();
   $('eng-note').textContent = e === 'kokoro' ? 'Kokoro chạy ngay trên máy bạn: lần đầu tải ~90 MB, sau đó dùng mãi miễn phí. Chậm hơn Edge.' : e === 'edge' ? 'Giọng Microsoft Edge miễn phí, tạo rất nhanh, không cần tải gì.' : ''; }
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setEngine(b.dataset.eng));
 $('voice').onchange = e => { if (S.engine === 'kokoro') S.kokoroVoice = e.target.value; else S.edgeVoice = e.target.value; saveCfg(); };
@@ -160,10 +163,20 @@ function dropStaleVoices() { if (S.engine !== 'edge' || !EP) return; let n = 0;
 $('speed').value = S.speed; $('speed-v').textContent = (+S.speed).toFixed(2);
 $('speed').oninput = e => { S.speed = +e.target.value; $('speed-v').textContent = S.speed.toFixed(2); saveCfg(); };
 
+// panel 3: one voice per speaker (stored in the episode: meta.voices)
+function renderSpeakerVoices() {
+  const box = $('spk-voices'); if (!box || !EP) return; const eng = S.engine === 'kokoro' ? 'kokoro' : 'edge', list = eng === 'kokoro' ? KOKORO_VOICES : EDGE_VOICES;
+  box.hidden = S.engine === 'file';
+  const used = new Set(EP.beats.map(b => b.speaker).filter(Boolean));
+  box.innerHTML = `<summary>🗣 Giọng từng nhân vật (${used.size ? [...used].map(k => SPEAKERS[k] ? SPEAKERS[k].vi : k).join(', ') : 'chưa có câu thoại'})</summary>` +
+    Object.entries(SPEAKERS).filter(([k]) => k !== 'narrator').map(([k, s]) => `<label class="spkrow"><span>${s.vi}${used.has(k) ? ' ●' : ''}</span><select data-spk="${k}">${list.map(([v, n]) => `<option value="${v}" ${v === speakerVoice(EP, { speaker: k }, eng) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`).join('');
+  box.querySelectorAll('select').forEach(sel => sel.onchange = () => { const k = sel.dataset.spk; EP.meta.voices = EP.meta.voices || {}; EP.meta.voices[k] = { ...(EP.meta.voices[k] || {}), [eng]: sel.value };
+    for (const b of EP.beats) if (b.speaker === k) { delete BUFS[b.id]; delVoice(b.id); } FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); vmsg(`Đã đổi giọng ${SPEAKERS[k].vi}. Bấm "Tạo toàn bộ giọng đọc" để đọc lại các câu của nhân vật này.`); });
+}
 const expressiveOn = () => S.engine === 'edge' && S.expressive;
 async function synth(b) {
-  if (S.engine === 'kokoro') return kokoroVoice(b.text, S.kokoroVoice, S.speed, vmsg);
-  return edgeVoice(b.text, S.edgeVoice, S.speed, { tone: b.tone || 'auto', expressive: S.expressive });
+  if (S.engine === 'kokoro') return kokoroVoice(b.text, speakerVoice(EP, b, 'kokoro') || S.kokoroVoice, S.speed, vmsg);
+  return edgeVoice(b.text, speakerVoice(EP, b, 'edge') || S.edgeVoice, S.speed, { tone: b.tone || 'auto', expressive: S.expressive });
 }
 async function genBeat(b, force = false) {
   if (BUFS[b.id] && !force) return BUFS[b.id];

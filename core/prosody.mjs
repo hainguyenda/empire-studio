@@ -53,4 +53,4 @@ export function prosodyOf(ph, speed = 1) {
   return { rate: sign((speed - 1) * 100 + ph.rate) + '%', pitch: sign(ph.pitch) + 'Hz', volume: sign(ph.vol) + '%' };
 }
 // cache key: a saved voice is reused only if text, tone and delivery mode are the same
-export const voiceSig = (b, expressive) => (expressive ? 'x2|' + (b.tone || 'auto') + '|' : '') + b.text;
+export const voiceSig = (b, expressive) => (b.speaker && b.speaker !== 'narrator' ? 'sp:' + b.speaker + '|' : '') + (expressive ? 'x2|' + (b.tone || 'auto') + '|' : '') + b.text;

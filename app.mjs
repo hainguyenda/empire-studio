@@ -56,7 +56,13 @@ function renderCards() {
     head.innerHTML = `<span class="tw">${COLLAPSED.has(c.id) ? '▸' : '▾'}</span><span class="ct">Chương ${c.index || ''}: ${c.title || c.id}${c.title_vi ? ' · ' + c.title_vi : ''}</span><span class="cm" data-ch="${c.id}">${beats.length ? beats.length + ' câu' : 'chưa có câu'}</span><span class="cid">${c.id}</span>`
       + `<button class="mv" data-d="-1" title="Đưa chương này lên trước" ${ci === 0 ? 'disabled' : ''}>▲</button><button class="mv" data-d="1" title="Đưa chương này xuống sau" ${ci === EP.chapters.length - 1 ? 'disabled' : ''}>▼</button><button class="del" title="Xoá chương này">🗑</button>`;
     head.querySelector('.del').onclick = e => { e.stopPropagation(); removeChapter(c); };
-    head.querySelectorAll('.mv').forEach(btn => btn.onclick = e => { e.stopPropagation(); setEpisode(moveChapter(EP, c.id, +btn.dataset.d, assets), { keepVoices: true }); });
+    head.querySelectorAll('.mv').forEach(btn => btn.onclick = e => { e.stopPropagation();
+      // a whole-episode voice file is in the old order: it cannot follow a moved chapter
+      if (FULL && !confirm('Bạn đang dùng "File của bạn" (một file đọc cả bài theo thứ tự cũ). Đổi chỗ chương thì file này không còn khớp và sẽ bị bỏ; sau đó bấm "Tạo toàn bộ giọng đọc" để đọc từng câu theo thứ tự mới. Tiếp tục?')) return;
+      if (FULL) FULL = null;
+      setEpisode(moveChapter(EP, c.id, +btn.dataset.d, assets), { keepVoices: true });
+      setTimeout(async () => { await loadPlayer(); const f = timeline().beats.find(x => x.chapter === c.id); if (f) draw(f.f0 + 6); }, 150);   // jump the preview to the moved chapter
+      vmsg(`✓ Đã đổi chỗ ${chapName(EP.chapters.find(x => x.id === c.id))}. Video xem trước và video xuất ra đi theo thứ tự mới.`); });
     head.onclick = () => { COLLAPSED.has(c.id) ? COLLAPSED.delete(c.id) : COLLAPSED.add(c.id); saveCollapsed(); head.nextSibling.hidden = COLLAPSED.has(c.id); head.querySelector('.tw').textContent = COLLAPSED.has(c.id) ? '▸' : '▾'; };
     body = document.createElement('div'); body.className = 'chap-body'; body.hidden = COLLAPSED.has(c.id);
     box.append(head, body);

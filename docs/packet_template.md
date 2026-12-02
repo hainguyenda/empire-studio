@@ -118,6 +118,7 @@ Hidden ({{N_HIDDEN}}): they render if a script uses them, but are simple shared 
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-02** — Đổi chỗ chương: khung xem trước nhảy tới chương vừa đổi và báo đã đổi; nếu đang dùng "File của bạn" (file giọng cả bài theo thứ tự cũ) thì app hỏi rồi bỏ file đó để đọc lại theo thứ tự mới.
 - **2026-12-02** — Từ file "Tập 5 (#41–#50)": vẽ thật cho 5 cảnh ẩn war_elephants_chariots, archer_rain_hill, retreat_stampede, silk_road_caravan, mint_coin_factory (nay hiện trong danh sách). 5 cảnh còn lại app đã có.
 - **2026-12-02** — Chương: thứ tự chương trong danh sách = thứ tự trong video; nút ▲▼ để đổi vị trí chương; "Thêm Chương N ở cuối" luôn thêm vào cuối; chương AI khai sẵn mà chưa có câu hiện trong danh sách (xoá được). Mã chương (ch05…) chỉ là nhãn, không quyết định thứ tự.
 - **2026-12-02** — Từ file "Tập 4 (#31–#40)": vẽ thật cho 5 cảnh ẩn recruiting_interview, performance_review, hr_complaint_box, salary_payday_queue, ambush_forest (nay hiện trong danh sách). 5 cảnh còn lại app đã có.

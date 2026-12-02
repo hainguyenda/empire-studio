@@ -2,5 +2,7 @@
 // To add a pack: put the file in this folder, import it here and add it to PACKS. Nothing else in the app needs to change.
 import chapter_cards from './chapter_cards.mjs';
 import naval_siege_pack from './naval_siege_pack.mjs';
+import strategy_finale_pack from './strategy_finale_pack.mjs';
 
-export const PACKS = [chapter_cards, naval_siege_pack];
+// a pack scene with the id of a hidden template scene replaces it (and moves it into the scene picker)
+export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack];

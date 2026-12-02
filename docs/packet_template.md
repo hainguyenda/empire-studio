@@ -59,7 +59,7 @@ Replace `<<ĐỀ TÀI>>` with the topic (Vietnamese is fine) and the chapter cou
 
 ## PHẦN D — Prompt: draw NEW scenes for the app
 
-You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. Prefer redrawing the hidden template scenes listed in PHẦN E as real, distinct scenes.
+You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. Prefer redrawing the hidden template scenes listed in PHẦN E as real, distinct scenes: **keep the hidden scene's exact id** — a pack scene with the same id replaces the template and moves into the scene picker.
 
 ### Scene pack contract
 
@@ -118,6 +118,7 @@ Hidden ({{N_HIDDEN}}): they render if a script uses them, but are simple shared 
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-02** — Thêm Pack 12 (8 cảnh #139–#146) vẽ lại 8 cảnh ẩn: treaty_signing_desk, post_battle_field, war_room_sandtable, peace_partition_cake, bridge_chokepoint, map_frontline_sweep, royal_powerpoint, all_hands_balcony. Cảnh trong gói trùng mã với cảnh ẩn sẽ thay cảnh ẩn và tự hiện trong danh sách.
 - **2026-12-02** — Sửa đánh số chương: xoá chương xong thì chương mới lấy lại số trống nhỏ nhất (xoá ch04 → chương mới là ch04), chương luôn xếp theo số; chương AI khai sẵn mà chưa có câu hiện trong ô "Đưa vào chương" là "Điền Chương N".
 - **2026-12-02** — Thêm Pack 11 (8 cảnh #131–#138, chiến dịch hải chiến & hỏa thuyền): armory_deal_unlock, army_rally_cheer, shipyard_hackathon, weapon_test_fire, enemy_camp_panic, harbor_iron_chain, naval_chain_breach, fire_barge_launch — gói cảnh đầu tiên Gemini viết đúng chuẩn scene pack.
 - **2026-12-02** — Máy chủ giọng Edge của app cho phép app Giọng Đọc (giong-doc.vercel.app) dùng chung 14 giọng Edge.

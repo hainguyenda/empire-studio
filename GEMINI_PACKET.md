@@ -23,7 +23,7 @@
    - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
 4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
 
-**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 61 scenes in the scene picker + 78 hidden template scenes (full list in PHẦN E).
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 69 scenes in the scene picker + 70 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -114,7 +114,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
   to_be_continued_outro: Next up: 50,000 Persian riders on the border... To Be Continued!
   post_credit_bloopers: Post-credit bloopers: Cassius and Marcus grab iced coffee on set!
   subscribe_imperial_decree: Official Imperial Decree: Hit Subscribe to join the Legion for Ep. 2!
-  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): imperial_email_inbox, kingdom_calendar, recruiting_interview, performance_review, royal_powerpoint, hr_complaint_box, salary_payday_queue, all_hands_balcony, ambush_forest, bridge_chokepoint, war_elephants_chariots, archer_rain_hill, retreat_stampede, war_room_sandtable, post_battle_field, silk_road_caravan, mint_coin_factory, blacksmith_forge, farm_harvest, gold_silver_mine, construction_wonder, tax_collector_door, bank_lender_desk, smuggler_cove, inflation_wheelbarrow, royal_banquet_poison, royal_wedding_alliance, coronation_ceremony, succession_heirs_fight, assassination_bedroom, royal_court_trial, burning_evidence, regent_puppet_strings, abdication_packing_box, treaty_signing_desk, map_trade_routes, map_frontline_sweep, map_wave_spread, map_city_popup, border_checkpoint, spy_disguise_reveal, courier_race, vassal_tribute_parade, peace_partition_cake, temple_oracle, grand_library, inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus, bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant, desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal, timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
+  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): imperial_email_inbox, kingdom_calendar, recruiting_interview, performance_review, hr_complaint_box, salary_payday_queue, ambush_forest, war_elephants_chariots, archer_rain_hill, retreat_stampede, silk_road_caravan, mint_coin_factory, blacksmith_forge, farm_harvest, gold_silver_mine, construction_wonder, tax_collector_door, bank_lender_desk, smuggler_cove, inflation_wheelbarrow, royal_banquet_poison, royal_wedding_alliance, coronation_ceremony, succession_heirs_fight, assassination_bedroom, royal_court_trial, burning_evidence, regent_puppet_strings, abdication_packing_box, map_trade_routes, map_wave_spread, map_city_popup, border_checkpoint, spy_disguise_reveal, courier_race, vassal_tribute_parade, temple_oracle, grand_library, inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus, bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant, desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal, timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
 - chapter_title_card: big chapter title card between chapters: "CHAPTER 2" stamp over a burst, with the chapter name under it params {"label":"CHAPTER 2","title":"THE TREASURY HEIST","color":"#b91c1c"} (defaults; replace the texts for the episode).
 - armory_deal_unlock: mercenary guards calculate 5% loot equity, grin with money eyes, snap the padlock and open the gleaming armory params {"deal_text":"5% VENICE LOOT","math_text":"+$$$ PROFIT!","stamp_text":"DEAL! ARMORY OPEN!"} (defaults; replace the texts for the episode).
 - army_rally_cheer: crowds of Vikings and soldiers hop, pump axes and roar in hype waves under waving imperial banners params {"bubble1":"5% LOOT?!","bubble2":"DEAL!","bubble3":"WE FIGHT TILL DAWN!","stamp_text":"MORALE +100% · FIGHTING!"} (defaults; replace the texts for the episode).
@@ -124,6 +124,14 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - harbor_iron_chain: winch towers hoist a colossal iron chain dripping out of the twilight strait and lock a glowing harbor firewall shield params {"shield_label":"HARBOR FIREWALL","stamp_text":"HARBOR FIREWALL: LOCKED!"} (defaults; replace the texts for the episode).
 - naval_chain_breach: armored Venetian war galleys ram under flaming arrows and snap the harbor iron chain apart with sparks and screen shake params {"break_text":"SNAP!","stamp_text":"CHAIN BREACHED! TRAP SPRUNG!"} (defaults; replace the texts for the episode).
 - fire_barge_launch: emperor drops a blazing torch as sea-gates burst open and five Greek Fire barges surge out in wedge formation params {"order_text":"FIRE!","stamp_text":"CANCEL THE INVOICE!"} (defaults; replace the texts for the episode).
+- treaty_signing_desk: treaty signing desk with parchment scroll, quill writing, red wax seal splat, and a magnifying glass revealing sneaky fine print params {"title":"PEACE & DEBT TREATY","clause1":"200K DEBT: CANCELLED","clause2":"CLEANUP FEE: 320 GOLD","fine_print":"PAGE 99: NO REFUNDS!","stamp_text":"SIGNED & SEALED!"} (defaults; replace the texts for the episode).
+- post_battle_field: sunset post-battle field with rising smoke, planted victory banner, and cheering soldiers hauling captured gold chests params {"banner_text":"VICTORY","loot_text":"+320 GOLD LOOTED","stamp_text":"SPOILS SECURED!"} (defaults; replace the texts for the episode).
+- war_room_sandtable: torchlit war room with a giant wooden tactical sandtable, miniature army blocks, chalk arrows, and a royal hand planning a flank params {"plan_title":"OPERATION: BREAK MERGER","label_a":"NORTH 20K","label_b":"SOUTH 30K","stamp_text":"DIVIDE & CONQUER!"} (defaults; replace the texts for the episode).
+- peace_partition_cake: three rulers at a banquet table slicing up a territory map cake to bribe one rival and break an enemy coalition params {"cake_label":"BORDER LANDS","slice_label":"FREE TRADE ZONE","bubble_text":"HEY! WHAT ABOUT US?!","stamp_text":"COALITION: BROKEN!"} (defaults; replace the texts for the episode).
+- bridge_chokepoint: narrow stone bridge over a canyon river where a disciplined shield wall holds back a massive jammed wave of invaders params {"ally_label":"2,600 VETERANS","enemy_label":"30,000 INVADERS","clash_word":"BONK!","stamp_text":"NONE SHALL PASS!"} (defaults; replace the texts for the episode).
+- map_frontline_sweep: parchment war map with animated sweeping frontline borders, curved offensive arrows, battle bursts, and rolling date counter params {"date_start":"SPRING 1203","date_end":"AUTUMN 1203","front_label":"COUNTER-OFFENSIVE","stamp_text":"BORDERS SECURED!"} (defaults; replace the texts for the episode).
+- royal_powerpoint: marble senate hall turned corporate boardroom as the emperor presents a glowing Q4 victory slide deck with a pointer stick params {"slide_title":"Q4 IMPERIAL EARNINGS","metric1":"DEBT: ZERO","metric2":"GOLD: +900%","metric3":"RIVALS: SPLIT","stamp_text":"SYNERGY ACHIEVED!"} (defaults; replace the texts for the episode).
+- all_hands_balcony: grand sunset palace balcony where the emperor rallies a massive cheering crowd of citizens with banners and confetti params {"banner_text":"EMPIRE 2.0","speech_text":"NO TAX HIKE! FREE BREAD!","stamp_text":"99% APPROVAL RATING!"} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -155,7 +163,7 @@ VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
 
 ## PHẦN D — Prompt: draw NEW scenes for the app
 
-You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. Prefer redrawing the hidden template scenes listed in PHẦN E as real, distinct scenes.
+You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. Prefer redrawing the hidden template scenes listed in PHẦN E as real, distinct scenes: **keep the hidden scene's exact id** — a pack scene with the same id replaces the template and moves into the scene picker.
 
 ### Scene pack contract
 
@@ -201,7 +209,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (61):
+Offered in the scene picker and the AI prompt (69):
 
 | id | Tên |
 |---|---|
@@ -266,14 +274,23 @@ Offered in the scene picker and the AI prompt (61):
 | `harbor_iron_chain` | Kéo Xích Sắt Khổng Lồ Chắn Cảng |
 | `naval_chain_breach` | Hạm Đội Địch Húc Đứt Xích Chắn Cảng |
 | `fire_barge_launch` | Phóng Hỏa Thuyền Xuất Kích (Bật Bẫy) |
+| `treaty_signing_desk` | Ký Hòa Ước Sáp Đỏ & Điều Khoản Ẩn |
+| `post_battle_field` | Chiến Trường Sau Trận & Thu Rương Vàng |
+| `war_room_sandtable` | Bàn Sa Bàn Chiến Thuật |
+| `peace_partition_cake` | Cắt Bánh Bản Đồ Chia Đất |
+| `bridge_chokepoint` | Tử Thủ Cầu Đá (Nút Cổ Chai) |
+| `map_frontline_sweep` | Bản Đồ Đẩy Lùi Chiến Tuyến |
+| `royal_powerpoint` | Thuyết Trình Slide Báo Cáo Năm |
+| `all_hands_balcony` | Phát Biểu Ban Công Toàn Đế Chế |
 
-Hidden (78): they render if a script uses them, but are simple shared templates — good candidates to redraw:
-`imperial_email_inbox`, `kingdom_calendar`, `recruiting_interview`, `performance_review`, `royal_powerpoint`, `hr_complaint_box`, `salary_payday_queue`, `all_hands_balcony`, `ambush_forest`, `bridge_chokepoint`, `war_elephants_chariots`, `archer_rain_hill`, `retreat_stampede`, `war_room_sandtable`, `post_battle_field`, `silk_road_caravan`, `mint_coin_factory`, `blacksmith_forge`, `farm_harvest`, `gold_silver_mine`, `construction_wonder`, `tax_collector_door`, `bank_lender_desk`, `smuggler_cove`, `inflation_wheelbarrow`, `royal_banquet_poison`, `royal_wedding_alliance`, `coronation_ceremony`, `succession_heirs_fight`, `assassination_bedroom`, `royal_court_trial`, `burning_evidence`, `regent_puppet_strings`, `abdication_packing_box`, `treaty_signing_desk`, `map_trade_routes`, `map_frontline_sweep`, `map_wave_spread`, `map_city_popup`, `border_checkpoint`, `spy_disguise_reveal`, `courier_race`, `vassal_tribute_parade`, `peace_partition_cake`, `temple_oracle`, `grand_library`, `inventor_workshop`, `colosseum_arena`, `printing_propaganda`, `royal_academy`, `religious_schism`, `astronomer_comet`, `bathhouse_gossip`, `statue_unveil`, `angry_mob_gates`, `refugee_exodus`, `bread_line_ration`, `tavern_brawl`, `bandit_highway`, `fire_city_bucket`, `plague_quarantine`, `slave_revolt_chains`, `black_market_alley`, `ocean_storm_voyage`, `new_land_flag_plant`, `desert_oasis_citadel`, `oriental_palace_court`, `steppe_nomad_yurts`, `viking_longship_raid`, `jungle_pyramid_temple`, `medieval_castle_moat`, `mountain_pass_snow`, `river_delta_canal`, `timeline_scroll`, `pros_cons_scale`, `domino_chain_effect`, `iceberg_chart`, `checklist_clipboard`
+Hidden (70): they render if a script uses them, but are simple shared templates — good candidates to redraw:
+`imperial_email_inbox`, `kingdom_calendar`, `recruiting_interview`, `performance_review`, `hr_complaint_box`, `salary_payday_queue`, `ambush_forest`, `war_elephants_chariots`, `archer_rain_hill`, `retreat_stampede`, `silk_road_caravan`, `mint_coin_factory`, `blacksmith_forge`, `farm_harvest`, `gold_silver_mine`, `construction_wonder`, `tax_collector_door`, `bank_lender_desk`, `smuggler_cove`, `inflation_wheelbarrow`, `royal_banquet_poison`, `royal_wedding_alliance`, `coronation_ceremony`, `succession_heirs_fight`, `assassination_bedroom`, `royal_court_trial`, `burning_evidence`, `regent_puppet_strings`, `abdication_packing_box`, `map_trade_routes`, `map_wave_spread`, `map_city_popup`, `border_checkpoint`, `spy_disguise_reveal`, `courier_race`, `vassal_tribute_parade`, `temple_oracle`, `grand_library`, `inventor_workshop`, `colosseum_arena`, `printing_propaganda`, `royal_academy`, `religious_schism`, `astronomer_comet`, `bathhouse_gossip`, `statue_unveil`, `angry_mob_gates`, `refugee_exodus`, `bread_line_ration`, `tavern_brawl`, `bandit_highway`, `fire_city_bucket`, `plague_quarantine`, `slave_revolt_chains`, `black_market_alley`, `ocean_storm_voyage`, `new_land_flag_plant`, `desert_oasis_citadel`, `oriental_palace_court`, `steppe_nomad_yurts`, `viking_longship_raid`, `jungle_pyramid_temple`, `medieval_castle_moat`, `mountain_pass_snow`, `river_delta_canal`, `timeline_scroll`, `pros_cons_scale`, `domino_chain_effect`, `iceberg_chart`, `checklist_clipboard`
 
 ---
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-02** — Thêm Pack 12 (8 cảnh #139–#146) vẽ lại 8 cảnh ẩn: treaty_signing_desk, post_battle_field, war_room_sandtable, peace_partition_cake, bridge_chokepoint, map_frontline_sweep, royal_powerpoint, all_hands_balcony. Cảnh trong gói trùng mã với cảnh ẩn sẽ thay cảnh ẩn và tự hiện trong danh sách.
 - **2026-12-02** — Sửa đánh số chương: xoá chương xong thì chương mới lấy lại số trống nhỏ nhất (xoá ch04 → chương mới là ch04), chương luôn xếp theo số; chương AI khai sẵn mà chưa có câu hiện trong ô "Đưa vào chương" là "Điền Chương N".
 - **2026-12-02** — Thêm Pack 11 (8 cảnh #131–#138, chiến dịch hải chiến & hỏa thuyền): armory_deal_unlock, army_rally_cheer, shipyard_hackathon, weapon_test_fire, enemy_camp_panic, harbor_iron_chain, naval_chain_breach, fire_barge_launch — gói cảnh đầu tiên Gemini viết đúng chuẩn scene pack.
 - **2026-12-02** — Máy chủ giọng Edge của app cho phép app Giọng Đọc (giong-doc.vercel.app) dùng chung 14 giọng Edge.

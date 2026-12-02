@@ -137,6 +137,8 @@ Hidden (they render if a script uses them, but are simple shared templates; good
 
 ## 5. Nhật ký thay đổi (changelog)
 
+- **2026-12-02** — Nhấn nhá cả câu một vế (tách ở dấu phẩy với câu dài, đổi nhịp từng câu); bật "Nhấn nhá" thì giọng tạo kiểu cũ bị bỏ để đọc lại.
+
 - **2026-12-02** — Giọng Edge "nhấn nhá": đọc từng vế với cao độ/tốc độ riêng, ngừng trước câu chốt; trường `tone` cho từng câu (chọn trên thẻ câu hoặc AI ghi trong JSON).
 - **2026-12-02** — Thêm chuẩn "scene pack" (`engine/scenes/packs/`) và cảnh mẫu `chapter_title_card`. Thêm file brief này.
 - **2026-12-02** — Thêm cảnh #29–#130 từ Master Hub: 24 cảnh hiện trong danh sách, 78 cảnh khuôn chung ẩn nhưng vẫn vẽ được. `params.title` cho cảnh khuôn chung, `params.texts` để thay chữ.

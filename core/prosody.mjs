@@ -19,23 +19,27 @@ const words = s => s.split(/\s+/).filter(Boolean).length;
 // text -> [{ text, rate, pitch, vol, gap }]  (gap = seconds of silence after the phrase)
 export function plan(text, tone = 'auto') {
   const T = TONES[tone] || TONES.auto;
-  // 1) sentences, 2) cut sentences at dashes / colons / ellipses (commas stay inside: Edge already breathes there)
+  // 1) sentences, 2) cut at dashes / colons / ellipses, and at commas inside long sentences
   const parts = [];
   for (const sent of String(text).trim().split(/(?<=[.!?…])\s+(?=\S)/)) {
-    const bits = sent.split(/(?<=\s[—–-]{1,2}|[—–]|:|\.\.\.|…)\s*/).map(s => s.trim()).filter(Boolean);
-    bits.forEach((b, i) => parts.push({ text: b, endOfSentence: i === bits.length - 1 }));
+    let bits = sent.split(/(?<=\s[—–-]{1,2}|[—–]|:|\.\.\.|…)\s*/).map(s => s.trim()).filter(Boolean);
+    // long sentences also turn at commas (both sides 4+ words), so a single long line still rises and falls
+    bits = bits.flatMap(b => { if (words(b) < 9) return [b]; const c = b.split(/(?<=,)\s+/), out = [];
+      for (const x of c) { const l = out[out.length - 1]; if (l && (words(l) < 4 || words(x) < 4)) out[out.length - 1] = l + ' ' + x; else out.push(x); } return out; });
+    bits.forEach((b, i) => parts.push({ text: b, endOfSentence: i === bits.length - 1, comma: /,$/.test(b) }));
   }
   // merge tiny phrases (< 3 words) into the next one so the voice does not sound chopped
   const P = [];
   for (const p of parts) { const last = P[P.length - 1]; if (last && words(last.text) < 3 && !/[.!?]$/.test(last.text)) { last.text += ' ' + p.text; last.endOfSentence = p.endOfSentence; } else P.push({ ...p }); }
   const n = P.length;
   return P.map((p, i) => {
-    let rate = 0, pitch = 0, vol = 0, gap = p.endOfSentence ? 0.22 : /\.\.\.|…$/.test(p.text) ? 0.45 : 0.18;
+    let rate = 0, pitch = 0, vol = 0, gap = p.endOfSentence ? 0.22 : /\.\.\.|…$/.test(p.text) ? 0.45 : p.comma ? 0.1 : 0.18;
     const q = /\?["')]*$/.test(p.text), ex = /!["')]*$/.test(p.text);
     if (n > 1 && i === 0) { rate += 3; pitch += 2; }                    // a lively opening
     if (q) { pitch += 7; rate += 2; }                                    // questions go up
     if (ex) { rate += 6; pitch += 5; vol += 10; }                        // exclamations punch
-    if (n > 1 && i === n - 1 && !q && !ex) { rate -= 7; pitch -= 4; }    // the punchline: slower, lower, deadpan
+    if (n > 1 && i === n - 1 && !q && !ex) { rate -= 9; pitch -= 6; }    // the punchline: slower, lower, deadpan
+    if (n === 1 && !q && !ex) { const h = [...p.text].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 3; rate += [4, -3, 1][h]; pitch += [3, -3, 5][h]; }  // one-phrase lines: vary so lines do not all sound alike
     if (n > 1 && i === n - 2) gap += 0.12;                               // beat of silence before the punchline
     if (/\b[A-Z]{4,}\b/.test(p.text)) { vol += 8; rate -= 3; }           // SHOUTED words
     return { text: p.text, rate: rate + T.rate, pitch: pitch + T.pitch, vol: vol + T.vol, gap: i === n - 1 ? 0 : +(gap * T.gap).toFixed(2) };

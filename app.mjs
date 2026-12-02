@@ -152,7 +152,11 @@ function setEngine(e) { S.engine = e; saveCfg(); document.querySelectorAll('.seg
   $('eng-note').textContent = e === 'kokoro' ? 'Kokoro chạy ngay trên máy bạn: lần đầu tải ~90 MB, sau đó dùng mãi miễn phí. Chậm hơn Edge.' : e === 'edge' ? 'Giọng Microsoft Edge miễn phí, tạo rất nhanh, không cần tải gì.' : ''; }
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setEngine(b.dataset.eng));
 $('voice').onchange = e => { if (S.engine === 'kokoro') S.kokoroVoice = e.target.value; else S.edgeVoice = e.target.value; saveCfg(); };
-$('expressive').checked = S.expressive !== false; $('expressive').onchange = e => { S.expressive = e.target.checked; saveCfg(); };
+$('expressive').checked = S.expressive !== false; $('expressive').onchange = e => { S.expressive = e.target.checked; saveCfg(); dropStaleVoices(); };
+// voices made with the other delivery mode (or before 'nhấn nhá' existed) are dropped so they get made again
+function dropStaleVoices() { if (S.engine !== 'edge' || !EP) return; let n = 0;
+  for (const b of EP.beats) if (BUFS[b.id] && BUFS[b.id]._text !== voiceSig(b, expressiveOn())) { delete BUFS[b.id]; delVoice(b.id); n++; }
+  if (n) { FULL = null; changed({ voice: true }); updVoiceInfo(); vmsg(`Đã bỏ ${n} câu có giọng kiểu cũ. Bấm "Tạo toàn bộ giọng đọc" để đọc lại.`); } }
 $('speed').value = S.speed; $('speed-v').textContent = (+S.speed).toFixed(2);
 $('speed').oninput = e => { S.speed = +e.target.value; $('speed-v').textContent = S.speed.toFixed(2); saveCfg(); };
 
@@ -257,7 +261,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && /�
   let ep; try { ep = JSON.parse(LS.getItem('empire_ep')); } catch (e) {} EP = normalizeEpisode(ep && ep.beats ? ep : sample, assets);
   // restore saved voices whose text still matches
   const saved = await loadVoices(); let n = 0;
-  for (const b of EP.beats) { const v = saved[b.id]; if (v && (v.text === b.text || v.text === voiceSig(b, true))) { try { const buf = await decode(v.bytes); buf._text = v.text; b._voiceText = v.text; BUFS[b.id] = buf; n++; } catch (e) {} } }
+  for (const b of EP.beats) { const v = saved[b.id]; if (v && v.text === voiceSig(b, expressiveOn())) { try { const buf = await decode(v.bytes); buf._text = v.text; b._voiceText = v.text; BUFS[b.id] = buf; n++; } catch (e) {} } }
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
   setEpisode(EP, { keepVoices: true });
 })();

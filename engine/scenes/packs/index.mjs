@@ -7,6 +7,7 @@ import office_ui_pack from './office_ui_pack.mjs';
 import office_hr_pack from './office_hr_pack.mjs';
 import war_trade_pack from './war_trade_pack.mjs';
 import economy_court_pack from './economy_court_pack.mjs';
+import court_trade_pack from './court_trade_pack.mjs';
 
 // a pack scene with the id of a hidden template scene replaces it (and moves it into the scene picker)
-export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack];
+export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack, court_trade_pack];

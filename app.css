@@ -44,3 +44,4 @@ canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;di
 .card .top select.tone{max-width:130px}
 .card.dlg{border-left:4px solid #60a5fa}.card .top select.spk{max-width:130px}
 .spk-voices{margin:6px 0;font-size:12px}.spk-voices summary{cursor:pointer;color:var(--gold)}.spk-voices .spkrow{display:flex;gap:8px;align-items:center;margin:4px 0}.spk-voices .spkrow span{width:110px;flex:none}
+input[type=range]{padding:0;border:0;border-radius:0;background:transparent;height:22px;margin:0;accent-color:#3b82f6;cursor:pointer}

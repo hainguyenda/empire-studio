@@ -14,6 +14,7 @@ const $ = id => document.getElementById(id), LS = localStorage, BASE_TITLE0 = do
 const SCENE_VI = { office_isekai: 'Văn phòng (mở đầu)', throne_hall: 'Điện chầu', empire_map: 'Bản đồ', stats_dashboard: 'Bảng chỉ số', king_meme_closeup: 'Cận mặt vua', council_office_split: 'So sánh công sở', army_march: 'Hành quân', battle_clash: 'Giáp chiến', battle_topdown: 'Trận từ trên cao', village_market: 'Phố chợ', war_camp: 'Doanh trại đêm', diplomacy_envoy: 'Ngoại giao / tối hậu thư', crisis_decree: 'Chọn quyết sách A/B/C', time_transition: 'Chuyển cảnh thời gian',
   map_dialogue: 'Bản đồ đối thoại', newspaper_spin: 'Báo xoay vù', siege_wall: 'Công thành', sea_fleet: 'Thủy chiến', senate_chaos: 'Nghị viện hỗn loạn', org_chart: 'Sơ đồ phe phái', gag_cutaway: 'Cắt cảnh hài',
   royal_group_chat: 'Nhóm chat hoàng đế', treasury_vault: 'Hầm kho bạc', spy_alley: 'Hẻm mật mưu', dungeon_exile: 'Ngục tối / lưu đày', tech_blueprint: 'Bản vẽ cải cách', disaster_crisis: 'Thiên tai / dịch bệnh', victory_triumph: 'Diễu hành khải hoàn' };
+const sceneName = s => SCENE_VI[s] || HUB_NAMES[s] || s;
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let EP = null, BUFS = {}, FULL = null, TL = null, TRACK = null, trackDirty = true, assets, keys, sample, busy = false;
 const player = createPlayer($('screen'));
@@ -60,7 +61,7 @@ function renderCards() {
     for (const [b, i] of beats) {
       const el = document.createElement('div'); el.className = 'card' + (b.speaker && b.speaker !== 'narrator' ? ' dlg' : ''); el.dataset.i = i;
       el.innerHTML = `<div class="top"><button class="go">#${String(i + 1).padStart(2, '0')} ▶ xem</button>
-        <select>${(SCENES.includes(b.scene) ? SCENES : [...SCENES, b.scene]).map(s => `<option value="${s}" ${s === b.scene ? 'selected' : ''}>${SCENE_VI[s] || HUB_NAMES[s] || s}</option>`).join('')}</select>
+        <select>${(SCENES.includes(b.scene) ? SCENES : [...SCENES, b.scene]).map(s => `<option value="${s}" ${s === b.scene ? 'selected' : ''}>${sceneName(s)}</option>`).join('')}</select>
         <select class="spk" title="Ai nói câu này">${Object.entries(SPEAKERS).map(([k, s]) => `<option value="${k}" ${k === (b.speaker || 'narrator') ? 'selected' : ''}>🗣 ${s.vi}</option>`).join('')}</select>
         <select class="tone" title="Giọng điệu câu này (Edge · nhấn nhá)">${Object.entries(TONES).map(([k, t]) => `<option value="${k}" ${k === (b.tone || 'auto') ? 'selected' : ''}>🎭 ${t.vi}</option>`).join('')}</select>
         <span class="vstat"></span><span class="acts"><button class="listen" title="Nghe câu này">🔊</button><button class="regen" title="Đọc lại câu này">↻</button></span></div>
@@ -217,7 +218,7 @@ $('voice-file').onchange = async e => { const f = e.target.files[0]; if (!f) ret
 async function loadPlayer() { const tl = timeline(); if (player.timeline !== tl) { $('loading').textContent = 'Đang vẽ nhân vật…'; await player.load(tl, (d, n) => $('loading').textContent = `Đang vẽ nhân vật ${d}/${n}…`); $('loading').textContent = ''; $('seek').max = tl.frames - 1; } }
 function draw(f) { if (!player.timeline) return; f = Math.min(f, player.timeline.frames - 1); player.render(f); $('seek').value = f;
   const tl = player.timeline, bi = player.beatAt(f), b = tl.beats[bi]; $('time').textContent = `${fmt(f / tl.fps)} / ${fmt(tl.frames / tl.fps)}`;
-  $('beat-label').textContent = `Câu ${bi + 1}/${tl.beats.length} · ${SCENE_VI[b.scene]} · ${b.text_vi || b.text}`;
+  $('beat-label').textContent = `Câu ${bi + 1}/${tl.beats.length} · ${sceneName(b.scene)} · ${b.text_vi || b.text}`;
   const prev = document.querySelector('.card.on'), cur = document.querySelector(`.card[data-i="${bi}"]`);
   if (prev !== cur) { prev && prev.classList.remove('on'); if (cur) { cur.classList.add('on'); if (playing) { const box = $('cards'), r = cur.offsetTop - box.offsetTop; if (cur.offsetParent && (r < box.scrollTop || r > box.scrollTop + box.clientHeight - 80)) box.scrollTo({ top: r - 40, behavior: 'smooth' }); } } }
   document.querySelectorAll('.chap').forEach(h => h.classList.toggle('on', h.dataset.ch === b.chapter)); }

@@ -9,14 +9,23 @@ export const EDGE_VOICES = [
 ];
 
 // ---- engines: text -> encoded bytes (mp3 / wav) ----
-export async function edgeVoice(text, voice, rate) {
-  const r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice, rate }) });
+export async function edgeVoice(text, voice, rate, { tone = 'auto', expressive = false } = {}) {
+  const r = await fetch('/api/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, voice, rate, tone, expressive }) });
+  if (r.ok && (r.headers.get('Content-Type') || '').includes('json')) return joinParts(await r.json());
   if (!r.ok) { const j = await r.json().catch(() => ({ error: r.statusText })); throw new Error(j.error || 'Lỗi ' + r.status); }
   return await r.arrayBuffer();
 }
 export async function kokoroVoice(text, voice, rate, onLoad) {
   const { loadTTS, speak, toWav } = await import('./tts.mjs'); await loadTTS(onLoad);
   const a = await speak(text, { voice, speed: rate }); return await toWav(a.x, a.sr).arrayBuffer();
+}
+
+// expressive Edge read: phrases (mp3, base64) joined with the planned pauses -> one WAV
+async function joinParts({ parts, gaps }) {
+  const bufs = []; for (const b64 of parts) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); bufs.push(await decode(u.buffer)); }
+  const sr = bufs[0].sampleRate, len = bufs.reduce((n, b, i) => n + b.length + Math.round((gaps[i] || 0) * sr), 0), x = new Float32Array(len);
+  let o = 0; bufs.forEach((b, i) => { x.set(b.getChannelData(0), o); o += b.length + Math.round((gaps[i] || 0) * sr); });
+  const { toWav } = await import('./tts.mjs'); return await toWav(x, sr).arrayBuffer();
 }
 
 // ---- decode + trim silence at both ends ----

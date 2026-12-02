@@ -21,6 +21,7 @@ Empire Studio (https://empire-studio-opal.vercel.app/) turns a bilingual script 
     { "chapter": "ch01", "scene": "chapter_title_card",
       "text": "English narration line, 8-22 words.",
       "text_vi": "Bản dịch tiếng Việt.",
+      "tone": "deadpan",
       "params": { "label": "CHAPTER 2", "title": "THE VAULT JOB" },
       "characters": [], "anchors": [ { "at": ["vault", 1], "event": "punch" } ] } ] }
 ```
@@ -28,6 +29,7 @@ Empire Studio (https://empire-studio-opal.vercel.app/) turns a bilingual script 
 - `scene` must be one of the scene ids in section 4.
 - `params` = the scene's own settings (texts, numbers, colors). Every scene also accepts `params.texts = { "TEXT SHOWN": "NEW TEXT" }`, which replaces any text the scene draws.
 - `anchors` = camera effects on a word: `punch`, `shake`, `flash`, `stamp` (and `tick` for stats).
+- \`tone\` (optional) = how the narrator says the line: \`excited\`, \`deadpan\`, \`sarcastic\`, \`dramatic\`, \`panic\`, \`whisper\`, \`proud\` (omit = neutral). The free Edge voice reads each phrase with its own pitch/speed, pauses before the punchline and applies this tone.
 - A beat lasts as long as its voice line (usually 3-6 s). The scene animation is **stretched to the beat**.
 
 ## 3. Scene pack contract (how to write NEW scenes)
@@ -135,6 +137,7 @@ Hidden (they render if a script uses them, but are simple shared templates; good
 
 ## 5. Nhật ký thay đổi (changelog)
 
+- **2026-12-02** — Giọng Edge "nhấn nhá": đọc từng vế với cao độ/tốc độ riêng, ngừng trước câu chốt; trường `tone` cho từng câu (chọn trên thẻ câu hoặc AI ghi trong JSON).
 - **2026-12-02** — Thêm chuẩn "scene pack" (`engine/scenes/packs/`) và cảnh mẫu `chapter_title_card`. Thêm file brief này.
 - **2026-12-02** — Thêm cảnh #29–#130 từ Master Hub: 24 cảnh hiện trong danh sách, 78 cảnh khuôn chung ẩn nhưng vẫn vẽ được. `params.title` cho cảnh khuôn chung, `params.texts` để thay chữ.
 - **2026-12-01** — Thêm 14 cảnh #15–#28 (OverSimplified, nhóm chat, kho bạc…). Thay chữ bằng `params.texts`.

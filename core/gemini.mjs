@@ -106,7 +106,7 @@ EPISODE: ${JSON.stringify({ meta: ep.meta, cast: Object.fromEntries(Object.entri
 CHAPTER TO WRITE: ${JSON.stringify(ch)}\nSTATS AT THE START OF THIS CHAPTER: ${JSON.stringify(stats)}
 ${ep.beats.length ? 'LAST LINES OF THE PREVIOUS CHAPTER: ' + ep.beats.slice(-4).map(b => b.text).join(' ') : 'This is chapter 1: start with 2 office_isekai beats (desk, then flash), then the throne.'}
 Length: 26-32 beats, 280-340 words of narration. Faces only from: ${assets.faces.join(', ')}. Poses only from: ${assets.poses.join(', ')}.
-Return JSON {"beats":[...]} where each beat is {"id":"${ch.id}_s001","chapter":"${ch.id}","scene":..,"text":"English narration","text_vi":"natural Vietnamese translation","params":{..},"characters":[..],"anchors":[..],"office_metaphor"?:"short",
+Return JSON {"beats":[...]} where each beat is {"id":"${ch.id}_s001","chapter":"${ch.id}","scene":..,"text":"English narration","text_vi":"natural Vietnamese translation","tone"?:"excited"|"deadpan"|"sarcastic"|"dramatic"|"panic"|"whisper"|"proud" (how the narrator says it; omit for neutral lines),"params":{..},"characters":[..],"anchors":[..],"office_metaphor"?:"short",
 "stats_delta"?:{"gold":-20}}. who = one of ${Object.keys(ep.cast).join(', ')} (or "king@alt").
 EXAMPLE BEATS (style and format only, do not copy):\n${ex}`);
     const bs = (R.beats || R).map((b, i) => ({ ...b, id: `${ch.id}_s${String(i + 1).padStart(3, '0')}`, chapter: ch.id }));
@@ -129,6 +129,7 @@ export function repair(ep, assets) {
   ep.beats = ep.beats.filter(b => b && b.text);
   for (const b of ep.beats) {
     if (!SC.includes(b.scene)) b.scene = 'throne_hall';
+    if (b.tone && !['excited', 'deadpan', 'sarcastic', 'dramatic', 'panic', 'whisper', 'proud'].includes(b.tone)) delete b.tone;
     b.params = b.params || {}; b.characters = (b.characters || []).filter(c => c && (ep.cast[(c.who || '').replace('@alt', '')]));
     for (const c of b.characters) { if (c.face && !faces.has(c.face)) c.face = 'standard'; if (c.pose && !poses.has(c.pose)) c.pose = 'stand'; }
     if (b.scene === 'throne_hall' && !b.characters.some(c => c.slot === 'throne') && ep.cast.king) b.characters.unshift({ who: 'king', slot: 'throne', pose: 'sit_chair', face: 'standard' });
@@ -207,7 +208,7 @@ CÁCH TRẢ LỜI:
   "cast":{"king":{"role":"king","name":"You (the Emperor)","form":"standard","size":"standard","outfit":"..","outfit_alt":"officeShirt","hair":"..","hat":".."}, "<id>":{"role":"..","name":"..","office_analog":"..","form":"..","size":"thin|standard|fat","outfit":"..","hair":"..","hat":"..|null","gear":"..|null"}},
   "chapters":[{"id":"ch01","index":1,"title":"..","title_vi":".."}, ... đủ ${chapters} chương],
   "beats":[ ...các câu của CHƯƠNG 1... ]}
-- Mỗi câu (beat): {"chapter":"ch01","scene":"..","text":"English narration","text_vi":"bản dịch tiếng Việt tự nhiên","params":{..},"characters":[..],"anchors":[..],"office_metaphor":"..(tuỳ chọn)","stats_delta":{..}(tuỳ chọn)}
+- Mỗi câu (beat): {"chapter":"ch01","scene":"..","text":"English narration","text_vi":"bản dịch tiếng Việt tự nhiên","tone":"excited|deadpan|sarcastic|dramatic|panic|whisper|proud (cách đọc; bỏ trống nếu đọc bình thường; câu chốt hài nên dùng deadpan hoặc sarcastic)","params":{..},"characters":[..],"anchors":[..],"office_metaphor":"..(tuỳ chọn)","stats_delta":{..}(tuỳ chọn)}
 - Khi tôi nhắn "tiếp", viết chương kế tiếp thành MỘT khối \`\`\`json dạng {"chapter":"ch02","beats":[...]}. Giữ đúng nhân vật, bản đồ, chỉ số đang có.
 - Chỉ dùng các key có trong danh sách dưới đây.
 

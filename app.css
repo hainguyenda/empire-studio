@@ -41,3 +41,4 @@ canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;di
 .ok{color:var(--green)}.no{color:#6d6480}
 .chap .cid{font-weight:normal;color:var(--mute);font-size:11px;font-family:monospace}.chap .del{padding:1px 7px;font-size:12px;background:transparent;border-color:transparent;opacity:.6}.chap .del:hover{opacity:1;border-color:#e06c6c;background:#4a2030}
 #json-target{min-width:0;max-width:100%}
+.card .top select.tone{max-width:130px}

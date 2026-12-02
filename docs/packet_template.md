@@ -118,6 +118,7 @@ Hidden ({{N_HIDDEN}}): they render if a script uses them, but are simple shared 
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-02** — Thêm Pack 11 (8 cảnh #131–#138, chiến dịch hải chiến & hỏa thuyền): armory_deal_unlock, army_rally_cheer, shipyard_hackathon, weapon_test_fire, enemy_camp_panic, harbor_iron_chain, naval_chain_breach, fire_barge_launch — gói cảnh đầu tiên Gemini viết đúng chuẩn scene pack.
 - **2026-12-02** — Máy chủ giọng Edge của app cho phép app Giọng Đọc (giong-doc.vercel.app) dùng chung 14 giọng Edge.
 - **2026-12-02** — Sửa thanh trượt xem trước bị thụt vào một khúc (CSS ô nhập áp nhầm vào thanh trượt) và dòng thông tin ghi "undefined" với các cảnh mới.
 - **2026-12-02** — Nhiều giọng trong một video: trường `speaker` cho câu thoại nhân vật (you, soldier, general, chancellor, envoy, rebel, citizen, queen, woman), mỗi nhân vật một giọng, đổi giọng ở ô 3; phụ đề hiện tên người nói.

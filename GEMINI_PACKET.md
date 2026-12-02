@@ -1,0 +1,268 @@
+# EMPIRE STUDIO — GEMINI PACKET
+
+> **Cách dùng (cho bạn):** tải file này, đính kèm vào chat Gemini, rồi nhắn một trong các câu:
+> - *"Đọc packet. Làm PHẦN C: viết kịch bản tập mới, đề tài: … , 6 chương."* → Gemini trả JSON, dán vào app bằng **Dán JSON**.
+> - *"Đọc packet. Làm PHẦN D: vẽ 10 cảnh mới theo chuẩn scene pack: …"* → Gemini trả file `.mjs`, gửi Claude để gắn vào app.
+> - *"Đọc packet. Góp ý / gợi ý 10 đề tài tập mới cho kênh."*
+>
+> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-02.
+
+---
+
+## PHẦN A — The app today (what it can do)
+
+**Empire Studio** (https://empire-studio-opal.vercel.app/) is a browser app that turns a bilingual script into a finished animated YouTube video (MP4 1920x1080, 30 fps). Workflow in 4 panels:
+
+1. **Script (Anh – Việt).** Each line ("beat") = one English narration sentence + Vietnamese translation + one animated scene + scene settings. Scripts come in as JSON (pasted from Claude/Gemini chat, opened from a file, or written by Gemini through the API). Chapters can be collapsed, deleted, replaced or added (the "Dán JSON" box lets the user choose which chapter a pasted JSON goes into). A checker flags wrong scene ids, same scene too many times in a row, quiet stretches > 25 s, too few office jokes, missing king in the first 5 s.
+2. **Preview 16:9** with subtitles and word highlight.
+3. **English voice** (automatic):
+   - **Edge voices (free, default):** 14 Microsoft neural voices; default **Christopher (deep male narrator)**, also Andrew, Brian, Guy, Eric, Roger, Steffan, Ryan (UK), Thomas (UK), William (AU), Aria, Jenny, Emma, Sonia (UK). Speed 0.8–1.2x.
+   - **"Nhấn nhá" delivery (on by default):** each line is read phrase by phrase, each phrase with its own pitch/speed: lively opening, rising questions, punchy exclamations, a short pause and a slower, lower **deadpan punchline**; long sentences turn at commas.
+   - **`tone` per line** (optional field in the JSON, also picked on each line card): `excited`, `deadpan`, `sarcastic`, `dramatic`, `panic`, `whisper`, `proud`. Omit for neutral lines. Use it! It is the main way to make the narrator sound like a comedy history channel.
+   - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
+4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
+
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 53 scenes in the scene picker + 78 hidden template scenes (full list in PHẦN E).
+
+---
+
+## PHẦN B — The channel & the video format (series bible)
+
+**Concept:** *"You wake up as an emperor…"* — second-person ("you") comedy-history videos in English. The viewer is a burned-out **office worker** who is thrown back in time (isekai) to rule a broke empire. Every problem of the empire is explained **as office life**: tribute = a big client demanding a discount, coup = a new boss replacing you, alliance = cross-team project, treasury = cash flow, granary = runway, morale = employee satisfaction, senate = all-hands meeting, rebels = a rival department, spies = someone leaking company data.
+
+**Target:** 10–15 minute videos = 5–7 chapters of ~2 minutes (26–32 lines, 280–340 words each). Audience: English-speaking YouTube viewers who like OverSimplified / history memes / office humor.
+
+**Episode shape:**
+1. *Cold open (office):* Friday night, a useless KPI report → white flash → year XXX AD on a cold throne. The king must appear within the first 5 seconds.
+2. *The mess:* the dashboard (gold, food in days, army, morale) — every number said in words and compared to office life.
+3. *The threats:* map with 3 hungry neighbours, an envoy's ultimatum, a scheming chancellor.
+4. *Your office skills as strategy:* stalling, "90-day review", equity instead of cash, restructuring, KPIs for generals — real cause and effect with numbers changing.
+5. *Set piece:* a battle, a heist, a trial, a festival…
+6. *Cliffhanger at the end of every chapter*; the last chapter sets up the next episode.
+
+**Voice of the writing:** funny, punchy, deadpan; short sentences; one line = 8–22 words; a twist, number change, map move or office joke at least every 20 seconds; numbers written in words ("one hundred and twenty") so the voice reads them right; punchline at the END of the line (the voice slows down and drops there); use `tone` on punchlines (`deadpan`/`sarcastic`) and on panic moments (`panic`).
+
+**Do not:** copy real channels' scripts or characters; use real living people; write on-screen text in Vietnamese (only `text_vi` is Vietnamese); use scene ids that are not in the list.
+
+---
+
+## PHẦN C — Prompt: write an episode script (paste-ready, this is exactly what the app sends)
+
+Replace `<<ĐỀ TÀI>>` with the topic (Vietnamese is fine) and the chapter count if needed.
+
+~~~~text
+Bạn là biên kịch cho kênh YouTube hoạt hình "Empire POV" (tiếng Anh). Hãy viết kịch bản cho app Empire Studio theo đúng định dạng JSON bên dưới.
+
+ĐỀ TÀI: <<ĐỀ TÀI>>
+SỐ CHƯƠNG: 6 (mỗi chương ~2 phút, 26-32 câu, 280-340 từ lời đọc)
+
+STYLE: second-person ("you") narration for an English YouTube channel. The viewer is an office worker thrown back in time to rule an empire; every problem of the empire is compared with office life (tribute = client demanding a discount, coup = being replaced by a new boss, alliance = cross-team project, treasury = cash flow, granary = runway, morale = employee satisfaction...). Funny, punchy, concrete numbers, real strategy with cause and effect. Short sentences. Each beat = one narration line of 8-22 words. A new twist, number change, map move or office joke at least every 20 seconds. Never more than 3 beats in a row with the same scene. Every chapter ends on a cliffhanger. Write numbers in words in the narration ("one hundred and twenty") so text-to-speech reads them right.
+
+SCENES (use only these ids; params exactly as listed; every text param is SHORT CAPS unless said otherwise):
+- office_isekai: the modern office before the time jump, then a white flash. params {phase:"desk"|"flash", kpi_text:"Q4 BUDGET: -42%", year_text?:"YEAR 200 AD!"}. Only at the very start of the episode. Anchor events "flash" then "shake" in the "flash" beat.
+- throne_hall: palace hall with the king on the throne and two advisers. params {light:"morning"|"torch"|"night"}.
+- council_office_split: left = the empire, right = the same thing in a modern office, with a stamp. params {left_title, right_title, left_label, right_label, stamp_text?:"SAME ENERGY!"}.
+- empire_map: map of 4 regions (home, north, west, south) with a tag on each and attack arrows. params {tags:{home:"BROKE",north:"RAIDS",west:"COUP",south:"BLOCKADE"}, arrows?:[{from,to}] (any arrows = arrows shown)}. Region names come from the episode map.
+- stats_dashboard: KPI board of gold, food (days), army, morale (0-100). params {focus:"gold"|"food"|"army"|"morale", caption:"OFFICE-STYLE CAPTION"}. characters [{who:"king", face}]. Put stats_delta on the beat when numbers change; event "tick" with target = the stat, anchored on the word where the number is said.
+- king_meme_closeup: huge king reaction face on a burst background with a stamp. params {face:"terrified"|"angry"|"rage"|"troll"|"delight"|"ko", pop_text:"PUNCHLINE IN 2-4 WORDS"}. Max once every ~5 beats.
+- diplomacy_envoy: king facing a foreign envoy holding an ultimatum scroll, then a stamp. params {title:"ULTIMATUM", line1:"GRAIN PRICE +300%", line2:"PAY 50 GOLD TODAY", stamp_text:"REJECTED!"}.
+- crisis_decree: the king chooses between 3 options A/B/C, one gets picked. params {title:"EMERGENCY DECISION:", options:[{label:"Pay 50 gold now", hint:"-50 Gold · Coup risk"}, {label, hint}, {label, hint}] (normal case, short), pick:0|1|2}.
+- war_camp: army camp at night around a campfire. params {}. Use for the night before a battle, war councils, plotting.
+- army_march: Roman army marching past an aqueduct. params {}. Use for setting out, long marches.
+- battle_clash: two battle lines collide, a "CLASH!" stamp and the king reacting in a corner circle. params {clash_text?:"CLASH!", king_before?:"YOU: HOLD!", king_after?:"YOU: PERFECT!"}.
+- battle_topdown: the whole battle seen from above, fire barges, the enemy routing, live strength bar. params {ally_name:"ROME", enemy_name:"REBELS", ally_count:n, enemy_count:n, ally_cry?:"NAME: FIRE!", enemy_cry?:"NAME: RUN!", rout_text?:"TOTAL ROUT!", phase?:"clash"|"rout"}.
+- village_market: festive town square, cheering citizens, a stat card counting up, a stamp banner and the king laughing. params {stat_label:"SHORT CAPS", stat_from:n, stat_to:n, stat_unit:"%"|"", pop_text:"2-3 WORDS"}. Use for celebrations and good news (pair with stats_delta).
+- time_transition: hourglass and a year counter rolling on (between chapters / time skips). params {year_from:n, year_to:n, subtitle:"CHAPTER 2 · NEW FISCAL QUARTER"}.
+- EXTRA SCENES (no characters; their built-in texts can be replaced with params {texts:{"BUILT-IN TEXT":"NEW TEXT", ...}}, keep replacements about as long as the original):
+  map_dialogue: the 4-region map with leaders shouting speech bubbles. texts: "Pay up or I take Rome!", "Grain prices up 300%!", "Can we put this in an email?!".
+  newspaper_spin: spinning newspaper front page. texts: "THE ROME DAILY  ·  200 AD  ·  PRICE: 2 DENARII", "EMPIRE GOES BROKE!", "NEW CEO FORGOT TREASURY PASSWORD", "EMERGENCY AUDIT!".
+  siege_wall: enemy siege of the city walls with rams and ladders.
+  sea_fleet: harbour and fire ships burning an enemy fleet. texts: "OSTIA PORT", "SUPPLY CHAIN: LIT!".
+  senate_chaos: senators yelling at the king. texts: "Q2 ALL-HANDS", "FIRE HIM!", "NO AUDIT!", "RESIGN!".
+  org_chart: org chart of the court as a company. texts: "ROMAN ORG CHART · Q3 RESTRUCTURE", "YOU", "EMPEROR (CEO)", "CASSIUS", "CFO (TRAITOR)", "MARCUS", "VP SALES", "PTOLEMY", "SOLE VENDOR", "CLODIUS", "RIVAL VP", "PROMOTED ★".
+  gag_cutaway: quick comedy gag: someone touches the gold and gets exiled. texts: "OFFICE RULE #1:", "NEVER TOUCH THE GOLD", "EXILED!", "Just a clerical error, boss!".
+  royal_group_chat: a chat app between rulers. texts: "👑  #empire-leaders-200AD", "Rome (You) · 9:01 PM", "Hey guys, can we delay tribute to Q3?", "Germania · 9:02 PM", "Pay 50 gold or we raid Monday.", "⚠  Senator Cassius was removed from #empire-leaders", "BANNED!", "Persia (20,000 riders) is typing".
+  treasury_vault: the treasury vault from empty to full. texts: "DAY 1 · BROKE", "CASH FLOW FIXED!".
+  spy_alley: a spy leaking secrets in a dark alley. texts: "TOP SECRET", "💬 DM: LEAKING COMPANY DATA".
+  dungeon_exile: a traitor thrown in the dungeon then exiled. texts: "CLANG!", "ON PIP (PERFORMANCE PLAN)", "EXILED! (UNPAID LEAVE)".
+  tech_blueprint: blueprint of new inventions. texts: "IMPERIAL R&D BLUEPRINT · ROME v2.0", "★ TECH UNLOCKED! ★", "STONE AQUEDUCT", "ROMAN ONAGER", "TAX LEDGER ERP".
+  disaster_crisis: storm, crop failure and plague. texts: "⚠  SERVER OUTAGE  ·  CROP FAILURE -50%  ·  PANIC MODE  ⚠".
+  victory_triumph: victory parade with cheering crowds. texts: "VICTORIA · YEAR 200", "YEAR-END PARTY! ★ 99% APPROVAL".
+  HUB SCENES (built-in texts can be replaced with params {texts:{...}}; params.title = the caption some of them print, SHORT CAPS):
+  royal_zoom_call: Ptolemy is on mute, Clodius froze on Wi-Fi, and Germania left the call.
+  empire_stock_ticker: $ROME crashes 48% on coup rumors, then rockets +180% after victory!
+  cavalry_charge: Heavy Roman cavalry thunders across the plains in dust and steel!
+  night_raid_camp: Midnight raid! Enemy troops scramble out of burning tents in pajamas!
+  duel_champion: Two champions clash 1v1 in the arena dust with live arcade health bars!
+  secret_eavesdrop: Hidden behind a marble pillar, your giant ear catches Cassius plotting!
+  winter_freeze_camp: Temperatures drop to -32°C and your whole army freezes into ice cubes!
+  vs_comparison_card: Lightning splits the screen: ROME vs GAUL head-to-head stat bars!
+  tier_list_ranking: S-Tier Marcus celebrates with a trophy while Cassius drops straight to F!
+  pie_chart_budget: 48% of Rome budget vanishes into Cassius "Admin Fees"—EMBEZZLEMENT!
+  wanted_poster_wall: WANTED 500 GOLD: Senator Cassius—CAPTURED! Wait... ESCAPED!!
+  map_timelapse_grow: Rome expands to peak glory by 275 AD—then snaps back into civil war!
+  flashback_ripple: Wavy sepia flashback to that one sneaky spreadsheet trick from 2026!
+  record_scratch_freeze: *Record scratch* Yep, that’s me—wondering how I got surrounded.
+  cartoon_dust_fight: Cabinet meeting turns into a swirling cartoon brawl of flying helmets!
+  trapdoor_drop: You casually pull the red HR Exit lever right under Senator Cassius.
+  angel_devil_shoulder: Your shoulder angel wants peace; your devil screams 90% taxes!
+  countdown_bomb_fuse: The Q4 deadline fuse sparks down: three... two... one... BOOM!
+  breaking_news_scroll: LIVE FROM ROME: New CEO accidentally conquers Gaul before lunch!
+  ghost_ancestor_scold: Glowing imperial ghosts descend: "Did you put Rome in a spreadsheet?!"
+  year_end_report_card: Annual Emperor Review: Economy A+, Military S, HR Relations F-!
+  to_be_continued_outro: Next up: 50,000 Persian riders on the border... To Be Continued!
+  post_credit_bloopers: Post-credit bloopers: Cassius and Marcus grab iced coffee on set!
+  subscribe_imperial_decree: Official Imperial Decree: Hit Subscribe to join the Legion for Ep. 2!
+  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): imperial_email_inbox, kingdom_calendar, recruiting_interview, performance_review, royal_powerpoint, hr_complaint_box, salary_payday_queue, all_hands_balcony, ambush_forest, bridge_chokepoint, war_elephants_chariots, archer_rain_hill, retreat_stampede, war_room_sandtable, post_battle_field, silk_road_caravan, mint_coin_factory, blacksmith_forge, farm_harvest, gold_silver_mine, construction_wonder, tax_collector_door, bank_lender_desk, smuggler_cove, inflation_wheelbarrow, royal_banquet_poison, royal_wedding_alliance, coronation_ceremony, succession_heirs_fight, assassination_bedroom, royal_court_trial, burning_evidence, regent_puppet_strings, abdication_packing_box, treaty_signing_desk, map_trade_routes, map_frontline_sweep, map_wave_spread, map_city_popup, border_checkpoint, spy_disguise_reveal, courier_race, vassal_tribute_parade, peace_partition_cake, temple_oracle, grand_library, inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus, bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant, desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal, timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
+- chapter_title_card: big chapter title card between chapters: "CHAPTER 2" stamp over a burst, with the chapter name under it params {"label":"CHAPTER 2","title":"THE TREASURY HEIST","color":"#b91c1c"} (defaults; replace the texts for the episode).
+Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
+EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
+
+CÁCH TRẢ LỜI:
+- Lần trả lời đầu tiên: MỘT khối ```json gồm cả tập: {"meta":{"episode_id":"snake_case","title":"English YouTube title","title_vi":"..","era_year":n,"empire_name":".."},
+  "initial_stats":{"gold":n,"food":days,"army":n,"morale":0-100},
+  "map":{"regions":{"home":{"label":"NAME (YOU)","color":"#hex"},"north":{"label":"..","color":"#hex"},"west":{..},"south":{..}}},
+  "cast":{"king":{"role":"king","name":"You (the Emperor)","form":"standard","size":"standard","outfit":"..","outfit_alt":"officeShirt","hair":"..","hat":".."}, "<id>":{"role":"..","name":"..","office_analog":"..","form":"..","size":"thin|standard|fat","outfit":"..","hair":"..","hat":"..|null","gear":"..|null"}},
+  "chapters":[{"id":"ch01","index":1,"title":"..","title_vi":".."}, ... đủ 6 chương],
+  "beats":[ ...các câu của CHƯƠNG 1... ]}
+- Mỗi câu (beat): {"chapter":"ch01","scene":"..","text":"English narration","text_vi":"bản dịch tiếng Việt tự nhiên","tone":"excited|deadpan|sarcastic|dramatic|panic|whisper|proud (cách đọc; bỏ trống nếu đọc bình thường; câu chốt hài nên dùng deadpan hoặc sarcastic)","params":{..},"characters":[..],"anchors":[..],"office_metaphor":"..(tuỳ chọn)","stats_delta":{..}(tuỳ chọn)}
+- Khi tôi nhắn "tiếp", viết chương kế tiếp thành MỘT khối ```json dạng {"chapter":"ch02","beats":[...]}. Giữ đúng nhân vật, bản đồ, chỉ số đang có.
+- Chỉ dùng các key có trong danh sách dưới đây.
+
+KEY HỢP LỆ
+forms: standard, chad, bigboi, noodle, kid, dad, lady, elder, baby, toddler, teen, teengirl, brute, ghost
+hair: sidePart, cowlick, spiky, curlyCrop, slickBack, buzz, pompadour, mohawk, baldTufts, combOver, afro, mullet, topknot, romanCurls, bowlCut, longWild, queue, dreads, gibson, lowBun, longStraight, ponytail, braids, fingerWave, beehive, perm, flowing, egyptBob, pigtails, pixie, geisha, doubleBun, babyWisp, toddlerCurls, centrePart1840, curtains90, emoFringe, wildWhite, grannyBun, elderGrey, tonsure, victoryRolls, ringlets, feathered, flattop, moptop, powderWig, manBun, twoBlock, afroPuffs, cornrows, bantuKnots, fade, plainsBraids, vikingBraids, sangtu, indianBraid, himeCut, mongolBraids, maoriTopknot, mexicanBraids, quiffFade, texturedCrop, slickUnder, messyBun, wolfCut, sleekBob, beachWaves, halfUp, sideShave, boxBraids, curlyLong, curtainLong, braidedPony, splitDye
+hats: pirateBandana, tricorn, kepi, bucket, cowboy, fedora, bowler, stovepipe, slouch, nightcap, boater, witch, sunHat, farmStraw, conical, pith, baseball, capBack, beanie, police, sailor, graduation, nurse, chef, crown, jester, wizard, party, santa, fez, ushanka, nemes, mitre, headscarf, hood, kippah, deerstalker, propeller, helmet, flatcap, beret, tophat, straw, turban, hijab, kufi, sombrero
+gear (mũ giáp): knight, greatHelm, viking, roman, spartan, kabuto, soldier, pilot, moto, bike, hardhat, fire, astronaut, football, diver, ninja, luchador, balaclava
+faces: troll, bruh, jawdrop, wail, hysterical, rage, evil, disgust, terrified, heartEyes, money, tired, sus, starstruck, awkward, ko, puppy, proud, confused, scream, deadInside, flirty, sick, cool, strain, delight, sideeye, soul
+poses: stand, hold_watch, press_watch, point_up, point_out, hands_hips, flinch, finger_up, show_wrist, hand_mouth, clap, reach_up, hold_up, hold_out, push, write, knock, heave, crouch, crouch_low, kneel, kneel_work, sit, cheer, sit_chair, shrug, cool, dust, tiltL, tiltR, bend_down, lean_in
+outfits: pharaoh, egyptWorker, greek, toga, legionary, gladiator, viking, caveman, persian, hanRobe, knight, crusader, peasant, monk, king, queen, jester, archer, blacksmith, plagueDoctor, samurai, kimono, ninja, hanbok, mongol, emperor, chutThai, sari, maharaja, qing, doublet, pirateCaptain, pirateSailor, musketeer, colonial, redcoat, aristocrat, conquistador, pilgrim, ottoman, cowboy, sheriff, victorianGent, victorianLady, unionSoldier, conductor, goldMiner, saloonGirl, newsboy, napoleonic, ww1, bomberPilot, flapper, gangster, sailor, greaser, waitress, factory, detective, nurse40s, hippie, disco, tracksuit, punk, grunge, hoodie, tshirt, hawaiian, puffer, suit, doctor, surgeon, chef, firefighter, police, builder, mechanic, farmer, astronaut, scientist, pilot, judge, priest, courier, barista, kilt, charro, poncho, lederhosen, dirndl, agbada, maasai, thobe, parka, aoDai, wizardRobe, superhero, footballer, clown, karate, teeRinger, teeBreton, teePocket, teeBand, teeBaseball, teeHeart, teeSunset, tankStripe, poloClassic, poloStripe, henley, teeBlock, teeVneck, cropTop, camisole, tunicTop, sportTee, muscleTee, peplumTop, mockNeck, oxford, flannel, denimShirt, workShirt, blouseBow, blouseRuffle, linenShirt, gingham, grandad, sweaterCable, sweaterStripe, sweaterArgyle, sweaterFair, cardigan, turtleneck, sweatshirt, hoodieZip, hoodieTeen, vestKnit, rugby, denimJacket, bikerJacket, bomber, varsity, blazer, trench, peacoat, raincoat, windbreaker, fleece, parkaCity, gilet, duffle, overcoat, corduroy, trackTop, shacket, capeCoat, suedeFringe, puffLong, sundress, polkaDress, shirtDress, wrapDress, maxiDress, littleBlack, pinafore, teaDress, pencilSkirt, pleatSkirt, tartanSkirt, denimSkirt, tutuSkirt, slipDress, aLine, smockDress, halterDress, knitDress, dungareeDress, skaterDress, pyjamas, bathrobe, nightgown, onesie, babyBib, kidDungarees, kidDino, schoolBoy, schoolGirl, scoutKid, birthdayKid, teenLayer, momJeans, dadCasual, grandpa, grandma, gardener, apronHome, loungewear, beachWear, streetwear, techwear, skater, hipHop, raver, goth, emo, kpop, eGirl, cottagecore, y2k, preppy, hypeVest, bikerVest, gamer, athleisure, festival, vaporwave, harajuku, normcore, threePiece, pinstripe, tuxedo, dinnerJacket, powerSuit, officeShirt, startup, receptionist, banker, lawyerF, eveningGown, cocktail, bride, groom, prom, nurse, dentist, vet, pharmacist, teacher, librarian, waiter, bartender, baker, butcher, fishmonger, hairdresser, florist, cashier, bellhop, flightAttendant, housekeeper, janitor, pizzaDelivery, taxiDriver, busDriver, postman, shopAssistant, zookeeper, lifeguard, electrician, plumber, carpenter, painter, welder, miner, lumberjack, fisherman, beekeeper, roadWorker, binCollector, landscaper, trucker, docker, oilRig, engineer, architect, photographer, parkRanger, rancher, paramedic, soldier, armyOfficer, navyOfficer, airForce, marine, swat, securityGuard, trafficWarden, coastGuard, mountainRescue, forensic, hazmat, bombSquad, fighterPilot, prisonGuard, prisoner, customs, raceMarshal, skiPatrol, leatherTee, cardiganTote, dashiki, kente, boubou, zuluBeads, herero, kanga, habesha, tuareg, ndebele, amazigh, kaftanMorocco, djellaba, ankara, madiba, abaya, bisht, tatreez, kurdish, turkishFolk, chapan, kazakh, afghan, bedouin, yemeni, chokha, taraz, kurta, sherwani, lehenga, salwar, bhangra, nehru, dhoti, kandyan, daura, gho, qipao, tangSuit, hanfu, yukata, hakama, miko, happi, barong, kebaya, batik, longyi, sampot, laoSinh, morHom, hmong, chuba, flamenco, matador, bunad, sami, dutch, evzone, hungarian, krakow, vyshyvanka, sarafan, cossack, irishDance, gondolier, beefeater, swissGuard, huipil, andean, gaucho, buckskin, hula, maori, puletasi, taovala, guayabera, baiana, quadrille, mountie, cowgirl, stola, celt, aztec, inca, hoplite, byzantine, nun, merchant, landsknecht, tudorKing, elizabethan, cavalier, rococo, regencyGent, clerk1840, miner1849, nightshirt1840, stockVest1840, seaman1848, regencyLady, prairie, suffragette, ww2Soldier, zootSuit, mod, smockFrock, exciseCoat1780, basketball, baseball, gridiron, iceHockey, tennis, golfer, cyclist, runner, boxer, luchador, judoka, fencer, jockey, racingDriver, skier, snowboarder, surfer, swimmer, gymnast, figureSkater, cheerleader, referee, aerobics, cricketer, muayThai, elfRanger, elfQueen, dwarf, orc, darkKnight, paladin, sorceress, necromancer, druid, bard, rogue, barbarian, fairy, angel, demon, vampire, werewolf, mermaid, dragonKnight, iceQueen, witch, alchemist, fireMage, genie, valkyrie, starOfficer, robot, android, cyberpunk, alien, spaceMarine, steampunk, mechPilot, wastelander, neonRunner, spaceMiner, madScientist, skeleton, pumpkin, ghost, mummy, zombie, devil, scarecrow, santa, xmasElf, snowman, xmasJumper, bunny, bearSuit, penguin, dinoSuit, bee, ladybug, unicorn, shark, cactus, ringmaster, magician, ballerina, mime, rockStar, popDiva, vegas, operaSinger, showgirl, samba, bellyDancer, breakdancer, countrySinger, drumMajor, acrobat, strongman, fortuneTeller, deejay
+
+VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
+[{"scene":"office_isekai","text":"It's nine on a Friday night, and you're still fixing a KPI report nobody will ever read.","params":{"phase":"desk","kpi_text":"Q4 KPI: -18%"},"characters":[{"who":"king@alt","face":"tired"}],"anchors":[{"at":["KPI",1],"event":"punch"}],"text_vi":"Chín giờ tối thứ Sáu, bạn vẫn đang sửa một bản báo cáo KPI mà chẳng ai thèm đọc."},{"scene":"office_isekai","text":"You hit send. The screen flashes white, and the whole office folds in on itself.","params":{"phase":"flash","kpi_text":"Q4 KPI: -18%"},"characters":[{"who":"king@alt","face":"terrified","pose":"flinch"}],"anchors":[{"at":["flashes",1],"event":"flash"},{"at":["folds",1],"event":"shake"}],"text_vi":"Bạn bấm gửi. Màn hình lóe trắng, và cả văn phòng gập lại, nuốt chửng bạn."},{"scene":"throne_hall","text":"When you open your eyes, there's a three pound crown on your head and a cold throne under you.","params":{"light":"morning","zoom_to":"king"},"characters":[{"who":"king","slot":"throne","face":"confused","pose":"sit_chair"}],"anchors":[{"at":["crown",1],"event":"punch"}],"text_vi":"Mở mắt ra, trên đầu bạn là chiếc vương miện nặng gần một ký rưỡi, dưới mông là chiếc ngai lạnh ngắt."},{"scene":"king_meme_closeup","text":"Congratulations. It's the year eleven forty two, and you're the new emperor of a country that is going bankrupt.","params":{"bg":"panic","fx":"sweat","pop_text":"NEW CEO. NO BUDGET."},"characters":[{"who":"king","face":"terrified"}],"anchors":[{"at":["bankrupt",1],"event":"stamp"}],"text_vi":"Chúc mừng. Đây là năm 1142, và bạn là hoàng đế mới của một đất nước sắp phá sản."},{"scene":"council_office_split","text":"The last emperor ran away last night. No handover. No notes. Not even the password to the treasury.","params":{"left_title":"THE EMPIRE","right_title":"YOUR OLD OFFICE","left_label":"EMPEROR FLED","right_label":"BOSS QUIT. NO HANDOVER."},"characters":[{"who":"king","side":"left","face":"confused","pose":"shrug"},{"who":"king@alt","side":"right","face":"confused","pose":"shrug"}],"office_metaphor":"Emperor fled = boss quit with no handover","anchors":[{"at":["handover",1],"event":"punch"}],"text_vi":"Ông vua trước đã bỏ trốn đêm qua. Không bàn giao. Không ghi chú. Đến mật khẩu kho bạc cũng không để lại."},{"scene":"throne_hall","text":"Your chancellor bows low and hands you the royal books.","params":{"light":"morning"},"characters":[{"who":"king","slot":"throne","face":"sus","pose":"sit_chair"},{"who":"chancellor","slot":"left","view":"34","dir":1,"face":"standard","pose":"hold_out"}],"anchors":[{"at":["books",1],"event":"punch"}],"text_vi":"Tể tướng cúi rạp người, dâng lên sổ sách hoàng gia."},{"scene":"stats_dashboard","text":"The treasury holds one hundred and twenty gold bars.","params":{"focus":"gold","caption":"CASH FLOW: CRITICAL"},"characters":[{"who":"king","face":"terrified"}],"anchors":[{"at":["treasury",1],"event":"tick","target":"gold"}],"text_vi":"Ngân khố còn đúng 120 thỏi vàng."},{"scene":"stats_dashboard","text":"The granaries have twenty one days of food left.","params":{"focus":"food","caption":"RUNWAY: 21 DAYS"},"characters":[{"who":"king","face":"strain"}],"anchors":[{"at":["food",1],"event":"tick","target":"food"}],"text_vi":"Kho lương chỉ còn đủ ăn 21 ngày."},{"scene":"stats_dashboard","text":"On paper, you have eight hundred soldiers. In reality, half of them are holding sticks.","params":{"focus":"army","caption":"HEADCOUNT: MOSTLY FAKE"},"characters":[{"who":"king","face":"deadInside"}],"office_metaphor":"Paper army = fake headcount","anchors":[{"at":["paper",1],"event":"tick","target":"army"},{"at":["sticks",1],"event":"shake"}],"text_vi":"Trên giấy tờ, bạn có 800 lính. Thực tế, một nửa đang cầm gậy."},{"scene":"stats_dashboard","text":"And your people's trust in the crown? Thirty five out of a hundred.","params":{"focus":"morale","caption":"EMPLOYEE SATISFACTION: RED"},"characters":[{"who":"king","face":"awkward"}],"office_metaphor":"Public trust = employee satisfaction","anchors":[{"at":["trust",1],"event":"tick","target":"morale"}],"text_vi":"Còn lòng tin của dân vào triều đình? 35 trên 100."}]
+~~~~
+
+---
+
+## PHẦN D — Prompt: draw NEW scenes for the app
+
+You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. Prefer redrawing the hidden template scenes listed in PHẦN E as real, distinct scenes.
+
+### Scene pack contract
+
+Write each group of new scenes as **one self-contained file** `engine/scenes/packs/<pack_name>.mjs`. Claude then adds 2 lines to `engine/scenes/packs/index.mjs` and the scenes appear in the app (scene picker, AI prompt, checks). Nothing else needs changing.
+
+```js
+// engine/scenes/packs/my_pack.mjs
+const INK = '#2a1a1f';                       // helpers live inside the file
+export default {
+  name: 'My pack',
+  scenes: [
+    {
+      id: 'chapter_title_card',              // unique snake_case id, English
+      name_vi: 'Thẻ tên chương',             // Vietnamese name shown in the scene picker
+      dur: 3,                                // seconds of choreography (stretched to the beat length)
+      doc: 'big chapter title card between chapters',   // one English line for the AI script writer
+      params: { label: 'CHAPTER 2', title: 'THE TREASURY HEIST', color: '#b91c1c' },  // defaults
+      render(ctx, t, p, info) {
+        // ctx: CanvasRenderingContext2D, 1920x1080, already cleared
+        // t:   seconds, 0..dur
+        // p:   params = defaults above + the beat's params
+        // info: { u (0..1 progress), frame, fps, meta, map: { regions: { home|north|west|south: { label, color } } }, cast, characters }
+        ctx.fillStyle = '#b45309'; ctx.fillRect(0, 0, 1920, 1080);
+        ctx.font = '900 150px "DejaVu Sans", Arial, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#fff'; ctx.fillText(p.label, 960, 450);
+      },
+    },
+  ],
+};
+```
+
+Rules (please follow exactly):
+1. **Pure drawing**: `render` only draws on `ctx` from `t` and `p`. Same `t` → same picture (no `Math.random()` per frame; use a seeded hash). No `requestAnimationFrame`, timers, audio, DOM, `fetch`, images or external files. Creating an offscreen canvas for sprite caching is OK (do it lazily inside `render`, never at import time).
+2. **No imports** from the app. Put helpers (easing, rounded rect, puppet drawing) inside the pack file.
+3. **All on-screen text in English** and **every text that depends on the story comes from `p`** with an English default (names, numbers, captions). No Vietnamese on screen.
+4. **Keep the bottom 130 px clear** (y > 950): the app draws the subtitle bar there.
+5. Draw the full background each frame (the canvas is cleared to black before `render`).
+6. Style: thick ink outlines `#2a1a1f`, round white heads, flat bright colors, comic stamps — same look as the existing round-head scenes.
+7. Every scene must look **different**: own background, layout and action. Do not reuse one template for many scenes with only a different title.
+8. Return: the `.mjs` file(s) + a short list `id — Vietnamese name — what it shows — params`.
+
+---
+
+## PHẦN E — Scene list
+
+Offered in the scene picker and the AI prompt (53):
+
+| id | Tên |
+|---|---|
+| `office_isekai` | Văn phòng (mở đầu) |
+| `throne_hall` | Điện chầu |
+| `empire_map` | Bản đồ |
+| `stats_dashboard` | Bảng chỉ số |
+| `king_meme_closeup` | Cận mặt vua |
+| `council_office_split` | So sánh công sở |
+| `army_march` | Hành quân |
+| `battle_clash` | Giáp chiến |
+| `battle_topdown` | Trận từ trên cao |
+| `village_market` | Phố chợ |
+| `war_camp` | Doanh trại đêm |
+| `diplomacy_envoy` | Ngoại giao / tối hậu thư |
+| `crisis_decree` | Chọn quyết sách A/B/C |
+| `time_transition` | Chuyển cảnh thời gian |
+| `map_dialogue` | Bản đồ đối thoại |
+| `newspaper_spin` | Báo xoay vù |
+| `siege_wall` | Công thành |
+| `sea_fleet` | Thủy chiến |
+| `senate_chaos` | Nghị viện hỗn loạn |
+| `org_chart` | Sơ đồ phe phái |
+| `gag_cutaway` | Cắt cảnh hài |
+| `royal_group_chat` | Nhóm chat hoàng đế |
+| `treasury_vault` | Hầm kho bạc |
+| `spy_alley` | Hẻm mật mưu |
+| `dungeon_exile` | Ngục tối / lưu đày |
+| `tech_blueprint` | Bản vẽ cải cách |
+| `disaster_crisis` | Thiên tai / dịch bệnh |
+| `victory_triumph` | Diễu hành khải hoàn |
+| `royal_zoom_call` | Họp Zoom 4 Đế Chế |
+| `empire_stock_ticker` | Bảng Chứng Khoán $ROME |
+| `cavalry_charge` | Kỵ Binh Xung Phong |
+| `night_raid_camp` | Tập Kích Trại Đêm |
+| `duel_champion` | Solo Tướng Đấu Tướng |
+| `secret_eavesdrop` | Nghe Lén Sau Cột Đá |
+| `winter_freeze_camp` | Bão Tuyết Đóng Băng |
+| `vs_comparison_card` | Thẻ So Sánh VS |
+| `tier_list_ranking` | Bảng Xếp Hạng Tier List |
+| `pie_chart_budget` | Biểu Đồ Tròn Ngân Sách |
+| `wanted_poster_wall` | Lệnh Truy Nã Dán Tường |
+| `map_timelapse_grow` | Bản Đồ Phình To & Suy Tàn |
+| `flashback_ripple` | Hồi Tưởng Gợn Sóng |
+| `record_scratch_freeze` | Đứng Hình Record Scratch |
+| `cartoon_dust_fight` | Quả Cầu Bụi Ẩu Đả |
+| `trapdoor_drop` | Sập Hố Bí Mật Dưới Ngai |
+| `angel_devil_shoulder` | Thiên Thần & Ác Quỷ Vai Vua |
+| `countdown_bomb_fuse` | Ngòi Nổ Đếm Ngược |
+| `breaking_news_scroll` | Bản Tin Breaking News |
+| `ghost_ancestor_scold` | Hồn Ma Tiên Đế Mắng Vua |
+| `year_end_report_card` | Phiếu Điểm Tổng Kết Năm |
+| `to_be_continued_outro` | Kết Tập To Be Continued |
+| `post_credit_bloopers` | Hậu Trường Bloopers (Take 47) |
+| `subscribe_imperial_decree` | Chiếu Chỉ Subscribe Outro |
+| `chapter_title_card` | Thẻ tên chương |
+
+Hidden (78): they render if a script uses them, but are simple shared templates — good candidates to redraw:
+`imperial_email_inbox`, `kingdom_calendar`, `recruiting_interview`, `performance_review`, `royal_powerpoint`, `hr_complaint_box`, `salary_payday_queue`, `all_hands_balcony`, `ambush_forest`, `bridge_chokepoint`, `war_elephants_chariots`, `archer_rain_hill`, `retreat_stampede`, `war_room_sandtable`, `post_battle_field`, `silk_road_caravan`, `mint_coin_factory`, `blacksmith_forge`, `farm_harvest`, `gold_silver_mine`, `construction_wonder`, `tax_collector_door`, `bank_lender_desk`, `smuggler_cove`, `inflation_wheelbarrow`, `royal_banquet_poison`, `royal_wedding_alliance`, `coronation_ceremony`, `succession_heirs_fight`, `assassination_bedroom`, `royal_court_trial`, `burning_evidence`, `regent_puppet_strings`, `abdication_packing_box`, `treaty_signing_desk`, `map_trade_routes`, `map_frontline_sweep`, `map_wave_spread`, `map_city_popup`, `border_checkpoint`, `spy_disguise_reveal`, `courier_race`, `vassal_tribute_parade`, `peace_partition_cake`, `temple_oracle`, `grand_library`, `inventor_workshop`, `colosseum_arena`, `printing_propaganda`, `royal_academy`, `religious_schism`, `astronomer_comet`, `bathhouse_gossip`, `statue_unveil`, `angry_mob_gates`, `refugee_exodus`, `bread_line_ration`, `tavern_brawl`, `bandit_highway`, `fire_city_bucket`, `plague_quarantine`, `slave_revolt_chains`, `black_market_alley`, `ocean_storm_voyage`, `new_land_flag_plant`, `desert_oasis_citadel`, `oriental_palace_court`, `steppe_nomad_yurts`, `viking_longship_raid`, `jungle_pyramid_temple`, `medieval_castle_moat`, `mountain_pass_snow`, `river_delta_canal`, `timeline_scroll`, `pros_cons_scale`, `domino_chain_effect`, `iceberg_chart`, `checklist_clipboard`
+
+---
+
+## PHẦN F — Nhật ký thay đổi app (changelog)
+
+- **2026-12-02** — Packet gộp cho Gemini (GEMINI_PACKET.md), tự sinh từ code.
+- **2026-12-02** — Nhấn nhá cả câu một vế (tách ở dấu phẩy với câu dài, đổi nhịp từng câu); bật "Nhấn nhá" thì giọng tạo kiểu cũ bị bỏ để đọc lại.
+- **2026-12-02** — Giọng Edge "nhấn nhá": đọc từng vế với cao độ/tốc độ riêng, ngừng trước câu chốt; trường `tone` cho từng câu (chọn trên thẻ câu hoặc AI ghi trong JSON).
+- **2026-12-02** — Thêm chuẩn "scene pack" (`engine/scenes/packs/`) và cảnh mẫu `chapter_title_card`. Thêm file brief cho Gemini.
+- **2026-12-02** — Thêm cảnh #29–#130 từ Master Hub: 24 cảnh hiện trong danh sách, 78 cảnh khuôn chung ẩn nhưng vẫn vẽ được. `params.title` cho cảnh khuôn chung, `params.texts` để thay chữ.
+- **2026-12-01** — Thêm 14 cảnh #15–#28 (OverSimplified, nhóm chat, kho bạc…). Thay chữ bằng `params.texts`.
+- **2026-12-01** — 12 cảnh đầu tròn của Gemini thay cho cảnh cũ; thêm diplomacy_envoy, crisis_decree, time_transition. Giữ stats_dashboard và village_market.
+- **2026-11-30** — Cảnh đánh nhau (army_march, battle_clash, battle_topdown, village_market) theo bản demo.
+- **2026-11-29** — Nút xóa chương; chọn chương khi dán JSON.

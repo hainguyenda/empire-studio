@@ -1,4 +1,4 @@
-// Example scene pack (also the reference for the contract in GEMINI_BRIEF.md): a chapter title card.
+// Example scene pack (also the reference for the contract in GEMINI_PACKET.md): a chapter title card.
 const INK = '#2a1a1f';
 const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const backOut = u => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };

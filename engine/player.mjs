@@ -9,7 +9,7 @@ import * as S2228 from './scenes/scenes22_28.mjs';
 import { META as HUB_META, renderHub } from './scenes/hub130.mjs';
 import { PACKS } from './scenes/packs/index.mjs';
 
-// scene packs (GEMINI_BRIEF.md): render(ctx, t, params, info) on 1920x1080, t = 0..dur seconds stretched over the beat;
+// scene packs (GEMINI_PACKET.md): render(ctx, t, params, info) on 1920x1080, t = 0..dur seconds stretched over the beat;
 // params = the scene's defaults + the beat's params; params.texts swaps any text the scene writes
 function packScene(sc) {
   return (ctx, S) => { const bp = S.beat.params || {}, p = { ...(sc.params || {}), ...bp }, map = bp.texts && Object.keys(bp.texts).length ? bp.texts : null;

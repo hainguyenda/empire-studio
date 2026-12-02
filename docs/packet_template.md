@@ -1,0 +1,128 @@
+# EMPIRE STUDIO — GEMINI PACKET
+
+> **Cách dùng (cho bạn):** tải file này, đính kèm vào chat Gemini, rồi nhắn một trong các câu:
+> - *"Đọc packet. Làm PHẦN C: viết kịch bản tập mới, đề tài: … , {{CH}} chương."* → Gemini trả JSON, dán vào app bằng **Dán JSON**.
+> - *"Đọc packet. Làm PHẦN D: vẽ 10 cảnh mới theo chuẩn scene pack: …"* → Gemini trả file `.mjs`, gửi Claude để gắn vào app.
+> - *"Đọc packet. Góp ý / gợi ý 10 đề tài tập mới cho kênh."*
+>
+> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: {{DATE}}.
+
+---
+
+## PHẦN A — The app today (what it can do)
+
+**Empire Studio** (https://empire-studio-opal.vercel.app/) is a browser app that turns a bilingual script into a finished animated YouTube video (MP4 1920x1080, 30 fps). Workflow in 4 panels:
+
+1. **Script (Anh – Việt).** Each line ("beat") = one English narration sentence + Vietnamese translation + one animated scene + scene settings. Scripts come in as JSON (pasted from Claude/Gemini chat, opened from a file, or written by Gemini through the API). Chapters can be collapsed, deleted, replaced or added (the "Dán JSON" box lets the user choose which chapter a pasted JSON goes into). A checker flags wrong scene ids, same scene too many times in a row, quiet stretches > 25 s, too few office jokes, missing king in the first 5 s.
+2. **Preview 16:9** with subtitles and word highlight.
+3. **English voice** (automatic):
+   - **Edge voices (free, default):** 14 Microsoft neural voices; default **Christopher (deep male narrator)**, also Andrew, Brian, Guy, Eric, Roger, Steffan, Ryan (UK), Thomas (UK), William (AU), Aria, Jenny, Emma, Sonia (UK). Speed 0.8–1.2x.
+   - **"Nhấn nhá" delivery (on by default):** each line is read phrase by phrase, each phrase with its own pitch/speed: lively opening, rising questions, punchy exclamations, a short pause and a slower, lower **deadpan punchline**; long sentences turn at commas.
+   - **`tone` per line** (optional field in the JSON, also picked on each line card): `excited`, `deadpan`, `sarcastic`, `dramatic`, `panic`, `whisper`, `proud`. Omit for neutral lines. Use it! It is the main way to make the narrator sound like a comedy history channel.
+   - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
+4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
+
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. {{N_SHOWN}} scenes in the scene picker + {{N_HIDDEN}} hidden template scenes (full list in PHẦN E).
+
+---
+
+## PHẦN B — The channel & the video format (series bible)
+
+**Concept:** *"You wake up as an emperor…"* — second-person ("you") comedy-history videos in English. The viewer is a burned-out **office worker** who is thrown back in time (isekai) to rule a broke empire. Every problem of the empire is explained **as office life**: tribute = a big client demanding a discount, coup = a new boss replacing you, alliance = cross-team project, treasury = cash flow, granary = runway, morale = employee satisfaction, senate = all-hands meeting, rebels = a rival department, spies = someone leaking company data.
+
+**Target:** 10–15 minute videos = 5–7 chapters of ~2 minutes (26–32 lines, 280–340 words each). Audience: English-speaking YouTube viewers who like OverSimplified / history memes / office humor.
+
+**Episode shape:**
+1. *Cold open (office):* Friday night, a useless KPI report → white flash → year XXX AD on a cold throne. The king must appear within the first 5 seconds.
+2. *The mess:* the dashboard (gold, food in days, army, morale) — every number said in words and compared to office life.
+3. *The threats:* map with 3 hungry neighbours, an envoy's ultimatum, a scheming chancellor.
+4. *Your office skills as strategy:* stalling, "90-day review", equity instead of cash, restructuring, KPIs for generals — real cause and effect with numbers changing.
+5. *Set piece:* a battle, a heist, a trial, a festival…
+6. *Cliffhanger at the end of every chapter*; the last chapter sets up the next episode.
+
+**Voice of the writing:** funny, punchy, deadpan; short sentences; one line = 8–22 words; a twist, number change, map move or office joke at least every 20 seconds; numbers written in words ("one hundred and twenty") so the voice reads them right; punchline at the END of the line (the voice slows down and drops there); use `tone` on punchlines (`deadpan`/`sarcastic`) and on panic moments (`panic`).
+
+**Do not:** copy real channels' scripts or characters; use real living people; write on-screen text in Vietnamese (only `text_vi` is Vietnamese); use scene ids that are not in the list.
+
+---
+
+## PHẦN C — Prompt: write an episode script (paste-ready, this is exactly what the app sends)
+
+Replace `<<ĐỀ TÀI>>` with the topic (Vietnamese is fine) and the chapter count if needed.
+
+~~~~text
+{{SCRIPT_PROMPT}}
+~~~~
+
+---
+
+## PHẦN D — Prompt: draw NEW scenes for the app
+
+You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. Prefer redrawing the hidden template scenes listed in PHẦN E as real, distinct scenes.
+
+### Scene pack contract
+
+Write each group of new scenes as **one self-contained file** `engine/scenes/packs/<pack_name>.mjs`. Claude then adds 2 lines to `engine/scenes/packs/index.mjs` and the scenes appear in the app (scene picker, AI prompt, checks). Nothing else needs changing.
+
+```js
+// engine/scenes/packs/my_pack.mjs
+const INK = '#2a1a1f';                       // helpers live inside the file
+export default {
+  name: 'My pack',
+  scenes: [
+    {
+      id: 'chapter_title_card',              // unique snake_case id, English
+      name_vi: 'Thẻ tên chương',             // Vietnamese name shown in the scene picker
+      dur: 3,                                // seconds of choreography (stretched to the beat length)
+      doc: 'big chapter title card between chapters',   // one English line for the AI script writer
+      params: { label: 'CHAPTER 2', title: 'THE TREASURY HEIST', color: '#b91c1c' },  // defaults
+      render(ctx, t, p, info) {
+        // ctx: CanvasRenderingContext2D, 1920x1080, already cleared
+        // t:   seconds, 0..dur
+        // p:   params = defaults above + the beat's params
+        // info: { u (0..1 progress), frame, fps, meta, map: { regions: { home|north|west|south: { label, color } } }, cast, characters }
+        ctx.fillStyle = '#b45309'; ctx.fillRect(0, 0, 1920, 1080);
+        ctx.font = '900 150px "DejaVu Sans", Arial, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = '#fff'; ctx.fillText(p.label, 960, 450);
+      },
+    },
+  ],
+};
+```
+
+Rules (please follow exactly):
+1. **Pure drawing**: `render` only draws on `ctx` from `t` and `p`. Same `t` → same picture (no `Math.random()` per frame; use a seeded hash). No `requestAnimationFrame`, timers, audio, DOM, `fetch`, images or external files. Creating an offscreen canvas for sprite caching is OK (do it lazily inside `render`, never at import time).
+2. **No imports** from the app. Put helpers (easing, rounded rect, puppet drawing) inside the pack file.
+3. **All on-screen text in English** and **every text that depends on the story comes from `p`** with an English default (names, numbers, captions). No Vietnamese on screen.
+4. **Keep the bottom 130 px clear** (y > 950): the app draws the subtitle bar there.
+5. Draw the full background each frame (the canvas is cleared to black before `render`).
+6. Style: thick ink outlines `#2a1a1f`, round white heads, flat bright colors, comic stamps — same look as the existing round-head scenes.
+7. Every scene must look **different**: own background, layout and action. Do not reuse one template for many scenes with only a different title.
+8. Return: the `.mjs` file(s) + a short list `id — Vietnamese name — what it shows — params`.
+
+---
+
+## PHẦN E — Scene list
+
+Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
+
+| id | Tên |
+|---|---|
+{{SHOWN}}
+
+Hidden ({{N_HIDDEN}}): they render if a script uses them, but are simple shared templates — good candidates to redraw:
+{{HIDDEN}}
+
+---
+
+## PHẦN F — Nhật ký thay đổi app (changelog)
+
+- **2026-12-02** — Packet gộp cho Gemini (GEMINI_PACKET.md), tự sinh từ code.
+- **2026-12-02** — Nhấn nhá cả câu một vế (tách ở dấu phẩy với câu dài, đổi nhịp từng câu); bật "Nhấn nhá" thì giọng tạo kiểu cũ bị bỏ để đọc lại.
+- **2026-12-02** — Giọng Edge "nhấn nhá": đọc từng vế với cao độ/tốc độ riêng, ngừng trước câu chốt; trường `tone` cho từng câu (chọn trên thẻ câu hoặc AI ghi trong JSON).
+- **2026-12-02** — Thêm chuẩn "scene pack" (`engine/scenes/packs/`) và cảnh mẫu `chapter_title_card`. Thêm file brief cho Gemini.
+- **2026-12-02** — Thêm cảnh #29–#130 từ Master Hub: 24 cảnh hiện trong danh sách, 78 cảnh khuôn chung ẩn nhưng vẫn vẽ được. `params.title` cho cảnh khuôn chung, `params.texts` để thay chữ.
+- **2026-12-01** — Thêm 14 cảnh #15–#28 (OverSimplified, nhóm chat, kho bạc…). Thay chữ bằng `params.texts`.
+- **2026-12-01** — 12 cảnh đầu tròn của Gemini thay cho cảnh cũ; thêm diplomacy_envoy, crisis_decree, time_transition. Giữ stats_dashboard và village_market.
+- **2026-11-30** — Cảnh đánh nhau (army_march, battle_clash, battle_topdown, village_market) theo bản demo.
+- **2026-11-29** — Nút xóa chương; chọn chương khi dán JSON.

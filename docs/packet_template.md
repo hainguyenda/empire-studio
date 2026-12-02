@@ -118,6 +118,7 @@ Hidden ({{N_HIDDEN}}): they render if a script uses them, but are simple shared 
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-02** — Sửa đánh số chương: xoá chương xong thì chương mới lấy lại số trống nhỏ nhất (xoá ch04 → chương mới là ch04), chương luôn xếp theo số; chương AI khai sẵn mà chưa có câu hiện trong ô "Đưa vào chương" là "Điền Chương N".
 - **2026-12-02** — Thêm Pack 11 (8 cảnh #131–#138, chiến dịch hải chiến & hỏa thuyền): armory_deal_unlock, army_rally_cheer, shipyard_hackathon, weapon_test_fire, enemy_camp_panic, harbor_iron_chain, naval_chain_breach, fire_barge_launch — gói cảnh đầu tiên Gemini viết đúng chuẩn scene pack.
 - **2026-12-02** — Máy chủ giọng Edge của app cho phép app Giọng Đọc (giong-doc.vercel.app) dùng chung 14 giọng Edge.
 - **2026-12-02** — Sửa thanh trượt xem trước bị thụt vào một khúc (CSS ô nhập áp nhầm vào thanh trượt) và dòng thông tin ghi "undefined" với các cảnh mới.

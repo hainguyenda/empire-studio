@@ -87,12 +87,13 @@ function removeChapter(c) {
   if (FULL) FULL = null;
   COLLAPSED.delete(c.id); saveCollapsed();
   setEpisode(deleteChapter(EP, c.id, assets), { keepVoices: true });
+  $('json-target').value = ''; jsonTargetHint(); $('json-log').textContent = `✓ Đã xoá ${chapName(c)} (${c.id}). Chương mới tiếp theo sẽ là ${nextChapterId(EP.chapters)}.`;
 }
 // "Dán JSON" box: which chapter the pasted lines go into
 function fillJsonTarget() {
   const sel = $('json-target'), keep = sel.value, nid = nextChapterId(EP.chapters);
   sel.innerHTML = `<option value="">Tự động theo JSON (cả tập → thay tập; 1 chương → theo mã "chapter")</option>`
-    + EP.chapters.filter(c => EP.beats.some(b => b.chapter === c.id)).map(c => `<option value="${c.id}">Thay ${chapName(c)} (${c.id})</option>`).join('')
+    + EP.chapters.map(c => EP.beats.some(b => b.chapter === c.id) ? `<option value="${c.id}">Thay ${chapName(c)} (${c.id})</option>` : `<option value="${c.id}">Điền ${chapName(c)} (${c.id}) · chưa có câu</option>`).join('')
     + `<option value="${NEW_CHAPTER}">+ Thêm chương mới ở cuối (${nid})</option>`;
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : ''; jsonTargetHint();
 }
@@ -126,7 +127,7 @@ $('mode-ai').onclick = () => { $('box-ai').hidden = !$('box-ai').hidden; $('box-
 $('mode-json').onclick = () => { $('box-json').hidden = !$('box-json').hidden; $('box-ai').hidden = true; };
 $('json-cancel').onclick = () => $('box-json').hidden = true;
 $('json-apply').onclick = () => { try { const target = $('json-target').value;
-    if (target && target !== NEW_CHAPTER && !confirm(`Thay toàn bộ câu của ${chapName(EP.chapters.find(c => c.id === target))} bằng JSON vừa dán?`)) return;
+    if (target && target !== NEW_CHAPTER && EP.beats.some(b => b.chapter === target) && !confirm(`Thay toàn bộ câu của ${chapName(EP.chapters.find(c => c.id === target))} bằng JSON vừa dán?`)) return;
     const r = mergePasted($('json-in').value, EP, assets, target, $('json-title').value); setEpisode(r.ep, { keepVoices: r.kind === 'chapter' }); if (r.kind === 'chapter') { EP.chapters.forEach(c => c.id !== r.chapter && COLLAPSED.add(c.id)); COLLAPSED.delete(r.chapter); saveCollapsed(); renderCards(); }
     $('json-log').textContent = r.kind === 'new' ? `✓ Đã nạp tập mới: ${r.ep.beats.length} câu.` : `✓ Đã ${r.replaced ? 'thay' : 'thêm'} ${chapName(r.ep.chapters.find(c => c.id === r.chapter))} (${r.chapter}): ${r.ep.beats.filter(b => b.chapter === r.chapter).length} câu. Tổng ${r.ep.beats.length} câu.`; $('json-in').value = ''; $('json-title').value = ''; }
   catch (e) { $('json-log').textContent = 'JSON lỗi: ' + e.message + '\nHãy copy đúng khối ```json mà AI trả lời (đủ từ { đến }).'; } };

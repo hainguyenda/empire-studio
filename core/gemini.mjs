@@ -148,7 +148,9 @@ export function repair(ep, assets) {
 // target = a chapter id: every pasted beat goes into (replaces) that chapter, whatever the JSON says.
 // target = NEW_CHAPTER: every pasted beat goes into a new chapter at the end (title from `title` or the JSON).
 export const NEW_CHAPTER = '__new__';
-export const nextChapterId = chapters => { let n = (chapters || []).length + 1; const ids = new Set((chapters || []).map(c => c.id)); while (ids.has(`ch${String(n).padStart(2, '0')}`)) n++; return `ch${String(n).padStart(2, '0')}`; };
+// the lowest free chNN: after deleting ch04, the next new chapter is ch04 again
+export const nextChapterId = chapters => { let n = 1; const ids = new Set((chapters || []).map(c => c.id)); while (ids.has(`ch${String(n).padStart(2, '0')}`)) n++; return `ch${String(n).padStart(2, '0')}`; };
+const chNum = id => { const m = /^ch(\d+)$/.exec(id || ''); return m ? +m[1] : Infinity; };
 export function mergePasted(text, current, assets, target = '', title = '') {
   const m = text.match(/```(?:json)?\s*([\s\S]*?)```/), raw = JSON.parse((m ? m[1] : text).trim());
   if (!target && (raw.meta || raw.cast)) return { ep: normalizeEpisode(raw, assets), kind: 'new' };
@@ -172,7 +174,6 @@ export function mergePasted(text, current, assets, target = '', title = '') {
 export function deleteChapter(current, id, assets) {
   const ep = JSON.parse(JSON.stringify(current));
   ep.beats = ep.beats.filter(b => b.chapter !== id); ep.chapters = ep.chapters.filter(c => c.id !== id);
-  ep.chapters.forEach((c, i) => c.index = i + 1);
   return normalizeEpisode(ep, assets);
 }
 
@@ -186,6 +187,9 @@ export function normalizeEpisode(raw, assets) {
   if (!ep.chapters || !ep.chapters.length) ep.chapters = [...new Set(ep.beats.map(b => b.chapter || 'ch01'))].map((id, i) => ({ id, index: i + 1, title: id }));
   // a line whose "chapter" is not in the chapter list would play in the video but never show in the list: give it a chapter
   for (const b of ep.beats) if (b.chapter && !ep.chapters.some(c => c.id === b.chapter)) ep.chapters.push({ id: b.chapter, index: ep.chapters.length + 1, title: b.chapter });
+  // chapters in chNN order (custom ids keep their place at the end), numbered 1..n
+  ep.chapters = ep.chapters.map((c, i) => [c, i]).sort((a, b) => (chNum(a[0].id) - chNum(b[0].id)) || (a[1] - b[1])).map(([c]) => c);
+  ep.chapters.forEach((c, i) => c.index = i + 1);
   { const order = ep.chapters.map(c => c.id); ep.beats.sort((a, b) => order.indexOf(a.chapter || order[0]) - order.indexOf(b.chapter || order[0])); }
   const seen = {}; ep.beats.forEach(b => { b.chapter = b.chapter || ep.chapters[0].id; seen[b.chapter] = (seen[b.chapter] || 0) + 1; b.id = `${b.chapter}_s${String(seen[b.chapter]).padStart(3, '0')}`; });
   return repair(ep, assets);

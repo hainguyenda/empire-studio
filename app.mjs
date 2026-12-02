@@ -1,7 +1,7 @@
 // Empire Studio: one page like Kai 3D Studio. Script cards (left) | preview, voice, export (right).
 import { bake } from './core/bake.mjs';
 import { align } from './core/align.mjs';
-import { validate, SCENES } from './core/validate.mjs';
+import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
 import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, deleteChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
 import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR } from './core/voice.mjs';
 import { VOICES as KOKORO_VOICES, toWav } from './core/tts.mjs';
@@ -58,7 +58,7 @@ function renderCards() {
     for (const [b, i] of beats) {
       const el = document.createElement('div'); el.className = 'card'; el.dataset.i = i;
       el.innerHTML = `<div class="top"><button class="go">#${String(i + 1).padStart(2, '0')} ▶ xem</button>
-        <select>${SCENES.map(s => `<option value="${s}" ${s === b.scene ? 'selected' : ''}>${SCENE_VI[s]}</option>`).join('')}</select>
+        <select>${(SCENES.includes(b.scene) ? SCENES : [...SCENES, b.scene]).map(s => `<option value="${s}" ${s === b.scene ? 'selected' : ''}>${SCENE_VI[s] || HUB_NAMES[s] || s}</option>`).join('')}</select>
         <span class="vstat"></span><span class="acts"><button class="listen" title="Nghe câu này">🔊</button><button class="regen" title="Đọc lại câu này">↻</button></span></div>
         <textarea>${b.text}</textarea><div class="vi">${b.text_vi || ''}</div>`;
       el.querySelector('.go').onclick = () => seekBeat(i);

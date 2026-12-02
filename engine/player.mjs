@@ -6,6 +6,8 @@ import { renderDemoScene } from './scenes/demo_battle.mjs';
 import { render14 } from './scenes/gemini14.mjs';
 import * as OS7 from './scenes/oversimplified7.mjs';
 import * as S2228 from './scenes/scenes22_28.mjs';
+import { META as HUB_META, renderHub } from './scenes/hub130.mjs';
+const HUB = Object.fromEntries(HUB_META.filter(m => m.num >= 29).map(m => [m.id, (ctx, S) => { const p = S.beat.params || {}; renderHub(ctx, m.id, S.u, { title: p.title, texts: p.texts }); }]));
 
 // 14 more Gemini scenes; params.texts = {"TEXT SHOWN": "NEW TEXT"} replaces any of their built-in texts
 const MAPLBL = { GERMANIA: 'north', 'GAUL REBELS': 'west', 'EGYPT GRAIN': 'south', 'ROME (YOU)': 'home' };
@@ -45,7 +47,7 @@ function g14(id) {
   };
 }
 const G = ids => Object.fromEntries(ids.map(id => [id, g14(id)]));
-export const SCENES = { stats_dashboard, village_market: demoScene('village_market'), ...X(OS7), ...X(S2228),
+export const SCENES = { ...HUB, stats_dashboard, village_market: demoScene('village_market'), ...X(OS7), ...X(S2228),
   ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_clash', 'battle_topdown', 'time_transition']) };
 export const stateOf = c => ({ view: c.view || 'front', dir: c.dir || 1, face: c.face || 'standard', pose: c.pose || 'stand' });
 const keyOf = (who, st) => who + '|' + JSON.stringify(st);

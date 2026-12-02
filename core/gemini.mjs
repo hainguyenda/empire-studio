@@ -1,3 +1,4 @@
+import { ALL_SCENES } from './validate.mjs';
 // Write an episode with Gemini (user's own free API key). Two steps: outline (cast, map, chapters), then the beats of each chapter.
 export const MAP_TEMPLATE = {
   regions: {
@@ -39,6 +40,32 @@ const SCENE_DOC = `SCENES (use only these ids; params exactly as listed; every t
   tech_blueprint: blueprint of new inventions. texts: "IMPERIAL R&D BLUEPRINT · ROME v2.0", "★ TECH UNLOCKED! ★", "STONE AQUEDUCT", "ROMAN ONAGER", "TAX LEDGER ERP".
   disaster_crisis: storm, crop failure and plague. texts: "⚠  SERVER OUTAGE  ·  CROP FAILURE -50%  ·  PANIC MODE  ⚠".
   victory_triumph: victory parade with cheering crowds. texts: "VICTORIA · YEAR 200", "YEAR-END PARTY! ★ 99% APPROVAL".
+  HUB SCENES (built-in texts can be replaced with params {texts:{...}}; params.title = the caption some of them print, SHORT CAPS):
+  royal_zoom_call: Ptolemy is on mute, Clodius froze on Wi-Fi, and Germania left the call.
+  empire_stock_ticker: $ROME crashes 48% on coup rumors, then rockets +180% after victory!
+  cavalry_charge: Heavy Roman cavalry thunders across the plains in dust and steel!
+  night_raid_camp: Midnight raid! Enemy troops scramble out of burning tents in pajamas!
+  duel_champion: Two champions clash 1v1 in the arena dust with live arcade health bars!
+  secret_eavesdrop: Hidden behind a marble pillar, your giant ear catches Cassius plotting!
+  winter_freeze_camp: Temperatures drop to -32°C and your whole army freezes into ice cubes!
+  vs_comparison_card: Lightning splits the screen: ROME vs GAUL head-to-head stat bars!
+  tier_list_ranking: S-Tier Marcus celebrates with a trophy while Cassius drops straight to F!
+  pie_chart_budget: 48% of Rome budget vanishes into Cassius "Admin Fees"—EMBEZZLEMENT!
+  wanted_poster_wall: WANTED 500 GOLD: Senator Cassius—CAPTURED! Wait... ESCAPED!!
+  map_timelapse_grow: Rome expands to peak glory by 275 AD—then snaps back into civil war!
+  flashback_ripple: Wavy sepia flashback to that one sneaky spreadsheet trick from 2026!
+  record_scratch_freeze: *Record scratch* Yep, that’s me—wondering how I got surrounded.
+  cartoon_dust_fight: Cabinet meeting turns into a swirling cartoon brawl of flying helmets!
+  trapdoor_drop: You casually pull the red HR Exit lever right under Senator Cassius.
+  angel_devil_shoulder: Your shoulder angel wants peace; your devil screams 90% taxes!
+  countdown_bomb_fuse: The Q4 deadline fuse sparks down: three... two... one... BOOM!
+  breaking_news_scroll: LIVE FROM ROME: New CEO accidentally conquers Gaul before lunch!
+  ghost_ancestor_scold: Glowing imperial ghosts descend: "Did you put Rome in a spreadsheet?!"
+  year_end_report_card: Annual Emperor Review: Economy A+, Military S, HR Relations F-!
+  to_be_continued_outro: Next up: 50,000 Persian riders on the border... To Be Continued!
+  post_credit_bloopers: Post-credit bloopers: Cassius and Marcus grab iced coffee on set!
+  subscribe_imperial_decree: Official Imperial Decree: Hit Subscribe to join the Legion for Ep. 2!
+  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): imperial_email_inbox, kingdom_calendar, recruiting_interview, performance_review, royal_powerpoint, hr_complaint_box, salary_payday_queue, all_hands_balcony, ambush_forest, bridge_chokepoint, war_elephants_chariots, archer_rain_hill, retreat_stampede, war_room_sandtable, post_battle_field, silk_road_caravan, mint_coin_factory, blacksmith_forge, farm_harvest, gold_silver_mine, construction_wonder, tax_collector_door, bank_lender_desk, smuggler_cove, inflation_wheelbarrow, royal_banquet_poison, royal_wedding_alliance, coronation_ceremony, succession_heirs_fight, assassination_bedroom, royal_court_trial, burning_evidence, regent_puppet_strings, abdication_packing_box, treaty_signing_desk, map_trade_routes, map_frontline_sweep, map_wave_spread, map_city_popup, border_checkpoint, spy_disguise_reveal, courier_race, vassal_tribute_parade, peace_partition_cake, temple_oracle, grand_library, inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus, bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant, desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal, timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.`;
 
@@ -95,7 +122,7 @@ export function repair(ep, assets) {
     if (!['thin', 'standard', 'fat'].includes(c.size)) c.size = 'standard';
   }
   if (ep.cast.king && !ep.cast.king.outfit_alt) ep.cast.king.outfit_alt = 'officeShirt';
-  const SC = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split', 'army_march', 'battle_clash', 'battle_topdown', 'village_market', 'war_camp', 'diplomacy_envoy', 'crisis_decree', 'time_transition', 'map_dialogue', 'newspaper_spin', 'siege_wall', 'sea_fleet', 'senate_chaos', 'org_chart', 'gag_cutaway', 'royal_group_chat', 'treasury_vault', 'spy_alley', 'dungeon_exile', 'tech_blueprint', 'disaster_crisis', 'victory_triumph'];
+  const SC = ALL_SCENES;
   ep.beats = ep.beats.filter(b => b && b.text);
   for (const b of ep.beats) {
     if (!SC.includes(b.scene)) b.scene = 'throne_hall';

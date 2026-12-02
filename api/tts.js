@@ -7,12 +7,17 @@ const VOICES = new Set([
   'en-US-ChristopherNeural', 'en-US-AndrewMultilingualNeural', 'en-US-BrianMultilingualNeural', 'en-US-GuyNeural', 'en-US-EricNeural', 'en-US-RogerNeural', 'en-US-SteffanNeural',
   'en-GB-RyanNeural', 'en-GB-ThomasNeural', 'en-AU-WilliamNeural', 'en-US-AriaNeural', 'en-US-JennyNeural', 'en-US-EmmaMultilingualNeural', 'en-GB-SoniaNeural',
 ]);
+const PARTNERS = ['https://giong-doc.vercel.app', 'https://giong-doc-kai-nguyen1.vercel.app'];
 const hits = new Map();   // light rate limit: 300 requests / 10 min per IP
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   const origin = req.headers.origin || req.headers.referer || '', host = req.headers.host || '';
-  if (origin && host && !origin.includes(host)) return res.status(403).json({ error: 'Chỉ dùng từ trang app' });
+  // the app itself, plus the sister app "Giọng Đọc" (giong-doc.vercel.app) that offers the same Edge voices
+  const partner = PARTNERS.find(o => origin.startsWith(o));
+  if (partner) { res.setHeader('Access-Control-Allow-Origin', partner); res.setHeader('Vary', 'Origin'); res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type'); }
+  if (req.method === 'OPTIONS') return res.status(partner ? 204 : 403).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  if (origin && host && !origin.includes(host) && !partner) return res.status(403).json({ error: 'Chỉ dùng từ trang app' });
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0] || 'x', now = Date.now(), h = (hits.get(ip) || []).filter(t => now - t < 600000);
   if (h.length > 300) return res.status(429).json({ error: 'Gọi quá nhiều, chờ vài phút rồi thử lại' }); h.push(now); hits.set(ip, h);
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});

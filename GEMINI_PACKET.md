@@ -23,7 +23,7 @@
    - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
 4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
 
-**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 126 scenes in the scene picker + 13 hidden template scenes (full list in PHẦN E).
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 134 scenes in the scene picker + 5 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -114,7 +114,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
   to_be_continued_outro: Next up: 50,000 Persian riders on the border... To Be Continued!
   post_credit_bloopers: Post-credit bloopers: Cassius and Marcus grab iced coffee on set!
   subscribe_imperial_decree: Official Imperial Decree: Hit Subscribe to join the Legion for Ep. 2!
-  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal, timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
+  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
 - chapter_title_card: big chapter title card between chapters: "CHAPTER 2" stamp over a burst, with the chapter name under it params {"label":"CHAPTER 2","title":"THE TREASURY HEIST","color":"#b91c1c"} (defaults; replace the texts for the episode).
 - armory_deal_unlock: mercenary guards calculate 5% loot equity, grin with money eyes, snap the padlock and open the gleaming armory params {"deal_text":"5% VENICE LOOT","math_text":"+$$$ PROFIT!","stamp_text":"DEAL! ARMORY OPEN!"} (defaults; replace the texts for the episode).
 - army_rally_cheer: crowds of Vikings and soldiers hop, pump axes and roar in hype waves under waving imperial banners params {"bubble1":"5% LOOT?!","bubble2":"DEAL!","bubble3":"WE FIGHT TILL DAWN!","stamp_text":"MORALE +100% · FIGHTING!"} (defaults; replace the texts for the episode).
@@ -189,6 +189,14 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - black_market_alley: Inside a dim alley, a shady dealer opens his coat selling salt and iron at 500% markup! params {} (defaults; replace the texts for the episode).
 - ocean_storm_voyage: Your flagship pitches wildly through towering ocean storm waves and blinding lightning! params {} (defaults; replace the texts for the episode).
 - new_land_flag_plant: You plant the SPQR flag claiming "uninhabited land"—locals stare: "Bro, we literally live here!" params {} (defaults; replace the texts for the episode).
+- desert_oasis_citadel: Golden domes shimmer beside a turquoise oasis as desert sultans welcome your envoy! params {} (defaults; replace the texts for the episode).
+- oriental_palace_court: Beneath curved crimson eaves and glowing red lanterns sits the Dragon Throne of the East! params {} (defaults; replace the texts for the episode).
+- steppe_nomad_yurts: White felt yurts dot the endless green steppe as nomad horse archers thunder past! params {} (defaults; replace the texts for the episode).
+- viking_longship_raid: Dragon-headed longships burst from icy coastal fog as Viking raiders leap onto the shore! params {} (defaults; replace the texts for the episode).
+- jungle_pyramid_temple: Deep inside misty jungle vines rises an ancient stepped stone temple guarded by colorful parrots! params {} (defaults; replace the texts for the episode).
+- medieval_castle_moat: Heavy iron chains clank as the medieval drawbridge slams down across the moat to unleash knights! params {} (defaults; replace the texts for the episode).
+- mountain_pass_snow: Hannibal leads armored war elephants straight over freezing Alpine snow peaks toward Rome! params {} (defaults; replace the texts for the episode).
+- river_delta_canal: Golden grain barges glide effortlessly down your new delta canal ringing +80 FOOD nonstop! params {} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -266,7 +274,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (126):
+Offered in the scene picker and the AI prompt (134):
 
 | id | Tên |
 |---|---|
@@ -396,14 +404,23 @@ Offered in the scene picker and the AI prompt (126):
 | `black_market_alley` | Chợ Đen Trong Ngõ Tối |
 | `ocean_storm_voyage` | Thuyền Vượt Bão Biển |
 | `new_land_flag_plant` | Cắm Cờ Vùng Đất Mới |
+| `desert_oasis_citadel` | Thành Ốc Đảo Sa Mạc |
+| `oriental_palace_court` | Điện Chầu Á Đông |
+| `steppe_nomad_yurts` | Thảo Nguyên Lều Yurt |
+| `viking_longship_raid` | Thuyền Rồng Viking |
+| `jungle_pyramid_temple` | Kim Tự Tháp Rừng Rậm |
+| `medieval_castle_moat` | Lâu Đài Cầu Treo |
+| `mountain_pass_snow` | Vượt Đèo Tuyết Alps |
+| `river_delta_canal` | Kênh Đào Châu Thổ |
 
-Hidden (13): they render if a script uses them, but are simple shared templates — good candidates to redraw:
-`desert_oasis_citadel`, `oriental_palace_court`, `steppe_nomad_yurts`, `viking_longship_raid`, `jungle_pyramid_temple`, `medieval_castle_moat`, `mountain_pass_snow`, `river_delta_canal`, `timeline_scroll`, `pros_cons_scale`, `domino_chain_effect`, `iceberg_chart`, `checklist_clipboard`
+Hidden (5): they render if a script uses them, but are simple shared templates — good candidates to redraw:
+`timeline_scroll`, `pros_cons_scale`, `domino_chain_effect`, `iceberg_chart`, `checklist_clipboard`
 
 ---
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Từ file "Tập 11 (#101–#110)": vẽ thật cho 8 cảnh ẩn desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal. Claude vẽ lại góc nhìn #106 (mặt đất ngang chân lâu đài, hào nước dưới cầu treo, kỵ sĩ đi thành hàng).
 - **2026-12-03** — Từ file "Tập 10 (#91–#100)": vẽ thật cho 9 cảnh ẩn bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant. Claude sửa: #99 người lính đứng ở mũi thuyền, không che chữ SPQR trên buồm. winter_freeze_camp app đã có.
 - **2026-12-03** — Từ file "Tập 9 (#81–#90)": vẽ thật cho 10 cảnh ẩn inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus. Claude sửa bố cục: đuốc cầm sang bên (không che mặt), bóng thoại #84 đặt cạnh vua, băng chữ #89 không che vua.
 - **2026-12-03** — Từ file "Tập 8 (#71–#80)": vẽ thật cho 8 cảnh ẩn map_wave_spread, map_city_popup, border_checkpoint, spy_disguise_reveal, courier_race, vassal_tribute_parade, temple_oracle, grand_library. Claude sửa: bóng thoại tự thu nhỏ chữ cho vừa (#75 bị tràn chữ), các tỉnh ở #72 bo tròn tự nhiên thay vì lục giác cứng.

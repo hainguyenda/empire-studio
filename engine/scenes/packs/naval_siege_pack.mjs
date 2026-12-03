@@ -1221,6 +1221,23 @@ function render_enemy_camp_panic(ctx, t, p, info) {
         [240, 560, 1360, 1690].forEach(mx => {
           ctx.beginPath(); ctx.moveTo(mx, 565); ctx.lineTo(mx, 360); ctx.moveTo(mx - 58, 435); ctx.lineTo(mx + 58, 435); ctx.stroke();
         });
+        const embers = !!(p && p.embers && p.embers !== 'off');
+        if (embers) {
+          // Burning fleet in the bay: orange glow + flames on every mast
+          const gl = ctx.createLinearGradient(0, 330, 0, 660);
+          gl.addColorStop(0, 'rgba(249,115,22,0)'); gl.addColorStop(1, 'rgba(249,115,22,0.45)');
+          ctx.fillStyle = gl; ctx.fillRect(0, 330, W, 330);
+          [240, 560, 1360, 1690].forEach((mx, i) => {
+            for (let k = 0; k < 3; k++) {
+              const fx = mx + (k - 1) * 34, fh = 70 + 30 * Math.sin(lt * 9 + i * 2 + k * 1.7);
+              ctx.fillStyle = k === 1 ? '#fde047' : '#f97316';
+              ctx.beginPath(); ctx.moveTo(fx - 26, 565); ctx.quadraticCurveTo(fx - 18, 565 - fh * 0.6, fx, 565 - fh);
+              ctx.quadraticCurveTo(fx + 18, 565 - fh * 0.6, fx + 26, 565); ctx.closePath(); ctx.fill();
+            }
+            ctx.fillStyle = '#fb923c';
+            ctx.beginPath(); ctx.moveTo(mx - 20, 440); ctx.quadraticCurveTo(mx, 380 - 20 * Math.sin(lt * 11 + i), mx + 20, 440); ctx.fill();
+          });
+        }
 
         // 3 Crimson-and-White Striped Crusader/Venetian Tents
         [520, 1020, 1520].forEach((tx) => {
@@ -1284,6 +1301,20 @@ function render_enemy_camp_panic(ctx, t, p, info) {
         ctx.fillStyle = '#475569';
         ctx.fillRect(-64, -64, 128, 14); ctx.fillRect(-64, -8, 128, 14);
         ctx.restore();
+
+        if (embers) {
+          // Ember rain falling over the whole camp
+          for (let i = 0; i < 70; i++) {
+            const sx = (i * 137.5) % W, sp = 260 + (i * 53) % 220;
+            const ey = ((i * 97) % 1100 + lt * sp) % 1150 - 60;
+            const ex = sx + Math.sin(lt * 2 + i) * 30 - (ey * 0.12);
+            const r = 4 + (i % 4) * 2;
+            ctx.fillStyle = 'rgba(253,186,116,0.35)'; ctx.beginPath(); ctx.arc(ex, ey, r * 2.2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = i % 3 ? '#fb923c' : '#fde047'; ctx.beginPath(); ctx.arc(ex, ey, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(249,115,22,0.5)'; ctx.lineWidth = r * 0.8;
+            ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(ex + 6, ey - r * 5); ctx.stroke();
+          }
+        }
 
         // Sequential panic bubbles
         if (lt > 0.4) drawBubble(ctx, 830, 390, b1, popEase(clamp((lt - 0.4) / 0.25, 0, 1)), 'down', 380);
@@ -1658,8 +1689,8 @@ export default {
       id: "enemy_camp_panic",
       name_vi: "Doanh Trại Địch Hỗn Loạn Vì Tin Đồn",
       dur: 4,
-      doc: "rival Venetian camp erupts into chaos over leaked flamethrower rumors as soldiers run in circles and dive into barrels",
-      params: {"scroll_text":"RUMOR: FLOATING FLAMETHROWERS","bubble1":"BURNS ON WATER?!","bubble2":"I DIDN'T SIGN UP FOR THIS!","bubble3":"CANCEL THE CRUSADE!","stamp_text":"ENEMY MORALE: PANIC!"},
+      doc: "rival Venetian camp erupts into chaos over leaked flamethrower rumors as soldiers run in circles and dive into barrels; burning ships in the bay and embers raining down (params embers:true only when the fleet is already burning)",
+      params: {"scroll_text":"RUMOR: FLOATING FLAMETHROWERS","bubble1":"BURNS ON WATER?!","bubble2":"I DIDN'T SIGN UP FOR THIS!","bubble3":"CANCEL THE CRUSADE!","stamp_text":"ENEMY MORALE: PANIC!","embers":false},
       render: render_enemy_camp_panic,
     },
     {

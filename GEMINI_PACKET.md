@@ -23,7 +23,7 @@
    - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
 4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
 
-**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 140 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 143 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -119,7 +119,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - army_rally_cheer: crowds of Vikings and soldiers hop, pump axes and roar in hype waves under waving imperial banners params {"bubble1":"5% LOOT?!","bubble2":"DEAL!","bubble3":"WE FIGHT TILL DAWN!","stamp_text":"MORALE +100% · FIGHTING!"} (defaults; replace the texts for the episode).
 - shipyard_hackathon: engineers pull a 3 AM unpaid hackathon in a night drydock assembling 12 fire barges with iced coffee and sparks params {"note_text":"UNPAID HACKATHON · 3 AM","count_label":"FIRE BARGES READY","stamp_text":"12 FIRE BARGES BUILT!"} (defaults; replace the texts for the episode).
 - weapon_test_fire: general pulls a bronze siphon lever blasting Greek Fire across night waves that burns twice as bright when hit by seawater params {"bubble_text":"WATER MAKES IT BRIGHTER?!","stamp_text":"GREEK FIRE: ONLINE!"} (defaults; replace the texts for the episode).
-- enemy_camp_panic: rival Venetian camp erupts into chaos over leaked flamethrower rumors as soldiers run in circles and dive into barrels params {"scroll_text":"RUMOR: FLOATING FLAMETHROWERS","bubble1":"BURNS ON WATER?!","bubble2":"I DIDN'T SIGN UP FOR THIS!","bubble3":"CANCEL THE CRUSADE!","stamp_text":"ENEMY MORALE: PANIC!"} (defaults; replace the texts for the episode).
+- enemy_camp_panic: rival Venetian camp erupts into chaos over leaked flamethrower rumors as soldiers run in circles and dive into barrels; burning ships in the bay and embers raining down (params embers:true only when the fleet is already burning) params {"scroll_text":"RUMOR: FLOATING FLAMETHROWERS","bubble1":"BURNS ON WATER?!","bubble2":"I DIDN'T SIGN UP FOR THIS!","bubble3":"CANCEL THE CRUSADE!","stamp_text":"ENEMY MORALE: PANIC!","embers":false} (defaults; replace the texts for the episode).
 - harbor_iron_chain: winch towers hoist a colossal iron chain dripping out of the twilight strait and lock a glowing harbor firewall shield params {"shield_label":"HARBOR FIREWALL","stamp_text":"HARBOR FIREWALL: LOCKED!"} (defaults; replace the texts for the episode).
 - naval_chain_breach: armored Venetian war galleys ram under flaming arrows and snap the harbor iron chain apart with sparks and screen shake params {"break_text":"SNAP!","stamp_text":"CHAIN BREACHED! TRAP SPRUNG!"} (defaults; replace the texts for the episode).
 - fire_barge_launch: emperor drops a blazing torch as sea-gates burst open and five Greek Fire barges surge out in wedge formation params {"order_text":"FIRE!","stamp_text":"CANCEL THE INVOICE!"} (defaults; replace the texts for the episode).
@@ -202,6 +202,9 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - iceberg_chart: Above water: Official Glory (10%). Below water: Pure Office Chaos & Bribes (90%)! params {} (defaults; replace the texts for the episode).
 - checklist_clipboard: Three green checkmarks—then a giant red FAIL on finally taking a peaceful weekend off! params {} (defaults; replace the texts for the episode).
 - greek_fire_naval_battle: sea battle at night: a Byzantine dromon sprays Greek Fire from a bronze siphon onto Venetian galleys; their sailors throw buckets of seawater and the fire flares up bigger with every splash params {"ally_label":"BYZANTIUM","enemy_label":"VENICE","bubble_text":"STOP THROWING WATER!","splash_text":"WHOOSH!","stamp_text":"FLEET ON FIRE!"} (defaults; replace the texts for the episode).
+- chain_bottleneck_fire: top-down map of a narrow strait: an iron chain blocks the harbor mouth, the enemy fleet jams against it ship by ship, then the whole jam catches fire and smokes params {"chain_label":"IRON CHAIN","jam_text":"200 SHIPS STUCK","stamp_text":"TRAFFIC JAM ON FIRE!"} (defaults; replace the texts for the episode).
+- pier_shield_wall: side view on a wooden harbor pier (empty clash_text/stamp_text = phase defaults BONK!/SHOVE!/CHARGE! and NOT ON OUR PIER!/PUSHED INTO THE BAY!/ENEMY ROUTED!) at night with burning ships behind: phase "hold" = the shield wall blocks a jammed enemy column (BONK), "push" = the wall advances and shoves the front ranks into the sea, "rout" = Viking axemen charge in and the enemy runs into a wall of fire and jumps into the bay params {"phase":"hold","ally_label":"3,000 SHAREHOLDERS","enemy_label":"20,000 CRUSADERS","clash_text":"","cry":"","stamp_text":""} (defaults; replace the texts for the episode).
+- viking_bonus_payout: the ruler shovels gold from an overflowing chest into a line of Viking mercenaries one by one; each one jumps for joy with a +5% tag while a BONUS PAID bar fills to 100% params {"bonus_text":"+5%","bubble_text":"PAID ON TIME?!","bar_label":"BONUS PAID","stamp_text":"BONUS PAID IN FULL!"} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -307,7 +310,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (140):
+Offered in the scene picker and the AI prompt (143):
 
 | id | Tên |
 |---|---|
@@ -451,6 +454,9 @@ Offered in the scene picker and the AI prompt (140):
 | `iceberg_chart` | Biểu Đồ Tảng Băng Trôi |
 | `checklist_clipboard` | Bảng Checklist Mục Tiêu |
 | `greek_fire_naval_battle` | Hải Chiến Lửa Hy Lạp |
+| `chain_bottleneck_fire` | Bẫy Xích Thắt Cổ Chai Rực Lửa |
+| `pier_shield_wall` | Tường Khiên Giữ Bến Cảng |
+| `viking_bonus_payout` | Trả Thưởng Cho Lính Viking |
 
 No hidden scenes left: every scene has its own drawing and is in the list above.
 
@@ -458,6 +464,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — 3 cảnh mới (Claude vẽ): #140 chain_bottleneck_fire (bẫy xích làm kẹt cả hạm đội rồi cháy), #141 pier_shield_wall (tường khiên trên bến cảng, phase hold / push / rout có Viking xông vào), #142 viking_bonus_payout (vua xúc vàng trả thưởng cho lính Viking). enemy_camp_panic thêm params embers:true (tàu cháy ngoài vịnh + mưa tàn lửa). Tổng 143 cảnh.
 - **2026-12-03** — Cảnh mới #139 greek_fire_naval_battle (Claude vẽ): thuyền Byzantium phun Lửa Hy Lạp vào tàu Venice, lính Venice tạt nước làm lửa bùng to hơn. Tổng 140 cảnh.
 - **2026-12-03** — treasury_vault mặc định chỉ còn cảnh vua mở rương rỗng; `phase: "rich"` = núi vàng, `"both"` = rỗng rồi đầy.
 - **2026-12-03** — treasury_vault tách được 2 nửa: params `phase: "broke"` (chỉ hầm rỗng, tin xấu) hoặc `"rich"` (chỉ núi vàng, tin vui).

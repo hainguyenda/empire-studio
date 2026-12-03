@@ -91,17 +91,13 @@
   },
   {
    "chapter": "ch05",
-   "scene": "battle_topdown",
+   "scene": "chain_bottleneck_fire",
    "text": "The chain trap squeezes two hundred enemy ships into one burning bottleneck.",
    "text_vi": "Cái bẫy xích sắt dồn gọn hai trăm chiến thuyền địch vào đúng một nút thắt cổ chai rực lửa.",
    "params": {
-    "ally_name": "BYZANTIUM",
-    "enemy_name": "VENICE",
-    "ally_count": 3000,
-    "enemy_count": 20000,
-    "phase": "clash",
-    "ally_cry": "THEODOROS: FIRE!",
-    "enemy_cry": "ENRICO: RETREAT!"
+    "chain_label": "IRON CHAIN",
+    "jam_text": "200 SHIPS STUCK",
+    "stamp_text": "BOTTLENECK ON FIRE!"
    },
    "characters": [],
    "anchors": [
@@ -124,7 +120,8 @@
     "bubble1": "OUR SHIPS!",
     "bubble2": "I WANT A REFUND!",
     "bubble3": "ABANDON CAMP!",
-    "stamp_text": "VENICE: PANIC MODE!"
+    "stamp_text": "VENICE: PANIC MODE!",
+    "embers": true
    },
    "characters": [],
    "anchors": [
@@ -163,15 +160,15 @@
   },
   {
    "chapter": "ch05",
-   "scene": "bridge_chokepoint",
+   "scene": "pier_shield_wall",
    "text": "Desperate Crusaders pour onto the narrow pier and slam into a wall of steel shields.",
    "text_vi": "Đám quân Thập Tự Chinh tuyệt vọng tràn lên cầu tàu hẹp rồi đâm sầm vào bức tường khiên thép.",
    "params": {
-    "texts": {
-     "2,600 VETERANS": "3,000 SHAREHOLDERS",
-     "30,000 INVADERS": "20,000 CRUSADERS",
-     "NONE SHALL PASS!": "NOT ON OUR PIER!"
-    }
+    "phase": "hold",
+    "ally_label": "3,000 SHAREHOLDERS",
+    "enemy_label": "20,000 CRUSADERS",
+    "clash_text": "BONK!",
+    "stamp_text": "NOT ON OUR PIER!"
    },
    "characters": [],
    "anchors": [
@@ -186,13 +183,16 @@
   },
   {
    "chapter": "ch05",
-   "scene": "battle_clash",
+   "scene": "pier_shield_wall",
    "text": "Your three thousand shield carrying shareholders hold the harbor and shove the enemy back.",
    "text_vi": "Ba nghìn cổ đông cầm khiên của bạn giữ vững bến cảng rồi đẩy bật toàn bộ quân địch ra ngoài.",
    "params": {
-    "clash_text": "HOLD THE PIER!",
-    "king_before": "YOU: HOLD!",
-    "king_after": "YOU: PUSH!"
+    "phase": "push",
+    "ally_label": "3,000 SHAREHOLDERS",
+    "enemy_label": "20,000 CRUSADERS",
+    "clash_text": "SHOVE!",
+    "cry": "HOLD THE PIER!",
+    "stamp_text": "PUSH THEM BACK!"
    },
    "characters": [],
    "anchors": [
@@ -232,18 +232,15 @@
   },
   {
    "chapter": "ch05",
-   "scene": "battle_topdown",
+   "scene": "pier_shield_wall",
    "text": "Caught between Viking axes and a wall of flames, the Venetian army breaks and runs.",
    "text_vi": "Bị kẹp giữa rìu Viking và sóng lửa ngút trời, toàn quân Venice vỡ trận tháo chạy tán loạn.",
    "params": {
-    "ally_name": "BYZANTIUM",
-    "enemy_name": "VENICE",
-    "ally_count": 3000,
-    "enemy_count": 20000,
     "phase": "rout",
-    "rout_text": "VENICE ROUTED!",
-    "ally_cry": "OLAF: CHARGE!",
-    "enemy_cry": "ENRICO: RUN!"
+    "ally_label": "OLAF'S VIKINGS",
+    "clash_text": "CHARGE!",
+    "cry": "RUN!",
+    "stamp_text": "VENICE ROUTED!"
    },
    "characters": [],
    "anchors": [
@@ -451,12 +448,13 @@
   },
   {
    "chapter": "ch05",
-   "scene": "armory_deal_unlock",
+   "scene": "viking_bonus_payout",
    "text": "You pay Olaf's Vikings their full five percent equity bonus, on time, down to the last coin.",
    "text_vi": "Bạn giải ngân đủ khoản thưởng cổ phần năm phần trăm cho đám Viking của Olaf đúng hạn không thiếu một xu.",
    "params": {
-    "deal_text": "5% PAID OUT",
-    "math_text": "ON TIME!",
+    "bonus_text": "+5%",
+    "bubble_text": "PAID ON TIME?!",
+    "bar_label": "BONUS PAID",
     "stamp_text": "BONUS PAID IN FULL!"
    },
    "characters": [],

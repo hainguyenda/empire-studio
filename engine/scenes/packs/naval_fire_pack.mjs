@@ -1,15 +1,15 @@
 // Claude: Greek Fire sea battle (#139). The Byzantine dromon sprays liquid fire at Venetian galleys; their sailors throw
 // buckets of seawater and every splash makes the fire flare up bigger.
-const W = 1920, H = 1080, INK = '#1f1417', FONT = '"DejaVu Sans", Arial, sans-serif';
-const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const ease = x => 1 - Math.pow(1 - clamp(x), 3);
-const back = x => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+export const W = 1920, H = 1080, INK = '#1f1417', FONT = '"DejaVu Sans", Arial, sans-serif';
+export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+export const back = x => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+export const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
 
-function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+export function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
 // small round-head sailor
-function sailor(ctx, x, y, s, { body = '#7c3aed', helm = null, face = 'calm', arm = 0, dir = 1 } = {}) {
+export function sailor(ctx, x, y, s, { body = '#7c3aed', helm = null, face = 'calm', arm = 0, dir = 1 } = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s); ctx.lineWidth = 4; ctx.strokeStyle = INK;
   ctx.fillStyle = body; rr(ctx, -16, -40, 32, 40, 8); ctx.fill(); ctx.stroke();
   ctx.save(); ctx.translate(12, -32); ctx.rotate(-0.6 - arm * 1.6); ctx.fillStyle = body; rr(ctx, -5, 0, 10, 30, 5); ctx.fill(); ctx.stroke(); ctx.restore();
@@ -22,7 +22,7 @@ function sailor(ctx, x, y, s, { body = '#7c3aed', helm = null, face = 'calm', ar
   ctx.restore();
 }
 
-function flame(ctx, x, y, size, t, seed) {
+export function flame(ctx, x, y, size, t, seed) {
   if (size <= 0.02) return;
   for (let i = 0; i < 3; i++) {
     const k = [1, 0.7, 0.42][i], col = ['#dc2626', '#f97316', '#fde047'][i];
@@ -35,7 +35,7 @@ function flame(ctx, x, y, size, t, seed) {
   }
 }
 
-function stamp(ctx, text, x, y, k, bg, fg, rot) {
+export function stamp(ctx, text, x, y, k, bg, fg, rot) {
   if (k <= 0.01) return;
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
   ctx.font = `900 50px ${FONT}`; const w = ctx.measureText(text).width + 70;
@@ -43,7 +43,7 @@ function stamp(ctx, text, x, y, k, bg, fg, rot) {
   ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 3); ctx.restore();
 }
 
-function bubble(ctx, x, y, text, k) {
+export function bubble(ctx, x, y, text, k) {
   if (k <= 0.01) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.font = `800 34px ${FONT}`;
   const w = ctx.measureText(text).width + 50;
@@ -52,7 +52,7 @@ function bubble(ctx, x, y, text, k) {
   ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, -46); ctx.restore();
 }
 
-function hull(ctx, x, y, w, col, rock) {
+export function hull(ctx, x, y, w, col, rock) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rock);
   ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(-w / 2 - 40, -60); ctx.lineTo(w / 2 + 50, -70); ctx.quadraticCurveTo(w / 2, 40, w / 2 - 60, 40); ctx.lineTo(-w / 2 + 50, 40); ctx.quadraticCurveTo(-w / 2, 30, -w / 2 - 40, -60); ctx.closePath(); ctx.fill(); ctx.stroke();

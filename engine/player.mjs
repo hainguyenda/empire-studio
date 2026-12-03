@@ -72,6 +72,13 @@ function throneAuto(p, b) {
   if (!p.light) p.light = ['morning', 'torch', 'sunset', 'night', 'morning'][hashStr(b.chapter) % 5];
   const sp = THRONE_SPK[b.speaker];
   if (sp && p.left === undefined && p.right === undefined) { p[sp[0]] = sp[1]; if (sp[2] && !p.enter) p.enter = sp[0]; }
+  // "bursts through the door", "kicks the door open", "storms in"… -> door kick
+  if (p.door === undefined && /\b(door|doors|kicks?|kicked|bursts?|storms? in|barges? in|slams? open)\b/i.test(b.text || '')) {
+    const side = p.enter || (p.right && p.right !== 'none' ? 'right' : p.left && p.left !== 'none' ? 'left' : 'right');
+    p.door = side; if (p[side] === undefined) p[side] = 'guard';
+  }
+  if (p.door && p.enter === p.door) delete p.enter;
+  if (p.door && !p.king_face) p.king_face = 'terrified';
   if (b.speaker === 'you' && !p.king_face) p.king_face = 'proud';
   if (!p.king_face && THRONE_FACE[b.tone]) p.king_face = THRONE_FACE[b.tone];
 }

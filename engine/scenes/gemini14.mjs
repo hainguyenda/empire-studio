@@ -521,7 +521,7 @@
       // 2. throne_hall
       // params: light morning|night|torch|sunset · king_face · left / right = who stands there (chancellor, envoy, general,
       // soldier, guard, viking, citizen, rebel, queen, senator, none) · left_face / right_face · left_mode / right_mode
-      // (idle|cheer|march|slash|tumble) · enter = 'left' | 'right' (that one walks in) · bubble + bubble_from (king|left|right)
+      // (idle|cheer|march|slash|tumble) · enter = 'left' | 'right' (that one walks in) · door = 'left' | 'right' (kicks the door open, BAM!, door_text) · bubble + bubble_from (king|left|right)
       const THRONE_ROLES = {
         chancellor: { role: 'senator', weapon: 'scroll', face: 'troll' }, senator: { role: 'senator', weapon: 'scroll', face: 'angry' },
         envoy: { role: 'envoy', weapon: 'scroll', face: 'troll' }, general: { role: 'roman', weapon: 'sword', shield: true, cape: true, face: 'rage' },
@@ -553,6 +553,11 @@
         else { bg.addColorStop(0, '#f5ebe0'); bg.addColorStop(1, '#d6ccc2'); }
         ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
         const dark = light === 'night' || light === 'torch';
+        // door kick: p.door = 'left' | 'right' — the door bursts open at 0.35 s, BAM!, the screen shakes, someone storms in
+        const door = p.door === 'left' || p.door === 'right' ? p.door : null, DX = door === 'left' ? 290 : 1630, KT = 0.35;
+        const kick = door ? t - KT : -1;
+        ctx.save();
+        if (kick >= 0 && kick < 0.45) { const a = (1 - kick / 0.45) * 18; ctx.translate(Math.sin(kick * 90) * a, Math.cos(kick * 70) * a * 0.6); }
 
         // Marble columns
         [140, 440, 1480, 1780].forEach(cx => {
@@ -560,7 +565,7 @@
           ctx.strokeStyle = INK; ctx.lineWidth = 5;
           ctx.fillRect(cx - 46, 0, 92, 740); ctx.strokeRect(cx - 46, 0, 92, 740);
         });
-        if (light === 'torch') [290, 1630].forEach((cx, i) => {   // wall torches
+        if (light === 'torch') [290, 1630].filter(cx => !door || cx !== DX).forEach((cx, i) => {   // wall torches
           ctx.fillStyle = '#57534e'; ctx.fillRect(cx - 8, 330, 16, 70);
           const fl = 1 + Math.sin(t * 14 + i * 2) * 0.12; ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.ellipse(cx, 312, 22 * fl, 38 * fl, 0, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.ellipse(cx, 320, 10, 20 * fl, 0, 0, Math.PI * 2); ctx.fill();
@@ -573,6 +578,30 @@
         ctx.beginPath(); ctx.moveTo(740, 740); ctx.lineTo(1180, 740); ctx.lineTo(1400, H); ctx.lineTo(520, H); ctx.closePath();
         ctx.fill(); ctx.stroke();
 
+        if (door) {   // the door in the back wall
+          ctx.fillStyle = '#1c1917'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(DX - 110, 740); ctx.lineTo(DX - 110, 400); ctx.arc(DX, 400, 110, Math.PI, 0); ctx.lineTo(DX + 110, 740); ctx.closePath(); ctx.fill(); ctx.stroke();
+          const open = kick < 0 ? 0 : Math.min(1, kick / 0.12), sx = 1 - open * 1.25 + (open >= 1 ? Math.sin(kick * 30) * 0.06 * Math.exp(-kick * 5) : 0);
+          const hinge = door === 'left' ? DX - 104 : DX + 104, dirw = door === 'left' ? 1 : -1;
+          ctx.save(); ctx.translate(hinge, 0); ctx.scale(sx * dirw, 1);
+          ctx.fillStyle = '#92400e'; ctx.strokeStyle = INK; ctx.lineWidth = 5 / Math.max(0.2, Math.abs(sx));
+          ctx.beginPath(); ctx.moveTo(0, 740); ctx.lineTo(0, 400); ctx.arc(104, 400, 104, Math.PI, 0, false); ctx.lineTo(208, 740); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#78350f'; ctx.lineWidth = 4 / Math.max(0.2, Math.abs(sx)); [52, 104, 156].forEach(x => { ctx.beginPath(); ctx.moveTo(x, 340); ctx.lineTo(x, 735); ctx.stroke(); });
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(176, 570, 10, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          if (kick >= 0 && kick < 0.9) {   // dust + BAM!
+            for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.1 + 0.8 * i / 8), r = 40 + kick * 260;
+              ctx.fillStyle = `rgba(214,211,209,${0.8 * (1 - kick / 0.9)})`; ctx.beginPath(); ctx.arc(DX + Math.cos(a) * r, 720 + Math.sin(a) * r * 0.5, 26 + kick * 30, 0, Math.PI * 2); ctx.fill(); }
+            const k = Math.min(1, kick / 0.1), sc = k * (1.25 - 0.25 * Math.min(1, kick / 0.3));
+            ctx.save(); ctx.translate(door === 'left' ? DX + 120 : DX - 120, 330); ctx.rotate(door === 'left' ? -0.18 : 0.18); ctx.scale(sc, sc);
+            ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath();
+            for (let i = 0; i < 24; i++) { const r = i % 2 ? 70 : 125, a = i / 24 * Math.PI * 2; ctx.lineTo(Math.cos(a) * r * 1.3, Math.sin(a) * r * 0.8); }
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#b91c1c'; ctx.font = `900 64px ${FONT_UI}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.door_text || 'BAM!', 0, 4);
+            ctx.restore();
+          }
+        }
+
         // Throne
         ctx.fillStyle = '#d97706'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
         rrect(ctx, 840, 320, 240, 340, 20); ctx.fill(); ctx.stroke();
@@ -582,8 +611,10 @@
         drawPuppet(ctx, { x: 960, y: 690, scale: 2.1, dir: 1, role: 'king', cape: true, face: p.king_face || 'sus', phase: (t * 0.6) % 1, mode: 'sit' });
         const side = (k, x0, dir, def) => {
           const who = p[k] === undefined ? def : p[k]; if (!who || who === 'none') return null;
-          const R = THRONE_ROLES[who] || THRONE_ROLES.senator, ent = p.enter === k ? smoothstep(0, 1.4, t) : 1;
-          const x = p.enter === k ? lerp(k === 'left' ? -200 : W + 200, x0, ent) : x0;
+          const R = THRONE_ROLES[who] || THRONE_ROLES.senator, viaDoor = door === k;
+          const ent = viaDoor ? smoothstep(KT + 0.1, KT + 1.1, t) : p.enter === k ? smoothstep(0, 1.4, t) : 1;
+          if (viaDoor && t < KT + 0.08) return x0;   // still behind the door
+          const x = viaDoor ? lerp(DX, x0, ent) : p.enter === k ? lerp(k === 'left' ? -200 : W + 200, x0, ent) : x0;
           const mode = ent < 1 ? 'march' : (p[k + '_mode'] || 'idle');
           drawPuppet(ctx, { x, y: 840, scale: 2.05, dir, ...R, face: p[k + '_face'] || R.face, phase: (t * (ent < 1 ? 1.6 : 0.85)) % 1, mode });
           return x;
@@ -591,10 +622,12 @@
         const lx = side('left', 560, 1, 'senator'), rx = side('right', 1360, -1, 'general');
         if (p.bubble) {
           const from = p.bubble_from || 'king', k = clamp((t - (p.enter ? 1.3 : 0.3)) / 0.25, 0, 1), pop = k < 1 ? k * (1 + 0.15 * Math.sin(k * Math.PI)) : 1;
-          if (from === 'king') throneBubble(ctx, 960, 250, p.bubble, pop);
+          if (door && t < KT + 1.0) { /* the bubble waits until the door kicker is in */ }
+          else if (from === 'king') throneBubble(ctx, 960, 250, p.bubble, pop);
           else if (from === 'left' && lx !== null) throneBubble(ctx, Math.max(330, lx), 500, p.bubble, pop);
           else if (from === 'right' && rx !== null) throneBubble(ctx, Math.min(1590, rx), 500, p.bubble, pop);
         }
+        ctx.restore();
       }
 
       // 3. council_office_split

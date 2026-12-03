@@ -1,0 +1,676 @@
+{
+ "chapter": "ch04",
+ "beats": [
+  {
+   "chapter": "ch04",
+   "scene": "chapter_title_card",
+   "text": "Chapter four. How to fund a medieval war with startup equity.",
+   "text_vi": "Chương bốn. Cách tài trợ một cuộc chiến Trung Cổ bằng cổ phần khởi nghiệp.",
+   "params": {
+    "label": "CHAPTER 4",
+    "title": "PAYING IN EQUITY & GREEK FIRE"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "medieval",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "empire_map",
+   "text": "Outside, Venetian warships blockade the bay. Inside, the Viking guards still lock the armory.",
+   "text_vi": "Bên ngoài, tàu chiến Venice vây kín cửa vịnh. Bên trong, đám vệ binh Viking vẫn khóa cứng kho vũ khí.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "west",
+    "zoom": 1.35,
+    "tags": {
+     "west": "BLOCKADE",
+     "home": "ARMORY LOCKED"
+    },
+    "arrows": [
+     {
+      "from": "west",
+      "to": "home",
+      "color": "#e63946",
+      "label": "200 SHIPS"
+     }
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "blockade",
+      1
+     ],
+     "event": "arrow"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "throne_hall",
+   "text": "Pay us triple in gold right now, Emperor, or we take our axes and go home!",
+   "text_vi": "Trả gấp ba tiền vàng ngay lập tức thưa Hoàng đế, không thì chúng tôi vác rìu đi về!",
+   "params": {
+    "light": "torch",
+    "right": "viking",
+    "right_face": "rage",
+    "left": "viking",
+    "left_face": "angry",
+    "bubble": "TRIPLE GOLD or we go home!",
+    "bubble_from": "right",
+    "king_face": "deadInside"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "deadInside",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Emperor",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "soldier",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "council_office_split",
+   "text": "They aren't greedy mercenaries. They're senior engineers demanding a raise mid-project.",
+   "text_vi": "Họ không phải lính đánh thuê tham lam. Họ y hệt mấy anh kỹ sư cứng đòi tăng lương giữa mùa dự án.",
+   "params": {
+    "left_title": "VIKING GUARD",
+    "right_title": "SENIOR ENGINEER",
+    "left_label": "TRIPLE PAY OR LEAVE",
+    "right_label": "RAISE OR I QUIT",
+    "stamp_text": "SAME ENERGY!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "mercenaries",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Mercenaries = engineers asking for a raise before launch"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "throne_hall",
+   "text": "No triple cash, Olaf. Instead, five percent of all loot from the Venetian fleet.",
+   "text_vi": "Không có tiền mặt gấp ba đâu, Olaf. Đổi lấy năm phần trăm chiến lợi phẩm từ tàu Venice nhé.",
+   "params": {
+    "light": "torch",
+    "right": "viking",
+    "right_face": "sus",
+    "left": "none",
+    "bubble": "5% of the Venetian loot. Deal?",
+    "bubble_from": "king",
+    "king_face": "cool"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "cool",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Venetian",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "you",
+   "tone": "proud"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "king_meme_closeup",
+   "text": "Congratulations. You just invented medieval stock options, with a four year vesting schedule.",
+   "text_vi": "Chúc mừng. Bạn vừa phát minh ra gói cổ phiếu thưởng kiểu Trung Cổ, kèm luôn điều khoản cam kết bốn năm.",
+   "params": {
+    "face": "troll",
+    "pop_text": "STOCK OPTIONS: 1203"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "troll"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "options",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "office_metaphor": "Loot share = stock options with vesting"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "armory_deal_unlock",
+   "text": "The Vikings do the math on an abacus, grin from ear to ear, and snap the armory lock open.",
+   "text_vi": "Đám Viking bấm bàn tính nhẩm lại, cười toe toét rồi bật phựt khóa mở toang cổng kho vũ khí.",
+   "params": {
+    "deal_text": "5% VENICE LOOT",
+    "math_text": "+$$$ PROFIT!",
+    "stamp_text": "DEAL! ARMORY OPEN!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Vikings",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "army_rally_cheer",
+   "text": "Five percent of the Venetian fleet? Deal! We fight till dawn!",
+   "text_vi": "Năm phần trăm tàu chiến Venice à? Chốt đơn! Bọn tôi đánh tới sáng luôn!",
+   "params": {
+    "bubble1": "5% LOOT?!",
+    "bubble2": "DEAL!",
+    "bubble3": "WE FIGHT TILL DAWN!",
+    "stamp_text": "VIKINGS: ALL IN!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Venetian",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "soldier",
+   "tone": "excited"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "village_market",
+   "text": "You roll out a profit sharing bonus for the harbor shipwrights too. Public trust climbs to sixty.",
+   "text_vi": "Bạn tung luôn gói thưởng chia lợi nhuận cho thợ đóng tàu ngoài cảng, đẩy lòng dân vọt lên 60.",
+   "params": {
+    "stat_label": "PUBLIC TRUST",
+    "stat_from": 45,
+    "stat_to": 60,
+    "stat_unit": "",
+    "pop_text": "PROFIT SHARING!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "sixty",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "stats_delta": {
+    "morale": 15
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "stats_dashboard",
+   "text": "Citizens rush to enlist, and your real fighting force jumps to three thousand.",
+   "text_vi": "Dân tình ùn ùn kéo tới đăng ký nhập ngũ, nâng quân số thực chiến của bạn lên 3.000 người.",
+   "params": {
+    "focus": "army",
+    "caption": "HEADCOUNT: 3,000 REAL"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "proud"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "three",
+      1
+     ],
+     "event": "tick",
+     "target": "army"
+    }
+   ],
+   "stats_delta": {
+    "army": 1800
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "vs_comparison_card",
+   "text": "Three thousand fresh troops is nice. Too bad Venice still has twenty thousand armored knights.",
+   "text_vi": "Ba nghìn quân sung sức cũng đỡ đấy. Tiếc là bên kia Venice vẫn đang có tận 20.000 hiệp sĩ giáp sắt.",
+   "params": {
+    "title": "VENICE 20,000 VS BYZANTIUM 3,000"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "thousand",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "flashback_ripple",
+   "text": "A fair fight means certain defeat. Luckily, you found that forbidden blueprint in the basement.",
+   "text_vi": "Đánh sòng phẳng chắc chắn thua. May mà bạn đã kịp tìm thấy xấp bản vẽ cấm dưới tầng hầm.",
+   "params": {
+    "texts": {
+     "2026 OFFICE SECRET:": "PALACE BASEMENT:",
+     "\"BLAME IT ON Q3 AUDIT!\"": "\"FORBIDDEN: GREEK FIRE\"",
+     "FLASHBACK · 2026 AD": "FLASHBACK · LAST NIGHT"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "forbidden",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "ghost_ancestor_scold",
+   "text": "The ghosts of past emperors gasp as you turn a state secret into a startup project.",
+   "text_vi": "Hồn ma các tiên đế há hốc mồm khi thấy bạn biến bí mật quốc gia thành dự án khởi nghiệp.",
+   "params": {
+    "texts": {
+     "YOU PUT ROME IN AN EXCEL SHEET?!": "YOU MADE GREEK FIRE A STARTUP?!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "emperors",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Ancestors = the founders horrified by the new CEO"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "tech_blueprint",
+   "text": "Greek Fire: a high pressure liquid, built to burn right on top of the sea.",
+   "text_vi": "Lửa Hy Lạp: chất lỏng phun áp suất cao, được chế tạo để cháy bừng bừng ngay trên mặt nước biển.",
+   "params": {
+    "texts": {
+     "IMPERIAL R&D BLUEPRINT · ROME v2.0": "GREEK FIRE · PROJECT v1.0",
+     "★ TECH UNLOCKED! ★": "★ BURNS ON WATER! ★",
+     "STONE AQUEDUCT": "PRESSURE PUMP",
+     "ROMAN ONAGER": "BRONZE SIPHON",
+     "TAX LEDGER ERP": "FIRE BARGE"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "pressure",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "stats_dashboard",
+   "text": "Casting twelve bronze siphons costs sixty gold. The treasury drops to one hundred and eighty.",
+   "text_vi": "Đúc mười hai bộ ống phun lửa bằng đồng tốn hết 60 thỏi vàng, ngân khố còn lại 180.",
+   "params": {
+    "focus": "gold",
+    "caption": "R&D BUDGET: -60"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "strain"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "sixty",
+      1
+     ],
+     "event": "tick",
+     "target": "gold"
+    }
+   ],
+   "stats_delta": {
+    "gold": -60
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "king_meme_closeup",
+   "text": "Expensive, yes. But still cheaper than letting your creditors repossess the capital.",
+   "text_vi": "Đắt xắt ra miếng thật, nhưng vẫn rẻ hơn để chủ nợ vào siết luôn cả thủ đô.",
+   "params": {
+    "face": "cool",
+    "pop_text": "WORTH IT"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "cool"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "cheaper",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "shipyard_hackathon",
+   "text": "All night, your engineers pull an unpaid hackathon to build twelve fire barges.",
+   "text_vi": "Suốt đêm, đội thợ kỹ thuật cày hackathon không lương để đóng gấp mười hai chiếc hỏa thuyền.",
+   "params": {
+    "note_text": "UNPAID HACKATHON · 3 AM",
+    "count_label": "FIRE BARGES READY",
+    "stamp_text": "12 FIRE BARGES BUILT!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "engineers",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Night shift = the launch-week hackathon"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "weapon_test_fire",
+   "text": "At the harbor test, Theodoros pulls the lever. Seawater hits the flames, and they burn even brighter.",
+   "text_vi": "Tại buổi bắn thử ngoài cảng, Theodoros kéo cần phun lửa, nước biển tạt vào mà ngọn lửa còn cháy dữ dội hơn.",
+   "params": {
+    "bubble_text": "WATER MAKES IT BRIGHTER?!",
+    "stamp_text": "GREEK FIRE: ONLINE!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "brighter",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "enemy_camp_panic",
+   "text": "Across the strait, the Venetian camp falls into chaos as rumors of fire ships leak out.",
+   "text_vi": "Bên kia eo biển, cả doanh trại Venice nháo nhào hỗn loạn khi tin đồn về dàn tàu phun lửa rò rỉ ra ngoài.",
+   "params": {
+    "scroll_text": "RUMOR: FLOATING FLAMETHROWERS",
+    "bubble1": "BURNS ON WATER?!",
+    "bubble2": "I DIDN'T SIGN UP FOR THIS!",
+    "bubble3": "CANCEL THE CRUSADE!",
+    "stamp_text": "ENEMY MORALE: PANIC!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Venetian",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "harbor_iron_chain",
+   "text": "At dusk, two winch towers pull a giant iron chain across the mouth of the Golden Horn.",
+   "text_vi": "Chập tối, hai tháp tời kéo sợi xích sắt khổng lồ giăng ngang bịt kín cửa vịnh Sừng Vàng.",
+   "params": {
+    "shield_label": "GOLDEN HORN CHAIN",
+    "stamp_text": "HARBOR FIREWALL: LOCKED!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "towers",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "empire_map",
+   "text": "The chain works like a network firewall, forcing the whole Venetian fleet into one narrow lane.",
+   "text_vi": "Sợi xích sắt hoạt động y hệt tường lửa mạng, ép toàn bộ hạm đội Venice phải chui vào đúng một luồng hẹp.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "home",
+    "zoom": 1.4,
+    "tags": {
+     "home": "FIREWALL ON",
+     "west": "ONE LANE ONLY"
+    },
+    "arrows": [
+     {
+      "from": "west",
+      "to": "home",
+      "color": "#f4a261",
+      "label": "CHOKEPOINT",
+      "dashed": true
+     }
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "firewall",
+      1
+     ],
+     "event": "arrow"
+    }
+   ],
+   "office_metaphor": "Harbor chain = a network firewall"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "war_camp",
+   "text": "By the midnight campfire, General Theodoros reviews the final trap before zero hour.",
+   "text_vi": "Bên đống lửa trại lúc nửa đêm, Tướng quân Theodoros rà soát lại cái bẫy cuối cùng trước giờ G.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Theodoros",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "war_camp",
+   "text": "Once their ships bunch up at the chain, not one of them escapes our fire barges.",
+   "text_vi": "Một khi tàu chúng dồn cục trước xích sắt, chẳng con nào thoát nổi dàn hỏa thuyền của ta.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "escapes",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "general",
+   "tone": "whisper"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "stats_dashboard",
+   "text": "Feeding three thousand soldiers drains your food stores down to twenty five days.",
+   "text_vi": "Nuôi tận 3.000 binh lính khiến kho lương thực của bạn tụt xuống còn đủ dùng 25 ngày.",
+   "params": {
+    "focus": "food",
+    "caption": "RUNWAY: 25 DAYS"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "strain"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "twenty",
+      1
+     ],
+     "event": "tick",
+     "target": "food"
+    }
+   ],
+   "stats_delta": {
+    "food": -5
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "army_march",
+   "text": "One shot left. Before dawn, your whole army marches down to the harbor.",
+   "text_vi": "Chỉ còn đúng một cơ hội. Trước bình minh, toàn quân của bạn hành quân tiến thẳng xuống bến cảng.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "marches",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch04",
+   "scene": "naval_chain_breach",
+   "text": "Suddenly, an armored Venetian galley tears through the night and snaps the harbor chain!",
+   "text_vi": "Đột ngột, chiến thuyền bọc thép Venice lao xé màn đêm húc đứt phựt sợi xích sắt chắn cảng!",
+   "params": {
+    "break_text": "SNAP!",
+    "stamp_text": "CHAIN BREACHED! TRAP SPRUNG!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "snaps",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch04",
+   "scene": "fire_barge_launch",
+   "text": "Exactly as planned. You drop the torch, launch the fire barges, and cancel their invoice.",
+   "text_vi": "Đúng như kế hoạch. Bạn hạ đuốc, tung đội hình hỏa thuyền xuất kích và hủy luôn hóa đơn nợ cho chúng.",
+   "params": {
+    "order_text": "FIRE!",
+    "stamp_text": "CANCEL THE INVOICE!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "invoice",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "dramatic"
+  }
+ ]
+}

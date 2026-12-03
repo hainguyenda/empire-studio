@@ -1,0 +1,755 @@
+{
+ "chapter": "ch03",
+ "beats": [
+  {
+   "chapter": "ch03",
+   "scene": "chapter_title_card",
+   "text": "Chapter three. How to fire a corrupt executive, medieval style.",
+   "text_vi": "Chương ba. Cách sa thải một sếp tham nhũng theo phong cách Trung Cổ.",
+   "params": {
+    "label": "CHAPTER 3",
+    "title": "INTERNAL AUDIT"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "executive",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "royal_court_trial",
+   "text": "At dawn, you call an emergency meeting of the entire court to set a trap for Chancellor Niketas.",
+   "text_vi": "Rạng sáng, bạn triệu tập cuộc họp toàn triều đình khẩn cấp để giăng bẫy Tể tướng Niketas.",
+   "params": {
+    "texts": {
+     "IMPERIAL SUPREME COURT": "EMERGENCY COURT MEETING",
+     "DEFENDANT": "NIKETAS (CFO)",
+     "GUILTY AS CHARGED! ⚖️": "AUDIT IN PROGRESS ⚖️"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Chancellor",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Court session = an emergency board meeting"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "throne_hall",
+   "text": "A surprise audit, Your Majesty? My books are spotless!",
+   "text_vi": "Kiểm toán đột xuất sao thưa Bệ hạ? Sổ sách của thần sạch bong sáng bóng!",
+   "params": {
+    "light": "morning",
+    "left": "chancellor",
+    "left_face": "troll",
+    "right": "general",
+    "right_face": "sus",
+    "bubble": "My books are SPOTLESS!",
+    "bubble_from": "left",
+    "king_face": "sus"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "sus",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "surprise",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "chancellor",
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "council_office_split",
+   "text": "To him, this is treason. To you, it's just a standard exit interview.",
+   "text_vi": "Với lão ta, đây là tội phản quốc. Với bạn, đây chỉ là một buổi phỏng vấn thôi việc tiêu chuẩn.",
+   "params": {
+    "left_title": "BYZANTIUM",
+    "right_title": "YOUR OLD OFFICE",
+    "left_label": "HIGH TREASON",
+    "right_label": "EXIT INTERVIEW",
+    "stamp_text": "SAME ENERGY!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "interview",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Treason trial = exit interview"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "throne_hall",
+   "text": "You slam the gate maps he leaked down onto the marble floor.",
+   "text_vi": "Bạn đập thẳng xấp bản đồ cổng thành lão tuồn ra ngoài xuống sàn đá cẩm thạch.",
+   "params": {
+    "light": "morning",
+    "left": "chancellor",
+    "left_face": "terrified",
+    "right": "general",
+    "right_face": "rage",
+    "king_face": "angry",
+    "bubble": "Explain THESE maps.",
+    "bubble_from": "king"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "angry",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "slam",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "king_meme_closeup",
+   "text": "Caught red handed. Your CFO just entered a medieval performance improvement plan.",
+   "text_vi": "Bắt quả tang tại trận. Gã CFO của bạn vừa chính thức bước vào diện theo dõi hiệu suất kiểu Trung Cổ.",
+   "params": {
+    "face": "troll",
+    "pop_text": "CAUGHT RED-HANDED"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "troll"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Caught",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "senate_chaos",
+   "text": "The corrupt senators scream to cancel the audit before you touch their travel expenses.",
+   "text_vi": "Đám nghị sĩ tham nhũng gào thét đòi hủy kiểm toán trước khi bạn sờ tới hóa đơn công tác của họ.",
+   "params": {
+    "texts": {
+     "Q2 ALL-HANDS": "AUDIT DAY",
+     "FIRE HIM!": "STOP!",
+     "NO AUDIT!": "NO AUDIT!",
+     "RESIGN!": "MY RECEIPTS!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "scream",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "throne_hall",
+   "text": "Relax, everyone. We are simply restructuring senior leadership.",
+   "text_vi": "Bình tĩnh nào mọi người. Chúng ta chỉ đang tái cơ cấu ban lãnh đạo cấp cao thôi.",
+   "params": {
+    "light": "sunset",
+    "left": "chancellor",
+    "left_face": "scream",
+    "right": "none",
+    "bubble": "Just restructuring leadership.",
+    "bubble_from": "king",
+    "king_face": "troll"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "troll",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "restructuring",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "you",
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "trapdoor_drop",
+   "text": "Before Niketas can run, you calmly pull the red termination lever under his feet.",
+   "text_vi": "Trước khi Niketas kịp bỏ chạy, bạn bình thản gạt cần sa thải màu đỏ ngay dưới chân lão.",
+   "params": {
+    "texts": {
+     "You cannot fire ME!": "You cannot fire ME!",
+     "NOT AGAAAAAIN!!": "NOT THE TRAPDOOOOR!!",
+     "HR EXIT LEVER!": "TERMINATION LEVER!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "lever",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "office_metaphor": "Trapdoor = the HR exit lever"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "dungeon_exile",
+   "text": "Crash! The scheming chancellor drops straight into the dungeon, on unpaid leave.",
+   "text_vi": "Rầm! Lão tể tướng mưu mô rơi thẳng xuống ngục tối hưởng chế độ nghỉ phép không lương.",
+   "params": {
+    "texts": {
+     "ON PIP (PERFORMANCE PLAN)": "NIKETAS · TERMINATED",
+     "CLANG!": "CRASH!",
+     "EXILED! (UNPAID LEAVE)": "UNPAID LEAVE: FOREVER"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "chancellor",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "org_chart",
+   "text": "With the traitor gone, you redraw the empire's org chart before lunch.",
+   "text_vi": "Dọn xong kẻ phản bội, bạn vẽ lại luôn sơ đồ tổ chức đế chế ngay trước giờ nghỉ trưa.",
+   "params": {
+    "texts": {
+     "ROMAN ORG CHART · Q3 RESTRUCTURE": "BYZANTINE ORG CHART · RESTRUCTURE",
+     "CASSIUS": "NIKETAS",
+     "MARCUS": "THEODOROS",
+     "VP SALES": "HEAD OF OPS",
+     "PTOLEMY": "ENRICO",
+     "SOLE VENDOR": "DEBT COLLECTOR",
+     "CLODIUS": "OLAF",
+     "RIVAL VP": "VIKING GUARD"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "traitor",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Court reshuffle = org chart restructure"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "tier_list_ranking",
+   "text": "General Theodoros shoots up to S tier, while Niketas crashes down to F.",
+   "text_vi": "Tướng quân Theodoros leo thẳng lên hạng S, còn Niketas rớt cái bịch xuống đáy hạng F.",
+   "params": {
+    "title": "COURT TIER LIST"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Theodoros",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "throne_hall",
+   "text": "Firing the thief feels great. But where did he hide all your gold?",
+   "text_vi": "Đuổi cổ tên trộm thì sướng tay thật, nhưng lão đã giấu sạch kho bạc của bạn ở xó nào rồi?",
+   "params": {
+    "light": "morning",
+    "left": "none",
+    "right": "general",
+    "right_face": "sus",
+    "king_face": "sus",
+    "bubble": "So... where's my gold?",
+    "bubble_from": "king"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "sus",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Firing",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Hidden gold = off-the-books accounts"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "throne_hall",
+   "text": "Your Majesty! His wine cellar is stacked to the ceiling with royal gold bars!",
+   "text_vi": "Thưa Bệ hạ! Hầm rượu nhà lão chất kín từng chồng vàng thỏi của hoàng gia!",
+   "params": {
+    "light": "morning",
+    "door": "right",
+    "right": "general",
+    "right_face": "delight",
+    "left": "none",
+    "bubble": "The wine cellar is FULL of gold!",
+    "bubble_from": "right",
+    "king_face": "delight",
+    "door_text": "GOLD!"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "delight",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Majesty",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "general",
+   "tone": "excited"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "treasury_vault",
+   "text": "Your soldiers raid his mansion and haul every missing chest back to the vault.",
+   "text_vi": "Lính của bạn lập tức lục soát dinh thự lão và khuân sạch từng thùng vàng thất lạc về lại hầm bạc.",
+   "params": {
+    "phase": "both",
+    "texts": {
+     "DAY 1 · BROKE": "VAULT: EMPTY",
+     "CASH FLOW FIXED!": "GOLD RECOVERED!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "soldiers",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Recovering stolen gold = clawing back an embezzled budget"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "stats_dashboard",
+   "text": "The treasury jumps from forty five to two hundred and forty gold bars.",
+   "text_vi": "Ngân khố của bạn tăng vọt từ 45 lên hẳn 240 thỏi vàng.",
+   "params": {
+    "focus": "gold",
+    "caption": "CASH RECOVERED: +195"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "money"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "jumps",
+      1
+     ],
+     "event": "tick",
+     "target": "gold"
+    }
+   ],
+   "stats_delta": {
+    "gold": 195
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "king_meme_closeup",
+   "text": "For the first time since that cursed Friday night, your balance sheet finally turns green.",
+   "text_vi": "Lần đầu tiên kể từ tối thứ Sáu định mệnh, bảng cân đối kế toán của bạn cuối cùng cũng chuyển màu xanh.",
+   "params": {
+    "face": "delight",
+    "pop_text": "IN THE GREEN!"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "delight"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "green",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "proud"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "empire_stock_ticker",
+   "text": "The good news spreads, and Byzantium's credit rating soars overnight.",
+   "text_vi": "Tin tốt lan khắp thị trường, điểm tín nhiệm của Byzantium bay vọt chỉ sau một đêm.",
+   "params": {
+    "texts": {
+     "💼  IMPERIAL WORKSPACE  ·  #32 EMPIRE STOCK TICKER": "💼  IMPERIAL WORKSPACE  ·  BYZANTIUM CREDIT",
+     "$ROME -48% 📉": "$BYZ -48% 📉",
+     "$ROME +180% 🚀": "$BYZ +180% 🚀"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Byzantium",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "village_market",
+   "text": "Merchants cheer as the corrupt tax man goes to jail, pushing public trust up to forty five.",
+   "text_vi": "Tiểu thương reo hò ăn mừng tên quan thuế tham nhũng vào tù, đẩy lòng tin của dân lên 45.",
+   "params": {
+    "stat_label": "PUBLIC TRUST",
+    "stat_from": 30,
+    "stat_to": 45,
+    "stat_unit": "",
+    "pop_text": "JUSTICE!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "forty",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "stats_delta": {
+    "morale": 15
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "stats_dashboard",
+   "text": "Forty five trust, two hundred and forty gold. You might actually survive this.",
+   "text_vi": "Bốn mươi lăm điểm tín nhiệm và 240 thỏi vàng. Có vẻ bạn sắp sống sót qua kiếp nạn này rồi.",
+   "params": {
+    "focus": "morale",
+    "caption": "SURVIVAL ODDS: RISING"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "cool"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "trust",
+      1
+     ],
+     "event": "tick",
+     "target": "morale"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "wanted_poster_wall",
+   "text": "Then disaster strikes. Niketas's escaped clerk tells Venice the paperwork was all fake.",
+   "text_vi": "Nhưng biến cố lại ập tới. Tên thư ký trốn thoát của Niketas vừa mật báo cho Venice biết xấp giấy tờ kia toàn hàng giả.",
+   "params": {
+    "texts": {
+     "SENATOR CASSIUS": "NIKETAS'S CLERK",
+     "REWARD: 500 GOLD": "REWARD: 50 GOLD",
+     "CAPTURED!": "ESCAPED!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "paperwork",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "dramatic",
+   "office_metaphor": "Escaped clerk = a whistleblower leaking to the competitor"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "royal_group_chat",
+   "text": "In the empire leaders group chat, Venice explodes when it learns the ninety day approval was a stall.",
+   "text_vi": "Trên nhóm chat các đế chế, Venice bùng nổ khi phát hiện quy trình duyệt chi 90 ngày chỉ là trò câu giờ.",
+   "params": {
+    "texts": {
+     "👑  #empire-leaders-200AD": "👑  #empire-leaders-1203",
+     "Rome (You) · 9:01 PM": "Byzantium (You) · 6:01 AM",
+     "Hey guys, can we delay tribute to Q3?": "Invoice still processing, pls wait 🙏",
+     "Germania · 9:02 PM": "Venice · 6:02 AM",
+     "Pay 50 gold or we raid Monday.": "YOUR 90-DAY FORM WAS FAKE?!",
+     "⚠  Senator Cassius was removed from #empire-leaders": "⚠  Venice declared war on Byzantium",
+     "BANNED!": "WAR!",
+     "Persia (20,000 riders) is typing": "Venice (200 ships) is typing"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "explodes",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "siege_wall",
+   "text": "At first light, the Venetian catapults roll forward and pound the sea walls.",
+   "text_vi": "Vừa hửng sáng, máy bắn đá Venice lập tức đẩy sát lên và nã đá ầm ầm vào tường thành ven biển.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "pound",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "throne_hall",
+   "text": "Your Majesty! The mercenaries still refuse to fight unless we pay them triple!",
+   "text_vi": "Thưa Bệ hạ! Đám lính đánh thuê vẫn nhất quyết không chịu ra trận nếu không trả lương gấp ba!",
+   "params": {
+    "light": "night",
+    "door": "left",
+    "left": "guard",
+    "left_face": "scream",
+    "right": "viking",
+    "right_face": "angry",
+    "king_face": "terrified",
+    "bubble": "TRIPLE pay or no fight!",
+    "bubble_from": "right"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "terrified",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "mercenaries",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "citizen",
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "vs_comparison_card",
+   "text": "Twenty thousand armored Crusaders outside, against twelve hundred shaky soldiers inside.",
+   "text_vi": "Hai mươi nghìn quân Thập Tự Chinh mặc giáp sắt bên ngoài, đấu với 1.200 lính tráng lỏng lẻo bên trong.",
+   "params": {
+    "title": "VENICE 20,000 VS BYZANTIUM 1,200"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Crusaders",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "stats_dashboard",
+   "text": "Paying triple in cash would burn every coin you just recovered, with nothing left for weapons.",
+   "text_vi": "Trả lương tiền mặt gấp ba sẽ đốt sạch số vàng vừa thu hồi, không còn một xu nào mua vũ khí.",
+   "params": {
+    "focus": "gold",
+    "caption": "TRIPLE PAY = BROKE AGAIN"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "strain"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "triple",
+      1
+     ],
+     "event": "tick",
+     "target": "gold"
+    }
+   ]
+  },
+  {
+   "chapter": "ch03",
+   "scene": "crisis_decree",
+   "text": "Burn the cash, surrender the port, or offer them equity plus an ancient weapon?",
+   "text_vi": "Đốt sạch tiền mặt, dâng cảng đầu hàng, hay là chào bán cổ phần thưởng kèm vũ khí cổ đại?",
+   "params": {
+    "title": "EMERGENCY DECISION:",
+    "options": [
+     {
+      "label": "Pay triple in cash",
+      "hint": "-240 Gold · No weapons"
+     },
+     {
+      "label": "Surrender the port",
+      "hint": "Venice owns the city"
+     },
+     {
+      "label": "Equity + secret weapon",
+      "hint": "Stock options · ???"
+     }
+    ],
+    "pick": 2
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "surrender",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "dramatic",
+   "office_metaphor": "Paying in equity = startup stock options"
+  },
+  {
+   "chapter": "ch03",
+   "scene": "tech_blueprint",
+   "text": "You dust off a forbidden blueprint in the palace basement: the lost formula of Greek Fire.",
+   "text_vi": "Bạn phủi bụi một bản vẽ bị cấm dưới tầng hầm cung điện: công thức thất truyền của Lửa Hy Lạp.",
+   "params": {
+    "texts": {
+     "IMPERIAL R&D BLUEPRINT · ROME v2.0": "FORBIDDEN BLUEPRINT · BYZANTIUM",
+     "★ TECH UNLOCKED! ★": "★ GREEK FIRE UNLOCKED! ★",
+     "STONE AQUEDUCT": "BRONZE SIPHON",
+     "ROMAN ONAGER": "FIRE SHIP",
+     "TAX LEDGER ERP": "SECRET FORMULA"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Greek",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "dramatic"
+  }
+ ]
+}

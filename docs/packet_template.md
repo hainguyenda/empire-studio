@@ -118,6 +118,7 @@ Hidden ({{N_HIDDEN}}): they render if a script uses them, but are simple shared 
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Từ file "Tập 8 (#71–#80)": vẽ thật cho 8 cảnh ẩn map_wave_spread, map_city_popup, border_checkpoint, spy_disguise_reveal, courier_race, vassal_tribute_parade, temple_oracle, grand_library. Claude sửa: bóng thoại tự thu nhỏ chữ cho vừa (#75 bị tràn chữ), các tỉnh ở #72 bo tròn tự nhiên thay vì lục giác cứng.
 - **2026-12-02** — Từ file "Tập 7 (#61–#70)": vẽ thật cho 9 cảnh ẩn royal_wedding_alliance, coronation_ceremony, succession_heirs_fight, assassination_bedroom, royal_court_trial, burning_evidence, regent_puppet_strings, abdication_packing_box, map_trade_routes. Riêng map_trade_routes: Claude vẽ lại bản đồ thành 4 hòn đảo bờ cong tự nhiên (bản gốc là 4 khối vuông rời), tên vùng lấy theo tập.
 - **2026-12-02** — Từ file "Tập 6 (#51–#60)": vẽ thật cho 9 cảnh ẩn blacksmith_forge, farm_harvest, gold_silver_mine, construction_wonder, tax_collector_door, bank_lender_desk, smuggler_cove, inflation_wheelbarrow, royal_banquet_poison (nay hiện trong danh sách).
 - **2026-12-02** — Đổi chỗ chương: khung xem trước nhảy tới chương vừa đổi và báo đã đổi; nếu đang dùng "File của bạn" (file giọng cả bài theo thứ tự cũ) thì app hỏi rồi bỏ file đó để đọc lại theo thứ tự mới.

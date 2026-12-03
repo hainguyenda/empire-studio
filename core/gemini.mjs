@@ -68,8 +68,7 @@ const SCENE_DOC = `SCENES (use only these ids; params exactly as listed; every t
   to_be_continued_outro: Next up: 50,000 Persian riders on the border... To Be Continued!
   post_credit_bloopers: Post-credit bloopers: Cassius and Marcus grab iced coffee on set!
   subscribe_imperial_decree: Official Imperial Decree: Hit Subscribe to join the Legion for Ep. 2!
-  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): ${HIDDEN_SCENES.join(', ')}.
-${PACK_DOC}
+${HIDDEN_SCENES.length ? `  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): ${HIDDEN_SCENES.join(', ')}.\n` : ''}${PACK_DOC}
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.`;
 

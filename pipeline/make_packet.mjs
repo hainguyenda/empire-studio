@@ -18,6 +18,6 @@ const out = read('docs/packet_template.md')
   .replaceAll('{{N_SHOWN}}', String(SCENES.length)).replaceAll('{{N_HIDDEN}}', String(HIDDEN_SCENES.length))
   .replace('{{SCRIPT_PROMPT}}', () => buildChatPrompt('<<ĐỀ TÀI>>', CH, assets, sample))
   .replace('{{SHOWN}}', () => SCENES.map(s => `| \`${s}\` | ${name(s)} |`).join('\n'))
-  .replace('{{HIDDEN}}', () => HIDDEN_SCENES.map(s => '`' + s + '`').join(', '));
+  .replace('{{HIDDEN_BLOCK}}', () => HIDDEN_SCENES.length ? `Hidden (${HIDDEN_SCENES.length}): they render if a script uses them, but are simple shared templates — good candidates to redraw:\n` + HIDDEN_SCENES.map(s => '`' + s + '`').join(', ') : 'No hidden scenes left: every scene has its own drawing and is in the list above.');
 fs.writeFileSync(root + 'GEMINI_PACKET.md', out);
 console.log('GEMINI_PACKET.md', out.length, 'chars,', SCENES.length, 'scenes +', HIDDEN_SCENES.length, 'hidden');

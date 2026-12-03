@@ -23,7 +23,7 @@
    - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
 4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
 
-**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 134 scenes in the scene picker + 5 hidden template scenes (full list in PHẦN E).
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 139 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -114,7 +114,6 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
   to_be_continued_outro: Next up: 50,000 Persian riders on the border... To Be Continued!
   post_credit_bloopers: Post-credit bloopers: Cassius and Marcus grab iced coffee on set!
   subscribe_imperial_decree: Official Imperial Decree: Hit Subscribe to join the Legion for Ep. 2!
-  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
 - chapter_title_card: big chapter title card between chapters: "CHAPTER 2" stamp over a burst, with the chapter name under it params {"label":"CHAPTER 2","title":"THE TREASURY HEIST","color":"#b91c1c"} (defaults; replace the texts for the episode).
 - armory_deal_unlock: mercenary guards calculate 5% loot equity, grin with money eyes, snap the padlock and open the gleaming armory params {"deal_text":"5% VENICE LOOT","math_text":"+$$$ PROFIT!","stamp_text":"DEAL! ARMORY OPEN!"} (defaults; replace the texts for the episode).
 - army_rally_cheer: crowds of Vikings and soldiers hop, pump axes and roar in hype waves under waving imperial banners params {"bubble1":"5% LOOT?!","bubble2":"DEAL!","bubble3":"WE FIGHT TILL DAWN!","stamp_text":"MORALE +100% · FIGHTING!"} (defaults; replace the texts for the episode).
@@ -197,6 +196,11 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - medieval_castle_moat: Heavy iron chains clank as the medieval drawbridge slams down across the moat to unleash knights! params {} (defaults; replace the texts for the episode).
 - mountain_pass_snow: Hannibal leads armored war elephants straight over freezing Alpine snow peaks toward Rome! params {} (defaults; replace the texts for the episode).
 - river_delta_canal: Golden grain barges glide effortlessly down your new delta canal ringing +80 FOOD nonstop! params {} (defaults; replace the texts for the episode).
+- timeline_scroll: From 200 AD bankruptcy to 250 AD Golden Age in one crisp OverSimplified timeline! params {} (defaults; replace the texts for the episode).
+- pros_cons_scale: Your pros look great—until a 100-ton ZERO CASH anvil slams straight onto the CONS side! params {} (defaults; replace the texts for the episode).
+- domino_chain_effect: One tiny +5% tax domino triggers a chain reaction smashing the entire Rome HQ tower! params {} (defaults; replace the texts for the episode).
+- iceberg_chart: Above water: Official Glory (10%). Below water: Pure Office Chaos & Bribes (90%)! params {} (defaults; replace the texts for the episode).
+- checklist_clipboard: Three green checkmarks—then a giant red FAIL on finally taking a peaceful weekend off! params {} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -228,7 +232,7 @@ VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
 
 ## PHẦN D — Prompt: draw NEW scenes for the app
 
-You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. Prefer redrawing the hidden template scenes listed in PHẦN E as real, distinct scenes: **keep the hidden scene's exact id** — a pack scene with the same id replaces the template and moves into the scene picker.
+You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. A **new scene** gets a new id that is not in PHẦN E. To **improve an existing scene**, keep its exact id: a pack scene with the same id replaces the old drawing everywhere (scripts that use it change automatically).
 
 ### Scene pack contract
 
@@ -274,7 +278,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (134):
+Offered in the scene picker and the AI prompt (139):
 
 | id | Tên |
 |---|---|
@@ -412,14 +416,19 @@ Offered in the scene picker and the AI prompt (134):
 | `medieval_castle_moat` | Lâu Đài Cầu Treo |
 | `mountain_pass_snow` | Vượt Đèo Tuyết Alps |
 | `river_delta_canal` | Kênh Đào Châu Thổ |
+| `timeline_scroll` | Thanh Thời Gian Ngang |
+| `pros_cons_scale` | Cán Cân Lợi & Hại |
+| `domino_chain_effect` | Hiệu Ứng Domino Sụp Đổ |
+| `iceberg_chart` | Biểu Đồ Tảng Băng Trôi |
+| `checklist_clipboard` | Bảng Checklist Mục Tiêu |
 
-Hidden (5): they render if a script uses them, but are simple shared templates — good candidates to redraw:
-`timeline_scroll`, `pros_cons_scale`, `domino_chain_effect`, `iceberg_chart`, `checklist_clipboard`
+No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ---
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Từ file "Tập 12 (#111–#120)": vẽ thật cho 5 cảnh ẩn cuối cùng timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard. Hết cảnh ẩn: cả 139 cảnh đều có hình riêng và nằm trong danh sách.
 - **2026-12-03** — Từ file "Tập 11 (#101–#110)": vẽ thật cho 8 cảnh ẩn desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal. Claude vẽ lại góc nhìn #106 (mặt đất ngang chân lâu đài, hào nước dưới cầu treo, kỵ sĩ đi thành hàng).
 - **2026-12-03** — Từ file "Tập 10 (#91–#100)": vẽ thật cho 9 cảnh ẩn bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant. Claude sửa: #99 người lính đứng ở mũi thuyền, không che chữ SPQR trên buồm. winter_freeze_camp app đã có.
 - **2026-12-03** — Từ file "Tập 9 (#81–#90)": vẽ thật cho 10 cảnh ẩn inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus. Claude sửa bố cục: đuốc cầm sang bên (không che mặt), bóng thoại #84 đặt cạnh vua, băng chữ #89 không che vua.

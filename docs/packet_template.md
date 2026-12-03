@@ -59,7 +59,7 @@ Replace `<<ĐỀ TÀI>>` with the topic (Vietnamese is fine) and the chapter cou
 
 ## PHẦN D — Prompt: draw NEW scenes for the app
 
-You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. Prefer redrawing the hidden template scenes listed in PHẦN E as real, distinct scenes: **keep the hidden scene's exact id** — a pack scene with the same id replaces the template and moves into the scene picker.
+You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. A **new scene** gets a new id that is not in PHẦN E. To **improve an existing scene**, keep its exact id: a pack scene with the same id replaces the old drawing everywhere (scripts that use it change automatically).
 
 ### Scene pack contract
 
@@ -111,13 +111,13 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 |---|---|
 {{SHOWN}}
 
-Hidden ({{N_HIDDEN}}): they render if a script uses them, but are simple shared templates — good candidates to redraw:
-{{HIDDEN}}
+{{HIDDEN_BLOCK}}
 
 ---
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Từ file "Tập 12 (#111–#120)": vẽ thật cho 5 cảnh ẩn cuối cùng timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard. Hết cảnh ẩn: cả 139 cảnh đều có hình riêng và nằm trong danh sách.
 - **2026-12-03** — Từ file "Tập 11 (#101–#110)": vẽ thật cho 8 cảnh ẩn desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal. Claude vẽ lại góc nhìn #106 (mặt đất ngang chân lâu đài, hào nước dưới cầu treo, kỵ sĩ đi thành hàng).
 - **2026-12-03** — Từ file "Tập 10 (#91–#100)": vẽ thật cho 9 cảnh ẩn bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant. Claude sửa: #99 người lính đứng ở mũi thuyền, không che chữ SPQR trên buồm. winter_freeze_camp app đã có.
 - **2026-12-03** — Từ file "Tập 9 (#81–#90)": vẽ thật cho 10 cảnh ẩn inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus. Claude sửa bố cục: đuốc cầm sang bên (không che mặt), bóng thoại #84 đặt cạnh vua, băng chữ #89 không che vua.

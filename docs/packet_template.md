@@ -66,6 +66,23 @@ Replace `<<ĐỀ TÀI>>` with the topic (Vietnamese is fine) and the chapter cou
 
 **Chữ trên cảnh:** người dùng tự sửa trong app bằng nút **✏️ Chữ** trên thẻ câu (lưu vào `params.texts`). Gemini cứ viết chữ tiếng Anh trong code như bình thường.
 
+**Bảng phân giọng (multi-voice):** trong JSON mỗi câu có thể ghi `"speaker"`. Bỏ trống = người kể chuyện. Nhân vật chính nói thành tiếng thì dùng mã dưới đây; đa số câu vẫn là người kể.
+
+| Vai | Mã `speaker` | Giọng Edge mặc định | Ví dụ Tập 1 |
+|---|---|---|---|
+| Người kể chuyện (Narrator) | *(bỏ trống)* | Christopher (nam trầm, chọn ở ô 3) | ~145 câu dẫn chuyện |
+| Bạn / Hoàng đế nói thành tiếng | `you` | Andrew (nam Mỹ) | 6 câu, mỗi chương 1 câu |
+| Tể tướng / quan văn (vd Niketas, CFO phản đồ) | `chancellor` | Roger (nam lớn tuổi) | 3 câu |
+| Sứ giả (vd Venice Enrico) | `envoy` | William (nam Úc) | 3 câu |
+| Lính / đội trưởng (vd Viking Olaf, lính gác) | `soldier` | Ryan (nam Anh) | 6 câu |
+| Tướng quân (vd Theodoros) | `general` | Guy (nam Mỹ) | 5 câu |
+| Phản loạn | `rebel` | Eric | |
+| Dân thường | `citizen` | Brian | |
+| Hoàng hậu | `queen` | Sonia (nữ Anh) | |
+| Phụ nữ khác | `woman` | Jenny (nữ Mỹ) | |
+
+Quy tắc: câu thoại nhân vật ngắn (1 câu), khoảng 1–2 câu thoại mỗi chương cho mỗi vai; `"tone"` tùy chọn: excited, deadpan, sarcastic, dramatic, panic, whisper, proud. Đổi giọng một vai cho cả tập: ô 3 trong app (lưu vào `meta.voices`).
+
 **Workflow for Gemini (English):** draw only NEW scenes (new ids, #139+) or improved versions that keep an existing id; follow PHẦN D exactly; put a header listing `#number id — name_vi` for each scene; no need to send the whole HTML page if a `.mjs` pack works.
 
 ## PHẦN D — Prompt: draw NEW scenes for the app
@@ -128,6 +145,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — PHẦN 0 thêm bảng phân giọng (mã speaker, giọng mặc định, ví dụ Tập 1).
 - **2026-12-03** — Thêm PHẦN 0: quy trình Gemini → người dùng → Claude "chỉ check bug rồi gộp" để tiết kiệm credit.
 - **2026-12-03** — Nút "✏️ Chữ" trên mỗi thẻ câu: app tự dò mọi chữ cảnh đang vẽ (cả 139 cảnh), người dùng gõ chữ mới ngay trong app, lưu vào `params.texts` như cách JSON. `params.texts` giờ dùng được cho mọi cảnh (kể cả 12 cảnh đầu tròn, stats_dashboard, village_market). Gemini cứ viết chữ trong code cảnh như cũ, app tự cho sửa. Tập 13 (#121–#130) app đã có đủ, không thêm.
 - **2026-12-03** — Từ file "Tập 12 (#111–#120)": vẽ thật cho 5 cảnh ẩn cuối cùng timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard. Hết cảnh ẩn: cả 139 cảnh đều có hình riêng và nằm trong danh sách.

@@ -230,6 +230,17 @@ VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
 
 ---
 
+## PHẦN 0 — Cách làm việc (đọc trước) / How we work
+
+**Quy trình 3 bên (tiết kiệm credit):**
+1. **Gemini** vẽ cảnh mới theo PHẦN D, gửi code (file `.mjs` theo hợp đồng pack, hoặc file HTML có các cảnh). Ghi rõ **mã + id cảnh** ở đầu (vd `#139 desert_ambush`). Cảnh mới dùng **id mới, số từ #139 trở đi** (không trùng PHẦN E). Muốn nâng cấp cảnh cũ thì giữ đúng id cũ.
+2. **Người dùng** gửi file cho Claude (hội thoại mới cũng được) với câu: *"Cảnh mới #…, chỉ check bug rồi gộp, không cần chụp ảnh."*
+3. **Claude** chỉ đọc phần code cảnh mới, sửa lỗi rõ ràng, đóng gói vào `engine/scenes/packs/`, chạy thử 1 lần, commit, gộp main (Vercel tự cập nhật app), cập nhật packet này trên Drive. Cảnh nào người dùng xem thấy xấu thì báo đúng cảnh đó để sửa riêng.
+
+**Chữ trên cảnh:** người dùng tự sửa trong app bằng nút **✏️ Chữ** trên thẻ câu (lưu vào `params.texts`). Gemini cứ viết chữ tiếng Anh trong code như bình thường.
+
+**Workflow for Gemini (English):** draw only NEW scenes (new ids, #139+) or improved versions that keep an existing id; follow PHẦN D exactly; put a header listing `#number id — name_vi` for each scene; no need to send the whole HTML page if a `.mjs` pack works.
+
 ## PHẦN D — Prompt: draw NEW scenes for the app
 
 You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. A **new scene** gets a new id that is not in PHẦN E. To **improve an existing scene**, keep its exact id: a pack scene with the same id replaces the old drawing everywhere (scripts that use it change automatically).
@@ -428,6 +439,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Thêm PHẦN 0: quy trình Gemini → người dùng → Claude "chỉ check bug rồi gộp" để tiết kiệm credit.
 - **2026-12-03** — Nút "✏️ Chữ" trên mỗi thẻ câu: app tự dò mọi chữ cảnh đang vẽ (cả 139 cảnh), người dùng gõ chữ mới ngay trong app, lưu vào `params.texts` như cách JSON. `params.texts` giờ dùng được cho mọi cảnh (kể cả 12 cảnh đầu tròn, stats_dashboard, village_market). Gemini cứ viết chữ trong code cảnh như cũ, app tự cho sửa. Tập 13 (#121–#130) app đã có đủ, không thêm.
 - **2026-12-03** — Từ file "Tập 12 (#111–#120)": vẽ thật cho 5 cảnh ẩn cuối cùng timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard. Hết cảnh ẩn: cả 139 cảnh đều có hình riêng và nằm trong danh sách.
 - **2026-12-03** — Từ file "Tập 11 (#101–#110)": vẽ thật cho 8 cảnh ẩn desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal. Claude vẽ lại góc nhìn #106 (mặt đất ngang chân lâu đài, hào nước dưới cầu treo, kỵ sĩ đi thành hàng).

@@ -1,0 +1,762 @@
+{
+ "chapter": "ch02",
+ "beats": [
+  {
+   "chapter": "ch02",
+   "scene": "chapter_title_card",
+   "text": "Chapter two. How to defeat medieval knights with corporate paperwork.",
+   "text_vi": "Chương hai. Cách đánh bại hiệp sĩ Trung Cổ bằng quy trình hành chính công sở.",
+   "params": {
+    "label": "CHAPTER 2",
+    "title": "THE 90-DAY INVOICE APPROVAL"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "corporate",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "throne_hall",
+   "text": "You call the smug Venetian envoy back into the great hall.",
+   "text_vi": "Bạn gọi gã sứ giả Venice vênh váo quay trở lại đại điện.",
+   "params": {
+    "light": "morning",
+    "enter": "right",
+    "right": "envoy",
+    "right_face": "troll",
+    "left": "chancellor",
+    "king_face": "troll"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "troll",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Venetian",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "throne_hall",
+   "text": "Good news, Enrico. Your invoice has officially entered our processing pipeline.",
+   "text_vi": "Tin vui đây, Enrico. Hóa đơn của anh đã chính thức được đưa vào quy trình xử lý.",
+   "params": {
+    "light": "morning",
+    "right": "envoy",
+    "right_face": "sus",
+    "left": "none",
+    "bubble": "Your invoice is in our pipeline!",
+    "bubble_from": "king",
+    "king_face": "proud"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "proud",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "officially",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "you",
+   "tone": "sarcastic",
+   "office_metaphor": "Stalling a creditor = 'your invoice is being processed'"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "diplomacy_envoy",
+   "text": "You slide him a four hundred page vendor registration form.",
+   "text_vi": "Bạn đẩy qua cho hắn một xấp hồ sơ đăng ký nhà cung cấp dày 400 trang.",
+   "params": {
+    "title": "VENDOR REGISTRATION",
+    "line1": "FORM 1 OF 400",
+    "line2": "WAX SEAL × 3 REQUIRED",
+    "stamp_text": "PENDING..."
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "registration",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "king_meme_closeup",
+   "text": "No triple wax seal? So sorry. Accounts payable cannot process this Crusade.",
+   "text_vi": "Không đóng dấu sáp đủ ba liên à? Tiếc quá, phòng kế toán từ chối thanh toán cuộc Thập Tự Chinh này.",
+   "params": {
+    "face": "troll",
+    "pop_text": "REJECTED: MISSING SEAL"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "troll"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Crusade",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "throne_hall",
+   "text": "What on earth is a business tax number?!",
+   "text_vi": "Cái quái gì là mã số thuế doanh nghiệp thế này?!",
+   "params": {
+    "light": "morning",
+    "right": "envoy",
+    "right_face": "scream",
+    "right_mode": "tumble",
+    "left": "none",
+    "bubble": "What is a TAX NUMBER?!",
+    "bubble_from": "right",
+    "king_face": "troll"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "troll",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "business",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "envoy",
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "council_office_split",
+   "text": "Knights know how to climb stone walls. Compliance forms shut them down completely.",
+   "text_vi": "Hiệp sĩ biết cách leo tường thành đá, nhưng gặp biểu mẫu tuân thủ thì tắt điện toàn tập.",
+   "params": {
+    "left_title": "CRUSADER KNIGHT",
+    "right_title": "NEW EMPLOYEE",
+    "left_label": "CLIMBS ANY WALL",
+    "right_label": "DEFEATED BY ONE FORM",
+    "stamp_text": "SAME ENERGY!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Compliance",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Compliance forms = the strongest wall"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "flashback_ripple",
+   "text": "You learned this ancient dark art from the finance team at your old company.",
+   "text_vi": "Bạn học được môn hắc thuật cổ đại này từ chính phòng tài chính ở công ty cũ.",
+   "params": {
+    "texts": {
+     "2026 OFFICE SECRET:": "OLD OFFICE SECRET:",
+     "\"BLAME IT ON Q3 AUDIT!\"": "\"NET 90 PAYMENT TERMS!\"",
+     "FLASHBACK · 2026 AD": "FLASHBACK · FINANCE DEPT"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "learned",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "empire_map",
+   "text": "Enrico rows back in total confusion. You just bought twenty one more days.",
+   "text_vi": "Enrico chèo thuyền quay về trong hoang mang tột độ. Bạn vừa câu giờ thành công thêm 21 ngày.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "west",
+    "zoom": 1.3,
+    "tags": {
+     "west": "CONFUSED",
+     "home": "+21 DAYS"
+    },
+    "arrows": [
+     {
+      "from": "home",
+      "to": "west",
+      "color": "#457b9d",
+      "label": "400 PAGES"
+     }
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "twenty",
+      1
+     ],
+     "event": "arrow"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "royal_zoom_call",
+   "text": "You even book an online diplomacy meeting. Venice keeps lagging, and Bulgaria leaves the call.",
+   "text_vi": "Bạn còn tiện tay đặt luôn cuộc họp ngoại giao trực tuyến. Venice thì giật lag, còn Bulgaria tự thoát phòng.",
+   "params": {
+    "texts": {
+     "💼  IMPERIAL WORKSPACE  ·  #31 ROYAL ZOOM CALL": "💼  IMPERIAL WORKSPACE  ·  DEBT TALKS",
+     "ROME (YOU)": "BYZANTIUM (YOU)",
+     "CASSIUS (MUTED)": "NIKETAS (MUTED)",
+     "PTOLEMY (LAG)": "VENICE (LAG)",
+     "CLODIUS (RAGE)": "BULGARIA (LEFT)"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "diplomacy",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "throne_hall",
+   "text": "Stalling Venice feels great, until General Theodoros kicks the door open.",
+   "text_vi": "Câu giờ được Venice sướng thật đấy, cho đến khi Tướng quân Theodoros đạp tung cửa bước vào.",
+   "params": {
+    "light": "torch",
+    "door": "right",
+    "right": "general",
+    "left": "chancellor",
+    "left_face": "terrified"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "terrified",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Theodoros",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "throne_hall",
+   "text": "Emperor, paperwork does not feed soldiers who have been starving for two weeks!",
+   "text_vi": "Thưa Hoàng đế, giấy tờ thủ tục không thể nuôi sống đám lính đang đói meo suốt hai tuần được!",
+   "params": {
+    "light": "torch",
+    "right": "general",
+    "right_face": "rage",
+    "left": "none",
+    "bubble": "Paperwork does not feed soldiers!",
+    "bubble_from": "right",
+    "king_face": "deadInside"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "deadInside",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "paperwork",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "general",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "stats_dashboard",
+   "text": "He's right. Food is still stuck at fourteen days, and morale has hit rock bottom.",
+   "text_vi": "Ông ấy nói đúng. Kho lương vẫn dậm chân ở mức 14 ngày, còn sĩ khí thì chạm đáy.",
+   "params": {
+    "focus": "food",
+    "caption": "RUNWAY: STILL 14 DAYS"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "strain"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "fourteen",
+      1
+     ],
+     "event": "tick",
+     "target": "food"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "angel_devil_shoulder",
+   "text": "Tax the poor again, or raid the secret granaries of the lazy nobles?",
+   "text_vi": "Đánh thuế tiếp dân nghèo, hay là đi lục soát kho lương bí mật của đám quý tộc ăn không ngồi rồi?",
+   "params": {
+    "texts": {
+     "Lower taxes & build schools!": "Raid the nobles' granaries!",
+     "TAX BREATHING AT 90%!!": "TAX THE PEASANTS AGAIN!!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "granaries",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "crisis_decree",
+   "text": "You order a mandatory luxury audit and seize all the wheat the nobles have been hoarding.",
+   "text_vi": "Bạn ban bố lệnh kiểm toán hàng xa xỉ bắt buộc và tịch thu sạch số lúa mì quý tộc găm hàng.",
+   "params": {
+    "title": "EMERGENCY DECISION:",
+    "options": [
+     {
+      "label": "Tax the peasants",
+      "hint": "+Gold · Trust collapses"
+     },
+     {
+      "label": "Do nothing",
+      "hint": "Army starves in 14 days"
+     },
+     {
+      "label": "Audit the nobles",
+      "hint": "Seize hoarded wheat"
+     }
+    ],
+    "pick": 2
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "mandatory",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Luxury audit = auditing the executives' expense accounts"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "cartoon_dust_fight",
+   "text": "The fat nobles scream in protest while your soldiers carry out the wheat, sack by sack.",
+   "text_vi": "Đám quý tộc bụng phệ gào thét phản đối trong lúc lính của bạn khuân từng bao lúa mì ra ngoài.",
+   "params": {
+    "texts": {
+     "BUDGET!": "MY WHEAT!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "soldiers",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "village_market",
+   "text": "You hand out free bread in the main square. Public trust jumps to thirty.",
+   "text_vi": "Bạn phát bánh mì miễn phí giữa quảng trường. Điểm hài lòng của dân lập tức vọt lên 30.",
+   "params": {
+    "stat_label": "PUBLIC TRUST",
+    "stat_from": 18,
+    "stat_to": 30,
+    "stat_unit": "",
+    "pop_text": "FREE BREAD!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "thirty",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "stats_delta": {
+    "morale": 12
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "stats_dashboard",
+   "text": "Even better, the food stores double, from fourteen to thirty days.",
+   "text_vi": "Đỉnh hơn nữa, kho lương tăng gấp đôi từ 14 lên hẳn 30 ngày.",
+   "params": {
+    "focus": "food",
+    "caption": "RUNWAY: 30 DAYS"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "proud"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "double",
+      1
+     ],
+     "event": "tick",
+     "target": "food"
+    }
+   ],
+   "stats_delta": {
+    "food": 16
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "king_meme_closeup",
+   "text": "Day two, and you're crushing it. Maybe running an empire is easy.",
+   "text_vi": "Ngày thứ hai làm được thế là quá đỉnh. Khéo điều hành đế chế lại dễ ợt.",
+   "params": {
+    "face": "delight",
+    "pop_text": "EASY MODE?"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "delight"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "crushing",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "proud"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "treasury_vault",
+   "text": "Wait. If the nobles hid that much wheat, where did all the treasury gold go?",
+   "text_vi": "Khoan đã. Nếu quý tộc vẫn giấu cả núi lúa mì, thế tiền vàng của ngân khố chạy đi đâu hết rồi?",
+   "params": {
+    "phase": "broke",
+    "texts": {
+     "DAY 1 · BROKE": "WHERE DID THE GOLD GO?"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "treasury",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "throne_hall",
+   "text": "You pull out the yearly spending sheet. One line item smells very, very fishy.",
+   "text_vi": "Bạn lôi bảng chi tiêu cả năm ra soi. Có một khoản mục nhìn cực kỳ có mùi.",
+   "params": {
+    "light": "night",
+    "left": "chancellor",
+    "left_face": "sus",
+    "right": "none",
+    "king_face": "sus",
+    "bubble": "Hmm... what's THIS line?",
+    "bubble_from": "king"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "sus",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "spending",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "pie_chart_budget",
+   "text": "Forty eight percent of Byzantium's budget vanishes into the Chancellor's Admin Fees.",
+   "text_vi": "Bốn mươi tám phần trăm ngân sách Byzantium bốc hơi vào mục \"Phí Hành Chính Tể Tướng\".",
+   "params": {
+    "texts": {
+     "48% CASSIUS \"ADMIN FEES\"!": "48% NIKETAS \"ADMIN FEES\"!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Chancellor",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Admin fees = an executive's padded expense report"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "gag_cutaway",
+   "text": "This is no accounting error. Your CFO is draining the company right under your nose.",
+   "text_vi": "Đây không phải lỗi kế toán. Gã CFO của bạn đang rút ruột công ty ngay trước mũi bạn.",
+   "params": {
+    "texts": {
+     "OFFICE RULE #1:": "CFO RULE #1:",
+     "NEVER TOUCH THE GOLD": "NEVER AUDIT THE CFO",
+     "EXILED!": "CAUGHT!",
+     "Just a clerical error, boss!": "Just a clerical error, boss!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "accounting",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "throne_hall",
+   "text": "Just a small data entry mistake, Your Majesty. I'll fix it tonight.",
+   "text_vi": "Chỉ là chút sai sót nhập liệu thôi thưa Bệ hạ. Thần sẽ sửa ngay tối nay.",
+   "params": {
+    "light": "night",
+    "left": "chancellor",
+    "left_face": "troll",
+    "right": "none",
+    "bubble": "Just a small typo, Majesty!",
+    "bubble_from": "left",
+    "king_face": "sus"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "sus",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "mistake",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "chancellor",
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "secret_eavesdrop",
+   "text": "You know he's lying. That night, you quietly follow him.",
+   "text_vi": "Bạn thừa biết là xạo. Đêm hôm đó, bạn âm thầm bám đuôi lão ta.",
+   "params": {
+    "texts": {
+     "SECRET EAVESDROP!": "FOLLOW THE CFO!",
+     "We replace the CEO at midnight...": "Open the gates at dawn..."
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "quietly",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "whisper"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "spy_alley",
+   "text": "Behind a marble column, Niketas is handing your treasury maps straight to a Venetian spy.",
+   "text_vi": "Sau cây cột đá cẩm thạch, Niketas đang tuồn bản đồ kho bạc của bạn thẳng cho gián điệp Venice.",
+   "params": {
+    "texts": {
+     "TOP SECRET": "TREASURY MAP",
+     "💬 DM: LEAKING COMPANY DATA": "💬 DM: LEAKING TO VENICE"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "treasury",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch02",
+   "scene": "countdown_bomb_fuse",
+   "text": "He's not just stealing gold. He plans to throw the city gates open for the enemy.",
+   "text_vi": "Lão ta không chỉ ăn cắp vàng. Lão đang tính mở toang cổng thành cho giặc tràn vào.",
+   "params": {
+    "texts": {
+     "Q4 DEADLINE": "GATES OPEN AT DAWN",
+     "DEADLINE MISSED! 💥": "BETRAYAL! 💥"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "stealing",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch02",
+   "scene": "king_meme_closeup",
+   "text": "Tomorrow morning, this traitor CFO gets a medieval performance review he will never forget.",
+   "text_vi": "Sáng mai, gã CFO phản đồ này sẽ được nếm trải buổi đánh giá năng lực kiểu Trung Cổ nhớ đời.",
+   "params": {
+    "face": "rage",
+    "pop_text": "PERFORMANCE REVIEW"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "rage"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "review",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "dramatic"
+  }
+ ]
+}

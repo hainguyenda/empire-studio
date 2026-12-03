@@ -145,6 +145,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Cảnh mới #139 greek_fire_naval_battle (Claude vẽ): thuyền Byzantium phun Lửa Hy Lạp vào tàu Venice, lính Venice tạt nước làm lửa bùng to hơn. Tổng 140 cảnh.
 - **2026-12-03** — treasury_vault mặc định chỉ còn cảnh vua mở rương rỗng; `phase: "rich"` = núi vàng, `"both"` = rỗng rồi đầy.
 - **2026-12-03** — treasury_vault tách được 2 nửa: params `phase: "broke"` (chỉ hầm rỗng, tin xấu) hoặc `"rich"` (chỉ núi vàng, tin vui).
 - **2026-12-03** — Điện chầu có hiệu ứng đạp cửa: cửa bật tung, chữ BAM!, rung màn hình, nhân vật xông vào, vua giật mình. Tự bật khi câu có door / burst / kick / storms in; hoặc params `door`.

@@ -13,6 +13,7 @@ import culture_unrest_pack from './culture_unrest_pack.mjs';
 import crisis_voyage_pack from './crisis_voyage_pack.mjs';
 import world_tour_pack from './world_tour_pack.mjs';
 import explainer_pack from './explainer_pack.mjs';
+import naval_fire_pack from './naval_fire_pack.mjs';
 
 // a pack scene with the id of a hidden template scene replaces it (and moves it into the scene picker)
-export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack, court_trade_pack, map_court_pack, culture_unrest_pack, crisis_voyage_pack, world_tour_pack, explainer_pack];
+export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack, court_trade_pack, map_court_pack, culture_unrest_pack, crisis_voyage_pack, world_tour_pack, explainer_pack, naval_fire_pack];

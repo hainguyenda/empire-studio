@@ -23,7 +23,7 @@
    - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
 4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
 
-**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 139 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 140 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -201,6 +201,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - domino_chain_effect: One tiny +5% tax domino triggers a chain reaction smashing the entire Rome HQ tower! params {} (defaults; replace the texts for the episode).
 - iceberg_chart: Above water: Official Glory (10%). Below water: Pure Office Chaos & Bribes (90%)! params {} (defaults; replace the texts for the episode).
 - checklist_clipboard: Three green checkmarks—then a giant red FAIL on finally taking a peaceful weekend off! params {} (defaults; replace the texts for the episode).
+- greek_fire_naval_battle: sea battle at night: a Byzantine dromon sprays Greek Fire from a bronze siphon onto Venetian galleys; their sailors throw buckets of seawater and the fire flares up bigger with every splash params {"ally_label":"BYZANTIUM","enemy_label":"VENICE","bubble_text":"STOP THROWING WATER!","splash_text":"WHOOSH!","stamp_text":"FLEET ON FIRE!"} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -306,7 +307,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (139):
+Offered in the scene picker and the AI prompt (140):
 
 | id | Tên |
 |---|---|
@@ -449,6 +450,7 @@ Offered in the scene picker and the AI prompt (139):
 | `domino_chain_effect` | Hiệu Ứng Domino Sụp Đổ |
 | `iceberg_chart` | Biểu Đồ Tảng Băng Trôi |
 | `checklist_clipboard` | Bảng Checklist Mục Tiêu |
+| `greek_fire_naval_battle` | Hải Chiến Lửa Hy Lạp |
 
 No hidden scenes left: every scene has its own drawing and is in the list above.
 
@@ -456,6 +458,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Cảnh mới #139 greek_fire_naval_battle (Claude vẽ): thuyền Byzantium phun Lửa Hy Lạp vào tàu Venice, lính Venice tạt nước làm lửa bùng to hơn. Tổng 140 cảnh.
 - **2026-12-03** — treasury_vault mặc định chỉ còn cảnh vua mở rương rỗng; `phase: "rich"` = núi vàng, `"both"` = rỗng rồi đầy.
 - **2026-12-03** — treasury_vault tách được 2 nửa: params `phase: "broke"` (chỉ hầm rỗng, tin xấu) hoặc `"rich"` (chỉ núi vàng, tin vui).
 - **2026-12-03** — Điện chầu có hiệu ứng đạp cửa: cửa bật tung, chữ BAM!, rung màn hình, nhân vật xông vào, vua giật mình. Tự bật khi câu có door / burst / kick / storms in; hoặc params `door`.

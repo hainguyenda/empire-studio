@@ -145,6 +145,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Lệnh viết kịch bản: tối đa 4 câu điện chầu mỗi chương, mỗi câu điện chầu tự có params khác nhau; bảng chỉ số chỉ khi số thay đổi.
 - **2026-12-03** — throne_hall (điện chầu) đổi được: ánh sáng (sáng/đuốc/hoàng hôn/đêm), người đứng 2 bên (tể tướng, sứ giả, tướng, lính, Viking, dân, hoàng hậu…), nét mặt vua, người bước vào, bong bóng thoại. Không ghi params thì app tự đổi theo người nói, giọng điệu và chương.
 - **2026-12-03** — PHẦN 0 thêm bảng phân giọng (mã speaker, giọng mặc định, ví dụ Tập 1).
 - **2026-12-03** — Thêm PHẦN 0: quy trình Gemini → người dùng → Claude "chỉ check bug rồi gộp" để tiết kiệm credit.

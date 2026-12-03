@@ -37,7 +37,7 @@ const SCENE_DOC = `SCENES (use only these ids; params exactly as listed; every t
   org_chart: org chart of the court as a company. texts: "ROMAN ORG CHART · Q3 RESTRUCTURE", "YOU", "EMPEROR (CEO)", "CASSIUS", "CFO (TRAITOR)", "MARCUS", "VP SALES", "PTOLEMY", "SOLE VENDOR", "CLODIUS", "RIVAL VP", "PROMOTED ★".
   gag_cutaway: quick comedy gag: someone touches the gold and gets exiled. texts: "OFFICE RULE #1:", "NEVER TOUCH THE GOLD", "EXILED!", "Just a clerical error, boss!".
   royal_group_chat: a chat app between rulers. texts: "👑  #empire-leaders-200AD", "Rome (You) · 9:01 PM", "Hey guys, can we delay tribute to Q3?", "Germania · 9:02 PM", "Pay 50 gold or we raid Monday.", "⚠  Senator Cassius was removed from #empire-leaders", "BANNED!", "Persia (20,000 riders) is typing".
-  treasury_vault: the treasury vault from empty to full. texts: "DAY 1 · BROKE", "CASH FLOW FIXED!".
+  treasury_vault: the treasury vault from empty to full. params {phase:"broke" (only the empty vault, for bad news) | "rich" (only the gold, for good news); leave out for empty → full}. texts: "DAY 1 · BROKE", "CASH FLOW FIXED!".
   spy_alley: a spy leaking secrets in a dark alley. texts: "TOP SECRET", "💬 DM: LEAKING COMPANY DATA".
   dungeon_exile: a traitor thrown in the dungeon then exiled. texts: "CLANG!", "ON PIP (PERFORMANCE PLAN)", "EXILED! (UNPAID LEAVE)".
   tech_blueprint: blueprint of new inventions. texts: "IMPERIAL R&D BLUEPRINT · ROME v2.0", "★ TECH UNLOCKED! ★", "STONE AQUEDUCT", "ROMAN ONAGER", "TAX LEDGER ERP".

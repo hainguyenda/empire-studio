@@ -145,6 +145,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — treasury_vault tách được 2 nửa: params `phase: "broke"` (chỉ hầm rỗng, tin xấu) hoặc `"rich"` (chỉ núi vàng, tin vui).
 - **2026-12-03** — Điện chầu có hiệu ứng đạp cửa: cửa bật tung, chữ BAM!, rung màn hình, nhân vật xông vào, vua giật mình. Tự bật khi câu có door / burst / kick / storms in; hoặc params `door`.
 - **2026-12-03** — Lệnh viết kịch bản: tối đa 4 câu điện chầu mỗi chương, mỗi câu điện chầu tự có params khác nhau; bảng chỉ số chỉ khi số thay đổi.
 - **2026-12-03** — throne_hall (điện chầu) đổi được: ánh sáng (sáng/đuốc/hoàng hôn/đêm), người đứng 2 bên (tể tướng, sứ giả, tướng, lính, Viking, dân, hoàng hậu…), nét mặt vua, người bước vào, bong bóng thoại. Không ghi params thì app tự đổi theo người nói, giọng điệu và chương.

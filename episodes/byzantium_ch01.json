@@ -385,9 +385,9 @@
    "text": "The granaries hold fourteen days of food. In startup terms, your company is out of runway.",
    "text_vi": "Kho lương còn đủ ăn 14 ngày. Nói kiểu khởi nghiệp, công ty bạn sắp tắt thở.",
    "params": {
+    "phase": "broke",
     "texts": {
-     "DAY 1 · BROKE": "RUNWAY: 14 DAYS",
-     "CASH FLOW FIXED!": "OUT OF RUNWAY!"
+     "DAY 1 · BROKE": "RUNWAY: 14 DAYS"
     }
    },
    "characters": [],

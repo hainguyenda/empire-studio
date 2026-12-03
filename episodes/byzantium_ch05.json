@@ -1,0 +1,770 @@
+{
+ "chapter": "ch05",
+ "beats": [
+  {
+   "chapter": "ch05",
+   "scene": "chapter_title_card",
+   "text": "Chapter five. Burning a two hundred thousand silver invoice on the open sea.",
+   "text_vi": "Chương năm. Đốt sạch hóa đơn hai trăm nghìn bạc ngay trên mặt biển.",
+   "params": {
+    "label": "CHAPTER 5",
+    "title": "BATTLE OF THE GOLDEN HORN"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "thousand",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "fire_barge_launch",
+   "text": "Twelve Greek Fire barges roar straight into the crowded Venetian flagships.",
+   "text_vi": "Mười hai chiếc hỏa thuyền Lửa Hy Lạp gầm rú lao thẳng vào soái hạm đông nghịt của Venice.",
+   "params": {
+    "order_text": "FULL SPEED!",
+    "stamp_text": "12 FIRE BARGES: GO!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "flagships",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "excited"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "weapon_test_fire",
+   "text": "The bronze siphons spray liquid fire. The more seawater they throw, the brighter their ships burn.",
+   "text_vi": "Ống phun đồng phóng cột lửa lỏng. Lính địch càng tạt nước biển, tàu chúng càng bốc cháy dữ dội.",
+   "params": {
+    "bubble_text": "STOP THROWING WATER!",
+    "stamp_text": "FLEET ON FIRE!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "brighter",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "king_meme_closeup",
+   "text": "Debt collectors hate it when you pay your invoice in liquid fire.",
+   "text_vi": "Đội thu hồi nợ ghét nhất là khi bạn thanh toán hóa đơn bằng lửa lỏng.",
+   "params": {
+    "face": "troll",
+    "pop_text": "PAID IN FULL (FIRE)"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "troll"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "fire",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "deadpan",
+   "office_metaphor": "Fire barges = paying the invoice in a way they never expected"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "battle_topdown",
+   "text": "The chain trap squeezes two hundred enemy ships into one burning bottleneck.",
+   "text_vi": "Cái bẫy xích sắt dồn gọn hai trăm chiến thuyền địch vào đúng một nút thắt cổ chai rực lửa.",
+   "params": {
+    "ally_name": "BYZANTIUM",
+    "enemy_name": "VENICE",
+    "ally_count": 3000,
+    "enemy_count": 20000,
+    "phase": "clash",
+    "ally_cry": "THEODOROS: FIRE!",
+    "enemy_cry": "ENRICO: RETREAT!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "bottleneck",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "enemy_camp_panic",
+   "text": "On shore, the Venetian reserve camps flee in chaos as burning embers rain down.",
+   "text_vi": "Trên bờ, các trại dự bị của Venice hỗn loạn tháo chạy khi tàn lửa rơi xuống như mưa.",
+   "params": {
+    "scroll_text": "FLEET STATUS: ON FIRE",
+    "bubble1": "OUR SHIPS!",
+    "bubble2": "I WANT A REFUND!",
+    "bubble3": "ABANDON CAMP!",
+    "stamp_text": "VENICE: PANIC MODE!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Venetian",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "council_office_split",
+   "text": "Venice's perfect siege plan just suffered a server crash on launch day.",
+   "text_vi": "Kế hoạch công thành hoàn hảo của Venice vừa dính ngay cú sập máy chủ ngay ngày ra mắt.",
+   "params": {
+    "left_title": "VENICE SIEGE PLAN",
+    "right_title": "PRODUCT LAUNCH",
+    "left_label": "FLEET ON FIRE",
+    "right_label": "SERVERS DOWN DAY 1",
+    "stamp_text": "SAME ENERGY!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "suffered",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Failed siege = a launch-day server crash"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "bridge_chokepoint",
+   "text": "Desperate Crusaders pour onto the narrow pier and slam into a wall of steel shields.",
+   "text_vi": "Đám quân Thập Tự Chinh tuyệt vọng tràn lên cầu tàu hẹp rồi đâm sầm vào bức tường khiên thép.",
+   "params": {
+    "texts": {
+     "2,600 VETERANS": "3,000 SHAREHOLDERS",
+     "30,000 INVADERS": "20,000 CRUSADERS",
+     "NONE SHALL PASS!": "NOT ON OUR PIER!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "slam",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "battle_clash",
+   "text": "Your three thousand shield carrying shareholders hold the harbor and shove the enemy back.",
+   "text_vi": "Ba nghìn cổ đông cầm khiên của bạn giữ vững bến cảng rồi đẩy bật toàn bộ quân địch ra ngoài.",
+   "params": {
+    "clash_text": "HOLD THE PIER!",
+    "king_before": "YOU: HOLD!",
+    "king_after": "YOU: PUSH!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "shareholders",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Soldiers with loot shares = employees who own equity"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "army_rally_cheer",
+   "text": "Nobody touches my five percent bonus! Throw them into the bay!",
+   "text_vi": "Không thằng nào được đụng vào khoản thưởng năm phần trăm của tao! Quăng chúng xuống vịnh!",
+   "params": {
+    "bubble1": "MY 5%!",
+    "bubble2": "INTO THE BAY!",
+    "bubble3": "NOBODY TOUCHES MY BONUS!",
+    "stamp_text": "SHAREHOLDERS: FURIOUS!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "touches",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "soldier",
+   "tone": "excited"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "battle_topdown",
+   "text": "Caught between Viking axes and a wall of flames, the Venetian army breaks and runs.",
+   "text_vi": "Bị kẹp giữa rìu Viking và sóng lửa ngút trời, toàn quân Venice vỡ trận tháo chạy tán loạn.",
+   "params": {
+    "ally_name": "BYZANTIUM",
+    "enemy_name": "VENICE",
+    "ally_count": 3000,
+    "enemy_count": 20000,
+    "phase": "rout",
+    "rout_text": "VENICE ROUTED!",
+    "ally_cry": "OLAF: CHARGE!",
+    "enemy_cry": "ENRICO: RUN!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "runs",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "map_frontline_sweep",
+   "text": "By sunrise, your counterattack sweeps every last ship out of the strait.",
+   "text_vi": "Khi mặt trời mọc, đợt phản công quét sạch từng chiến thuyền còn sót lại ra khỏi eo biển.",
+   "params": {
+    "texts": {
+     "SPRING 1203": "MIDNIGHT",
+     "AUTUMN 1203": "SUNRISE",
+     "BORDERS SECURED!": "STRAIT CLEARED!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "counterattack",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "post_battle_field",
+   "text": "The smoke clears as cheering soldiers haul chests of Venetian gold onto the shore.",
+   "text_vi": "Làn khói tan dần khi binh lính reo hò khuân từng rương vàng chiến lợi phẩm của Venice lên bờ.",
+   "params": {
+    "texts": {
+     "+320 GOLD LOOTED": "VENETIAN GOLD LOOTED"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "cheering",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "stats_dashboard",
+   "text": "Victory costs you four hundred soldiers. Two thousand six hundred battle hardened veterans remain.",
+   "text_vi": "Chiến thắng khiến bạn mất 400 binh sĩ, còn lại 2.600 cựu binh dày dạn trận mạc.",
+   "params": {
+    "focus": "army",
+    "caption": "VETERANS: 2,600"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "strain"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "four",
+      1
+     ],
+     "event": "tick",
+     "target": "army"
+    }
+   ],
+   "stats_delta": {
+    "army": -400
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "throne_hall",
+   "text": "At noon, a soot covered Enrico limps into the hall, waving a white flag.",
+   "text_vi": "Đến trưa, gã Enrico mặt mày ám khói đen thui tập tễnh bước vào đại điện vẫy khăn trắng.",
+   "params": {
+    "light": "morning",
+    "enter": "right",
+    "right": "envoy",
+    "right_face": "ko",
+    "left": "general",
+    "left_face": "troll",
+    "king_face": "proud"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "proud",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "covered",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "throne_hall",
+   "text": "Stop burning our ships! Just cancel the whole two hundred thousand silver debt!",
+   "text_vi": "Đừng đốt tàu bọn tôi nữa! Xóa sổ luôn món nợ hai trăm nghìn bạc đi!",
+   "params": {
+    "light": "morning",
+    "right": "envoy",
+    "right_face": "scream",
+    "right_mode": "tumble",
+    "left": "general",
+    "left_face": "troll",
+    "bubble": "CANCEL THE DEBT! PLEASE!",
+    "bubble_from": "right",
+    "king_face": "troll"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "troll",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "thousand",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "envoy",
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "treaty_signing_desk",
+   "text": "You stamp the debt cancelled, then quietly add a harbor cleanup fee on page ninety nine.",
+   "text_vi": "Bạn đóng dấu hủy món nợ, rồi khéo léo cài luôn phí dọn dẹp cảng biển vào điều khoản trang 99.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "ninety",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "office_metaphor": "Page 99 = the fine print nobody reads"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "throne_hall",
+   "text": "Let's call it a waived late fee, Enrico. A pleasure doing business.",
+   "text_vi": "Coi như ta miễn phí phạt trả chậm cho anh nhé, Enrico. Rất hân hạnh được hợp tác.",
+   "params": {
+    "light": "sunset",
+    "right": "envoy",
+    "right_face": "deadInside",
+    "left": "none",
+    "bubble": "Pleasure doing business!",
+    "bubble_from": "king",
+    "king_face": "cool"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "cool",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "pleasure",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "you",
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "armory_deal_unlock",
+   "text": "You pay Olaf's Vikings their full five percent equity bonus, on time, down to the last coin.",
+   "text_vi": "Bạn giải ngân đủ khoản thưởng cổ phần năm phần trăm cho đám Viking của Olaf đúng hạn không thiếu một xu.",
+   "params": {
+    "deal_text": "5% PAID OUT",
+    "math_text": "ON TIME!",
+    "stamp_text": "BONUS PAID IN FULL!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Vikings",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "stats_dashboard",
+   "text": "Even after the bonuses, your treasury climbs to an even five hundred gold.",
+   "text_vi": "Sau khi chia thưởng, ngân khố của bạn vẫn tăng vọt lên tròn 500 thỏi vàng.",
+   "params": {
+    "focus": "gold",
+    "caption": "CASH: 500 GOLD"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "money"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "five",
+      1
+     ],
+     "event": "tick",
+     "target": "gold"
+    }
+   ],
+   "stats_delta": {
+    "gold": 320
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "stats_dashboard",
+   "text": "Captured supply ships fill your granaries up to sixty days of food.",
+   "text_vi": "Đoàn tàu tiếp tế thu giữ được đổ đầy kho lương lên tới 60 ngày lương thực.",
+   "params": {
+    "focus": "food",
+    "caption": "RUNWAY: 60 DAYS"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "proud"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "sixty",
+      1
+     ],
+     "event": "tick",
+     "target": "food"
+    }
+   ],
+   "stats_delta": {
+    "food": 35
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "village_market",
+   "text": "Citizens pack the square to celebrate, and your trust rating jumps to eighty eight.",
+   "text_vi": "Người dân đổ ra chật kín quảng trường ăn mừng, đẩy điểm tín nhiệm của bạn vọt lên 88.",
+   "params": {
+    "stat_label": "PUBLIC TRUST",
+    "stat_from": 60,
+    "stat_to": 88,
+    "stat_unit": "",
+    "pop_text": "VICTORY PARTY!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "eighty",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "stats_delta": {
+    "morale": 28
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "all_hands_balcony",
+   "text": "From the palace balcony, you party with the whole city like a company trip with an open bar.",
+   "text_vi": "Từ ban công hoàng cung, bạn ăn mừng cùng toàn dân linh đình y hệt chuyến du lịch công ty bao trọn quầy bar.",
+   "params": {
+    "texts": {
+     "EMPIRE 2.0": "DEBT-FREE BYZANTIUM",
+     "NO TAX HIKE! FREE BREAD!": "OPEN BAR! FREE BREAD!",
+     "99% APPROVAL RATING!": "88% APPROVAL RATING!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "balcony",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Victory feast = the company trip with an open bar"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "royal_powerpoint",
+   "text": "You even present a quarterly slide deck to the senate, proving Byzantium is finally profitable.",
+   "text_vi": "Bạn còn chiếu luôn bộ slide báo cáo quý cho Nghị viện chứng minh Byzantium đã chính thức có lãi.",
+   "params": {
+    "texts": {
+     "Q4 IMPERIAL EARNINGS": "Q2 BYZANTINE EARNINGS",
+     "GOLD: +900%": "GOLD: +178%",
+     "RIVALS: SPLIT": "VENICE: BURNED",
+     "SYNERGY ACHIEVED!": "FINALLY PROFITABLE!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "profitable",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "imperial_email_inbox",
+   "text": "Just then, your imperial inbox explodes with nine hundred ninety nine urgent border alerts.",
+   "text_vi": "Đúng lúc đó, hòm thư chiếu chỉ của bạn nổ tung với 999 cảnh báo khẩn cấp từ biên giới.",
+   "params": {
+    "texts": {
+     "✉  IMPERIAL MAIL (SPQR-MAIL)": "✉  IMPERIAL MAIL (BYZ-MAIL)",
+     "🔥  Spam: Gaul (99)": "🔥  Border Alerts (999)",
+     "GAUL REBELS": "BULGARIA",
+     "[URGENT] We declared war — reply by 5 PM!": "[URGENT] 20,000 riders crossing the north!",
+     "PTOLEMY INC": "SELJUK SULTAN",
+     "INVOICE OVERDUE: Grain +300% late fee": "30,000 troops moving north. Surprise!",
+     "CASSIUS (AUTO)": "NIKETAS (AUTO)",
+     "Who deleted the Rome_Budget_FINAL_v9.xls?": "Who deleted Byz_Budget_FINAL_v9.xls?",
+     "Payroll bounced! 4,000 legionaries outside!": "Viking bonus paid! Olaf says thanks!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "imperial",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "kingdom_calendar",
+   "text": "Your empty Monday instantly fills with two invasions at the same time.",
+   "text_vi": "Lịch thứ Hai đang trống trơn của bạn lập tức kín đặc hai cuộc xâm lược đánh kẹp cùng lúc.",
+   "params": {
+    "texts": {
+     "📅  IMPERIAL CALENDAR  ·  WEEK 42 (YEAR 200 AD)": "📅  IMPERIAL CALENDAR  ·  WEEK 30 (1203)",
+     "⚔ CIVIL WAR": "⚔ BULGARIA INVASION",
+     "☣ PLAGUE SYNC": "⚔ SELJUK INVASION",
+     "With Plague Doctor": "30,000 Troops Dial-In",
+     "🗡 COUP REVIEW": "🍷 VENICE PEACE DINNER",
+     "Cassius Invited": "Enrico Invited",
+     "🐎 PERSIA CALL": "🪓 OLAF BONUS CALL",
+     "20,000 Riders Dial-In": "Vikings Dial-In"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "instantly",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "empire_map",
+   "text": "While you were busy with Venice, Bulgaria and the Seljuk Turks joined forces to attack from both ends.",
+   "text_vi": "Trong lúc bạn mải đánh Venice, Bulgaria và quân Thổ Seljuk đã bắt tay nhau đánh kẹp hai đầu.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "home",
+    "zoom": 1.1,
+    "tags": {
+     "north": "20,000",
+     "south": "30,000",
+     "west": "BURNED",
+     "home": "PINCER!"
+    },
+    "arrows": [
+     {
+      "from": "north",
+      "to": "home",
+      "color": "#e63946",
+      "label": "BULGARIA"
+     },
+     {
+      "from": "south",
+      "to": "home",
+      "color": "#e63946",
+      "label": "SELJUKS"
+     }
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "forces",
+      1
+     ],
+     "event": "arrow"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
+   "scene": "throne_hall",
+   "text": "Your Majesty! Fifty thousand troops from the north and south just crossed the border!",
+   "text_vi": "Thưa Bệ hạ! Năm mươi nghìn quân từ cả hai phía Bắc và Nam vừa vượt qua biên giới rồi!",
+   "params": {
+    "light": "night",
+    "door": "left",
+    "left": "general",
+    "left_face": "scream",
+    "right": "none",
+    "king_face": "terrified",
+    "bubble": "50,000 troops at the border!",
+    "bubble_from": "left",
+    "door_text": "ALERT!"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "terrified",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "thousand",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "general",
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch05",
+   "scene": "war_room_sandtable",
+   "text": "You just beat the debt collectors. Now your two biggest rivals have merged to take you over.",
+   "text_vi": "Bạn vừa dẹp xong bọn đòi nợ. Giờ hai đối thủ lớn nhất lại vừa bắt tay sáp nhập đánh úp bạn.",
+   "params": {
+    "texts": {
+     "OPERATION: BREAK MERGER": "HOSTILE MERGER DETECTED",
+     "DIVIDE & CONQUER!": "TO BE HANDLED..."
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "collectors",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "dramatic",
+   "office_metaphor": "Two rivals allying = a hostile merger"
+  }
+ ]
+}

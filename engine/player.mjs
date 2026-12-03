@@ -56,10 +56,24 @@ function g14(id) {
   return (ctx, S) => { const p = { ...(S.beat.params || {}) }, ch = (S.beat.characters || [])[0];
     if (id === 'office_isekai' && !p.year_text && S.tl.meta?.era_year) p.year_text = `YEAR ${S.tl.meta.era_year} AD!`;
     if (id === 'king_meme_closeup' && !p.face && ch?.face) p.face = ch.face;
+    if (id === 'throne_hall') throneAuto(p, S.beat);
     if (id === 'empire_map') { for (const r of REG) { if (p.tags?.[r] && !p['tag_' + r]) p['tag_' + r] = p.tags[r]; const lb = S.tl.map?.regions?.[r]?.label; if (lb && !p['label_' + r]) p['label_' + r] = lb; }
       if (p.show_arrows === undefined) p.show_arrows = Array.isArray(p.arrows) ? p.arrows.length > 0 : true; }
     render14(ctx, id, p, S.u * 4);
   };
+}
+// throne_hall changes with the line when the JSON says nothing: who speaks stands in front, the king's face follows the
+// tone, the light follows the chapter (morning / torch / sunset / night)
+const THRONE_SPK = { chancellor: ['left', 'chancellor'], envoy: ['right', 'envoy', 1], soldier: ['right', 'guard', 1], general: ['right', 'general'],
+  rebel: ['right', 'rebel', 1], citizen: ['left', 'citizen'], queen: ['left', 'queen'], woman: ['left', 'citizen'] };
+const THRONE_FACE = { panic: 'terrified', proud: 'proud', sarcastic: 'troll', deadpan: 'deadInside', dramatic: 'angry', excited: 'delight', whisper: 'sus' };
+const hashStr = s => [...String(s || '')].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+function throneAuto(p, b) {
+  if (!p.light) p.light = ['morning', 'torch', 'sunset', 'night', 'morning'][hashStr(b.chapter) % 5];
+  const sp = THRONE_SPK[b.speaker];
+  if (sp && p.left === undefined && p.right === undefined) { p[sp[0]] = sp[1]; if (sp[2] && !p.enter) p.enter = sp[0]; }
+  if (b.speaker === 'you' && !p.king_face) p.king_face = 'proud';
+  if (!p.king_face && THRONE_FACE[b.tone]) p.king_face = THRONE_FACE[b.tone];
 }
 const G = ids => Object.fromEntries(ids.map(id => [id, withTexts(g14(id))]));
 // params.texts for scenes that do not swap texts themselves

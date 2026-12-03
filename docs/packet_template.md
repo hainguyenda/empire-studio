@@ -145,6 +145,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — throne_hall (điện chầu) đổi được: ánh sáng (sáng/đuốc/hoàng hôn/đêm), người đứng 2 bên (tể tướng, sứ giả, tướng, lính, Viking, dân, hoàng hậu…), nét mặt vua, người bước vào, bong bóng thoại. Không ghi params thì app tự đổi theo người nói, giọng điệu và chương.
 - **2026-12-03** — PHẦN 0 thêm bảng phân giọng (mã speaker, giọng mặc định, ví dụ Tập 1).
 - **2026-12-03** — Thêm PHẦN 0: quy trình Gemini → người dùng → Claude "chỉ check bug rồi gộp" để tiết kiệm credit.
 - **2026-12-03** — Nút "✏️ Chữ" trên mỗi thẻ câu: app tự dò mọi chữ cảnh đang vẽ (cả 139 cảnh), người dùng gõ chữ mới ngay trong app, lưu vào `params.texts` như cách JSON. `params.texts` giờ dùng được cho mọi cảnh (kể cả 12 cảnh đầu tròn, stats_dashboard, village_market). Gemini cứ viết chữ trong code cảnh như cũ, app tự cho sửa. Tập 13 (#121–#130) app đã có đủ, không thêm.

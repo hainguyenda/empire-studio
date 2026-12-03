@@ -61,7 +61,7 @@ STYLE: second-person ("you") narration for an English YouTube channel. The viewe
 
 SCENES (use only these ids; params exactly as listed; every text param is SHORT CAPS unless said otherwise):
 - office_isekai: the modern office before the time jump, then a white flash. params {phase:"desk"|"flash", kpi_text:"Q4 BUDGET: -42%", year_text?:"YEAR 200 AD!"}. Only at the very start of the episode. Anchor events "flash" then "shake" in the "flash" beat.
-- throne_hall: palace hall with the king on the throne and two advisers. params {light:"morning"|"torch"|"night"}.
+- throne_hall: palace hall with the king on the throne and two people in front. VARY IT (it is the most used scene): params {light:"morning"|"torch"|"sunset"|"night", king_face:"sus"|"proud"|"troll"|"terrified"|"angry"|"deadInside"|"delight", left / right: "chancellor"|"envoy"|"general"|"soldier"|"guard"|"viking"|"rebel"|"citizen"|"queen"|"senator"|"none", left_face / right_face, left_mode / right_mode: "idle"|"cheer"|"slash"|"tumble", enter:"left"|"right" (that person walks in), bubble:"short English line" (speech bubble), bubble_from:"king"|"left"|"right"}. Without params the app picks: the speaker of the line stands in front, the king's face follows the tone, the light follows the chapter. Still prefer other scenes when they fit better.
 - council_office_split: left = the empire, right = the same thing in a modern office, with a stamp. params {left_title, right_title, left_label, right_label, stamp_text?:"SAME ENERGY!"}.
 - empire_map: map of 4 regions (home, north, west, south) with a tag on each and attack arrows. params {tags:{home:"BROKE",north:"RAIDS",west:"COUP",south:"BLOCKADE"}, arrows?:[{from,to}] (any arrows = arrows shown)}. Region names come from the episode map.
 - stats_dashboard: KPI board of gold, food (days), army, morale (0-100). params {focus:"gold"|"food"|"army"|"morale", caption:"OFFICE-STYLE CAPTION"}. characters [{who:"king", face}]. Put stats_delta on the beat when numbers change; event "tick" with target = the stat, anchored on the word where the number is said.
@@ -456,6 +456,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — throne_hall (điện chầu) đổi được: ánh sáng (sáng/đuốc/hoàng hôn/đêm), người đứng 2 bên (tể tướng, sứ giả, tướng, lính, Viking, dân, hoàng hậu…), nét mặt vua, người bước vào, bong bóng thoại. Không ghi params thì app tự đổi theo người nói, giọng điệu và chương.
 - **2026-12-03** — PHẦN 0 thêm bảng phân giọng (mã speaker, giọng mặc định, ví dụ Tập 1).
 - **2026-12-03** — Thêm PHẦN 0: quy trình Gemini → người dùng → Claude "chỉ check bug rồi gộp" để tiết kiệm credit.
 - **2026-12-03** — Nút "✏️ Chữ" trên mỗi thẻ câu: app tự dò mọi chữ cảnh đang vẽ (cả 139 cảnh), người dùng gõ chữ mới ngay trong app, lưu vào `params.texts` như cách JSON. `params.texts` giờ dùng được cho mọi cảnh (kể cả 12 cảnh đầu tròn, stats_dashboard, village_market). Gemini cứ viết chữ trong code cảnh như cũ, app tự cho sửa. Tập 13 (#121–#130) app đã có đủ, không thêm.

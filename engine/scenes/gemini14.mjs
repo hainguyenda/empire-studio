@@ -519,22 +519,55 @@
       }
 
       // 2. throne_hall
+      // params: light morning|night|torch|sunset · king_face · left / right = who stands there (chancellor, envoy, general,
+      // soldier, guard, viking, citizen, rebel, queen, senator, none) · left_face / right_face · left_mode / right_mode
+      // (idle|cheer|march|slash|tumble) · enter = 'left' | 'right' (that one walks in) · bubble + bubble_from (king|left|right)
+      const THRONE_ROLES = {
+        chancellor: { role: 'senator', weapon: 'scroll', face: 'troll' }, senator: { role: 'senator', weapon: 'scroll', face: 'angry' },
+        envoy: { role: 'envoy', weapon: 'scroll', face: 'troll' }, general: { role: 'roman', weapon: 'sword', shield: true, cape: true, face: 'rage' },
+        soldier: { role: 'roman', weapon: 'spear', shield: true, face: 'terrified' }, guard: { role: 'roman', weapon: 'spear', face: 'scream' },
+        viking: { role: 'gaul', weapon: 'axe', shield: true, face: 'angry' }, rebel: { role: 'gaul', weapon: 'spear', face: 'rage' },
+        citizen: { role: 'citizen', face: 'delight' }, queen: { role: 'citizen', cape: true, face: 'proud', tintColor: '#a21caf' },
+        office: { role: 'office', face: 'tired' },
+      };
+      function throneBubble(ctx, x, y, text, k) {
+        if (!text || k <= 0) return;
+        ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+        ctx.font = `800 34px ${FONT_UI}`; const words = String(text).split(' '), lines = []; let ln = '';
+        for (const w of words) { const tt = ln ? ln + ' ' + w : w; if (ctx.measureText(tt).width > 520 && ln) { lines.push(ln); ln = w; } else ln = tt; } lines.push(ln);
+        const bw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 56, bh = lines.length * 42 + 34;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+        rrect(ctx, -bw / 2, -bh, bw, bh, 22); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-18, -2); ctx.lineTo(0, 30); ctx.lineTo(18, -2); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.fillRect(-16, -8, 32, 8);
+        ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        lines.forEach((l, i) => ctx.fillText(l, 0, -bh + 17 + 21 + i * 42));
+        ctx.restore();
+      }
       function renderThroneHall(ctx, p, t) {
         const light = p.light || 'morning';
         const bg = ctx.createLinearGradient(0, 0, 0, H);
         if (light === 'night') { bg.addColorStop(0, '#0f172a'); bg.addColorStop(1, '#1e293b'); }
         else if (light === 'torch') { bg.addColorStop(0, '#3b1d14'); bg.addColorStop(1, '#7c2d12'); }
+        else if (light === 'sunset') { bg.addColorStop(0, '#fb923c'); bg.addColorStop(1, '#9a3412'); }
         else { bg.addColorStop(0, '#f5ebe0'); bg.addColorStop(1, '#d6ccc2'); }
         ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        const dark = light === 'night' || light === 'torch';
 
         // Marble columns
         [140, 440, 1480, 1780].forEach(cx => {
-          ctx.fillStyle = light === 'night' ? '#475569' : '#e7e5e4';
+          ctx.fillStyle = light === 'night' ? '#475569' : light === 'torch' ? '#a8a29e' : '#e7e5e4';
           ctx.strokeStyle = INK; ctx.lineWidth = 5;
           ctx.fillRect(cx - 46, 0, 92, 740); ctx.strokeRect(cx - 46, 0, 92, 740);
         });
+        if (light === 'torch') [290, 1630].forEach((cx, i) => {   // wall torches
+          ctx.fillStyle = '#57534e'; ctx.fillRect(cx - 8, 330, 16, 70);
+          const fl = 1 + Math.sin(t * 14 + i * 2) * 0.12; ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.ellipse(cx, 312, 22 * fl, 38 * fl, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.ellipse(cx, 320, 10, 20 * fl, 0, 0, Math.PI * 2); ctx.fill();
+        });
+        if (light === 'night') { ctx.fillStyle = '#fef9c3'; ctx.beginPath(); ctx.arc(960, 130, 46, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(982, 118, 42, 0, Math.PI * 2); ctx.fill(); }
         // Floor + Red Carpet
-        ctx.fillStyle = light === 'night' ? '#334155' : '#d6d3d1';
+        ctx.fillStyle = light === 'night' ? '#334155' : dark ? '#78716c' : '#d6d3d1';
         ctx.fillRect(0, 740, W, 340);
         ctx.fillStyle = '#991b1b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6;
         ctx.beginPath(); ctx.moveTo(740, 740); ctx.lineTo(1180, 740); ctx.lineTo(1400, H); ctx.lineTo(520, H); ctx.closePath();
@@ -545,10 +578,23 @@
         rrect(ctx, 840, 320, 240, 340, 20); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#991b1b'; rrect(ctx, 868, 355, 184, 240, 12); ctx.fill();
 
-        // Emperor + Senator + Marcus
-        drawPuppet(ctx, { x: 960, y: 690, scale: 2.1, dir: 1, role: 'king', cape: true, face: 'sus', phase: (t * 0.6) % 1, mode: 'sit' });
-        drawPuppet(ctx, { x: 560, y: 840, scale: 2.0, dir: 1, role: 'senator', weapon: 'scroll', face: 'angry', phase: (t * 0.8) % 1, mode: 'idle' });
-        drawPuppet(ctx, { x: 1360, y: 840, scale: 2.1, dir: -1, role: 'roman', weapon: 'sword', shield: true, cape: true, face: 'rage', phase: (t * 0.9) % 1, mode: 'idle' });
+        // Emperor + the two people in front (default: senator left, Roman officer right)
+        drawPuppet(ctx, { x: 960, y: 690, scale: 2.1, dir: 1, role: 'king', cape: true, face: p.king_face || 'sus', phase: (t * 0.6) % 1, mode: 'sit' });
+        const side = (k, x0, dir, def) => {
+          const who = p[k] === undefined ? def : p[k]; if (!who || who === 'none') return null;
+          const R = THRONE_ROLES[who] || THRONE_ROLES.senator, ent = p.enter === k ? smoothstep(0, 1.4, t) : 1;
+          const x = p.enter === k ? lerp(k === 'left' ? -200 : W + 200, x0, ent) : x0;
+          const mode = ent < 1 ? 'march' : (p[k + '_mode'] || 'idle');
+          drawPuppet(ctx, { x, y: 840, scale: 2.05, dir, ...R, face: p[k + '_face'] || R.face, phase: (t * (ent < 1 ? 1.6 : 0.85)) % 1, mode });
+          return x;
+        };
+        const lx = side('left', 560, 1, 'senator'), rx = side('right', 1360, -1, 'general');
+        if (p.bubble) {
+          const from = p.bubble_from || 'king', k = clamp((t - (p.enter ? 1.3 : 0.3)) / 0.25, 0, 1), pop = k < 1 ? k * (1 + 0.15 * Math.sin(k * Math.PI)) : 1;
+          if (from === 'king') throneBubble(ctx, 960, 250, p.bubble, pop);
+          else if (from === 'left' && lx !== null) throneBubble(ctx, Math.max(330, lx), 500, p.bubble, pop);
+          else if (from === 'right' && rx !== null) throneBubble(ctx, Math.min(1590, rx), 500, p.bubble, pop);
+        }
       }
 
       // 3. council_office_split

@@ -23,7 +23,7 @@
    - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
 4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
 
-**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 107 scenes in the scene picker + 32 hidden template scenes (full list in PHẦN E).
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 117 scenes in the scene picker + 22 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -114,7 +114,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
   to_be_continued_outro: Next up: 50,000 Persian riders on the border... To Be Continued!
   post_credit_bloopers: Post-credit bloopers: Cassius and Marcus grab iced coffee on set!
   subscribe_imperial_decree: Official Imperial Decree: Hit Subscribe to join the Legion for Ep. 2!
-  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus, bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant, desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal, timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
+  MORE SCENE IDS (simple generic layouts that only print params.title; use only when the user asks for them): bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant, desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal, timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard.
 - chapter_title_card: big chapter title card between chapters: "CHAPTER 2" stamp over a burst, with the chapter name under it params {"label":"CHAPTER 2","title":"THE TREASURY HEIST","color":"#b91c1c"} (defaults; replace the texts for the episode).
 - armory_deal_unlock: mercenary guards calculate 5% loot equity, grin with money eyes, snap the padlock and open the gleaming armory params {"deal_text":"5% VENICE LOOT","math_text":"+$$$ PROFIT!","stamp_text":"DEAL! ARMORY OPEN!"} (defaults; replace the texts for the episode).
 - army_rally_cheer: crowds of Vikings and soldiers hop, pump axes and roar in hype waves under waving imperial banners params {"bubble1":"5% LOOT?!","bubble2":"DEAL!","bubble3":"WE FIGHT TILL DAWN!","stamp_text":"MORALE +100% · FIGHTING!"} (defaults; replace the texts for the episode).
@@ -170,6 +170,16 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - vassal_tribute_parade: Vassal kings parade into your throne hall hauling overflowing golden tribute chests! params {} (defaults; replace the texts for the episode).
 - temple_oracle: Purple smoke swirls as the Oracle whispers: "Pay 50 gold for vague consulting advice!" params {} (defaults; replace the texts for the episode).
 - grand_library: Scholars zoom across rolling ladders searching 10,000 scrolls for one legal tax loophole! params {} (defaults; replace the texts for the episode).
+- inventor_workshop: Archimedes mixes two glowing potions to build a laser—KA-BOOM! Instant soot faces! params {} (defaults; replace the texts for the episode).
+- colosseum_arena: Twenty thousand roaring fans watch your giant royal thumb decide the gladiator fate! params {} (defaults; replace the texts for the episode).
+- printing_propaganda: Your woodblock press cranks out viral smear posters across every brick wall in Rome! params {} (defaults; replace the texts for the episode).
+- royal_academy: Rows of sweating scholars scribble furiously before the giant imperial hourglass runs out! params {} (defaults; replace the texts for the episode).
+- religious_schism: Two religious sects argue over hat colors—and lightning literally splits the marble floor! params {} (defaults; replace the texts for the episode).
+- astronomer_comet: A blazing red comet streaks across the sky—instant -20 stability panic in the streets! params {} (defaults; replace the texts for the episode).
+- bathhouse_gossip: Inside the steamy Roman bathhouse, senators in towels quietly trade insider $ROME tips! params {} (defaults; replace the texts for the episode).
+- statue_unveil: The crimson velvet curtain drops—revealing a hilariously lopsided marble statue of you! params {} (defaults; replace the texts for the episode).
+- angry_mob_gates: Furious citizens wave torches and rattle your palace gates while you sweat on the balcony! params {} (defaults; replace the texts for the episode).
+- refugee_exodus: Wagons roll out past the highway exit sign: "Now Leaving Rome — Taxes 60%!" params {} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -247,7 +257,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (107):
+Offered in the scene picker and the AI prompt (117):
 
 | id | Tên |
 |---|---|
@@ -358,14 +368,25 @@ Offered in the scene picker and the AI prompt (107):
 | `vassal_tribute_parade` | Đoàn Chư Hầu Nộp Cống |
 | `temple_oracle` | Điện Thờ Nhà Tiên Tri |
 | `grand_library` | Thư Viện Cổ Đại |
+| `inventor_workshop` | Xưởng Nhà Phát Minh |
+| `colosseum_arena` | Đấu Trường Colosseum |
+| `printing_propaganda` | Máy In Tuyên Truyền |
+| `royal_academy` | Trường Thi Khoa Cử |
+| `religious_schism` | Chia Rẽ Giáo Hội |
+| `astronomer_comet` | Đài Thiên Văn Sao Chổi |
+| `bathhouse_gossip` | Nhà Tắm Hơi Buôn Tin |
+| `statue_unveil` | Khánh Thành Tượng Vua |
+| `angry_mob_gates` | Đám Đông Đốt Đuốc |
+| `refugee_exodus` | Đoàn Người Di Cư |
 
-Hidden (32): they render if a script uses them, but are simple shared templates — good candidates to redraw:
-`inventor_workshop`, `colosseum_arena`, `printing_propaganda`, `royal_academy`, `religious_schism`, `astronomer_comet`, `bathhouse_gossip`, `statue_unveil`, `angry_mob_gates`, `refugee_exodus`, `bread_line_ration`, `tavern_brawl`, `bandit_highway`, `fire_city_bucket`, `plague_quarantine`, `slave_revolt_chains`, `black_market_alley`, `ocean_storm_voyage`, `new_land_flag_plant`, `desert_oasis_citadel`, `oriental_palace_court`, `steppe_nomad_yurts`, `viking_longship_raid`, `jungle_pyramid_temple`, `medieval_castle_moat`, `mountain_pass_snow`, `river_delta_canal`, `timeline_scroll`, `pros_cons_scale`, `domino_chain_effect`, `iceberg_chart`, `checklist_clipboard`
+Hidden (22): they render if a script uses them, but are simple shared templates — good candidates to redraw:
+`bread_line_ration`, `tavern_brawl`, `bandit_highway`, `fire_city_bucket`, `plague_quarantine`, `slave_revolt_chains`, `black_market_alley`, `ocean_storm_voyage`, `new_land_flag_plant`, `desert_oasis_citadel`, `oriental_palace_court`, `steppe_nomad_yurts`, `viking_longship_raid`, `jungle_pyramid_temple`, `medieval_castle_moat`, `mountain_pass_snow`, `river_delta_canal`, `timeline_scroll`, `pros_cons_scale`, `domino_chain_effect`, `iceberg_chart`, `checklist_clipboard`
 
 ---
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Từ file "Tập 9 (#81–#90)": vẽ thật cho 10 cảnh ẩn inventor_workshop, colosseum_arena, printing_propaganda, royal_academy, religious_schism, astronomer_comet, bathhouse_gossip, statue_unveil, angry_mob_gates, refugee_exodus. Claude sửa bố cục: đuốc cầm sang bên (không che mặt), bóng thoại #84 đặt cạnh vua, băng chữ #89 không che vua.
 - **2026-12-03** — Từ file "Tập 8 (#71–#80)": vẽ thật cho 8 cảnh ẩn map_wave_spread, map_city_popup, border_checkpoint, spy_disguise_reveal, courier_race, vassal_tribute_parade, temple_oracle, grand_library. Claude sửa: bóng thoại tự thu nhỏ chữ cho vừa (#75 bị tràn chữ), các tỉnh ở #72 bo tròn tự nhiên thay vì lục giác cứng.
 - **2026-12-02** — Từ file "Tập 7 (#61–#70)": vẽ thật cho 9 cảnh ẩn royal_wedding_alliance, coronation_ceremony, succession_heirs_fight, assassination_bedroom, royal_court_trial, burning_evidence, regent_puppet_strings, abdication_packing_box, map_trade_routes. Riêng map_trade_routes: Claude vẽ lại bản đồ thành 4 hòn đảo bờ cong tự nhiên (bản gốc là 4 khối vuông rời), tên vùng lấy theo tập.
 - **2026-12-02** — Từ file "Tập 6 (#51–#60)": vẽ thật cho 9 cảnh ẩn blacksmith_forge, farm_harvest, gold_silver_mine, construction_wonder, tax_collector_door, bank_lender_desk, smuggler_cove, inflation_wheelbarrow, royal_banquet_poison (nay hiện trong danh sách).

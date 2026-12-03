@@ -29,8 +29,8 @@ const MAPLBL = { GERMANIA: 'north', 'GAUL REBELS': 'west', 'EGYPT GRAIN': 'south
 function extra(mod, id) {
   return (ctx, S) => { const p = S.beat.params || {}, tx = {};
     if (id === 'map_dialogue') for (const [k, r] of Object.entries(MAPLBL)) { const lb = S.tl.map?.regions?.[r]?.label; if (lb) tx[k] = lb; }
-    let u = S.u;   // treasury_vault: phase "broke" = only the empty vault, "rich" = only the gold (default: empty then full)
-    if (id === 'treasury_vault' && p.phase === 'broke') u = S.u * (2.15 / 4.5);
+    let u = S.u;   // treasury_vault: default / "broke" = only the empty vault, "rich" = only the gold, "both" = empty then full
+    if (id === 'treasury_vault' && p.phase !== 'rich' && p.phase !== 'both') u = S.u * (2.15 / 4.5);
     if (id === 'treasury_vault' && p.phase === 'rich') u = (2.2 + S.u * 2.3) / 4.5;
     mod.renderScene(ctx, id, u, { ...tx, ...(p.texts || {}) });
   };

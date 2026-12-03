@@ -35,7 +35,7 @@ canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;di
 .fold{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}.fold button{padding:3px 10px;font-size:12px}
 .left .sub textarea#json-in{max-height:30vh}@media(max-width:1100px){.left{position:static;height:auto}#cards{max-height:75vh}}
 .card{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:#18151f}.card.on{border-color:var(--gold)}
-.card .top{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--mute)}.card .top select{width:auto;padding:2px 4px;font-size:12px}
+.card .top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mute)}.card .top select{width:auto;padding:2px 4px;font-size:12px}
 .card .go{color:var(--gold);font-weight:700;cursor:pointer;background:none;border:none;padding:0}.card textarea{margin-top:6px;min-height:44px;font-size:14px}
 .card .vi{color:var(--mute);font-size:13px;margin-top:4px}.card .acts{margin-left:auto;display:flex;gap:4px;align-items:center}.card .acts button{padding:2px 8px;font-size:12px}
 .ok{color:var(--green)}.no{color:#6d6480}
@@ -46,3 +46,8 @@ canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;di
 .spk-voices{margin:6px 0;font-size:12px}.spk-voices summary{cursor:pointer;color:var(--gold)}.spk-voices .spkrow{display:flex;gap:8px;align-items:center;margin:4px 0}.spk-voices .spkrow span{width:110px;flex:none}
 input[type=range]{padding:0;border:0;border-radius:0;background:transparent;height:22px;margin:0;accent-color:#3b82f6;cursor:pointer}
 .chap .mv{padding:1px 6px;font-size:11px;background:transparent;border-color:transparent;opacity:.6}.chap .mv:hover:not(:disabled){opacity:1;border-color:var(--gold)}.chap .mv:disabled{opacity:.15}.chap.empty{opacity:.7;border-style:dashed;border-color:var(--line)}.chap-empty{margin:4px 0 8px 10px}
+.card .acts .edtx.on{background:var(--gold);color:#111}
+.txed{margin-top:8px;padding:8px;border:1px dashed var(--gold);border-radius:8px;display:flex;flex-direction:column;gap:6px}
+.txrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;font-size:13px}
+.txrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}.txrow input{font-size:13px;padding:4px 6px}
+.card .top select:not(.spk):not(.tone){max-width:230px}.card .acts button{white-space:nowrap}

@@ -428,6 +428,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-03** — Nút "✏️ Chữ" trên mỗi thẻ câu: app tự dò mọi chữ cảnh đang vẽ (cả 139 cảnh), người dùng gõ chữ mới ngay trong app, lưu vào `params.texts` như cách JSON. `params.texts` giờ dùng được cho mọi cảnh (kể cả 12 cảnh đầu tròn, stats_dashboard, village_market). Gemini cứ viết chữ trong code cảnh như cũ, app tự cho sửa. Tập 13 (#121–#130) app đã có đủ, không thêm.
 - **2026-12-03** — Từ file "Tập 12 (#111–#120)": vẽ thật cho 5 cảnh ẩn cuối cùng timeline_scroll, pros_cons_scale, domino_chain_effect, iceberg_chart, checklist_clipboard. Hết cảnh ẩn: cả 139 cảnh đều có hình riêng và nằm trong danh sách.
 - **2026-12-03** — Từ file "Tập 11 (#101–#110)": vẽ thật cho 8 cảnh ẩn desert_oasis_citadel, oriental_palace_court, steppe_nomad_yurts, viking_longship_raid, jungle_pyramid_temple, medieval_castle_moat, mountain_pass_snow, river_delta_canal. Claude vẽ lại góc nhìn #106 (mặt đất ngang chân lâu đài, hào nước dưới cầu treo, kỵ sĩ đi thành hàng).
 - **2026-12-03** — Từ file "Tập 10 (#91–#100)": vẽ thật cho 9 cảnh ẩn bread_line_ration, tavern_brawl, bandit_highway, fire_city_bucket, plague_quarantine, slave_revolt_chains, black_market_alley, ocean_storm_voyage, new_land_flag_plant. Claude sửa: #99 người lính đứng ở mũi thuyền, không che chữ SPQR trên buồm. winter_freeze_camp app đã có.

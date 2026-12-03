@@ -8,7 +8,7 @@ import { SPEAKERS, speakerVoice } from './core/speakers.mjs';
 import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR } from './core/voice.mjs';
 import { VOICES as KOKORO_VOICES, toWav } from './core/tts.mjs';
 import { exportVideo } from './core/exporter.mjs';
-import { createPlayer } from './engine/player.mjs';
+import { createPlayer, sceneTexts } from './engine/player.mjs';
 
 const $ = id => document.getElementById(id), LS = localStorage, BASE_TITLE0 = document.title;
 const SCENE_VI = { office_isekai: 'Văn phòng (mở đầu)', throne_hall: 'Điện chầu', empire_map: 'Bản đồ', stats_dashboard: 'Bảng chỉ số', king_meme_closeup: 'Cận mặt vua', council_office_split: 'So sánh công sở', army_march: 'Hành quân', battle_clash: 'Giáp chiến', battle_topdown: 'Trận từ trên cao', village_market: 'Phố chợ', war_camp: 'Doanh trại đêm', diplomacy_envoy: 'Ngoại giao / tối hậu thư', crisis_decree: 'Chọn quyết sách A/B/C', time_transition: 'Chuyển cảnh thời gian',
@@ -73,19 +73,36 @@ function renderCards() {
         <select>${(SCENES.includes(b.scene) ? SCENES : [...SCENES, b.scene]).map(s => `<option value="${s}" ${s === b.scene ? 'selected' : ''}>${sceneName(s)}</option>`).join('')}</select>
         <select class="spk" title="Ai nói câu này">${Object.entries(SPEAKERS).map(([k, s]) => `<option value="${k}" ${k === (b.speaker || 'narrator') ? 'selected' : ''}>🗣 ${s.vi}</option>`).join('')}</select>
         <select class="tone" title="Giọng điệu câu này (Edge · nhấn nhá)">${Object.entries(TONES).map(([k, t]) => `<option value="${k}" ${k === (b.tone || 'auto') ? 'selected' : ''}>🎭 ${t.vi}</option>`).join('')}</select>
-        <span class="vstat"></span><span class="acts"><button class="listen" title="Nghe câu này">🔊</button><button class="regen" title="Đọc lại câu này">↻</button></span></div>
-        <textarea>${b.text}</textarea><div class="vi">${b.text_vi || ''}</div>`;
+        <span class="vstat"></span><span class="acts"><button class="edtx" title="Sửa chữ hiện trong cảnh">✏️ Chữ</button><button class="listen" title="Nghe câu này">🔊</button><button class="regen" title="Đọc lại câu này">↻</button></span></div>
+        <textarea>${b.text}</textarea><div class="vi">${b.text_vi || ''}</div><div class="txed" hidden></div>`;
       el.querySelector('.go').onclick = () => seekBeat(i);
       el.querySelector('.spk').onchange = e => { b.speaker = e.target.value === 'narrator' ? undefined : e.target.value; el.classList.toggle('dlg', !!b.speaker); delete BUFS[b.id]; delVoice(b.id); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
       el.querySelector('.tone').onchange = e => { b.tone = e.target.value === 'auto' ? undefined : e.target.value; delete BUFS[b.id]; delVoice(b.id); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
-      el.querySelector('select').onchange = e => { b.scene = e.target.value; repair(EP, assets); persist(); changed(); };
+      el.querySelector('select').onchange = e => { b.scene = e.target.value; if (b.params) delete b.params.texts; el.querySelector('.edtx').classList.remove('on'); el.querySelector('.txed').hidden = true; repair(EP, assets); persist(); changed(); };
       el.querySelector('textarea').onchange = e => { b.text = e.target.value.trim(); repair(EP, assets); delete BUFS[b.id]; delVoice(b.id); FULL = null; persist(); changed({ voice: true }); };
+      el.querySelector('.edtx').onclick = () => { const box = el.querySelector('.txed'); box.hidden = !box.hidden; if (!box.hidden) textEditor(b, box, i); };
+      if ((b.params?.texts && Object.keys(b.params.texts).length)) el.querySelector('.edtx').classList.add('on');
       el.querySelector('.listen').onclick = () => listen(b);
       el.querySelector('.regen').onclick = () => genBeat(b, true).then(() => listen(b)).catch(e => vmsg('Lỗi: ' + e.message));
       body.appendChild(el);
     }
   }
   box.scrollTop = keepScroll; updVoiceInfo(); fillJsonTarget();
+}
+// "✏️ Chữ": every text the scene draws, with a box to replace it (saved in beat.params.texts, same as the JSON way)
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+function textEditor(b, box, i) {
+  const tb = (timeline().beats || []).find(x => x.id === b.id) || b, map = (b.params && b.params.texts) || {};
+  const found = sceneTexts(b.scene, tb, timeline()), list = [...found, ...Object.keys(map).filter(k => !found.includes(k))];
+  if (!list.length) { box.innerHTML = `<p class="hint">Cảnh này không có chữ cố định để sửa.</p>`; return; }
+  box.innerHTML = `<p class="hint">Gõ chữ mới vào ô bên phải (để trống = giữ chữ gốc). Giữ độ dài gần bằng chữ gốc để không tràn khung. Chữ đổi chỉ áp dụng cho câu này.</p>` +
+    list.map((t, k) => `<label class="txrow"><span title="${esc(t)}">${esc(t)}${found.includes(t) ? '' : ' <i>(không còn trong cảnh)</i>'}</span><input data-k="${k}" value="${esc(map[t] ?? '')}" placeholder="${esc(t)}"></label>`).join('') +
+    `<div class="row wrap"><button class="ghost txreset">Trả lại chữ gốc hết</button></div>`;
+  const save = () => { const m = {}; box.querySelectorAll('input[data-k]').forEach(inp => { const v = inp.value.trim(); if (v) m[list[+inp.dataset.k]] = v; });
+    b.params = b.params || {}; if (Object.keys(m).length) b.params.texts = m; else delete b.params.texts;
+    box.parentElement.querySelector('.edtx').classList.toggle('on', !!b.params.texts); persist(); changed(); setTimeout(async () => { stop(); await loadPlayer(); const x = timeline().beats[i]; if (x) draw(Math.round(x.f0 + (x.f1 - x.f0) * 0.7)); }, 150); };
+  box.querySelectorAll('input[data-k]').forEach(inp => inp.onchange = save);
+  box.querySelector('.txreset').onclick = () => { box.querySelectorAll('input[data-k]').forEach(inp => inp.value = ''); save(); };
 }
 const chapName = c => `Chương ${c.index || ''}: ${c.title || c.id}`;
 function removeChapter(c) {

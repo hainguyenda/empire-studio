@@ -61,9 +61,34 @@ function g14(id) {
     render14(ctx, id, p, S.u * 4);
   };
 }
-const G = ids => Object.fromEntries(ids.map(id => [id, g14(id)]));
-export const SCENES = { ...HUB, ...PACK_SCENES, stats_dashboard, village_market: demoScene('village_market'), ...X(OS7), ...X(S2228),
+const G = ids => Object.fromEntries(ids.map(id => [id, withTexts(g14(id))]));
+// params.texts for scenes that do not swap texts themselves
+function withTexts(fn) {
+  return (ctx, S) => { const map = S.beat.params && S.beat.params.texts; if (!map || !Object.keys(map).length) return fn(ctx, S);
+    const sw = s => (Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s), f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
+    ctx.fillText = function (s, ...a) { return f.call(this, sw(s), ...a); }; ctx.strokeText = function (s, ...a) { return st.call(this, sw(s), ...a); }; ctx.measureText = function (s) { return mt.call(this, sw(s)); };
+    try { fn(ctx, S); } finally { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } };
+}
+export const SCENES = { ...HUB, ...PACK_SCENES, stats_dashboard: withTexts(stats_dashboard), village_market: withTexts(demoScene('village_market')), ...X(OS7), ...X(S2228),
   ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_clash', 'battle_topdown', 'time_transition']) };
+
+// the texts a scene writes (for the "sửa chữ" box): render it off screen at 30 moments and record every fillText / strokeText
+export function sceneTexts(id, beat, tl) {
+  const scene = SCENES[id]; if (!scene || typeof document === 'undefined') return [];
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d'), seen = new Map();
+  const rec = s => { s = String(s ?? '').trim(); if (s.length >= 2 && /\p{L}/u.test(s) && !seen.has(s)) seen.set(s, seen.size); };
+  const f = ctx.fillText, st = ctx.strokeText;
+  ctx.fillText = function (s, ...a) { rec(s); return f.call(this, s, ...a); }; ctx.strokeText = function (s, ...a) { rec(s); return st.call(this, s, ...a); };
+  const params = { ...(beat.params || {}) }; delete params.texts;
+  const b = { ...beat, scene: id, params, characters: beat.characters || [], words: [], events: [], before: beat.before || {}, after: beat.after || {}, f0: 0, f1: 300 };
+  for (let i = 0; i <= 30; i++) { const u = i / 30; ctx.save();
+    try { scene(ctx, { f: Math.round(u * 299), beat: b, tl: tl || { beats: [b], meta: {}, cast: {}, map: {} }, d: Math.round(u * 299), len: 300, fps: 30, u, img: () => null }); } catch (e) { /* a scene that needs more data: keep what it drew */ }
+    ctx.restore(); }
+  // typewriter effects draw "J", "JO", "JOI"…: keep only the full text
+  const dig = s => s.replace(/\d+([.,]\d+)?/g, '#'), n = {}; for (const s of seen.keys()) n[dig(s)] = (n[dig(s)] || 0) + 1;
+  const all = [...seen.keys()].filter(s => n[dig(s)] === 1);   // counting numbers change every frame: cannot be swapped by exact text
+  return all.filter(s => !all.some(o => o !== s && o.length > s.length && o.startsWith(s)));
+}
 export const stateOf = c => ({ view: c.view || 'front', dir: c.dir || 1, face: c.face || 'standard', pose: c.pose || 'stand' });
 const keyOf = (who, st) => who + '|' + JSON.stringify(st);
 

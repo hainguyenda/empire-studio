@@ -1,0 +1,907 @@
+{
+ "meta": {
+  "episode_id": "byzantium_1203",
+  "title": "You Wake Up as Emperor of Byzantium... and Your Creditors Parked 200 Warships at the Gate",
+  "title_vi": "Bạn tỉnh dậy làm Hoàng đế Byzantium... và chủ nợ đang đậu 200 tàu chiến trước cổng thành",
+  "era_year": 1203,
+  "empire_name": "Byzantium"
+ },
+ "initial_stats": {
+  "gold": 45,
+  "food": 14,
+  "army": 1200,
+  "morale": 18
+ },
+ "map": {
+  "regions": {
+   "home": {
+    "label": "BYZANTIUM (YOU)",
+    "color": "#7c3aed"
+   },
+   "north": {
+    "label": "BULGARIA",
+    "color": "#3d5a80"
+   },
+   "west": {
+    "label": "VENICE FLEET",
+    "color": "#c8553d"
+   },
+   "south": {
+    "label": "SELJUK TURKS",
+    "color": "#d9a441"
+   }
+  }
+ },
+ "cast": {
+  "king": {
+   "role": "king",
+   "name": "You (the Emperor)",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "byzantine",
+   "outfit_alt": "officeShirt",
+   "hair": "sidePart",
+   "hat": "crown"
+  },
+  "chancellor": {
+   "role": "minister",
+   "name": "Chancellor Niketas",
+   "office_analog": "CFO",
+   "form": "elder",
+   "size": "thin",
+   "outfit": "byzantine",
+   "hair": "elderGrey",
+   "hat": "fez"
+  },
+  "general": {
+   "role": "general",
+   "name": "General Theodoros",
+   "office_analog": "Head of Ops",
+   "form": "chad",
+   "size": "fat",
+   "outfit": "knight",
+   "hair": "topknot",
+   "gear": "spartan"
+  },
+  "envoy": {
+   "role": "envoy",
+   "name": "Envoy Enrico",
+   "office_analog": "Debt collector",
+   "form": "noodle",
+   "size": "thin",
+   "outfit": "merchant",
+   "hair": "slickBack",
+   "hat": "beret"
+  },
+  "olaf": {
+   "role": "soldier",
+   "name": "Captain Olaf",
+   "office_analog": "Senior engineer",
+   "form": "brute",
+   "size": "fat",
+   "outfit": "viking",
+   "hair": "vikingBraids",
+   "gear": "viking"
+  }
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "index": 1,
+   "title": "The Old Boss Fled and Left a 200,000 Silver Bill",
+   "title_vi": "Sếp cũ bỏ trốn, để lại hóa đơn 200.000 bạc"
+  },
+  {
+   "id": "ch02",
+   "index": 2,
+   "title": "The 90-Day Invoice Approval",
+   "title_vi": "Tuyệt chiêu công sở: quy trình duyệt chi 90 ngày"
+  },
+  {
+   "id": "ch03",
+   "index": 3,
+   "title": "Internal Audit: Catching the CFO",
+   "title_vi": "Kiểm toán nội bộ: bắt tại trận CFO biển thủ"
+  },
+  {
+   "id": "ch04",
+   "index": 4,
+   "title": "Paying in Equity and Greek Fire",
+   "title_vi": "Trả lương bằng cổ phần & hồi sinh Lửa Hy Lạp"
+  },
+  {
+   "id": "ch05",
+   "index": 5,
+   "title": "Battle of the Golden Horn",
+   "title_vi": "Đại chiến vịnh Sừng Vàng"
+  },
+  {
+   "id": "ch06",
+   "index": 6,
+   "title": "Year-End Report Card",
+   "title_vi": "Bảng điểm cuối năm & cơn bão phương Nam"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "office_isekai",
+   "text": "Ten p.m. on a Friday. You hit send on a useless KPI report, and the whole office flashes white.",
+   "text_vi": "Mười giờ tối thứ Sáu, bạn bấm gửi bảng báo cáo KPI vô dụng, và cả văn phòng lóe trắng xóa.",
+   "params": {
+    "phase": "flash",
+    "kpi_text": "Q4 KPI: -18%",
+    "year_text": "YEAR 1203 AD!"
+   },
+   "characters": [
+    {
+     "who": "king@alt",
+     "face": "terrified",
+     "pose": "flinch"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "send",
+      1
+     ],
+     "event": "flash"
+    },
+    {
+     "at": [
+      "white",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "You open your eyes. A heavy crown is crushing your head, and the stone throne under you is freezing.",
+   "text_vi": "Mở mắt ra, chiếc vương miện nặng trịch đè lên đầu bạn, còn chiếc ngai đá bên dưới thì lạnh ngắt.",
+   "params": {
+    "light": "morning",
+    "king_face": "terrified",
+    "left": "none",
+    "right": "none"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "confused",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "crown",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "Wait. Does this count as overtime?",
+   "text_vi": "Khoan đã. Cái này có được tính lương làm thêm giờ không?",
+   "params": {
+    "light": "morning",
+    "king_face": "troll",
+    "left": "none",
+    "right": "none",
+    "bubble": "Does this count as overtime?",
+    "bubble_from": "king"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "sus",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "overtime",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "you",
+   "tone": "deadpan",
+   "office_metaphor": "Overtime = the first question of every new job"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "Congratulations. It's the year twelve oh three, and you are now the Emperor of Byzantium.",
+   "text_vi": "Chúc mừng. Đây là năm 1203, và bạn vừa trở thành Hoàng đế Byzantium.",
+   "params": {
+    "face": "terrified",
+    "pop_text": "NEW CEO: BYZANTIUM"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "terrified"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Byzantium",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "newspaper_spin",
+   "text": "The good news: you own rich Constantinople. The bad news: you are completely broke.",
+   "text_vi": "Tin tốt là bạn sở hữu Constantinople giàu có. Tin xấu là bạn đang cháy túi.",
+   "params": {
+    "texts": {
+     "THE ROME DAILY  ·  200 AD  ·  PRICE: 2 DENARII": "THE BYZANTINE TIMES  ·  1203  ·  PRICE: 1 COIN",
+     "EMPIRE GOES BROKE!": "RICHEST CITY, ZERO CASH!",
+     "NEW CEO FORGOT TREASURY PASSWORD": "OLD EMPEROR TOOK ALL THE GOLD",
+     "EMERGENCY AUDIT!": "BANKRUPT!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "broke",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "council_office_split",
+   "text": "The old emperor ran off with all the cash. No handover. Not even the treasury keys.",
+   "text_vi": "Ông vua cũ đã cuỗm sạch tiền mặt. Không bàn giao. Không cả chìa khóa kho bạc.",
+   "params": {
+    "left_title": "BYZANTIUM 1203",
+    "right_title": "YOUR OLD OFFICE",
+    "left_label": "EMPEROR FLED",
+    "right_label": "BOSS QUIT. NO HANDOVER.",
+    "stamp_text": "SAME ENERGY!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "handover",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "performance_review",
+   "text": "Your chancellor steps up with the ledgers, wearing the exact smile HR uses when they cut bonuses.",
+   "text_vi": "Tể tướng bước lên dâng sổ sách, nở nụ cười y hệt phòng nhân sự lúc cắt thưởng.",
+   "params": {
+    "texts": {
+     "Q3 REVIEW: CASSIUS": "Q1 REVIEW: THE LEDGER",
+     "LOYALTY": "CASH ON HAND",
+     "TAX ACCURACY": "DEBTS PAID",
+     "COUP ATTEMPTS": "ENEMY SHIPS",
+     "PIP NOTICE": "BUDGET ALERT",
+     "ON PERFORMANCE PLAN!": "DEEP IN THE RED!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "chancellor",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Chancellor = HR cutting your bonus"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "Welcome, new boss. This quarter's books look a little bit red.",
+   "text_vi": "Chào mừng sếp mới. Sổ sách quý này nhìn hơi đỏ một chút.",
+   "params": {
+    "light": "morning",
+    "king_face": "sus",
+    "left": "chancellor",
+    "left_face": "troll",
+    "right": "none",
+    "bubble": "The books look a little bit red.",
+    "bubble_from": "left"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "sus",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Welcome",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "chancellor",
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "The treasury holds exactly forty five gold bars. Payroll runs dry on Tuesday.",
+   "text_vi": "Ngân khố còn đúng 45 thỏi vàng. Tiền trả lương sẽ cạn sạch vào thứ Ba.",
+   "params": {
+    "focus": "gold",
+    "caption": "PAYROLL DIES TUESDAY"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "terrified"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "forty",
+      1
+     ],
+     "event": "tick",
+     "target": "gold"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "treasury_vault",
+   "text": "The granaries hold fourteen days of food. In startup terms, your company is out of runway.",
+   "text_vi": "Kho lương còn đủ ăn 14 ngày. Nói kiểu khởi nghiệp, công ty bạn sắp tắt thở.",
+   "params": {
+    "texts": {
+     "DAY 1 · BROKE": "RUNWAY: 14 DAYS",
+     "CASH FLOW FIXED!": "OUT OF RUNWAY!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "fourteen",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Food stores = startup runway"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "On paper you have twelve hundred soldiers. In reality, half of them are selling turnips at the market.",
+   "text_vi": "Trên giấy tờ có 1.200 lính. Thực tế một nửa đang ra chợ bán củ cải.",
+   "params": {
+    "focus": "army",
+    "caption": "HEADCOUNT: MOSTLY FAKE"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "deadInside"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "paper",
+      1
+     ],
+     "event": "tick",
+     "target": "army"
+    },
+    {
+     "at": [
+      "turnips",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "You almost hand in your resignation, until you remember that in the Middle Ages, quitting means losing your head.",
+   "text_vi": "Bạn suýt nộp đơn xin nghỉ việc, cho đến khi nhớ ra thời Trung Cổ nghỉ việc là bị chém đầu.",
+   "params": {
+    "face": "ko",
+    "pop_text": "NO RESIGNING"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "ko"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "head",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "Public trust? Eighteen out of a hundred. Lower than the reviews for your old office cafeteria.",
+   "text_vi": "Lòng tin của dân? 18 trên 100. Thấp hơn cả đánh giá căng-tin công ty cũ.",
+   "params": {
+    "focus": "morale",
+    "caption": "WORSE THAN THE CAFETERIA"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "deadInside"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "Eighteen",
+      1
+     ],
+     "event": "tick",
+     "target": "morale"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "empire_map",
+   "text": "You open the map. It doesn't look like an empire. It looks like a hostile takeover chart.",
+   "text_vi": "Bạn mở bản đồ lên. Trông chẳng giống đế chế mà giống sơ đồ bị thâu tóm thù địch.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "home",
+    "zoom": 1,
+    "pulse": [
+     "north",
+     "west",
+     "south"
+    ],
+    "tags": {
+     "home": "BROKE"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "map",
+      1
+     ],
+     "event": "reveal"
+    }
+   ],
+   "office_metaphor": "Neighbors = a hostile takeover"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "empire_map",
+   "text": "In the north, Bulgaria keeps raiding the border, like a rival poaching your best people.",
+   "text_vi": "Phía Bắc, Bulgaria liên tục quấy phá biên giới như đối thủ chuyên săn trộm nhân sự cứng.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "north",
+    "zoom": 1.3,
+    "tags": {
+     "north": "RAIDS"
+    },
+    "arrows": [
+     {
+      "from": "north",
+      "to": "home",
+      "color": "#e63946",
+      "label": "RAIDS"
+     }
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "raiding",
+      1
+     ],
+     "event": "arrow"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "empire_map",
+   "text": "In the south, the Seljuk Turks eat the coast faster than unread emails pile up.",
+   "text_vi": "Phía Nam, quân Thổ Seljuk đang gặm dần bờ biển nhanh hơn tốc độ email chưa đọc tràn về.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "south",
+    "zoom": 1.3,
+    "tags": {
+     "north": "RAIDS",
+     "south": "INVADING"
+    },
+    "arrows": [
+     {
+      "from": "south",
+      "to": "home",
+      "color": "#e63946",
+      "label": "COAST"
+     }
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "coast",
+      1
+     ],
+     "event": "arrow"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "map_dialogue",
+   "text": "But right outside the western harbor sit two hundred Venetian warships, packed with Crusaders.",
+   "text_vi": "Nhưng ngay ngoài cảng phía Tây là 200 tàu chiến Venice chở đầy quân Thập Tự Chinh.",
+   "params": {
+    "texts": {
+     "Pay up or I take Rome!": "Pay up or we take the city!",
+     "Grain prices up 300%!": "We raid on Monday!",
+     "Can we put this in an email?!": "Can we put this in an email?!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "hundred",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "council_office_split",
+   "text": "The old emperor hired them to win the throne, then skipped out on the giant silver invoice.",
+   "text_vi": "Ông vua cũ thuê họ đòi ngai vàng, rồi bùng luôn hóa đơn khổng lồ bằng bạc.",
+   "params": {
+    "left_title": "THE CRUSADE",
+    "right_title": "YOUR OLD OFFICE",
+    "left_label": "200,000 SILVER UNPAID",
+    "right_label": "CONTRACTOR NEVER PAID",
+    "stamp_text": "INVOICE OVERDUE!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "emperor",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Crusader army = an unpaid contractor"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "You just inherited a debt of two hundred thousand silver, with free catapults parked at your door.",
+   "text_vi": "Bạn vừa kế thừa khoản nợ 200.000 bạc, tặng kèm dàn máy bắn đá ngoài cửa.",
+   "params": {
+    "face": "terrified",
+    "pop_text": "DEBT: 200,000 SILVER"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "terrified"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "debt",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "The doors burst open. The Venetian envoy storms straight up to your throne.",
+   "text_vi": "Cánh cửa bật tung. Sứ giả Venice vênh váo xộc thẳng tới trước ngai vàng của bạn.",
+   "params": {
+    "light": "sunset",
+    "door": "right",
+    "right": "envoy",
+    "right_face": "troll",
+    "left": "chancellor",
+    "left_face": "terrified"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "terrified",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "burst",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "diplomacy_envoy",
+   "text": "Two hundred thousand silver by sunset, or we foreclose on the whole city.",
+   "text_vi": "Hai trăm nghìn bạc trước hoàng hôn, không thì chúng tôi siết luôn thành phố.",
+   "params": {
+    "title": "FINAL NOTICE",
+    "line1": "200,000 SILVER",
+    "line2": "PAY BY SUNSET",
+    "stamp_text": "FORECLOSURE!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "foreclose",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "envoy",
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "royal_group_chat",
+   "text": "In the empire leaders group chat, Bulgaria is rolling on the floor, and everyone keeps tagging you.",
+   "text_vi": "Trong nhóm chat các đế chế, Bulgaria cười lăn lộn còn ai cũng gắn thẻ bạn.",
+   "params": {
+    "texts": {
+     "👑  #empire-leaders-200AD": "👑  #empire-leaders-1203",
+     "Rome (You) · 9:01 PM": "Byzantium (You) · 9:01 PM",
+     "Hey guys, can we delay tribute to Q3?": "Hey guys, can we delay the debt to Q3?",
+     "Germania · 9:02 PM": "Bulgaria · 9:02 PM",
+     "Pay 50 gold or we raid Monday.": "LMAO 200,000 silver 💀",
+     "⚠  Senator Cassius was removed from #empire-leaders": "⚠  Venice pinned: INVOICE OVERDUE",
+     "Persia (20,000 riders) is typing": "Venice (200 ships) is typing"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Bulgaria",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "senate_chaos",
+   "text": "The senate instantly turns into an all-hands meeting gone wrong. Everyone is screaming.",
+   "text_vi": "Nghị viện lập tức biến thành cuộc họp toàn công ty vỡ trận. Ai cũng gào thét.",
+   "params": {
+    "texts": {
+     "Q2 ALL-HANDS": "EMERGENCY ALL-HANDS",
+     "FIRE HIM!": "PAY THEM!",
+     "NO AUDIT!": "FIGHT!",
+     "RESIGN!": "RUN!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "screaming",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "office_metaphor": "Senate = an all-hands meeting gone wrong"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "Just then, a guard bursts through the door, his face as white as printer paper.",
+   "text_vi": "Đúng lúc đó, một lính gác hớt hải chạy xộc vào, mặt trắng bệch như tờ giấy in.",
+   "params": {
+    "light": "torch",
+    "door": "left",
+    "left": "guard",
+    "left_face": "scream",
+    "right": "none",
+    "king_face": "terrified"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "terrified",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "through",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "throne_hall",
+   "text": "Your Majesty! The mercenary guard just locked the armory and they want a raise!",
+   "text_vi": "Thưa Bệ hạ! Đội vệ binh đánh thuê vừa khóa cổng kho vũ khí đòi tăng lương!",
+   "params": {
+    "light": "torch",
+    "left": "guard",
+    "left_face": "scream",
+    "left_mode": "cheer",
+    "right": "viking",
+    "right_face": "angry",
+    "bubble": "They locked the armory!",
+    "bubble_from": "left",
+    "king_face": "deadInside"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "deadInside",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "mercenary",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "speaker": "citizen",
+   "tone": "panic",
+   "office_metaphor": "Mercenaries = engineers demanding a raise mid-project"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "crisis_decree",
+   "text": "Forty five gold. Two hundred warships. Pay, fight, or play office politics.",
+   "text_vi": "Bốn mươi lăm thỏi vàng. Hai trăm tàu chiến. Trả tiền, đánh nhau, hay chơi chiêu công sở.",
+   "params": {
+    "title": "EMERGENCY DECISION:",
+    "options": [
+     {
+      "label": "Pay the Venetians",
+      "hint": "Need 200,000 · Have 45"
+     },
+     {
+      "label": "Fight 200 warships",
+      "hint": "Army locked out · Suicide"
+     },
+     {
+      "label": "Office politics",
+      "hint": "Bureaucracy · Stall them"
+     }
+    ],
+    "pick": 2
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "warships",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "record_scratch_freeze",
+   "text": "You smile. Armored knights have never survived a ninety day invoice approval process.",
+   "text_vi": "Bạn mỉm cười. Mấy gã hiệp sĩ giáp sắt chưa bao giờ sống sót qua quy trình duyệt hóa đơn 90 ngày.",
+   "params": {
+    "texts": {
+     "Yep, that's me!": "Yep. Time to stall."
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "survived",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "sarcastic",
+   "office_metaphor": "Bureaucracy = the 90-day invoice approval"
+  }
+ ]
+}

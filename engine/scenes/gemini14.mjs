@@ -144,6 +144,57 @@
           ctx.beginPath();
           ctx.moveTo(-R * 0.2, my + R * 0.06); ctx.quadraticCurveTo(0, my - R * 0.06, R * 0.2, my + R * 0.06);
           ctx.stroke();
+        } else if (face === 'money') {
+          // $ eyes + huge toothy grin
+          ctx.lineWidth = Math.max(2.6, R * 0.07);
+          [exL, exR].forEach(ex => {
+            ctx.fillStyle = '#16a34a'; ctx.beginPath(); ctx.arc(ex, ey, R * 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ffffff'; ctx.font = `900 ${R * 0.32}px Arial`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('$', ex, ey + R * 0.02);
+          });
+          ctx.fillStyle = '#ffffff'; ctx.lineWidth = Math.max(2.6, R * 0.08);
+          ctx.beginPath(); ctx.moveTo(-R * 0.44, my - R * 0.08); ctx.quadraticCurveTo(0, my - R * 0.02, R * 0.44, my - R * 0.08);
+          ctx.quadraticCurveTo(R * 0.36, my + R * 0.36, 0, my + R * 0.36); ctx.quadraticCurveTo(-R * 0.36, my + R * 0.36, -R * 0.44, my - R * 0.08); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.lineWidth = Math.max(1.5, R * 0.04); ctx.beginPath();
+          for (let i = -3; i <= 3; i++) { ctx.moveTo(i * R * 0.11, my - R * 0.05); ctx.lineTo(i * R * 0.1, my + R * 0.32); }
+          ctx.moveTo(-R * 0.4, my + R * 0.12); ctx.quadraticCurveTo(0, my + R * 0.18, R * 0.4, my + R * 0.12); ctx.stroke();
+        } else if (face === 'starstruck') {
+          ctx.lineWidth = Math.max(2.4, R * 0.06); ctx.fillStyle = '#facc15';
+          [exL, exR].forEach(ex => { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R * 0.09 : R * 0.22; ctx.lineTo(ex + Math.cos(a) * r, ey + Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.stroke(); });
+          ctx.fillStyle = '#7f1d1d'; ctx.lineWidth = Math.max(2.6, R * 0.08);
+          ctx.beginPath(); ctx.arc(0, my - R * 0.06, R * 0.3, 0.02 * Math.PI, 0.98 * Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#f87171'; ctx.beginPath(); ctx.ellipse(0, my + R * 0.16, R * 0.14, R * 0.07, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (face === 'crying') {
+          ctx.lineWidth = Math.max(3, R * 0.1);
+          ctx.beginPath(); ctx.arc(exL, ey - R * 0.02, R * 0.13, Math.PI * 0.1, Math.PI * 0.9); ctx.stroke();
+          ctx.beginPath(); ctx.arc(exR, ey - R * 0.02, R * 0.13, Math.PI * 0.1, Math.PI * 0.9); ctx.stroke();
+          ctx.fillStyle = '#60a5fa'; ctx.lineWidth = Math.max(2, R * 0.05);
+          [exL, exR].forEach(ex => { ctx.beginPath(); ctx.moveTo(ex - R * 0.08, ey + R * 0.12); ctx.lineTo(ex - R * 0.12, ey + R * 0.75); ctx.lineTo(ex + R * 0.06, ey + R * 0.75); ctx.lineTo(ex + R * 0.06, ey + R * 0.12); ctx.closePath(); ctx.fill(); });
+          ctx.fillStyle = '#7f1d1d'; ctx.lineWidth = Math.max(2.6, R * 0.08);
+          ctx.beginPath(); ctx.moveTo(-R * 0.26, my + R * 0.2); ctx.quadraticCurveTo(-R * 0.13, my - R * 0.06, 0, my + R * 0.04); ctx.quadraticCurveTo(R * 0.13, my - R * 0.06, R * 0.26, my + R * 0.2); ctx.quadraticCurveTo(0, my + R * 0.12, -R * 0.26, my + R * 0.2); ctx.fill(); ctx.stroke();
+        } else if (face === 'smug') {
+          ctx.lineWidth = Math.max(2.6, R * 0.09);
+          [exL, exR].forEach(ex => { ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(ex, ey, R * 0.13, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex + R * 0.05, ey + R * 0.05, R * 0.055, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.moveTo(ex - R * 0.16, ey); ctx.lineTo(ex + R * 0.16, ey); ctx.stroke(); });
+          ctx.beginPath(); ctx.moveTo(exR + R * 0.2, ey - R * 0.28); ctx.quadraticCurveTo(exR, ey - R * 0.36, exR - R * 0.18, ey - R * 0.22); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(-R * 0.22, my + R * 0.1); ctx.quadraticCurveTo(R * 0.1, my + R * 0.16, R * 0.3, my - R * 0.06); ctx.stroke();
+        } else if (face === 'nervous') {
+          ctx.fillStyle = '#ffffff'; ctx.lineWidth = Math.max(2.4, R * 0.07);
+          [exL, exR].forEach(ex => { ctx.beginPath(); ctx.arc(ex, ey, R * 0.14, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+          ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(exL - R * 0.06, ey, R * 0.05, 0, Math.PI * 2); ctx.arc(exR - R * 0.06, ey, R * 0.05, 0, Math.PI * 2); ctx.fill();
+          ctx.lineWidth = Math.max(2.4, R * 0.08); ctx.beginPath(); ctx.moveTo(-R * 0.3, my + R * 0.08);
+          for (let i = 1; i <= 6; i++) ctx.lineTo(-R * 0.3 + i * R * 0.1, my + R * 0.08 + (i % 2 ? -R * 0.07 : 0)); ctx.stroke();
+          ctx.fillStyle = '#7dd3fc'; ctx.lineWidth = Math.max(1.8, R * 0.05);
+          ctx.beginPath(); ctx.moveTo(R * 0.62, -R * 0.5); ctx.quadraticCurveTo(R * 0.78, -R * 0.2, R * 0.62, -R * 0.12); ctx.quadraticCurveTo(R * 0.46, -R * 0.2, R * 0.62, -R * 0.5); ctx.fill(); ctx.stroke();
+        } else if (face === 'dizzy') {
+          ctx.lineWidth = Math.max(2.2, R * 0.06);
+          [exL, exR].forEach(ex => { ctx.beginPath(); for (let a = 0; a < Math.PI * 4; a += 0.25) ctx.lineTo(ex + Math.cos(a) * a * R * 0.016, ey + Math.sin(a) * a * R * 0.016); ctx.stroke(); });
+          ctx.fillStyle = '#7f1d1d'; ctx.lineWidth = Math.max(2.6, R * 0.08); ctx.beginPath(); ctx.ellipse(R * 0.04, my + R * 0.1, R * 0.12, R * 0.16, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (face === 'cool') {
+          ctx.fillStyle = '#111827'; ctx.lineWidth = Math.max(2.4, R * 0.07);
+          rrect(ctx, exL - R * 0.22, ey - R * 0.14, R * 0.42, R * 0.26, R * 0.08); ctx.fill(); ctx.stroke();
+          rrect(ctx, exR - R * 0.2, ey - R * 0.14, R * 0.42, R * 0.26, R * 0.08); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(exL + R * 0.2, ey - R * 0.06); ctx.lineTo(exR - R * 0.2, ey - R * 0.06); ctx.stroke();
+          ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.moveTo(exL - R * 0.12, ey - R * 0.06); ctx.lineTo(exL, ey - R * 0.06); ctx.moveTo(exR - R * 0.1, ey - R * 0.06); ctx.lineTo(exR + R * 0.02, ey - R * 0.06); ctx.stroke();
+          ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2.6, R * 0.09); ctx.beginPath(); ctx.moveTo(-R * 0.2, my + R * 0.1); ctx.quadraticCurveTo(R * 0.08, my + R * 0.18, R * 0.28, my); ctx.stroke();
         } else {
           // neutral / sus
           ctx.beginPath();

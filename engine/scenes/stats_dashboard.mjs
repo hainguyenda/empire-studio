@@ -50,11 +50,11 @@ export default function stats_dashboard(ctx, S) {
   if (p.king === 'photo' && c) { ctx.save(); ctx.beginPath(); ctx.rect(W - 340, 210, 340, 870); ctx.clip(); drawChar(ctx, S.img(c), W - 170, 1500, 1350, { pop: popAt(S.d), shadow: false }); ctx.restore(); }
   else if (p.king !== 'none') {
     // the same cartoon king as throne_hall; his face follows the focus number (up = delight, low = terrified)
-    const FACE = { money: 'delight', happy: 'delight', joy: 'delight', cheer: 'delight', cool: 'proud', smug: 'troll', proud: 'proud', troll: 'troll', strain: 'terrified', sweat: 'terrified', worried: 'terrified', shock: 'scream', panic: 'scream', sad: 'deadInside', tired: 'tired', angry: 'angry', rage: 'rage' };
+    const FACE = { money: 'money', rich: 'money', happy: 'delight', joy: 'delight', cheer: 'delight', wow: 'starstruck', starstruck: 'starstruck', cool: 'cool', smug: 'smug', proud: 'proud', troll: 'troll', strain: 'nervous', sweat: 'nervous', worried: 'nervous', nervous: 'nervous', shock: 'scream', panic: 'scream', terrified: 'terrified', sad: 'crying', cry: 'crying', crying: 'crying', dizzy: 'dizzy', tired: 'tired', deadInside: 'deadInside', angry: 'angry', rage: 'rage' };
     let face = p.king_face || (c && FACE[c.face]);
     if (!face) {
       const m = METRICS.find(m => m.k === p.focus), v0 = m ? b.before[m.k] : 0, v1 = m ? b.after[m.k] : 0;
-      face = !m ? 'proud' : v1 < m.low ? 'terrified' : v1 > v0 ? 'delight' : v1 < v0 ? 'deadInside' : 'proud';
+      face = !m ? 'proud' : v1 < m.low ? 'terrified' : v1 > v0 ? (m.k === 'gold' ? 'money' : 'starstruck') : v1 < v0 ? 'nervous' : 'proud';
     }
     const k = backOut(clamp(S.d / 12));
     ctx.save(); ctx.beginPath(); ctx.rect(W - 380, 180, 380, 900); ctx.clip();

@@ -145,6 +145,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-05** — Thêm 7 mặt mới cho nhân vật hoạt hình (vua, quan, sứ giả…): money (mắt đô la), starstruck (mắt sao), cool (kính đen), smug (nhếch mép), nervous (đổ mồ hôi), crying (khóc), dizzy (chóng mặt). Dùng được trong throne_hall (king_face, left_face, right_face) và stats_dashboard.
 - **2026-12-05** — stats_dashboard: ông vua góc phải đổi sang đúng ông vua hoạt hình của throne_hall (cùng vương miện, áo choàng). Mặt tự theo con số: tăng = vui, xuống dưới mức nguy = hoảng; chỉnh tay bằng params king_face; muốn ông vua ảnh cũ thì params king:"photo".
 - **2026-12-05** — Gemini vẽ lại 4 cảnh bến cảng (greek_fire_naval_battle, chain_bottleneck_fire, pier_shield_wall, viking_bonus_payout), giữ nguyên id và params; thay bản Claude vẽ (gói harbor_battle_pack.mjs).
 - **2026-12-03** — 3 cảnh mới (Claude vẽ): #140 chain_bottleneck_fire (bẫy xích làm kẹt cả hạm đội rồi cháy), #141 pier_shield_wall (tường khiên trên bến cảng, phase hold / push / rout có Viking xông vào), #142 viking_bonus_payout (vua xúc vàng trả thưởng cho lính Viking). enemy_camp_panic thêm params embers:true (tàu cháy ngoài vịnh + mưa tàn lửa). Tổng 143 cảnh.

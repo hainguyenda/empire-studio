@@ -5,7 +5,7 @@
 > - *"Đọc packet. Làm PHẦN D: vẽ 10 cảnh mới theo chuẩn scene pack: …"* → Gemini trả file `.mjs`, gửi Claude để gắn vào app.
 > - *"Đọc packet. Góp ý / gợi ý 10 đề tài tập mới cho kênh."*
 >
-> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-03.
+> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-05.
 
 ---
 
@@ -464,6 +464,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-05** — Gemini vẽ lại 4 cảnh bến cảng (greek_fire_naval_battle, chain_bottleneck_fire, pier_shield_wall, viking_bonus_payout), giữ nguyên id và params; thay bản Claude vẽ (gói harbor_battle_pack.mjs).
 - **2026-12-03** — 3 cảnh mới (Claude vẽ): #140 chain_bottleneck_fire (bẫy xích làm kẹt cả hạm đội rồi cháy), #141 pier_shield_wall (tường khiên trên bến cảng, phase hold / push / rout có Viking xông vào), #142 viking_bonus_payout (vua xúc vàng trả thưởng cho lính Viking). enemy_camp_panic thêm params embers:true (tàu cháy ngoài vịnh + mưa tàn lửa). Tổng 143 cảnh.
 - **2026-12-03** — Cảnh mới #139 greek_fire_naval_battle (Claude vẽ): thuyền Byzantium phun Lửa Hy Lạp vào tàu Venice, lính Venice tạt nước làm lửa bùng to hơn. Tổng 140 cảnh.
 - **2026-12-03** — treasury_vault mặc định chỉ còn cảnh vua mở rương rỗng; `phase: "rich"` = núi vàng, `"both"` = rỗng rồi đầy.

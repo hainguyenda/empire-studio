@@ -12,8 +12,14 @@ import { isDialogue, speakerName } from '../core/speakers.mjs';
 
 // scene packs (GEMINI_PACKET.md): render(ctx, t, params, info) on 1920x1080, t = 0..dur seconds stretched over the beat;
 // params = the scene's defaults + the beat's params; params.texts swaps any text the scene writes
+// faction looks for battle scenes: beat params > chapter (chapters[].ally_look / enemy_look) > meta.ally_look / meta.enemy_look
+function looksOf(S) {
+  const tl = S.tl || {}, ch = (tl.chapters || []).find(c => c.id === S.beat.chapter) || {}, m = tl.meta || {}, o = {};
+  for (const k of ['ally_look', 'enemy_look']) { const v = ch[k] || m[k]; if (v) o[k] = v; }
+  return o;
+}
 function packScene(sc) {
-  return (ctx, S) => { const bp = S.beat.params || {}, p = { ...(sc.params || {}), ...bp }, map = bp.texts && Object.keys(bp.texts).length ? bp.texts : null;
+  return (ctx, S) => { const bp = S.beat.params || {}, p = { ...(sc.params || {}), ...looksOf(S), ...bp }, map = bp.texts && Object.keys(bp.texts).length ? bp.texts : null;
     const sw = s => (map && Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s), f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
     if (map) { ctx.fillText = function (s, ...a) { return f.call(this, sw(s), ...a); }; ctx.strokeText = function (s, ...a) { return st.call(this, sw(s), ...a); }; ctx.measureText = function (s) { return mt.call(this, sw(s)); }; }
     ctx.save();
@@ -94,7 +100,7 @@ function withTexts(fn) {
     try { fn(ctx, S); } finally { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } };
 }
 export const SCENES = { ...HUB, ...PACK_SCENES, stats_dashboard: withTexts(stats_dashboard), village_market: withTexts(demoScene('village_market')), ...X(OS7), ...X(S2228),
-  ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_clash', 'battle_topdown', 'time_transition']) };
+  ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_topdown', 'time_transition']) };
 
 // the texts a scene writes (for the "sửa chữ" box): render it off screen at 30 moments and record every fillText / strokeText
 export function sceneTexts(id, beat, tl) {

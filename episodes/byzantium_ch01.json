@@ -4,7 +4,9 @@
   "title": "You Wake Up as Emperor of Byzantium... and Your Creditors Parked 200 Warships at the Gate",
   "title_vi": "Bạn tỉnh dậy làm Hoàng đế Byzantium... và chủ nợ đang đậu 200 tàu chiến trước cổng thành",
   "era_year": 1203,
-  "empire_name": "Byzantium"
+  "empire_name": "Byzantium",
+  "ally_look": "byzantine",
+  "enemy_look": "crusader"
  },
  "initial_stats": {
   "gold": 45,
@@ -41,7 +43,12 @@
    "outfit": "byzantine",
    "outfit_alt": "officeShirt",
    "hair": "sidePart",
-   "hat": "crown"
+   "hat": "crown",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
   },
   "chancellor": {
    "role": "minister",
@@ -51,7 +58,12 @@
    "size": "thin",
    "outfit": "byzantine",
    "hair": "elderGrey",
-   "hat": "fez"
+   "hat": "fez",
+   "outfit_pal": {
+    "a": "#7a2434",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
   },
   "general": {
    "role": "general",
@@ -61,7 +73,12 @@
    "size": "fat",
    "outfit": "knight",
    "hair": "topknot",
-   "gear": "spartan"
+   "gear": "spartan",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#7a2434"
+   }
   },
   "envoy": {
    "role": "envoy",
@@ -119,7 +136,8 @@
    "id": "ch06",
    "index": 6,
    "title": "Year-End Report Card",
-   "title_vi": "Bảng điểm cuối năm & cơn bão phương Nam"
+   "title_vi": "Bảng điểm cuối năm & cơn bão phương Nam",
+   "enemy_look": "seljuk"
   }
  ],
  "beats": [

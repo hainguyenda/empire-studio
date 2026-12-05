@@ -322,7 +322,7 @@
         ctx.translate(0, hipY); ctx.rotate(lean);
 
         let col = tunicCol || '#b91c1c', shade = '#7f1d1d';
-        if (role === 'king') { col = '#7e22ce'; shade = '#581c87'; }
+        if (role === 'king') { col = '#dc2626'; shade = '#991b1b'; }
         else if (role === 'queen') { col = '#fbcfe8'; shade = '#f472b6'; }
         else if (role === 'senator' || role === 'priest') { col = '#f5f0e6'; shade = '#d6cfc2'; }
         else if (role === 'judge') { col = '#1e293b'; shade = '#0f172a'; }

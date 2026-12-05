@@ -375,7 +375,7 @@
         ctx.rotate(lean);
 
         let bodyCol = '#b91c1c', shadeCol = '#7f1d1d';
-        if (role === 'king') { bodyCol = '#7e22ce'; shadeCol = '#581c87'; }
+        if (role === 'king') { bodyCol = '#dc2626'; shadeCol = '#991b1b'; }
         else if (role === 'senator') { bodyCol = '#f8f5ee'; shadeCol = '#d6cfc2'; }
         else if (role === 'rebel') { bodyCol = '#6b46c1'; shadeCol = '#4c1d95'; }
         else if (role === 'egypt') { bodyCol = '#d97706'; shadeCol = '#92400e'; }

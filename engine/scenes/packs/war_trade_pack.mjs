@@ -300,7 +300,7 @@
         ctx.translate(0, hipY); ctx.rotate(lean);
 
         let col = tunicCol || '#b91c1c', shade = '#7f1d1d';
-        if (role === 'king') { col = '#7e22ce'; shade = '#581c87'; }
+        if (role === 'king') { col = '#dc2626'; shade = '#991b1b'; }
         else if (role === 'rebel') { col = '#6b46c1'; shade = '#4c1d95'; }
         else if (role === 'pajama') { col = '#dbeafe'; shade = '#93c5fd'; }
         else if (role === 'merchant') { col = '#d97706'; shade = '#92400e'; }

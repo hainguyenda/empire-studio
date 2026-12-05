@@ -312,7 +312,7 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
     ctx.fillStyle = '#dc2626';
     ctx.beginPath(); ctx.arc(0, -R * 0.88, R * 0.14, 0, TAU); ctx.fill();
   } else if (role === 'general' || role === 'byzantine') {
-    ctx.fillStyle = role === 'general' ? '#dc2626' : '#9333ea';
+    ctx.fillStyle = role === 'general' ? '#dc2626' : '#dc2626';
     ctx.beginPath();
     ctx.moveTo(-dir * R * 0.86, -R * 0.62); ctx.quadraticCurveTo(0, -R * 1.88, dir * R * 0.92, -R * 0.92);
     ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -411,7 +411,7 @@ function drawChar(ctx, opts = {}) {
   }
 
   if (cape) {
-    ctx.fillStyle = role === 'king' ? '#b91c1c' : '#581c87';
+    ctx.fillStyle = role === 'king' ? '#b91c1c' : '#7f1d1d';
     ctx.strokeStyle = INK; ctx.lineWidth = 3.8;
     ctx.beginPath();
     ctx.moveTo(-dir * torsoW * 0.35, shY);
@@ -435,9 +435,9 @@ function drawChar(ctx, opts = {}) {
   ctx.save();
   ctx.translate(0, hipY); ctx.rotate(lean);
 
-  let col = tunicCol || '#6d28d9', shade = '#4c1d95';
-  if (role === 'king') { col = '#7e22ce'; shade = '#581c87'; }
-  else if (role === 'general' || role === 'byzantine') { col = tunicCol || '#6d28d9'; shade = '#4c1d95'; }
+  let col = tunicCol || '#b91c1c', shade = '#7f1d1d';
+  if (role === 'king') { col = '#dc2626'; shade = '#7f1d1d'; }
+  else if (role === 'general' || role === 'byzantine') { col = tunicCol || '#b91c1c'; shade = '#7f1d1d'; }
   else if (role === 'viking') { col = tunicCol || '#92400e'; shade = '#78350f'; }
   else if (role === 'crusader') { col = '#f8fafc'; shade = '#cbd5e1'; }
   else if (role === 'venetian') { col = '#b91c1c'; shade = '#7f1d1d'; }
@@ -523,7 +523,7 @@ function drawChar(ctx, opts = {}) {
 
   if (shield) {
     ctx.save(); ctx.translate(dir * torsoW * 0.85, -torsoH * 0.44);
-    ctx.fillStyle = '#6d28d9'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.fillStyle = '#b91c1c'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.moveTo(-16, -32); ctx.lineTo(16, -32); ctx.lineTo(18, 6); ctx.lineTo(0, 36); ctx.lineTo(-18, 6);
     ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -761,11 +761,11 @@ function render_greek_fire_naval_battle(ctx, t, p) {
   // Purple Imperial Sail with gold emblem
   ctx.fillStyle = '#451a03'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
   ctx.fillRect(-75, -430, 22, 370); ctx.strokeRect(-75, -430, 22, 370);
-  ctx.fillStyle = '#6d28d9';
+  ctx.fillStyle = '#b91c1c';
   ctx.beginPath(); ctx.moveTo(-225, -405); ctx.lineTo(95, -405); ctx.lineTo(75, -165); ctx.lineTo(-205, -165); ctx.closePath();
   ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(-65, -285, 52, 0, TAU); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#6d28d9'; ctx.fillRect(-73, -318, 16, 66); ctx.fillRect(-98, -293, 66, 16);
+  ctx.fillStyle = '#b91c1c'; ctx.fillRect(-73, -318, 16, 66); ctx.fillRect(-98, -293, 66, 16);
 
   // Planked hull + golden shield row
   ctx.fillStyle = '#5c2d16'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
@@ -774,7 +774,7 @@ function render_greek_fire_naval_battle(ctx, t, p) {
   ctx.lineTo(-220, 50); ctx.quadraticCurveTo(-265, 34, -290, -64); ctx.closePath();
   ctx.fill(); ctx.stroke();
   for (let s = 0; s < 6; s++) {
-    ctx.fillStyle = '#7e22ce'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
+    ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.arc(-205 + s * 68, -46, 22, 0, TAU); ctx.fill(); ctx.stroke();
   }
   // Bronze Dragon-Head Siphon + Bellows on Bow
@@ -820,7 +820,7 @@ function render_greek_fire_naval_battle(ctx, t, p) {
   }
 
   // Top Team Labels, Captain Bubble, Final Stamp (all above y = 940)
-  drawTag(ctx, (p && p.ally_label) || 'BYZANTIUM', 455, 72, '#6d28d9', '#fef08a', 34);
+  drawTag(ctx, (p && p.ally_label) || 'BYZANTIUM', 455, 72, '#b91c1c', '#fef08a', 34);
   drawTag(ctx, (p && p.enemy_label) || 'VENICE', 1420, 72, '#b91c1c', '#ffffff', 34);
   drawBubble(ctx, gx + 165, gy - 320, (p && p.bubble_text) || 'STOP THROWING WATER!', popEase((lt - 2.9) / 0.3), 'down', 480);
   drawStamp(ctx, (p && p.stamp_text) || 'FLEET ON FIRE!', W / 2, 188, popEase((lt - 3.9) / 0.3), '#dc2626', '#fef08a', -0.05);
@@ -930,7 +930,7 @@ function render_chain_bottleneck_fire(ctx, t, p) {
     const bx = 1525 + (i % 3) * 125;
     const by = (i < 3 ? 65 : 795) + (i % 2) * 34;
     rRect(ctx, bx, by, 96, 82, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = i === 1 ? '#facc15' : '#7e22ce';
+    ctx.fillStyle = i === 1 ? '#facc15' : '#dc2626';
     ctx.beginPath(); ctx.arc(bx + 48, by + 41, 26, 0, TAU); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#d6d3d1';
   }
@@ -938,7 +938,7 @@ function render_chain_bottleneck_fire(ctx, t, p) {
   // 4 Safe Byzantine Purple-Sail Dromons inside Harbor firing Greek Fire arcs
   const byz = [[1455, 445], [1485, 535], [1455, 625], [1665, 535]];
   byz.forEach(([x, y], i) => {
-    drawTopShip(ctx, x, y, 152, Math.PI, '#7e22ce', '#facc15', 0, lt, i * 9);
+    drawTopShip(ctx, x, y, 152, Math.PI, '#dc2626', '#facc15', 0, lt, i * 9);
     if (lt >= 1.85 && i < 3) {
       const fp = smooth(1.85 + i * 0.12, 2.35 + i * 0.12, lt);
       const ex = lerp(x - 76, 1080 - i * 45, fp);
@@ -1007,7 +1007,7 @@ function render_chain_bottleneck_fire(ctx, t, p) {
       const a = (g / 4) * Math.PI;
       ctx.beginPath(); ctx.moveTo(Math.cos(a) * -28, Math.sin(a) * -28); ctx.lineTo(Math.cos(a) * 28, Math.sin(a) * 28); ctx.stroke();
     }
-    ctx.fillStyle = '#7e22ce'; ctx.beginPath(); ctx.arc(0, 0, 18, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, 0, 18, 0, TAU); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
 
@@ -1176,7 +1176,7 @@ function render_pier_shield_wall(ctx, t, p) {
   // Team Tags
   const allyLabel = (p && p.ally_label) || '3,000 SHAREHOLDERS';
   const enemyLabel = (p && p.enemy_label) || '20,000 CRUSADERS';
-  drawTag(ctx, allyLabel, Math.max(270, wallX - 140), 430, '#6d28d9', '#fef08a', 30);
+  drawTag(ctx, allyLabel, Math.max(270, wallX - 140), 430, '#b91c1c', '#fef08a', 30);
   if (phase !== 'rout') drawTag(ctx, enemyLabel, Math.min(1630, wallX + 620), 430, '#dc2626', '#ffffff', 30);
 
   // Rhythmic Clash Starbursts (BONK! / SHOVE! / CHARGE!)
@@ -1235,7 +1235,7 @@ function render_viking_bonus_payout(ctx, t, p) {
   });
 
   // Draped Purple Imperial Banner on left wall
-  ctx.fillStyle = '#6d28d9'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  ctx.fillStyle = '#b91c1c'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(115, 68); ctx.lineTo(295, 68); ctx.lineTo(295, 340); ctx.lineTo(205, 295); ctx.lineTo(115, 340); ctx.closePath();
   ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#facc15'; ctx.fillRect(197, 108, 16, 145); ctx.fillRect(156, 155, 98, 16);

@@ -283,7 +283,11 @@
    "scene": "ambush_forest",
    "text": "Their vanguard enters a dark pine forest, and arrows instantly pour down from every tree.",
    "text_vi": "Đội tiên phong của địch vừa tiến vào khu rừng thông tối mịt, mưa tên lập tức trút xuống từ mọi tán cây.",
-   "params": {},
+   "params": {
+    "ally_look": "byzantine",
+    "enemy_look": "seljuk",
+    "enemy_label": "SELJUK VANGUARD"
+   },
    "characters": [],
    "anchors": [
     {
@@ -301,9 +305,10 @@
    "text": "At a narrow stone bridge, your two thousand six hundred veterans lock shields against thirty thousand Seljuks.",
    "text_vi": "Ngay cây cầu đá hẹp, 2.600 cựu binh khóa chặt bức tường khiên chặn đứng ba mươi nghìn quân địch.",
    "params": {
-    "texts": {
-     "30,000 INVADERS": "30,000 SELJUKS"
-    }
+    "ally_look": "byzantine",
+    "enemy_look": "seljuk",
+    "ally_label": "2,600 VETERANS",
+    "enemy_label": "30,000 SELJUKS"
    },
    "characters": [],
    "anchors": [
@@ -324,7 +329,9 @@
    "params": {
     "clash_text": "HOLD THE BRIDGE!",
     "king_before": "YOU: HOLD!",
-    "king_after": "YOU: GOOD BOYS!"
+    "king_after": "YOU: GOOD BOYS!",
+    "ally_look": "byzantine",
+    "enemy_look": "seljuk"
    },
    "characters": [],
    "anchors": [
@@ -361,7 +368,11 @@
    "scene": "retreat_stampede",
    "text": "Their lines shatter! Seljuk soldiers drop their shields and trample each other running away.",
    "text_vi": "Cánh quân địch vỡ vụn! Lính Seljuk hoảng loạn vứt sạch khiên giáp, giẫm đạp lên nhau chạy tán loạn.",
-   "params": {},
+   "params": {
+    "ally_look": "byzantine",
+    "enemy_look": "seljuk",
+    "enemy_label": "SELJUKS"
+   },
    "characters": [],
    "anchors": [
     {

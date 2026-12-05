@@ -273,7 +273,7 @@
         // Cape
         if (cape) {
           const w1 = Math.sin(cyc) * 9;
-          ctx.fillStyle = role === 'gaul' ? '#4c1d95' : '#991b1b';
+          ctx.fillStyle = role === 'gaul' ? (opts.viking ? '#78350f' : '#4c1d95') : role === 'king' ? '#7f1d1d' : '#991b1b';
           ctx.strokeStyle = INK; ctx.lineWidth = 3.6;
           ctx.beginPath();
           ctx.moveTo(-dir * torsoW * 0.35, shoulderY);
@@ -305,10 +305,10 @@
         ctx.rotate(lean);
 
         let bodyCol = '#b91c1c';
-        if (role === 'king') bodyCol = '#6b21a8';
+        if (role === 'king') bodyCol = '#dc2626';
         else if (role === 'office') bodyCol = '#e2e8f0';
         else if (role === 'senator') bodyCol = '#f5ebe0';
-        else if (role === 'gaul') bodyCol = '#5e3ea6';
+        else if (role === 'gaul') bodyCol = opts.viking ? '#92400e' : '#5e3ea6';
         else if (role === 'envoy') bodyCol = '#d97706';
         else if (role === 'citizen') bodyCol = tintColor || '#d97706';
 
@@ -577,7 +577,7 @@
         chancellor: { role: 'senator', weapon: 'scroll', face: 'troll' }, senator: { role: 'senator', weapon: 'scroll', face: 'angry' },
         envoy: { role: 'envoy', weapon: 'scroll', face: 'troll' }, general: { role: 'roman', weapon: 'sword', shield: true, cape: true, face: 'rage' },
         soldier: { role: 'roman', weapon: 'spear', shield: true, face: 'terrified' }, guard: { role: 'roman', weapon: 'spear', face: 'scream' },
-        viking: { role: 'gaul', weapon: 'axe', shield: true, face: 'angry' }, rebel: { role: 'gaul', weapon: 'spear', face: 'rage' },
+        viking: { role: 'gaul', viking: true, weapon: 'axe', shield: true, face: 'angry' }, rebel: { role: 'gaul', weapon: 'spear', face: 'rage' },
         citizen: { role: 'citizen', face: 'delight' }, queen: { role: 'citizen', cape: true, face: 'proud', tintColor: '#a21caf' },
         office: { role: 'office', face: 'tired' },
       };

@@ -345,7 +345,7 @@
         ctx.save();
         ctx.translate(0, hipY);
         let col = tunicCol || '#b91c1c', shade = '#7f1d1d';
-        if (role === 'king') { col = '#7e22ce'; shade = '#581c87'; }
+        if (role === 'king') { col = '#dc2626'; shade = '#991b1b'; }
         else if (role === 'senator') { col = '#f5f0e6'; shade = '#d6cfc2'; }
         else if (role === 'plague' || role === 'hood') { col = '#1e293b'; shade = '#0f172a'; }
 

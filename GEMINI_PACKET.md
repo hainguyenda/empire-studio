@@ -23,7 +23,9 @@
    - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
 4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
 
-**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. 143 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies.
+
+**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 146 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -70,7 +72,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - crisis_decree: the king chooses between 3 options A/B/C, one gets picked. params {title:"EMERGENCY DECISION:", options:[{label:"Pay 50 gold now", hint:"-50 Gold · Coup risk"}, {label, hint}, {label, hint}] (normal case, short), pick:0|1|2}.
 - war_camp: army camp at night around a campfire. params {}. Use for the night before a battle, war councils, plotting.
 - army_march: Roman army marching past an aqueduct. params {}. Use for setting out, long marches.
-- battle_clash: two battle lines collide, a "CLASH!" stamp and the king reacting in a corner circle. params {clash_text?:"CLASH!", king_before?:"YOU: HOLD!", king_after?:"YOU: PERFECT!"}.
+- battle_clash: two battle lines collide, a "CLASH!" stamp and the king reacting in a corner circle. params {clash_text?:"CLASH!", king_before?:"YOU: HOLD!", king_after?:"YOU: PERFECT!", ally_label?, enemy_label?}. Battle scenes (battle_clash, ambush_forest, bridge_chokepoint, retreat_stampede) also take ally_look:"roman"|"byzantine"|"viking" and enemy_look:"gaul"|"seljuk"|"mongol"|"crusader"|"bulgar"; better set them once in meta.ally_look / meta.enemy_look or per chapter in chapters[].enemy_look. The player's side is always RED; give the king cast an outfit_pal {a:"#c0262d", b:"#e2b13c", c:"#ffffff"} so his clothes are red.
 - battle_topdown: the whole battle seen from above, fire barges, the enemy routing, live strength bar. params {ally_name:"ROME", enemy_name:"REBELS", ally_count:n, enemy_count:n, ally_cry?:"NAME: FIRE!", enemy_cry?:"NAME: RUN!", rout_text?:"TOTAL ROUT!", phase?:"clash"|"rout"}.
 - village_market: festive town square, cheering citizens, a stat card counting up, a stamp banner and the king laughing. params {stat_label:"SHORT CAPS", stat_from:n, stat_to:n, stat_unit:"%"|"", pop_text:"2-3 WORDS"}. Use for celebrations and good news (pair with stats_delta).
 - time_transition: hourglass and a year counter rolling on (between chapters / time skips). params {year_from:n, year_to:n, subtitle:"CHAPTER 2 · NEW FISCAL QUARTER"}.
@@ -205,6 +207,10 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - chain_bottleneck_fire: top-down map of a narrow strait: an iron chain blocks the harbor mouth, the enemy fleet jams against it ship by ship, then the whole jam catches fire and smokes params {"chain_label":"IRON CHAIN","jam_text":"200 SHIPS STUCK","stamp_text":"TRAFFIC JAM ON FIRE!"} (defaults; replace the texts for the episode).
 - pier_shield_wall: side view on a wooden harbor pier (empty clash_text/stamp_text = phase defaults BONK!/SHOVE!/CHARGE! and NOT ON OUR PIER!/PUSHED INTO THE BAY!/ENEMY ROUTED!) at night with burning ships behind: phase "hold" = the shield wall blocks a jammed enemy column (BONK), "push" = the wall advances and shoves the front ranks into the sea, "rout" = Viking axemen charge in and the enemy runs into a wall of fire and jumps into the bay params {"phase":"hold","ally_label":"3,000 SHAREHOLDERS","enemy_label":"20,000 CRUSADERS","clash_text":"","cry":"","stamp_text":""} (defaults; replace the texts for the episode).
 - viking_bonus_payout: the ruler shovels gold from an overflowing chest into a line of Viking mercenaries one by one; each one jumps for joy with a +5% tag while a BONUS PAID bar fills to 100% params {"bonus_text":"+5%","bubble_text":"PAID ON TIME?!","bar_label":"BONUS PAID","stamp_text":"BONUS PAID IN FULL!"} (defaults; replace the texts for the episode).
+- ambush_forest: Enemy vanguard marches into a dark pine forest where hidden ally archers with glowing eyes unleash a dense arrow rain from every tree; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, bubble_text, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","bubble_text":"Huh... why did the birds stop singing?","stamp_text":"IT'S A TRAP!!"} (defaults; replace the texts for the episode).
+- bridge_chokepoint: Narrow arched stone bridge over a canyon river where an ally shield wall holds back a jammed enemy column with BONK impacts and enemies knocked into the river; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, clash_word, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","clash_word":"BONK!","stamp_text":"NONE SHALL PASS!"} (defaults; replace the texts for the episode).
+- battle_clash: Two opposing battle lines collide in an open battlefield with a huge CLASH burst while the cartoon king reacts in a corner circle shifting from king_before to king_after; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, clash_text, king_before, king_after. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","clash_text":"CLASH!","king_before":"YOU: HOLD!","king_after":"YOU: PERFECT!"} (defaults; replace the texts for the episode).
+- retreat_stampede: Enemy battle line shatters as panicked enemy troops drop their shields and weapons, trample each other, and sprint away in dust while ally soldiers chase them; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, bubble_text, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","bubble_text":"RUN FOR THE HILLS!!","stamp_text":"TOTAL STAMPEDE!"} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -310,7 +316,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (143):
+Offered in the scene picker and the AI prompt (146):
 
 | id | Tên |
 |---|---|
@@ -457,6 +463,9 @@ Offered in the scene picker and the AI prompt (143):
 | `chain_bottleneck_fire` | Bẫy Xích Thắt Cổ Chai Rực Lửa |
 | `pier_shield_wall` | Tường Khiên Giữ Bến Cảng |
 | `viking_bonus_payout` | Trả Thưởng Cho Lính Viking |
+| `ambush_forest` | Phục Kích Rừng Rậm |
+| `bridge_chokepoint` | Tử Thủ Cầu Đá (Nút Cổ Chai) |
+| `retreat_stampede` | Vỡ Trận Tháo Chạy |
 
 No hidden scenes left: every scene has its own drawing and is in the list above.
 
@@ -464,6 +473,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-05** — Chốt màu phe: phe mình luôn ĐỎ (vua áo đỏ, tướng, lính, tàu, cờ). Gemini vẽ lại 4 cảnh chiến trận (ambush_forest, bridge_chokepoint, battle_clash, retreat_stampede) có ally_look / enemy_look (gaul, seljuk, mongol, crusader, bulgar); đặt 1 lần trong meta, theo chương trong chapters[].enemy_look, hoặc từng câu trong params. Lính Viking đồng minh trong throne_hall đổi sang áo nâu. cast.outfit_pal đổi màu áo nhân vật. Mọi cảnh cũ (chợ, ngân khố, quốc hội, ghost, trapdoor, sa bàn, hiệp ước, thuyền lửa, cờ Viking…) cũng đã đổi vua / cờ / thuyền phe mình từ tím sang đỏ.
 - **2026-12-05** — Thêm 7 mặt mới cho nhân vật hoạt hình (vua, quan, sứ giả…): money (mắt đô la), starstruck (mắt sao), cool (kính đen), smug (nhếch mép), nervous (đổ mồ hôi), crying (khóc), dizzy (chóng mặt). Dùng được trong throne_hall (king_face, left_face, right_face) và stats_dashboard.
 - **2026-12-05** — stats_dashboard: ông vua góc phải đổi sang đúng ông vua hoạt hình của throne_hall (cùng vương miện, áo choàng). Mặt tự theo con số: tăng = vui, xuống dưới mức nguy = hoảng; chỉnh tay bằng params king_face; muốn ông vua ảnh cũ thì params king:"photo".
 - **2026-12-05** — Gemini vẽ lại 4 cảnh bến cảng (greek_fire_naval_battle, chain_bottleneck_fire, pier_shield_wall, viking_bonus_payout), giữ nguyên id và params; thay bản Claude vẽ (gói harbor_battle_pack.mjs).

@@ -283,7 +283,7 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
           ctx.fillStyle = '#facc15';
           ctx.fillRect(-R * 0.14, -R * 1.24, R * 0.28, R * 0.98);
         } else if (role === 'general' || role === 'soldier') {
-          ctx.fillStyle = role === 'general' ? '#9333ea' : '#dc2626';
+          ctx.fillStyle = role === 'general' ? '#f59e0b' : '#dc2626';
           ctx.beginPath();
           ctx.moveTo(-dir * R * 0.85, -R * 0.62); ctx.quadraticCurveTo(0, -R * 1.85, dir * R * 0.9, -R * 0.92);
           ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -373,7 +373,7 @@ function drawChar(ctx, opts = {}) {
 
         // Cape
         if (cape) {
-          ctx.fillStyle = role === 'king' ? '#7e22ce' : role === 'general' ? '#991b1b' : '#b45309';
+          ctx.fillStyle = role === 'king' ? '#7f1d1d' : role === 'general' ? '#991b1b' : '#b45309';
           ctx.strokeStyle = INK; ctx.lineWidth = 3.8;
           ctx.beginPath();
           ctx.moveTo(-dir * torsoW * 0.35, shY);
@@ -399,7 +399,7 @@ function drawChar(ctx, opts = {}) {
         ctx.translate(0, hipY); ctx.rotate(lean);
 
         let col = tunicCol || '#b91c1c', shade = '#7f1d1d';
-        if (role === 'king') { col = '#7e22ce'; shade = '#581c87'; }
+        if (role === 'king') { col = '#dc2626'; shade = '#991b1b'; }
         else if (role === 'viking') { col = tunicCol || '#1d4ed8'; shade = '#1e3a8a'; }
         else if (role === 'general') { col = '#991b1b'; shade = '#7f1d1d'; }
         else if (role === 'crusader') { col = '#f8fafc'; shade = '#cbd5e1'; }
@@ -596,8 +596,8 @@ function drawFireBarge(ctx, x, y, sc, lt, idx = 0) {
         ctx.translate(x, y + bob);
         ctx.scale(sc, sc);
 
-        // Purple-Gold Byzantine Sail
-        ctx.fillStyle = '#581c87'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+        // Red-Gold Byzantine Sail
+        ctx.fillStyle = '#b91c1c'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
         ctx.beginPath();
         ctx.moveTo(-48, -145); ctx.quadraticCurveTo(12, -162, 65, -135);
         ctx.quadraticCurveTo(90, -78, 62, -25); ctx.quadraticCurveTo(8, -42, -48, -30);
@@ -820,12 +820,12 @@ function render_army_rally_cheer(ctx, t, p, info) {
           ctx.fillRect(x, 465, 68, 58); ctx.strokeRect(x, 465, 68, 58);
         }
 
-        // Waving Purple & Gold Byzantine Banners on tall poles
+        // Waving Red & Gold Byzantine Banners on tall poles
         [170, 520, 1400, 1750].forEach((bx, idx) => {
           const wave = Math.sin(lt * 6 + idx) * 18;
           ctx.strokeStyle = '#78350f'; ctx.lineWidth = 10;
           ctx.beginPath(); ctx.moveTo(bx, 120); ctx.lineTo(bx, 735); ctx.stroke();
-          ctx.fillStyle = '#6b21a8'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+          ctx.fillStyle = '#b91c1c'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
           ctx.beginPath();
           ctx.moveTo(bx, 145);
           ctx.quadraticCurveTo(bx + 75, 130 + wave, bx + 150, 155 + wave * 0.6);
@@ -967,9 +967,9 @@ function render_shipyard_hackathon(ctx, t, p, info) {
           ctx.moveTo(598, 595); ctx.lineTo(1408, 595);
           ctx.moveTo(618, 655); ctx.lineTo(1375, 655);
           ctx.stroke();
-          // Purple & gold shield accents on barge side
+          // Red & gold shield accents on barge side
           for (let s = 0; s < 5; s++) {
-            ctx.fillStyle = '#7e22ce'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+            ctx.fillStyle = '#b91c1c'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
             ctx.beginPath(); ctx.arc(710 + s * 138, 575, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(710 + s * 138, 575, 8, 0, Math.PI * 2); ctx.fill();
           }

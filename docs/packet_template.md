@@ -23,7 +23,9 @@
    - Limits: Edge only changes pitch, speed, volume and pauses (no real acting). Alternatives in the app: **Kokoro** (offline voice in the browser) or **"File của bạn"** (upload one recorded/ElevenLabs narration of the whole script; the app finds each line by its silence gaps).
 4. **Export MP4** (6/10/16 Mbps, subtitles optional) + ready YouTube title and description with chapter timestamps.
 
-**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies. {{N_SHOWN}} scenes in the scene picker + {{N_HIDDEN}} hidden template scenes (full list in PHẦN E).
+**Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies.
+
+**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). {{N_SHOWN}} scenes in the scene picker + {{N_HIDDEN}} hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -145,6 +147,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-05** — Chốt màu phe: phe mình luôn ĐỎ (vua áo đỏ, tướng, lính, tàu, cờ). Gemini vẽ lại 4 cảnh chiến trận (ambush_forest, bridge_chokepoint, battle_clash, retreat_stampede) có ally_look / enemy_look (gaul, seljuk, mongol, crusader, bulgar); đặt 1 lần trong meta, theo chương trong chapters[].enemy_look, hoặc từng câu trong params. Lính Viking đồng minh trong throne_hall đổi sang áo nâu. cast.outfit_pal đổi màu áo nhân vật. Mọi cảnh cũ (chợ, ngân khố, quốc hội, ghost, trapdoor, sa bàn, hiệp ước, thuyền lửa, cờ Viking…) cũng đã đổi vua / cờ / thuyền phe mình từ tím sang đỏ.
 - **2026-12-05** — Thêm 7 mặt mới cho nhân vật hoạt hình (vua, quan, sứ giả…): money (mắt đô la), starstruck (mắt sao), cool (kính đen), smug (nhếch mép), nervous (đổ mồ hôi), crying (khóc), dizzy (chóng mặt). Dùng được trong throne_hall (king_face, left_face, right_face) và stats_dashboard.
 - **2026-12-05** — stats_dashboard: ông vua góc phải đổi sang đúng ông vua hoạt hình của throne_hall (cùng vương miện, áo choàng). Mặt tự theo con số: tăng = vui, xuống dưới mức nguy = hoảng; chỉnh tay bằng params king_face; muốn ông vua ảnh cũ thì params king:"photo".
 - **2026-12-05** — Gemini vẽ lại 4 cảnh bến cảng (greek_fire_naval_battle, chain_bottleneck_fire, pier_shield_wall, viking_bonus_payout), giữ nguyên id và params; thay bản Claude vẽ (gói harbor_battle_pack.mjs).

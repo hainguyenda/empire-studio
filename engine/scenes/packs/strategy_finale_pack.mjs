@@ -238,7 +238,7 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
           ctx.fillStyle = '#dc2626';
           ctx.beginPath(); ctx.arc(0, -R * 0.88, R * 0.13, 0, Math.PI * 2); ctx.fill();
         } else if (role === 'general' || role === 'soldier') {
-          ctx.fillStyle = role === 'general' ? '#9333ea' : '#dc2626';
+          ctx.fillStyle = role === 'general' ? '#f59e0b' : '#dc2626';
           ctx.beginPath();
           ctx.moveTo(-dir * R * 0.85, -R * 0.62); ctx.quadraticCurveTo(0, -R * 1.85, dir * R * 0.9, -R * 0.92);
           ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -318,7 +318,7 @@ function drawChar(ctx, opts = {}) {
         ctx.beginPath(); ctx.ellipse(0, 0, torsoW * 0.95, 6.5, 0, 0, Math.PI * 2); ctx.fill();
 
         if (cape) {
-          ctx.fillStyle = role === 'king' ? '#7e22ce' : '#991b1b';
+          ctx.fillStyle = role === 'king' ? '#7f1d1d' : '#991b1b';
           ctx.strokeStyle = INK; ctx.lineWidth = 3.8;
           ctx.beginPath();
           ctx.moveTo(-dir * torsoW * 0.35, shY);
@@ -343,7 +343,7 @@ function drawChar(ctx, opts = {}) {
         ctx.translate(0, hipY); ctx.rotate(lean);
 
         let col = tunicCol || '#b91c1c', shade = '#7f1d1d';
-        if (role === 'king') { col = '#7e22ce'; shade = '#581c87'; }
+        if (role === 'king') { col = '#dc2626'; shade = '#991b1b'; }
         else if (role === 'rivalA') { col = '#d97706'; shade = '#92400e'; }
         else if (role === 'rivalB') { col = '#059669'; shade = '#065f46'; }
         else if (role === 'invader') { col = '#334155'; shade = '#1e293b'; }
@@ -517,7 +517,7 @@ function render_treaty_signing_desk(ctx, t, p, info) {
 
         // Top-left Smug King & Top-right Horrified Envoy Portrait Badges
         const kingBadge = { x: 205, y: 200 };
-        ctx.fillStyle = '#581c87'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 8;
+        ctx.fillStyle = '#991b1b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 8;
         ctx.beginPath(); ctx.arc(kingBadge.x, kingBadge.y, 118, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         drawHead(ctx, { x: kingBadge.x, y: kingBadge.y + 18, R: 68, role: 'king', face: 'troll', dir: 1 });
 
@@ -681,7 +681,7 @@ function render_war_room_sandtable(ctx, t, p, info) {
         // Tiny Citadel in center-left of sandtable
         ctx.fillStyle = '#e7e5e4'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
         ctx.fillRect(610, 545, 76, 56); ctx.strokeRect(610, 545, 76, 56);
-        ctx.fillStyle = '#7e22ce'; ctx.fillRect(638, 505, 22, 42);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(638, 505, 22, 42);
 
         // Enemy miniature blocks splitting apart as strategy executes
         const splitP = smooth(1.2, 2.7, lt);
@@ -715,7 +715,7 @@ function render_war_room_sandtable(ctx, t, p, info) {
         ctx.save(); ctx.translate(rx - 52, 575);
         ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
         ctx.beginPath(); ctx.ellipse(-28, 0, 52, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#7e22ce'; rRect(ctx, -110, -24, 52, 48, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#dc2626'; rRect(ctx, -110, -24, 52, 48, 8); ctx.fill(); ctx.stroke();
         ctx.restore();
 
         if (lt > 2.3) {

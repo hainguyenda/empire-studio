@@ -280,7 +280,7 @@
         ctx.translate(0, hipY); ctx.rotate(lean);
 
         let col = tunicCol || '#b45309', shade = '#78350f';
-        if (role === 'king') { col = '#7e22ce'; shade = '#581c87'; }
+        if (role === 'king') { col = '#dc2626'; shade = '#991b1b'; }
         else if (role === 'roman' || role === 'explorer') { col = '#b91c1c'; shade = '#7f1d1d'; }
         else if (role === 'plague' || role === 'shady' || role === 'bandit') { col = '#1e293b'; shade = '#0f172a'; }
         else if (role === 'native') { col = '#0d9488'; shade = '#115e59'; }

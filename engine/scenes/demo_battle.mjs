@@ -465,8 +465,8 @@ export const TX = {};
           baseCol = opts.citizenColor || '#e2b13c';
           shadeCol = '#9a6b1b';
         } else if (faction === 'emperor') {
-          baseCol = '#6b21a8';
-          shadeCol = '#3b0764';
+          baseCol = '#dc2626';
+          shadeCol = '#991b1b';
         }
 
         const grad = ctx.createLinearGradient(-torsoW, -torsoH, torsoW, -torsoH);

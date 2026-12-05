@@ -1,0 +1,729 @@
+{
+ "chapter": "ch06",
+ "beats": [
+  {
+   "chapter": "ch06",
+   "scene": "chapter_title_card",
+   "text": "Chapter six. Killing a fifty thousand soldier merger before the year end review.",
+   "text_vi": "Chương sáu. Phá tan thương vụ sáp nhập năm mươi nghìn quân trước kỳ tổng kết năm.",
+   "params": {
+    "label": "CHAPTER 6",
+    "title": "THE YEAR-END REVIEW"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "merger",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "war_room_sandtable",
+   "text": "On the sandtable, twenty thousand Bulgarians press from the north while thirty thousand Seljuks march from the south.",
+   "text_vi": "Trên bàn sa bàn, hai mươi nghìn quân Bulgaria ép sát phía Bắc, còn ba mươi nghìn quân Seljuk tiến lên phía Nam.",
+   "params": {
+    "texts": {
+     "OPERATION: BREAK MERGER": "50,000 VS 2,600",
+     "DIVIDE & CONQUER!": "TWO FRONTS!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Seljuks",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "throne_hall",
+   "text": "Two fronts at once, Your Majesty? We only have two thousand six hundred veterans left!",
+   "text_vi": "Đánh hai mặt trận cùng lúc sao thưa Bệ hạ? Chúng ta chỉ còn có 2.600 cựu binh thôi!",
+   "params": {
+    "light": "torch",
+    "left": "general",
+    "left_face": "scream",
+    "right": "soldier",
+    "right_face": "nervous",
+    "king_face": "nervous",
+    "bubble": "TWO FRONTS?! WE HAVE 2,600!",
+    "bubble_from": "left"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "strain",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "veterans",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "speaker": "general",
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "council_office_split",
+   "text": "Fighting fifty thousand head on is corporate suicide. So instead, you break up their partnership.",
+   "text_vi": "Đánh trực diện năm mươi nghìn quân là tự sát kiểu công sở. Thay vào đó, bạn phá vỡ liên minh của chúng.",
+   "params": {
+    "left_title": "FRONTAL ASSAULT",
+    "right_title": "HOSTILE MERGER",
+    "left_label": "2,600 VS 50,000",
+    "right_label": "SPLIT THE PARTNERS",
+    "stamp_text": "BREAK THE DEAL!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "suicide",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Two enemy armies = two companies merging against you",
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "crisis_decree",
+   "text": "Fight them both, pay them both, or bribe Bulgaria out with its own private trade zone?",
+   "text_vi": "Liều đánh cả hai, cống nạp cả hai, hay mua chuộc Bulgaria rút lui bằng một khu thương mại riêng?",
+   "params": {
+    "title": "EMERGENCY DECISION:",
+    "options": [
+     {
+      "label": "Fight both armies",
+      "hint": "2,600 vs 50,000 · suicide"
+     },
+     {
+      "label": "Pay both off",
+      "hint": "-650 Gold · broke again"
+     },
+     {
+      "label": "Bribe Bulgaria",
+      "hint": "Trade zone · they leave"
+     }
+    ],
+    "pick": 2
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Bulgaria",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "peace_partition_cake",
+   "text": "You invite the Bulgarian king to slice the border cake and hand him a shiny tax free trade zone.",
+   "text_vi": "Bạn mời vua Bulgaria ngồi cắt chiếc bánh biên giới, tặng riêng một khu thương mại miễn thuế bóng loáng.",
+   "params": {
+    "texts": {
+     "FREE TRADE ZONE": "TAX-FREE TRADE ZONE",
+     "HEY! WHAT ABOUT US?!": "SELJUKS: HEY! WHAT ABOUT US?!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "slice",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Bribing one partner = offering them an exclusive side deal"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "treaty_signing_desk",
+   "text": "Bulgaria signs instantly and dumps the Seljuks, without reading the ten percent fee on page ninety nine.",
+   "text_vi": "Bulgaria ký cái rụp bỏ rơi quân Seljuk, mà không thèm đọc điều khoản thu phí mười phần trăm ở trang 99.",
+   "params": {
+    "texts": {
+     "PEACE & DEBT TREATY": "BULGARIA TRADE PACT",
+     "1. 200K DEBT: CANCELLED": "1. TAX-FREE TRADE ZONE",
+     "2. CLEANUP FEE: 320 GOLD": "2. DUMP THE SELJUKS",
+     "* PAGE 99: NO REFUNDS!": "* PAGE 99: 10% TRADE FEE",
+     "PAGE 99: NO REFUNDS!": "PAGE 99: 10% FEE!",
+     "SIGNED & SEALED!": "SIGNED WITHOUT READING!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "ninety",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "office_metaphor": "Page 99 = the terms and conditions nobody reads",
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "king_meme_closeup",
+   "text": "The hostile merger collapses before lunch. Even better, northern merchants now pay taxes to you.",
+   "text_vi": "Thương vụ sáp nhập thù địch vỡ tan trước giờ ăn trưa. Đỉnh hơn nữa, thương nhân phương Bắc giờ còn nộp thuế cho bạn.",
+   "params": {
+    "face": "troll",
+    "pop_text": "MERGER CANCELLED"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "lunch",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "stats_dashboard",
+   "text": "Trade taxes bring in one hundred and fifty more gold, pushing your treasury to six hundred and fifty.",
+   "text_vi": "Thuế thông thương mang về thêm 150 thỏi vàng, đẩy ngân khố của bạn lên hẳn 650 thỏi.",
+   "params": {
+    "focus": "gold",
+    "caption": "CASH: 650 GOLD"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "money"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "fifty",
+      1
+     ],
+     "event": "tick",
+     "target": "gold"
+    }
+   ],
+   "stats_delta": {
+    "gold": 150
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "empire_map",
+   "text": "With Bulgaria busy making money, you lure thirty thousand angry Seljuks into a narrow mountain valley.",
+   "text_vi": "Khi Bulgaria đã yên ổn làm ăn, bạn nhử ba mươi nghìn quân Seljuk cay cú chui vào một hẻm núi hẹp.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "south",
+    "zoom": 1.1,
+    "tags": {
+     "north": "TRADING",
+     "south": "30,000 ANGRY",
+     "west": "BURNED",
+     "home": "TRAP SET"
+    },
+    "arrows": [
+     {
+      "from": "south",
+      "to": "home",
+      "color": "#e63946",
+      "label": "INTO THE VALLEY"
+     }
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "lure",
+      1
+     ],
+     "event": "arrow"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "ambush_forest",
+   "text": "Their vanguard enters a dark pine forest, and arrows instantly pour down from every tree.",
+   "text_vi": "Đội tiên phong của địch vừa tiến vào khu rừng thông tối mịt, mưa tên lập tức trút xuống từ mọi tán cây.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "arrows",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "bridge_chokepoint",
+   "text": "At a narrow stone bridge, your two thousand six hundred veterans lock shields against thirty thousand Seljuks.",
+   "text_vi": "Ngay cây cầu đá hẹp, 2.600 cựu binh khóa chặt bức tường khiên chặn đứng ba mươi nghìn quân địch.",
+   "params": {
+    "texts": {
+     "30,000 INVADERS": "30,000 SELJUKS"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "shields",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "battle_clash",
+   "text": "Hold the bridge, boys! Nobody ruins our year end bonus!",
+   "text_vi": "Giữ chặt cầu anh em ơi! Đừng để thằng nào phá hỏng tiền thưởng cuối năm của mình!",
+   "params": {
+    "clash_text": "HOLD THE BRIDGE!",
+    "king_before": "OLAF: MY BONUS!",
+    "king_after": "YOU: PERFECT!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "bridge",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "speaker": "soldier",
+   "tone": "excited"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "archer_rain_hill",
+   "text": "From the sunny ridge above, General Theodoros unleashes a volley so thick it blots out the sun.",
+   "text_vi": "Từ sườn đồi nắng phía trên, Tướng Theodoros tung ra cơn mưa tên dày đặc che kín cả mặt trời.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "volley",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "retreat_stampede",
+   "text": "Their lines shatter! Seljuk soldiers drop their shields and trample each other running away.",
+   "text_vi": "Cánh quân địch vỡ vụn! Lính Seljuk hoảng loạn vứt sạch khiên giáp, giẫm đạp lên nhau chạy tán loạn.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "shatter",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "excited"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "map_frontline_sweep",
+   "text": "From autumn into winter, your counterattack sweeps east across Asia Minor and locks every border.",
+   "text_vi": "Từ mùa thu sang mùa đông, đợt phản công của bạn quét dọc sang phía Đông vùng Tiểu Á, khóa chặt mọi biên giới.",
+   "params": {
+    "texts": {
+     "SPRING 1203": "AUTUMN 1203",
+     "AUTUMN 1203": "WINTER 1203",
+     "COUNTER-OFFENSIVE": "EASTWARD PUSH",
+     "BORDERS SECURED!": "ASIA MINOR SECURED!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "sweeps",
+      1
+     ],
+     "event": "arrow"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "post_battle_field",
+   "text": "At sunset, cheering soldiers plant the victory banner next to piles of captured treasure chests.",
+   "text_vi": "Dưới ánh hoàng hôn, những người lính reo hò cắm ngọn cờ chiến thắng cạnh hàng loạt rương chiến lợi phẩm thu giữ được.",
+   "params": {
+    "texts": {
+     "+320 GOLD LOOTED": "SELJUK LOOT SEIZED"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "banner",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "silk_road_caravan",
+   "text": "With the eastern road open again, Silk Road camels haul wheat and spices into Constantinople.",
+   "text_vi": "Khi tuyến đường phương Đông mở lại, các đoàn lạc đà Con đường Tơ lụa chở đầy lúa mì và gia vị đổ về Constantinople.",
+   "params": {
+    "texts": {
+     "SPQR TOLLGATE": "CONSTANTINOPLE GATE",
+     "+15 GOLD!": "+WHEAT & SPICE!",
+     "SILK ROAD TARIFFS: +15% 🐪": "EAST ROAD: REOPENED 🐪"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "camels",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Reopened trade route = the supply chain is back online"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "stats_dashboard",
+   "text": "The campaign costs you four hundred soldiers, leaving two thousand two hundred elite veterans.",
+   "text_vi": "Chiến dịch khiến bạn mất 400 binh sĩ, còn lại 2.200 cựu binh tinh nhuệ.",
+   "params": {
+    "focus": "army",
+    "caption": "VETERANS: 2,200"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "strain"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "four",
+      1
+     ],
+     "event": "tick",
+     "target": "army"
+    }
+   ],
+   "stats_delta": {
+    "army": -400
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "stats_dashboard",
+   "text": "Returning merchants fill your granaries all the way up to ninety days of food.",
+   "text_vi": "Các đoàn thương buôn thông tuyến trở lại lấp đầy kho lương lên tới 90 ngày lương thực.",
+   "params": {
+    "focus": "food",
+    "caption": "RUNWAY: 90 DAYS"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "wow"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "ninety",
+      1
+     ],
+     "event": "tick",
+     "target": "food"
+    }
+   ],
+   "stats_delta": {
+    "food": 30
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "village_market",
+   "text": "Peace returns to Constantinople, and public trust climbs all the way to ninety eight.",
+   "text_vi": "Hòa bình trở lại với Constantinople, đẩy mức tín nhiệm của người dân lên tận 98 phần trăm.",
+   "params": {
+    "stat_label": "PUBLIC TRUST",
+    "stat_from": 88,
+    "stat_to": 98,
+    "stat_unit": "",
+    "pop_text": "PEACE AT LAST!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "ninety",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "stats_delta": {
+    "morale": 10
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "army_rally_cheer",
+   "text": "Outside the barracks, the Vikings celebrate their bonus like employees after a record quarter.",
+   "text_vi": "Ngoài doanh trại, đám lính Viking hò reo ăn mừng tiền thưởng y hệt nhân viên sau quý công ty lãi kỷ lục.",
+   "params": {
+    "texts": {
+     "5% LOOT?!": "BONUS PAID!",
+     "DEAL!": "RECORD QUARTER!",
+     "WE FIGHT TILL DAWN!": "SKOL!",
+     "MORALE +100% · FIGHTING!": "VIKING MORALE: MAX!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "bonus",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "office_metaphor": "Victory party = the team celebrating a record quarter"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "royal_powerpoint",
+   "text": "Before the senate, you present your fourth quarter slides: zero debt and six hundred fifty gold.",
+   "text_vi": "Trước Nghị viện, bạn trình chiếu bộ slide tổng kết quý bốn: nợ bằng không, ngân khố 650 vàng.",
+   "params": {
+    "texts": {
+     "Q4 IMPERIAL EARNINGS": "Q4 BYZANTINE EARNINGS",
+     "GOLD: +900%": "GOLD: 650",
+     "RIVALS: SPLIT": "MERGER: BROKEN",
+     "SYNERGY ACHIEVED!": "ZERO DEBT!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "zero",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "throne_hall",
+   "text": "Does the board have any more questions? Good. Meeting adjourned.",
+   "text_vi": "Hội đồng quản trị còn câu hỏi nào nữa không? Tốt. Tan họp.",
+   "params": {
+    "light": "sunset",
+    "left": "senator",
+    "left_face": "deadInside",
+    "right": "chancellor",
+    "right_face": "nervous",
+    "king_face": "cool",
+    "bubble": "ANY QUESTIONS? GOOD. ADJOURNED.",
+    "bubble_from": "king"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "slot": "throne",
+     "face": "cool",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "adjourned",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "speaker": "you",
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "all_hands_balcony",
+   "text": "From the sunset balcony, you wave to a sea of fans with no tax hikes and free bread.",
+   "text_vi": "Từ ban công hoàng hôn, bạn vẫy chào biển người reo hò với lời hứa không tăng thuế và phát bánh mì miễn phí.",
+   "params": {
+    "texts": {
+     "EMPIRE 2.0": "BYZANTIUM 2.0",
+     "99% APPROVAL RATING!": "98% APPROVAL RATING!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "bread",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "year_end_report_card",
+   "text": "Your year end report card is out: Economy A plus, Military S, Noble HR Relations, F minus.",
+   "text_vi": "Phiếu điểm tổng kết năm của bạn chính thức ra lò: Kinh tế A+, Quân sự hạng S, Quan hệ Nhân sự Quý tộc... F-!",
+   "params": {
+    "texts": {
+     "ANNUAL EMPEROR REPORT CARD · 200 AD": "ANNUAL EMPEROR REPORT CARD · 1203",
+     "MILITARY & TIBER VICTORY": "MILITARY & GOLDEN HORN",
+     "B+": "S",
+     "SENATE HR RELATIONS": "NOBLE HR RELATIONS"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "minus",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "office_metaphor": "Year end report card = the annual performance review",
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "time_transition",
+   "text": "Twelve oh four arrives. You finally lean back and enjoy one peaceful weekend.",
+   "text_vi": "Năm 1204 gõ cửa. Bạn cuối cùng cũng được ngả lưng tận hưởng một ngày cuối tuần bình yên.",
+   "params": {
+    "year_from": 1203,
+    "year_to": 1204,
+    "subtitle": "FINALLY · A QUIET WEEKEND"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "weekend",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch06",
+   "scene": "to_be_continued_outro",
+   "text": "Wait. Scouts report fifty thousand Mongol horsemen riding west. To be continued.",
+   "text_vi": "Khoan đã. Trinh sát vừa báo có năm mươi nghìn kỵ binh Mông Cổ đang cưỡi ngựa tiến về phía Tây. Hồi sau sẽ rõ.",
+   "params": {
+    "texts": {
+     "PERSIA · 50,000 RIDERS": "MONGOLS · 50,000 RIDERS"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "Mongol",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch06",
+   "scene": "subscribe_imperial_decree",
+   "text": "Official imperial decree: hit subscribe now and join the legion for episode two!",
+   "text_vi": "Chiếu chỉ Hoàng gia chính thức: bấm Đăng ký ngay để gia nhập quân đoàn cho Tập 2 nhé!",
+   "params": {
+    "texts": {
+     "JOIN THE LEGION FOR EPISODE 2: THE PERSIAN INVASION!": "JOIN THE LEGION FOR EPISODE 2: THE MONGOL STORM!",
+     "130 / 130 SCENES COMPLETE ★": "EPISODE 1 COMPLETE ★"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "subscribe",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "excited"
+  }
+ ]
+}

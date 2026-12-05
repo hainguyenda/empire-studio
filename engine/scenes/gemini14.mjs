@@ -1342,3 +1342,4 @@ export const G14 = { office_isekai: renderOfficeIsekai, throne_hall: renderThron
   stats_dashboard: renderStatsDashboard, king_meme_closeup: renderKingMeme, diplomacy_envoy: renderDiplomacy, crisis_decree: renderCrisisDecree, war_camp: renderWarCamp,
   army_march: renderArmyMarch, battle_clash: renderBattleClash, battle_topdown: renderBattleTopdown, village_market: renderVillageMarket, time_transition: renderTimeTransition };
 export function render14(ctx, id, p, t) { if (!baked) { prebakeAll(); baked = true; } G14[id](ctx, p || {}, t); }
+export { drawPuppet };

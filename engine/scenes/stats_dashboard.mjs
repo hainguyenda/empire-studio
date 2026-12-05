@@ -1,5 +1,6 @@
 // stats_dashboard: four KPI cards in an old wooden frame. Numbers roll on "tick" events; the focus card is big.
 import { W, H, INK, FONT, ease, easeOut, backOut, clamp, lerp, since, label, roundRect, drawChar, popAt, vignette, stamp } from '../draw.mjs';
+import { drawPuppet } from './gemini14.mjs';
 
 const METRICS = [
   { k: 'gold',   name: 'GOLD',   unit: '',      col: '#f2c14e', low: 150, max: 300 },
@@ -46,7 +47,20 @@ export default function stats_dashboard(ctx, S) {
   ctx.restore();
   // king in the corner reacting
   const c = (b.characters || [])[0];
-  if (c) { ctx.save(); ctx.beginPath(); ctx.rect(W - 340, 210, 340, 870); ctx.clip(); drawChar(ctx, S.img(c), W - 170, 1500, 1350, { pop: popAt(S.d), shadow: false }); ctx.restore(); }
+  if (p.king === 'photo' && c) { ctx.save(); ctx.beginPath(); ctx.rect(W - 340, 210, 340, 870); ctx.clip(); drawChar(ctx, S.img(c), W - 170, 1500, 1350, { pop: popAt(S.d), shadow: false }); ctx.restore(); }
+  else if (p.king !== 'none') {
+    // the same cartoon king as throne_hall; his face follows the focus number (up = delight, low = terrified)
+    const FACE = { money: 'delight', happy: 'delight', joy: 'delight', cheer: 'delight', cool: 'proud', smug: 'troll', proud: 'proud', troll: 'troll', strain: 'terrified', sweat: 'terrified', worried: 'terrified', shock: 'scream', panic: 'scream', sad: 'deadInside', tired: 'tired', angry: 'angry', rage: 'rage' };
+    let face = p.king_face || (c && FACE[c.face]);
+    if (!face) {
+      const m = METRICS.find(m => m.k === p.focus), v0 = m ? b.before[m.k] : 0, v1 = m ? b.after[m.k] : 0;
+      face = !m ? 'proud' : v1 < m.low ? 'terrified' : v1 > v0 ? 'delight' : v1 < v0 ? 'deadInside' : 'proud';
+    }
+    const k = backOut(clamp(S.d / 12));
+    ctx.save(); ctx.beginPath(); ctx.rect(W - 380, 180, 380, 900); ctx.clip();
+    drawPuppet(ctx, { x: W - 215, y: 1000 + 140 * (1 - k), scale: 4.4, dir: -1, role: 'king', cape: true, face, phase: (S.f / 40) % 1, mode: face === 'delight' ? 'cheer' : 'idle' });
+    ctx.restore();
+  }
   if (p.caption) label(ctx, p.caption, (W - 340) / 2, 770, { size: 46, fill: '#fff', box: '#9b2226', lw: 0, alpha: clamp((S.d - 8) / 6), scale: backOut((S.d - 8) / 10) });
   const sh = since(S, 'shake'); if (sh < 10) { ctx.fillStyle = `rgba(214,40,57,${0.25 * (1 - sh / 10)})`; ctx.fillRect(0, 0, W, H); }
   vignette(ctx, .5);

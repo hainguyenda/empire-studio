@@ -783,9 +783,12 @@
           home:  { pts: [V_R_NW, V_R_N, V_R_NE, V_R_SE, V_R_S, V_R_SW, V_R_W], col: '#b83333', castle: '#f0c249', label: p.label_home || 'ROME (YOU)', tag: p.tag_home || 'BROKE', cx: 885, cy: 495 }
         };
 
-        const z = lerp(1.0, 1.03, smoothstep(0, 3.5, t));
+        // Camera: slow push, toward p.focus region when given (zoom capped so all tags stay readable)
+        const fr = regions[p.focus], fz = Math.min(1.18, Math.max(1, +p.zoom || 1));
+        const zu = smoothstep(0, 3.5, t), z = lerp(1.0, fr ? fz : 1.03, zu);
+        const fcx = fr ? lerp(W / 2, lerp(W / 2, fr.cx, 0.45), zu) : W / 2, fcy = fr ? lerp(H / 2, lerp(H / 2, fr.cy, 0.45), zu) : H / 2;
         ctx.save();
-        ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+        ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-fcx, -fcy);
 
         ['north', 'west', 'south', 'home'].forEach(id => {
           const r = regions[id];
@@ -836,20 +839,62 @@
           ctx.restore();
         });
 
-        // Optional animated tactical arrows
+        // Animated tactical arrows: from p.arrows [{from,to,color,label,dashed}] (episode JSON); none given = the original two
         if (p.show_arrows !== false) {
-          const ap = smoothstep(0.3, 2.2, t);
-          [['north', 'home', '#ef4444'], ['west', 'home', '#a855f7']].forEach(([f, to, col]) => {
-            const A = regions[f], B = regions[to];
-            const mx = (A.cx + B.cx) / 2, my = (A.cy + B.cy) / 2 - 55;
-            const ex = (1 - ap) * (1 - ap) * A.cx + 2 * (1 - ap) * ap * mx + ap * ap * B.cx;
-            const ey = (1 - ap) * (1 - ap) * A.cy + 2 * (1 - ap) * ap * my + ap * ap * B.cy;
+          const list = Array.isArray(p.arrows) && p.arrows.length ? p.arrows
+            : [{ from: 'north', to: 'home', color: '#ef4444' }, { from: 'west', to: 'home', color: '#a855f7' }];
+          list.forEach((ar, k) => {
+            const A = regions[ar.from], B = regions[ar.to];
+            if (!A || !B || A === B) return;
+            const col = ar.color || '#ef4444';
+            const ap = smoothstep(0.3 + k * 0.35, 1.9 + k * 0.35, t);
+            if (ap <= 0) return;
+            // ports beside the castles/labels so arrows never cover a region name
+            const PORT = { north: { home: [1160, 265] }, west: { home: [480, 515] }, south: { home: [1345, 800] },
+              home: { north: [1100, 445], west: [690, 505], south: [1095, 565] } };
+            let [sx, sy] = PORT[ar.from]?.[ar.to] || [A.cx, A.cy], [tx, ty] = PORT[ar.to]?.[ar.from] || [B.cx, B.cy];
+            const dx = tx - sx, dy = ty - sy, len = Math.hypot(dx, dy) || 1;
+            const ux = dx / len, uy = dy / len;
+            if (!PORT[ar.from]?.[ar.to]) { sx += ux * 62; sy += uy * 62; tx -= ux * 78; ty -= uy * 78; }
+            const bend = (k % 2 ? 1 : -1) * Math.min(70, len * 0.22);
+            const mx = (sx + tx) / 2 - uy * bend, my = (sy + ty) / 2 + ux * bend;
+            const q = (u) => [(1 - u) * (1 - u) * sx + 2 * (1 - u) * u * mx + u * u * tx, (1 - u) * (1 - u) * sy + 2 * (1 - u) * u * my + u * u * ty];
             ctx.save();
-            ctx.strokeStyle = col; ctx.lineWidth = 10;
-            ctx.setLineDash([20, 14]); ctx.lineDashOffset = -t * 80;
-            ctx.beginPath(); ctx.moveTo(A.cx, A.cy); ctx.quadraticCurveTo(mx, my, ex, ey); ctx.stroke();
-            ctx.setLineDash([]);
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            const path = () => { ctx.beginPath(); ctx.moveTo(sx, sy); for (let i = 1; i <= 30; i++) { const [x, y] = q(ap * i / 30); ctx.lineTo(x, y); } };
+            ctx.strokeStyle = INK_DARK; ctx.lineWidth = 20; path(); ctx.stroke();
+            ctx.strokeStyle = col; ctx.lineWidth = 12;
+            if (ar.dashed) { ctx.setLineDash([22, 14]); ctx.lineDashOffset = -t * 80; }
+            path(); ctx.stroke(); ctx.setLineDash([]);
+            // arrow head
+            const [hx, hy] = q(ap), [px, py] = q(Math.max(0, ap - 0.04));
+            const ang = Math.atan2(hy - py, hx - px);
+            ctx.translate(hx, hy); ctx.rotate(ang);
+            ctx.fillStyle = col; ctx.strokeStyle = INK_DARK; ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(30, 0); ctx.lineTo(-16, -24); ctx.lineTo(-8, 0); ctx.lineTo(-16, 24); ctx.closePath(); ctx.fill(); ctx.stroke();
             ctx.restore();
+            // label pill at the middle of the arrow
+            if (ar.label && ap > 0.55) {
+              const [qx, qy] = q(0.5), sg = bend < 0 ? 1 : -1, lx = qx - uy * 30 * sg, ly = qy + ux * 30 * sg, lu = clamp((ap - 0.55) / 0.3, 0, 1), lp = 1 + 2.7 * Math.pow(lu - 1, 3) + 1.7 * Math.pow(lu - 1, 2);
+              ctx.font = `900 26px ${FONT_UI}`;
+              const lw = ctx.measureText(String(ar.label).toUpperCase()).width + 34;
+              // slide the pill sideways off any region tag / name it would cover
+              let ox = 0;
+              for (const r of Object.values(regions)) {
+                ctx.font = `900 32px ${FONT_UI}`;
+                const tw = Math.max(185, ctx.measureText(r.tag).width + 52), nw = ctx.measureText(r.label).width + 20;
+                for (const [bx, by, bw, bh] of [[r.cx, r.cy - 69, tw, 54], [r.cx, r.cy + 74, nw, 44]]) {
+                  if (Math.abs(ly - by) < (bh + 44) / 2 && Math.abs(lx + ox - bx) < (bw + lw) / 2) ox = (lx >= bx ? bx + (bw + lw) / 2 + 8 : bx - (bw + lw) / 2 - 8) - lx;
+                }
+              }
+              ctx.font = `900 26px ${FONT_UI}`;
+              ctx.save(); ctx.translate(lx + ox, ly); ctx.scale(lp, lp);
+              ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = INK_DARK; ctx.lineWidth = 4.5;
+              rrect(ctx, -lw / 2, -22, lw, 44, 12); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = INK_DARK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText(String(ar.label).toUpperCase(), 0, 1);
+              ctx.restore();
+            }
           });
         }
         ctx.restore();

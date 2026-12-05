@@ -323,8 +323,8 @@
    "text_vi": "Giữ chặt cầu anh em ơi! Đừng để thằng nào phá hỏng tiền thưởng cuối năm của mình!",
    "params": {
     "clash_text": "HOLD THE BRIDGE!",
-    "king_before": "OLAF: MY BONUS!",
-    "king_after": "YOU: PERFECT!"
+    "king_before": "YOU: HOLD!",
+    "king_after": "YOU: GOOD BOYS!"
    },
    "characters": [],
    "anchors": [
@@ -376,16 +376,32 @@
   },
   {
    "chapter": "ch06",
-   "scene": "map_frontline_sweep",
+   "scene": "empire_map",
    "text": "From autumn into winter, your counterattack sweeps east across Asia Minor and locks every border.",
    "text_vi": "Từ mùa thu sang mùa đông, đợt phản công của bạn quét dọc sang phía Đông vùng Tiểu Á, khóa chặt mọi biên giới.",
    "params": {
-    "texts": {
-     "SPRING 1203": "AUTUMN 1203",
-     "AUTUMN 1203": "WINTER 1203",
-     "COUNTER-OFFENSIVE": "EASTWARD PUSH",
-     "BORDERS SECURED!": "ASIA MINOR SECURED!"
-    }
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "south",
+    "zoom": 1.15,
+    "tags": {
+     "north": "TRADING",
+     "west": "BURNED",
+     "south": "SECURED",
+     "home": "WINTER 1203"
+    },
+    "arrows": [
+     {
+      "from": "home",
+      "to": "south",
+      "color": "#2a9d8f",
+      "label": "EASTWARD PUSH"
+     }
+    ]
    },
    "characters": [],
    "anchors": [
@@ -426,8 +442,8 @@
    "text_vi": "Khi tuyến đường phương Đông mở lại, các đoàn lạc đà Con đường Tơ lụa chở đầy lúa mì và gia vị đổ về Constantinople.",
    "params": {
     "texts": {
-     "SPQR TOLLGATE": "CONSTANTINOPLE GATE",
-     "+15 GOLD!": "+WHEAT & SPICE!",
+     "SPQR TOLLGATE": "CITY GATE",
+     "+15 GOLD!": "+FOOD!",
      "SILK ROAD TARIFFS: +15% 🐪": "EAST ROAD: REOPENED 🐪"
     }
    },
@@ -618,7 +634,6 @@
    "text_vi": "Từ ban công hoàng hôn, bạn vẫy chào biển người reo hò với lời hứa không tăng thuế và phát bánh mì miễn phí.",
    "params": {
     "texts": {
-     "EMPIRE 2.0": "BYZANTIUM 2.0",
      "99% APPROVAL RATING!": "98% APPROVAL RATING!"
     }
    },

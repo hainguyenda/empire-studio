@@ -1,4 +1,5 @@
 // Empire Studio: one page like Kai 3D Studio. Script cards (left) | preview, voice, export (right).
+import { buildSrt } from './core/srt.mjs';
 import { bake } from './core/bake.mjs';
 import { align } from './core/align.mjs';
 import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
@@ -283,6 +284,14 @@ $('exp-go').onclick = async () => {
   finally { job = null; $('exp-go').disabled = false; $('exp-stop').hidden = true; player.subtitles = $('subs').checked; draw(+$('seek').value); }
 };
 $('exp-stop').onclick = () => job && job.stop();
+function dlSrt(lang) {
+  const tl = timeline(), txt = buildSrt(tl, lang), a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + txt], { type: 'application/x-subrip;charset=utf-8' }));
+  a.download = `${EP.meta.episode_id || 'empire'}.${lang}.srt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  $('exp-msg').textContent = `✓ Đã tải phụ đề ${lang === 'en' ? 'tiếng Anh' : 'tiếng Việt'}. Thời gian theo giọng đọc; câu nào chưa tạo giọng thì dùng thời gian ước tính, nên tạo đủ giọng rồi mới tải.`;
+}
+$('srt-en').onclick = () => dlSrt('en');
+$('srt-vi').onclick = () => dlSrt('vi');
 function updYT() {
   const tl = timeline(), ch = EP.chapters.map(c => { const b = tl.beats.find(x => x.chapter === c.id); return b ? `${fmt(b.f0 / tl.fps)} ${c.title}` : null; }).filter(Boolean);
   if (ch.length) ch[0] = ch[0].replace(/^\d+:\d+/, '0:00');

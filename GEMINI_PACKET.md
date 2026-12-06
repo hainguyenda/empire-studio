@@ -135,16 +135,22 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - all_hands_balcony: grand sunset palace balcony where the emperor rallies a massive cheering crowd of citizens with banners and confetti params {"banner_text":"EMPIRE 2.0","speech_text":"NO TAX HIKE! FREE BREAD!","stamp_text":"99% APPROVAL RATING!"} (defaults; replace the texts for the episode).
 - imperial_email_inbox: a parchment "SPQR-MAIL" inbox with 999+ unread urgent messages (war, payroll, invoices, audit, out-of-office) and a "MARK ALL AS READ" gag params {} (defaults; replace the texts for the episode).
 - kingdom_calendar: a weekly imperial calendar grid overbooked with crises (civil war, plague sync, tax audit, Persia call, city fire, bread riot, coup review) params {} (defaults; replace the texts for the episode).
+- royal_zoom_call: Cassius is ranting on mute, Ptolemy froze on Wi-Fi, and Clodius just raged off the call! params {} (defaults; replace the texts for the episode).
+- empire_stock_ticker: $ROME crashes 48% on coup rumors—then rockets +180% the second you win the Tiber! params {} (defaults; replace the texts for the episode).
+- cavalry_charge: Heavy Roman cavalry thunders across the golden plain in a storm of lances and dust! params {} (defaults; replace the texts for the episode).
 - recruiting_interview: HR asks the barbarian candidate: "Where do you see yourself in five raids?" params {} (defaults; replace the texts for the episode).
 - performance_review: Senator Cassius scores F- on loyalty and receives an official flaming PIP scroll! to_king:true reverses it: the official hands the bad report to the panicking king. params {"to_king":false} (defaults; replace the texts for the episode).
 - hr_complaint_box: Citizens drop feedback into the golden HR box—plumbed straight into the palace furnace! params {} (defaults; replace the texts for the episode).
 - salary_payday_queue: Four thousand legionaries line up for payday while the chest holds three copper coins. params {} (defaults; replace the texts for the episode).
 - ambush_forest: Enemy legions march straight into the dark pine forest—and arrows rain from every tree! params {} (defaults; replace the texts for the episode).
+- night_raid_camp: Midnight raid! Enemy soldiers scramble out of burning tents in striped pajamas! params {} (defaults; replace the texts for the episode).
+- duel_champion: Two champions clash 1v1 in the arena dust with live arcade health bars and combos! params {} (defaults; replace the texts for the episode).
 - war_elephants_chariots: Armored war elephants plow straight through the enemy ranks—tossing rebels sky-high! params {} (defaults; replace the texts for the episode).
 - archer_rain_hill: Two thousand archers on the sunlit ridge fire a volley so dense it blots out the sun! params {} (defaults; replace the texts for the episode).
 - retreat_stampede: Their flank snaps—enemy troops drop shields and sprint for the hills in pure panic! params {} (defaults; replace the texts for the episode).
 - silk_road_caravan: Silk Road caravans cross your desert tollgate while the tax clerk rings +15 GOLD! params {} (defaults; replace the texts for the episode).
 - mint_coin_factory: Secret Roman stimulus: you dump cheap copper into the gold vat to mint triple coins! params {} (defaults; replace the texts for the episode).
+- secret_eavesdrop: Hidden cleanly behind a marble pillar, your giant ear catches Cassius plotting a coup! params {} (defaults; replace the texts for the episode).
 - blacksmith_forge: Glowing sparks fly as your imperial smithies mass-produce shields and swords! params {} (defaults; replace the texts for the episode).
 - farm_harvest: Opening your new irrigation canal turns cracked dust into endless golden wheat! params {} (defaults; replace the texts for the episode).
 - gold_silver_mine: Deep underground, miners swing pickaxes filling railcars with gleaming gold ore! params {} (defaults; replace the texts for the episode).
@@ -181,6 +187,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - statue_unveil: The crimson velvet curtain drops—revealing a hilariously lopsided marble statue of you! params {} (defaults; replace the texts for the episode).
 - angry_mob_gates: Furious citizens wave torches and rattle your palace gates while you sweat on the balcony! params {} (defaults; replace the texts for the episode).
 - refugee_exodus: Wagons roll out past the highway exit sign: "Now Leaving Rome — Taxes 60%!" params {} (defaults; replace the texts for the episode).
+- winter_freeze_camp: A brutal blizzard drops temperatures to -32°C—freezing your whole army into ice cubes! params {} (defaults; replace the texts for the episode).
 - bread_line_ration: An endless line of starving citizens waits with empty bowls for one single bread crumb! params {} (defaults; replace the texts for the episode).
 - tavern_brawl: Mugs and chairs fly across the tavern as a tipsy guard spills the whole invasion plan! params {} (defaults; replace the texts for the episode).
 - bandit_highway: Masked highway bandits leap from cliff rocks straight onto your unguarded tax gold wagon! params {} (defaults; replace the texts for the episode).
@@ -190,6 +197,8 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - black_market_alley: Inside a dim alley, a shady dealer opens his coat selling salt and iron at 500% markup! params {} (defaults; replace the texts for the episode).
 - ocean_storm_voyage: Your flagship pitches wildly through towering ocean storm waves and blinding lightning! params {} (defaults; replace the texts for the episode).
 - new_land_flag_plant: You plant the SPQR flag claiming "uninhabited land"—locals stare: "Bro, we literally live here!" params {} (defaults; replace the texts for the episode).
+- vs_comparison_card: Lightning splits the screen: ROME vs GAUL head-to-head stats in classic OverSimplified style! params {} (defaults; replace the texts for the episode).
+- tier_list_ranking: S-Tier General Marcus lifts the golden trophy while Senator Cassius drops straight to F-Tier! params {} (defaults; replace the texts for the episode).
 - desert_oasis_citadel: Golden domes shimmer beside a turquoise oasis as desert sultans welcome your envoy! params {} (defaults; replace the texts for the episode).
 - oriental_palace_court: Beneath curved crimson eaves and glowing red lanterns sits the Dragon Throne of the East! params {} (defaults; replace the texts for the episode).
 - steppe_nomad_yurts: White felt yurts dot the endless green steppe as nomad horse archers thunder past! params {} (defaults; replace the texts for the episode).
@@ -198,6 +207,11 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - medieval_castle_moat: Heavy iron chains clank as the medieval drawbridge slams down across the moat to unleash knights! params {} (defaults; replace the texts for the episode).
 - mountain_pass_snow: Hannibal leads armored war elephants straight over freezing Alpine snow peaks toward Rome! params {} (defaults; replace the texts for the episode).
 - river_delta_canal: Golden grain barges glide effortlessly down your new delta canal ringing +80 FOOD nonstop! params {} (defaults; replace the texts for the episode).
+- pie_chart_budget: 48% of Rome’s budget mysteriously vanishes into Cassius "Admin Fees"—EMBEZZLEMENT! params {} (defaults; replace the texts for the episode).
+- wanted_poster_wall: WANTED 500 GOLD: Senator Cassius—CAPTURED! Wait... ESCAPED!! (Check the bottom!) params {} (defaults; replace the texts for the episode).
+- map_timelapse_grow: Rome swells to 100% peak glory by 275 AD—then snaps straight back into civil war! params {} (defaults; replace the texts for the episode).
+- flashback_ripple: Wavy sepia flashback to that one sneaky spreadsheet trick you learned back in 2026! params {} (defaults; replace the texts for the episode).
+- record_scratch_freeze: *Record scratch* Yep, that’s me—probably wondering how I got surrounded by rebels. params {} (defaults; replace the texts for the episode).
 - timeline_scroll: From 200 AD bankruptcy to 250 AD Golden Age in one crisp OverSimplified timeline! params {} (defaults; replace the texts for the episode).
 - pros_cons_scale: Your pros look great—until a 100-ton ZERO CASH anvil slams straight onto the CONS side! params {} (defaults; replace the texts for the episode).
 - domino_chain_effect: One tiny +5% tax domino triggers a chain reaction smashing the entire Rome HQ tower! params {} (defaults; replace the texts for the episode).
@@ -473,6 +487,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-06** — Bật 14 cảnh Gemini vẽ lại đẹp hơn mà trước đây app còn dùng bản mẫu cũ: royal_zoom_call, empire_stock_ticker, cavalry_charge, pie_chart_budget, wanted_poster_wall, map_timelapse_grow, flashback_ripple, record_scratch_freeze, winter_freeze_camp, secret_eavesdrop, night_raid_camp, duel_champion, vs_comparison_card, tier_list_ranking. Chữ trong cảnh đổi qua params.texts như cũ (danh sách chữ mới xem trong ô "sửa chữ").
 - **2026-12-06** — performance_review: params to_king:true = quan bên phải đưa bản đánh giá xấu cho VUA và vua hoảng (mặc định vẫn là vua đưa cho quan). diplomacy_envoy: params king_face / envoy_face chọn ai thắng ai thua (vd vua troll, sứ giả terrified). Cờ phe mình thống nhất: nền đỏ + thánh giá vàng (army_rally_cheer hết hình tròn). Bong bóng chữ cảnh bến cảng tự thu nhỏ chữ dài, không bị cắt.
 - **2026-12-05** — empire_map: mũi tên giờ vẽ ĐÚNG theo params.arrows trong JSON (from/to là home, north, west, south; color; label hiện thành nhãn trên mũi tên; dashed:true = nét đứt). focus + zoom (tối đa 1.18) đẩy camera về vùng được nói tới. Không có arrows = 2 mũi tên mặc định như cũ; muốn tắt hết thì show_arrows:false.
 - **2026-12-05** — Chốt màu phe: phe mình luôn ĐỎ (vua áo đỏ, tướng, lính, tàu, cờ). Gemini vẽ lại 4 cảnh chiến trận (ambush_forest, bridge_chokepoint, battle_clash, retreat_stampede) có ally_look / enemy_look (gaul, seljuk, mongol, crusader, bulgar); đặt 1 lần trong meta, theo chương trong chapters[].enemy_look, hoặc từng câu trong params. Lính Viking đồng minh trong throne_hall đổi sang áo nâu. cast.outfit_pal đổi màu áo nhân vật. Mọi cảnh cũ (chợ, ngân khố, quốc hội, ghost, trapdoor, sa bàn, hiệp ước, thuyền lửa, cờ Viking…) cũng đã đổi vua / cờ / thuyền phe mình từ tím sang đỏ.

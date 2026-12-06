@@ -953,6 +953,9 @@ const ready = () => { if (!baked) { initSprites(); baked = true; } };   // sprit
 export default {
   name: 'Crisis & voyages (Tập 10)',
   scenes: [
+    { id: 'winter_freeze_camp', name_vi: 'Bão Tuyết Đóng Băng', dur: 4.5,
+      doc: 'A brutal blizzard drops temperatures to -32°C—freezing your whole army into ice cubes!',
+      params: {}, render: (ctx, t) => { ready(); RENDERERS[96](ctx, t); } },
     { id: 'bread_line_ration', name_vi: 'Xếp Hàng Phát Bánh Mì', dur: 4.5,
       doc: 'An endless line of starving citizens waits with empty bowls for one single bread crumb!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[91](ctx, t); } },

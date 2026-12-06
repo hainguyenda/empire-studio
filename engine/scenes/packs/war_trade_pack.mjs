@@ -1060,6 +1060,12 @@ const ready = () => { if (!baked) { initSprites(); baked = true; } };   // sprit
 export default {
   name: 'War & trade (Tập 5)',
   scenes: [
+    { id: 'night_raid_camp', name_vi: 'Tập Kích Trại Đêm', dur: 4.5,
+      doc: 'Midnight raid! Enemy soldiers scramble out of burning tents in striped pajamas!',
+      params: {}, render: (ctx, t) => { ready(); RENDERERS[41](ctx, t); } },
+    { id: 'duel_champion', name_vi: 'Solo Tướng Đấu Tướng', dur: 4.5,
+      doc: 'Two champions clash 1v1 in the arena dust with live arcade health bars and combos!',
+      params: {}, render: (ctx, t) => { ready(); RENDERERS[45](ctx, t); } },
     { id: 'war_elephants_chariots', name_vi: 'Voi Chiến & Chiến Xa', dur: 4.5,
       doc: 'Armored war elephants plow straight through the enemy ranks—tossing rebels sky-high!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[43](ctx, t); } },

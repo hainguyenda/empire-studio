@@ -1129,6 +1129,15 @@ const ready = () => { if (!baked) { initSprites(); baked = true; } };   // sprit
 export default {
   name: 'Office HR & ambush (Tập 4)',
   scenes: [
+    { id: 'royal_zoom_call', name_vi: 'Họp Zoom 4 Đế Chế', dur: 4.5,
+      doc: 'Cassius is ranting on mute, Ptolemy froze on Wi-Fi, and Clodius just raged off the call!',
+      params: {}, render: (ctx, t) => { ready(); RENDERERS[31](ctx, t); } },
+    { id: 'empire_stock_ticker', name_vi: 'Bảng Chứng Khoán $ROME', dur: 4.5,
+      doc: '$ROME crashes 48% on coup rumors—then rockets +180% the second you win the Tiber!',
+      params: {}, render: (ctx, t) => { ready(); RENDERERS[32](ctx, t); } },
+    { id: 'cavalry_charge', name_vi: 'Kỵ Binh Xung Phong', dur: 4.5,
+      doc: 'Heavy Roman cavalry thunders across the golden plain in a storm of lances and dust!',
+      params: {}, render: (ctx, t) => { ready(); RENDERERS[39](ctx, t); } },
     { id: 'recruiting_interview', name_vi: 'Phỏng Vấn Tuyển Tướng', dur: 4.5,
       doc: 'HR asks the barbarian candidate: "Where do you see yourself in five raids?"',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[33](ctx, t); } },

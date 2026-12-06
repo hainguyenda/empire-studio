@@ -302,7 +302,14 @@
    "text": "General Theodoros shoots up to S tier, while Niketas crashes down to F.",
    "text_vi": "Tướng quân Theodoros leo thẳng lên hạng S, còn Niketas rớt cái bịch xuống đáy hạng F.",
    "params": {
-    "title": "COURT TIER LIST"
+    "texts": {
+     "🏆  IMPERIAL CABINET TIER LIST (YEAR 200 AD)  🏆": "🏆  BYZANTINE COURT TIER LIST (1203)  🏆",
+     "MARCUS": "THEODOROS",
+     "SULTAN": "OLAF",
+     "PTOLEMY": "ENRICO",
+     "CLODIUS": "BULGARIA",
+     "CASSIUS": "NIKETAS"
+    }
    },
    "characters": [],
    "anchors": [
@@ -470,9 +477,12 @@
    "text_vi": "Tin tốt lan khắp thị trường, điểm tín nhiệm của Byzantium bay vọt chỉ sau một đêm.",
    "params": {
     "texts": {
-     "💼  IMPERIAL WORKSPACE  ·  #32 EMPIRE STOCK TICKER": "💼  IMPERIAL WORKSPACE  ·  BYZANTIUM CREDIT",
-     "$ROME -48% 📉": "$BYZ -48% 📉",
-     "$ROME +180% 🚀": "$BYZ +180% 🚀"
+     "$ROME  ": "$BYZ  ",
+     "$ROME IMPERIAL INDEX": "$BYZ IMPERIAL CREDIT",
+     "   |   $EGYPT_GRAIN  ": "   |   $VENICE_DEBT  ",
+     "   |   $GAUL_REBELS  ": "   |   $NIKETAS_INC  ",
+     "   |   $SPQR_GOLD  ": "   |   $BYZ_GOLD  ",
+     "COUP RUMORS: -48% 📉": "DEBT PANIC: -48% 📉"
     }
    },
    "characters": [],
@@ -546,8 +556,8 @@
    "params": {
     "texts": {
      "SENATOR CASSIUS": "NIKETAS'S CLERK",
-     "REWARD: 500 GOLD": "REWARD: 50 GOLD",
-     "CAPTURED!": "ESCAPED!"
+     "CRIMES: EMBEZZLEMENT & BAD JOKES": "CRIMES: LEAKING TO VENICE",
+     "REWARD: 500 GOLD": "REWARD: 50 GOLD"
     }
    },
    "characters": [],
@@ -650,7 +660,14 @@
    "text": "Twenty thousand armored Crusaders outside, against twelve hundred shaky soldiers inside.",
    "text_vi": "Hai mươi nghìn quân Thập Tự Chinh mặc giáp sắt bên ngoài, đấu với 1.200 lính tráng lỏng lẻo bên trong.",
    "params": {
-    "title": "VENICE 20,000 VS BYZANTIUM 1,200"
+    "texts": {
+     "ROME (YOU)": "BYZANTIUM (YOU)",
+     "GAUL REBELS": "VENICE + CRUSADERS",
+     "4,200": "1,200",
+     "6,000": "20,000",
+     "60 G": "45 G",
+     "450 G": "200K G"
+    }
    },
    "characters": [],
    "anchors": [

@@ -1011,6 +1011,12 @@ const ready = () => { if (!baked) { initSprites(); baked = true; } };   // sprit
 export default {
   name: 'World tour (Tập 11)',
   scenes: [
+    { id: 'vs_comparison_card', name_vi: 'Thẻ So Sánh VS', dur: 4.5,
+      doc: 'Lightning splits the screen: ROME vs GAUL head-to-head stats in classic OverSimplified style!',
+      params: {}, render: (ctx, t) => { ready(); RENDERERS[109](ctx, t); } },
+    { id: 'tier_list_ranking', name_vi: 'Bảng Xếp Hạng Tier List', dur: 4.5,
+      doc: 'S-Tier General Marcus lifts the golden trophy while Senator Cassius drops straight to F-Tier!',
+      params: {}, render: (ctx, t) => { ready(); RENDERERS[110](ctx, t); } },
     { id: 'desert_oasis_citadel', name_vi: 'Thành Ốc Đảo Sa Mạc', dur: 4.5,
       doc: 'Golden domes shimmer beside a turquoise oasis as desert sultans welcome your envoy!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[101](ctx, t); } },

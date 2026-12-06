@@ -981,6 +981,9 @@ const ready = () => { if (!baked) { initSprites(); baked = true; } };   // sprit
 export default {
   name: 'Economy & court (Tập 6)',
   scenes: [
+    { id: 'secret_eavesdrop', name_vi: 'Nghe Lén Sau Cột Đá', dur: 4.5,
+      doc: 'Hidden cleanly behind a marble pillar, your giant ear catches Cassius plotting a coup!',
+      params: {}, render: (ctx, t) => { ready(); RENDERERS[60](ctx, t); } },
     { id: 'blacksmith_forge', name_vi: 'Lò Rèn Vũ Khí Đế Chế', dur: 4.5,
       doc: 'Glowing sparks fly as your imperial smithies mass-produce shields and swords!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[51](ctx, t); } },

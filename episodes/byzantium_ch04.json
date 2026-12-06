@@ -284,7 +284,14 @@
    "text": "Three thousand fresh troops is nice. Too bad Venice still has twenty thousand armored knights.",
    "text_vi": "Ba nghìn quân sung sức cũng đỡ đấy. Tiếc là bên kia Venice vẫn đang có tận 20.000 hiệp sĩ giáp sắt.",
    "params": {
-    "title": "VENICE 20,000 VS BYZANTIUM 3,000"
+    "texts": {
+     "ROME (YOU)": "BYZANTIUM (YOU)",
+     "GAUL REBELS": "VENICE + CRUSADERS",
+     "4,200": "3,000",
+     "6,000": "20,000",
+     "60 G": "240 G",
+     "450 G": "200K G"
+    }
    },
    "characters": [],
    "anchors": [
@@ -305,9 +312,10 @@
    "text_vi": "Đánh sòng phẳng chắc chắn thua. May mà bạn đã kịp tìm thấy xấp bản vẽ cấm dưới tầng hầm.",
    "params": {
     "texts": {
-     "2026 OFFICE SECRET:": "PALACE BASEMENT:",
+     "FLASHBACK · YEAR 2026 AD 🌀": "FLASHBACK · LAST NIGHT 🌀",
+     "2026 CORPORATE HANDBOOK:": "PALACE BASEMENT:",
      "\"BLAME IT ON Q3 AUDIT!\"": "\"FORBIDDEN: GREEK FIRE\"",
-     "FLASHBACK · 2026 AD": "FLASHBACK · LAST NIGHT"
+     "(Works 100% of the time in Rome too)": "(Do not open. Seriously.)"
     }
    },
    "characters": [],

@@ -203,9 +203,10 @@
    "text_vi": "Bạn học được môn hắc thuật cổ đại này từ chính phòng tài chính ở công ty cũ.",
    "params": {
     "texts": {
-     "2026 OFFICE SECRET:": "OLD OFFICE SECRET:",
+     "FLASHBACK · YEAR 2026 AD 🌀": "FLASHBACK · FINANCE DEPT 🌀",
+     "2026 CORPORATE HANDBOOK:": "OLD OFFICE SECRET:",
      "\"BLAME IT ON Q3 AUDIT!\"": "\"NET 90 PAYMENT TERMS!\"",
-     "FLASHBACK · 2026 AD": "FLASHBACK · FINANCE DEPT"
+     "(Works 100% of the time in Rome too)": "(Works 100% of the time on Venice too)"
     }
    },
    "characters": [],
@@ -264,11 +265,14 @@
    "text_vi": "Bạn còn tiện tay đặt luôn cuộc họp ngoại giao trực tuyến. Venice thì giật lag, còn Bulgaria tự thoát phòng.",
    "params": {
     "texts": {
-     "💼  IMPERIAL WORKSPACE  ·  #31 ROYAL ZOOM CALL": "💼  IMPERIAL WORKSPACE  ·  DEBT TALKS",
-     "ROME (YOU)": "BYZANTIUM (YOU)",
-     "CASSIUS (MUTED)": "NIKETAS (MUTED)",
-     "PTOLEMY (LAG)": "VENICE (LAG)",
-     "CLODIUS (RAGE)": "BULGARIA (LEFT)"
+     "IMPERIAL ZOOM  ·  WEEKLY BORDER SYNC  (ENCRYPTED)": "IMPERIAL ZOOM  ·  DEBT TALKS  (ENCRYPTED)",
+     "ROME (YOU · HOST)": "BYZANTIUM (YOU · HOST)",
+     "SENATOR CASSIUS": "CHANCELLOR NIKETAS",
+     "CASSIUS, YOU ARE ON MUTE!!": "NIKETAS, YOU ARE ON MUTE!!",
+     "FACTOR PTOLEMY": "VENICE (DOGE)",
+     "CLODIUS (GAUL)": "BULGARIA",
+     "CLODIUS LEFT THE MEETING": "BULGARIA LEFT THE MEETING",
+     "Status: Marching 6,000 troops to Rome": "Status: Raiding the northern border"
     }
    },
    "characters": [],
@@ -593,7 +597,10 @@
    "text_vi": "Bốn mươi tám phần trăm ngân sách Byzantium bốc hơi vào mục \"Phí Hành Chính Tể Tướng\".",
    "params": {
     "texts": {
-     "48% CASSIUS \"ADMIN FEES\"!": "48% NIKETAS \"ADMIN FEES\"!"
+     "IMPERIAL ANNUAL BUDGET BREAKDOWN · 200 AD": "BYZANTINE ANNUAL BUDGET · 1203 AD",
+     "48% CASSIUS": "48% NIKETAS",
+     "28% — Roman Legions": "28% — Imperial Army",
+     "48% — Cassius \"Admin Fees\"": "48% — Niketas \"Admin Fees\""
     }
    },
    "characters": [],
@@ -673,7 +680,7 @@
    "text_vi": "Bạn thừa biết là xạo. Đêm hôm đó, bạn âm thầm bám đuôi lão ta.",
    "params": {
     "texts": {
-     "SECRET EAVESDROP!": "FOLLOW THE CFO!",
+     "SECRET EAVESDROP! 👂": "FOLLOW THE CFO! 👂",
      "We replace the CEO at midnight...": "Open the gates at dawn..."
     }
    },

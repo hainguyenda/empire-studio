@@ -436,14 +436,10 @@
   },
   {
    "chapter": "ch02",
-   "scene": "cartoon_dust_fight",
+   "scene": "noble_grain_seizure",
    "text": "The fat nobles scream in protest while your soldiers carry out the wheat, sack by sack.",
    "text_vi": "Đám quý tộc bụng phệ gào thét phản đối trong lúc lính của bạn khuân từng bao lúa mì ra ngoài.",
-   "params": {
-    "texts": {
-     "BUDGET!": "MY WHEAT!"
-    }
-   },
+   "params": {},
    "characters": [],
    "anchors": [
     {

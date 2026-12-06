@@ -25,7 +25,7 @@
 
 **Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies.
 
-**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 146 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
+**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 147 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -225,6 +225,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - bridge_chokepoint: Narrow arched stone bridge over a canyon river where an ally shield wall holds back a jammed enemy column with BONK impacts and enemies knocked into the river; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, clash_word, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","clash_word":"BONK!","stamp_text":"NONE SHALL PASS!"} (defaults; replace the texts for the episode).
 - battle_clash: Two opposing battle lines collide in an open battlefield with a huge CLASH burst while the cartoon king reacts in a corner circle shifting from king_before to king_after; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, clash_text, king_before, king_after. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","clash_text":"CLASH!","king_before":"YOU: HOLD!","king_after":"YOU: PERFECT!"} (defaults; replace the texts for the episode).
 - retreat_stampede: Enemy battle line shatters as panicked enemy troops drop their shields and weapons, trample each other, and sprint away in dust while ally soldiers chase them; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, bubble_text, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","bubble_text":"RUN FOR THE HILLS!!","stamp_text":"TOTAL STAMPEDE!"} (defaults; replace the texts for the episode).
+- noble_grain_seizure: Inside a noble mansion, red imperial soldiers carry hoarded wheat sacks out to the granary cart one by one while fat nobles scream, cling and faint; params bubble1, bubble2, stamp_text, counter_label, counter_from, counter_to, counter_unit, show_king. params {"bubble1":"NOT MY WHEAT!!","bubble2":"I HAVE RIGHTS!","stamp_text":"WHEAT SEIZED!","counter_label":"FOOD","counter_from":14,"counter_to":30,"counter_unit":" DAYS","show_king":true} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -330,7 +331,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (146):
+Offered in the scene picker and the AI prompt (147):
 
 | id | Tên |
 |---|---|
@@ -480,6 +481,7 @@ Offered in the scene picker and the AI prompt (146):
 | `ambush_forest` | Phục Kích Rừng Rậm |
 | `bridge_chokepoint` | Tử Thủ Cầu Đá (Nút Cổ Chai) |
 | `retreat_stampede` | Vỡ Trận Tháo Chạy |
+| `noble_grain_seizure` | Tịch Thu Lúa Nhà Quý Tộc |
 
 No hidden scenes left: every scene has its own drawing and is in the list above.
 
@@ -487,6 +489,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-06** — Cảnh mới noble_grain_seizure (pack court_seizure_pack, Claude vẽ theo bộ nhân vật của Gemini): trong dinh quý tộc, lính đỏ khuân từng bao lúa ra xe kho triều đình, quý tộc bụng phệ gào thét / bám chân / ngất, vua đứng cười, đồng hồ lương thực 14→30 ngày, dấu "WHEAT SEIZED!". Params: bubble1, bubble2, stamp_text, counter_label, counter_from, counter_to, counter_unit, show_king. Beat 43 (chương 2) đổi từ cartoon_dust_fight sang cảnh này.
 - **2026-12-06** — royal_zoom_call: ô video của vua đổi nền đỏ (phe mình). Đã soát lại toàn bộ chương 1–4: vua, tướng, lính, cờ phe mình đều đỏ.
 - **2026-12-06** — Bật 14 cảnh Gemini vẽ lại đẹp hơn mà trước đây app còn dùng bản mẫu cũ: royal_zoom_call, empire_stock_ticker, cavalry_charge, pie_chart_budget, wanted_poster_wall, map_timelapse_grow, flashback_ripple, record_scratch_freeze, winter_freeze_camp, secret_eavesdrop, night_raid_camp, duel_champion, vs_comparison_card, tier_list_ranking. Chữ trong cảnh đổi qua params.texts như cũ (danh sách chữ mới xem trong ô "sửa chữ").
 - **2026-12-06** — performance_review: params to_king:true = quan bên phải đưa bản đánh giá xấu cho VUA và vua hoảng (mặc định vẫn là vua đưa cho quan). diplomacy_envoy: params king_face / envoy_face chọn ai thắng ai thua (vd vua troll, sứ giả terrified). Cờ phe mình thống nhất: nền đỏ + thánh giá vàng (army_rally_cheer hết hình tròn). Bong bóng chữ cảnh bến cảng tự thu nhỏ chữ dài, không bị cắt.

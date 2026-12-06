@@ -147,6 +147,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-06** — Cảnh mới noble_grain_seizure (pack court_seizure_pack, Claude vẽ theo bộ nhân vật của Gemini): trong dinh quý tộc, lính đỏ khuân từng bao lúa ra xe kho triều đình, quý tộc bụng phệ gào thét / bám chân / ngất, vua đứng cười, đồng hồ lương thực 14→30 ngày, dấu "WHEAT SEIZED!". Params: bubble1, bubble2, stamp_text, counter_label, counter_from, counter_to, counter_unit, show_king. Beat 43 (chương 2) đổi từ cartoon_dust_fight sang cảnh này.
 - **2026-12-06** — royal_zoom_call: ô video của vua đổi nền đỏ (phe mình). Đã soát lại toàn bộ chương 1–4: vua, tướng, lính, cờ phe mình đều đỏ.
 - **2026-12-06** — Bật 14 cảnh Gemini vẽ lại đẹp hơn mà trước đây app còn dùng bản mẫu cũ: royal_zoom_call, empire_stock_ticker, cavalry_charge, pie_chart_budget, wanted_poster_wall, map_timelapse_grow, flashback_ripple, record_scratch_freeze, winter_freeze_camp, secret_eavesdrop, night_raid_camp, duel_champion, vs_comparison_card, tier_list_ranking. Chữ trong cảnh đổi qua params.texts như cũ (danh sách chữ mới xem trong ô "sửa chữ").
 - **2026-12-06** — performance_review: params to_king:true = quan bên phải đưa bản đánh giá xấu cho VUA và vua hoảng (mặc định vẫn là vua đưa cho quan). diplomacy_envoy: params king_face / envoy_face chọn ai thắng ai thua (vd vua troll, sứ giả terrified). Cờ phe mình thống nhất: nền đỏ + thánh giá vàng (army_rally_cheer hết hình tròn). Bong bóng chữ cảnh bến cảng tự thu nhỏ chữ dài, không bị cắt.

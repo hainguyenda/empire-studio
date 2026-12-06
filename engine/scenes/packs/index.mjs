@@ -15,6 +15,7 @@ import world_tour_pack from './world_tour_pack.mjs';
 import explainer_pack from './explainer_pack.mjs';
 import harbor_battle_pack from './harbor_battle_pack.mjs';
 import battle_looks_pack from './battle_looks_pack.mjs';
+import court_seizure_pack from './court_seizure_pack.mjs';
 
 // a pack scene with the id of a hidden template scene replaces it (and moves it into the scene picker)
-export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack, court_trade_pack, map_court_pack, culture_unrest_pack, crisis_voyage_pack, world_tour_pack, explainer_pack, harbor_battle_pack, battle_looks_pack];
+export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack, court_trade_pack, map_court_pack, culture_unrest_pack, crisis_voyage_pack, world_tour_pack, explainer_pack, harbor_battle_pack, battle_looks_pack, court_seizure_pack];

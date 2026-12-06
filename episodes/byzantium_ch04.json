@@ -559,8 +559,8 @@
   {
    "chapter": "ch04",
    "scene": "war_camp",
-   "text": "By the midnight campfire, General Theodoros reviews the final trap before zero hour.",
-   "text_vi": "Bên đống lửa trại lúc nửa đêm, Tướng quân Theodoros rà soát lại cái bẫy cuối cùng trước giờ G.",
+   "text": "By the midnight campfire, General Theodoros reviews the trap. One link in the middle of the chain is left weak, on purpose.",
+   "text_vi": "Bên đống lửa trại lúc nửa đêm, Tướng quân Theodoros rà lại cái bẫy. Một mắt xích ở giữa được cố tình để yếu.",
    "params": {},
    "characters": [],
    "anchors": [
@@ -576,8 +576,8 @@
   {
    "chapter": "ch04",
    "scene": "war_camp",
-   "text": "Once their ships bunch up at the chain, not one of them escapes our fire barges.",
-   "text_vi": "Một khi tàu chúng dồn cục trước xích sắt, chẳng con nào thoát nổi dàn hỏa thuyền của ta.",
+   "text": "When they break that link, their whole fleet jams into one gap, and not one ship escapes our fire barges.",
+   "text_vi": "Khi chúng húc đứt mắt xích đó, cả hạm đội sẽ dồn cục vào đúng một khe hở, và không con tàu nào thoát nổi hỏa thuyền của ta.",
    "params": {},
    "characters": [],
    "anchors": [
@@ -641,8 +641,8 @@
   {
    "chapter": "ch04",
    "scene": "naval_chain_breach",
-   "text": "Suddenly, an armored Venetian galley rams the harbor chain and snaps open a gap just one ship wide!",
-   "text_vi": "Đột ngột, chiến thuyền bọc thép Venice húc vào xích chắn cảng, làm đứt một khe hở chỉ vừa lọt đúng một chiếc tàu!",
+   "text": "At dawn, an armored Venetian galley rams the chain and snaps that weak link, opening a gap just one ship wide!",
+   "text_vi": "Rạng sáng, chiến thuyền bọc thép Venice húc vào sợi xích và làm đứt đúng mắt xích yếu đó, mở ra một khe hở chỉ vừa một chiếc tàu!",
    "params": {
     "break_text": "SNAP!",
     "stamp_text": "GAP: ONE SHIP WIDE!"
@@ -661,21 +661,21 @@
   },
   {
    "chapter": "ch04",
-   "scene": "fire_barge_launch",
-   "text": "Exactly as planned. The chain was bait. Now two hundred ships race for one tiny gap, and you light the torch.",
-   "text_vi": "Đúng như kế hoạch. Sợi xích chỉ là mồi nhử. Giờ hai trăm chiến thuyền chen nhau lao vào đúng một khe hở bé tí, và bạn châm đuốc.",
+   "scene": "king_meme_closeup",
+   "text": "Exactly as planned. You left that weak link there on purpose.",
+   "text_vi": "Đúng như kế hoạch. Mắt xích yếu đó là do chính bạn cố tình để lại.",
    "params": {
-    "order_text": "LIGHT IT UP!",
-    "stamp_text": "TRAP SPRUNG!"
+    "face": "troll",
+    "pop_text": "TRAP SPRUNG!"
    },
    "characters": [],
    "anchors": [
     {
      "at": [
-      "torch",
+      "purpose",
       1
      ],
-     "event": "stamp"
+     "event": "punch"
     }
    ],
    "tone": "dramatic"

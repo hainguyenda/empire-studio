@@ -24,29 +24,50 @@
   {
    "chapter": "ch05",
    "scene": "fire_barge_launch",
-   "text": "Twelve Greek Fire barges roar straight into the crowded Venetian flagships.",
-   "text_vi": "Mười hai chiếc hỏa thuyền Lửa Hy Lạp gầm rú lao thẳng vào soái hạm đông nghịt của Venice.",
+   "text": "Now the whole Venetian fleet races for that one gap. You drop the torch, and your fire barges surge out to meet them.",
+   "text_vi": "Giờ cả hạm đội Venice chen nhau lao vào đúng một khe hở đó. Bạn hạ đuốc, dàn hỏa thuyền lao ra nghênh chiến.",
    "params": {
-    "order_text": "FULL SPEED!",
-    "stamp_text": "12 FIRE BARGES: GO!"
+    "order_text": "FIRE!",
+    "stamp_text": "FIRE BARGES: GO!"
    },
    "characters": [],
    "anchors": [
     {
      "at": [
-      "flagships",
+      "torch",
       1
      ],
-     "event": "punch"
+     "event": "shake"
     }
    ],
    "tone": "excited"
   },
   {
    "chapter": "ch05",
+   "scene": "chain_bottleneck_fire",
+   "text": "Two hundred ships jam nose to tail inside the gap, and your barges set the whole pile on fire.",
+   "text_vi": "Hai trăm chiến thuyền kẹt cứng nối đuôi nhau trong khe hở, và hỏa thuyền của bạn châm lửa đốt nguyên cả đống.",
+   "params": {
+    "chain_label": "BROKEN CHAIN",
+    "jam_text": "200 SHIPS STUCK",
+    "stamp_text": "BOTTLENECK ON FIRE!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "fire",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch05",
    "scene": "greek_fire_naval_battle",
-   "text": "The bronze siphons spray liquid fire. The more seawater they throw, the brighter their ships burn.",
-   "text_vi": "Ống phun đồng phóng cột lửa lỏng. Lính địch càng tạt nước biển, tàu chúng càng bốc cháy dữ dội.",
+   "text": "Up close, the bronze siphons spray liquid fire. The more seawater the Venetians throw, the brighter their ships burn.",
+   "text_vi": "Nhìn cận cảnh, ống phun đồng phóng cột lửa lỏng. Lính Venice càng tạt nước biển, tàu chúng càng cháy dữ dội.",
    "params": {
     "bubble_text": "STOP THROWING WATER!",
     "stamp_text": "FLEET ON FIRE!"
@@ -88,27 +109,6 @@
    ],
    "tone": "deadpan",
    "office_metaphor": "Fire barges = paying the invoice in a way they never expected"
-  },
-  {
-   "chapter": "ch05",
-   "scene": "chain_bottleneck_fire",
-   "text": "Squeezing through that one broken gap, two hundred enemy ships pile up into a single burning bottleneck.",
-   "text_vi": "Chen nhau qua đúng một khe xích đứt, hai trăm chiến thuyền địch dồn cục thành một nút thắt cổ chai rực lửa.",
-   "params": {
-    "chain_label": "BROKEN CHAIN",
-    "jam_text": "200 SHIPS STUCK",
-    "stamp_text": "BOTTLENECK ON FIRE!"
-   },
-   "characters": [],
-   "anchors": [
-    {
-     "at": [
-      "bottleneck",
-      1
-     ],
-     "event": "punch"
-    }
-   ]
   },
   {
    "chapter": "ch05",
@@ -161,8 +161,8 @@
   {
    "chapter": "ch05",
    "scene": "pier_shield_wall",
-   "text": "Desperate Crusaders pour onto the narrow pier and slam into a wall of steel shields.",
-   "text_vi": "Đám quân Thập Tự Chinh tuyệt vọng tràn lên cầu tàu hẹp rồi đâm sầm vào bức tường khiên thép.",
+   "text": "Desperate Crusaders leap from their burning ships onto the harbor pier and slam into a wall of steel shields.",
+   "text_vi": "Đám quân Thập Tự Chinh tuyệt vọng nhảy khỏi tàu đang cháy lên cầu tàu bến cảng rồi đâm sầm vào bức tường khiên thép.",
    "params": {
     "phase": "hold",
     "ally_label": "3,000 SHAREHOLDERS",
@@ -258,12 +258,12 @@
   {
    "chapter": "ch05",
    "scene": "map_frontline_sweep",
-   "text": "By sunrise, your counterattack sweeps every last ship out of the strait.",
-   "text_vi": "Khi mặt trời mọc, đợt phản công quét sạch từng chiến thuyền còn sót lại ra khỏi eo biển.",
+   "text": "By mid-morning, your counterattack sweeps every last ship out of the strait.",
+   "text_vi": "Đến giữa buổi sáng, đợt phản công của bạn quét sạch từng chiến thuyền còn sót lại ra khỏi eo biển.",
    "params": {
     "texts": {
-     "SPRING 1203": "MIDNIGHT",
-     "AUTUMN 1203": "SUNRISE",
+     "SPRING 1203": "DAWN",
+     "AUTUMN 1203": "MID-MORNING",
      "BORDERS SECURED!": "STRAIT CLEARED!"
     }
    },

@@ -440,7 +440,7 @@ function drawChar(ctx, opts = {}) {
   else if (role === 'general' || role === 'byzantine') { col = tunicCol || '#b91c1c'; shade = '#7f1d1d'; }
   else if (role === 'viking') { col = tunicCol || '#92400e'; shade = '#78350f'; }
   else if (role === 'crusader') { col = '#f8fafc'; shade = '#cbd5e1'; }
-  else if (role === 'venetian') { col = '#b91c1c'; shade = '#7f1d1d'; }
+  else if (role === 'venetian') { col = tunicCol || '#7e22ce'; shade = '#581c87'; }
 
   const tg = ctx.createLinearGradient(-torsoW, 0, torsoW, 0);
   tg.addColorStop(0, col); tg.addColorStop(0.65, col); tg.addColorStop(1, shade);

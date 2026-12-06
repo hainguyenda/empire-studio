@@ -147,6 +147,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-06** — Sửa từ neo hiệu ứng ở cảnh 49 (Admin) và 73 (soars) cho hết lỗi "Từ neo có trong câu".
 - **2026-12-06** — Mục 4 có thêm 2 nút tải phụ đề **.srt** (tiếng Anh / tiếng Việt) để đăng kèm YouTube: tiếng Anh khớp từng chữ theo giọng đọc, tiếng Việt chia theo thời lượng từng câu; mỗi dòng phụ đề tối đa 2 dòng × 42 ký tự.
 - **2026-12-06** — Viết lại mạch trận hải chiến (cảnh 105–122) cho logic: một mắt xích được cố tình để yếu → Venice húc đứt, chỉ hở khe một tàu (109) → vua cười "TRAP SPRUNG!" (110, đổi sang king_meme_closeup) → hỏa thuyền xuất kích (112) → 200 tàu kẹt trong khe bị đốt (113, chain_bottleneck_fire chuyển lên) → cận cảnh ống phun (114) → meme trả nợ bằng lửa (115) → lính địch nhảy khỏi tàu cháy lên cầu tàu (118) → giữa buổi sáng quét sạch eo biển (122). Lính Venice (role venetian) đổi áo tím cho khác quân mình.
 - **2026-12-06** — Sửa mạch truyện vụ xích sắt: cảnh 109 xích bị húc đứt chỉ hở một khe vừa một tàu, 110 giải thích sợi xích là mồi nhử (hai trăm tàu chen vào một khe), 115 tàu địch kẹt ở khe xích đứt (nhãn BROKEN CHAIN).

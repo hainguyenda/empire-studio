@@ -548,7 +548,7 @@
           ctx.fillText(`● REC  00:${String(Math.floor(lt * 10)).padStart(2, '0')}`, W - 36, 32);
 
           const tiles = [
-            { x: 56,  y: 82,  w: 890, h: 375, name: 'ROME (YOU · HOST)', role: 'king',    bg: '#312e81', border: '#22c55e' },
+            { x: 56,  y: 82,  w: 890, h: 375, name: 'ROME (YOU · HOST)', role: 'king',    bg: '#7f1d1d', border: '#22c55e' },
             { x: 974, y: 82,  w: 890, h: 375, name: 'SENATOR CASSIUS',   role: 'senator', bg: '#3f2e21', border: '#ef4444' },
             { x: 56,  y: 478, w: 890, h: 375, name: 'FACTOR PTOLEMY',    role: 'egypt',   bg: '#1e3a5f', border: '#f59e0b' },
             { x: 974, y: 478, w: 890, h: 375, name: 'CLODIUS (GAUL)',    role: 'rebel',   bg: '#3b0764', border: '#64748b' }

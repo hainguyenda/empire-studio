@@ -487,6 +487,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-06** — royal_zoom_call: ô video của vua đổi nền đỏ (phe mình). Đã soát lại toàn bộ chương 1–4: vua, tướng, lính, cờ phe mình đều đỏ.
 - **2026-12-06** — Bật 14 cảnh Gemini vẽ lại đẹp hơn mà trước đây app còn dùng bản mẫu cũ: royal_zoom_call, empire_stock_ticker, cavalry_charge, pie_chart_budget, wanted_poster_wall, map_timelapse_grow, flashback_ripple, record_scratch_freeze, winter_freeze_camp, secret_eavesdrop, night_raid_camp, duel_champion, vs_comparison_card, tier_list_ranking. Chữ trong cảnh đổi qua params.texts như cũ (danh sách chữ mới xem trong ô "sửa chữ").
 - **2026-12-06** — performance_review: params to_king:true = quan bên phải đưa bản đánh giá xấu cho VUA và vua hoảng (mặc định vẫn là vua đưa cho quan). diplomacy_envoy: params king_face / envoy_face chọn ai thắng ai thua (vd vua troll, sứ giả terrified). Cờ phe mình thống nhất: nền đỏ + thánh giá vàng (army_rally_cheer hết hình tròn). Bong bóng chữ cảnh bến cảng tự thu nhỏ chữ dài, không bị cắt.
 - **2026-12-05** — empire_map: mũi tên giờ vẽ ĐÚNG theo params.arrows trong JSON (from/to là home, north, west, south; color; label hiện thành nhãn trên mũi tên; dashed:true = nét đứt). focus + zoom (tối đa 1.18) đẩy camera về vùng được nói tới. Không có arrows = 2 mũi tên mặc định như cũ; muốn tắt hết thì show_arrows:false.

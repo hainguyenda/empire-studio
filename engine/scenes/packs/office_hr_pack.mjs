@@ -746,7 +746,7 @@
         },
 
         // #34: performance_review (F- Loyalty Scorecard + Flaming PIP Scroll for Cassius!)
-        34(ctx, lt) {
+        34(ctx, lt, p = {}) {
           ctx.fillStyle = '#29201b'; ctx.fillRect(0, 0, W, H);
           ctx.fillStyle = '#452c1e'; ctx.fillRect(0, 700, W, 380);
           ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 700); ctx.lineTo(W, 700); ctx.stroke();
@@ -776,12 +776,14 @@
           });
 
           // Emperor on left handing flaming PIP scroll to panicked Cassius on right
-          drawChar(ctx, { x: 350, y: 845, scale: 2.35, dir: 1, role: 'king', cape: true, face: 'troll', phase: lt, pose: 'point' });
-          drawChar(ctx, { x: 1560, y: 845, scale: 2.35, dir: -1, role: 'senator', face: lt > 1.8 ? 'panic' : 'awkward', sweat: true, phase: lt * 2 });
+          // p.to_king: the right-hand official hands the bad review to the panicking king instead
+          const toKing = !!p.to_king;
+          drawChar(ctx, { x: 350, y: 845, scale: 2.35, dir: 1, role: 'king', cape: true, face: toKing ? (lt > 1.8 ? 'panic' : 'awkward') : 'troll', sweat: toKing, phase: toKing ? lt * 2 : lt, pose: toKing ? undefined : 'point' });
+          drawChar(ctx, { x: 1560, y: 845, scale: 2.35, dir: -1, role: 'senator', face: toKing ? 'troll' : (lt > 1.8 ? 'panic' : 'awkward'), sweat: !toKing, phase: toKing ? lt : lt * 2, pose: toKing ? 'point' : undefined });
 
           // Literally Flaming PIP Scroll sliding across desk
           if (lt >= 1.9) {
-            const sp = smooth(1.9, 2.9, lt), sx = lerp(580, 1340, sp), sy = 690;
+            const sp = smooth(1.9, 2.9, lt), sx = toKing ? lerp(1340, 580, sp) : lerp(580, 1340, sp), sy = 690;
             const fl = Math.sin(lt * 24) * 10;
             ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(sx, sy - 25, 48 + fl * 0.4, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(sx, sy - 20, 26, 0, Math.PI * 2); ctx.fill();
@@ -1131,8 +1133,8 @@ export default {
       doc: 'HR asks the barbarian candidate: "Where do you see yourself in five raids?"',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[33](ctx, t); } },
     { id: 'performance_review', name_vi: 'Đánh Giá KPI Cuối Quý', dur: 4.5,
-      doc: 'Senator Cassius scores F- on loyalty and receives an official flaming PIP scroll!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[34](ctx, t); } },
+      doc: 'Senator Cassius scores F- on loyalty and receives an official flaming PIP scroll! to_king:true reverses it: the official hands the bad report to the panicking king.',
+      params: { to_king: false }, render: (ctx, t, p) => { ready(); RENDERERS[34](ctx, t, p || {}); } },
     { id: 'hr_complaint_box', name_vi: 'Hòm Góp Ý Dân Đen', dur: 4.5,
       doc: 'Citizens drop feedback into the golden HR box—plumbed straight into the palace furnace!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[36](ctx, t); } },

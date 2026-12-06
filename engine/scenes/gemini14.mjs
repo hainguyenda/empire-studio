@@ -1054,8 +1054,9 @@
         ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = '#78350f'; ctx.fillRect(0, 740, W, 340);
 
-        drawPuppet(ctx, { x: 380, y: 840, scale: 2.6, dir: 1, role: 'king', cape: true, face: 'angry', phase: (t * 0.8) % 1, mode: 'idle' });
-        drawPuppet(ctx, { x: 1540, y: 840, scale: 2.6, dir: -1, role: 'envoy', weapon: 'scroll', face: 'troll', phase: (t * 0.8) % 1, mode: 'idle' });
+        // p.king_face / p.envoy_face: who is winning this talk (default: angry king, smug envoy)
+        drawPuppet(ctx, { x: 380, y: 840, scale: 2.6, dir: 1, role: 'king', cape: true, face: p.king_face || 'angry', phase: (t * 0.8) % 1, mode: 'idle' });
+        drawPuppet(ctx, { x: 1540, y: 840, scale: 2.6, dir: -1, role: 'envoy', weapon: 'scroll', face: p.envoy_face || 'troll', phase: (t * 0.8) % 1, mode: 'idle' });
 
         // Center Ultimatum Scroll
         ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = INK_DARK; ctx.lineWidth = 7;

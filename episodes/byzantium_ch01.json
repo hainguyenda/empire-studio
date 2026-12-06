@@ -323,7 +323,8 @@
      "COUP ATTEMPTS": "ENEMY SHIPS",
      "PIP NOTICE": "BUDGET ALERT",
      "ON PERFORMANCE PLAN!": "DEEP IN THE RED!"
-    }
+    },
+    "to_king": true
    },
    "characters": [],
    "anchors": [

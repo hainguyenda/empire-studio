@@ -833,9 +833,12 @@ function render_army_rally_cheer(ctx, t, p, info) {
           ctx.lineTo(bx + 152, 285 + wave * 0.8);
           ctx.quadraticCurveTo(bx + 75, 265 + wave, bx, 280);
           ctx.closePath(); ctx.fill(); ctx.stroke();
-          // Gold imperial emblem on banner
-          ctx.fillStyle = '#facc15';
-          ctx.beginPath(); ctx.arc(bx + 68, 212 + wave * 0.4, 24, 0, Math.PI * 2); ctx.fill();
+          // Gold imperial cross on banner (same Byzantine flag as the battle scenes)
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+          const ex = bx + 68, ey = 212 + wave * 0.4;
+          ctx.fillRect(ex - 8, ey - 34, 16, 68); ctx.strokeRect(ex - 8, ey - 34, 16, 68);
+          ctx.fillRect(ex - 30, ey - 8, 60, 16); ctx.strokeRect(ex - 30, ey - 8, 60, 16);
+          ctx.fillRect(ex - 7, ey - 7, 14, 14);
         });
 
         // Back row (7 energetic Viking & Byzantine troops hopping in wave)

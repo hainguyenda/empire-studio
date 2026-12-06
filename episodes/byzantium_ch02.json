@@ -96,7 +96,9 @@
     "title": "VENDOR REGISTRATION",
     "line1": "FORM 1 OF 400",
     "line2": "WAX SEAL × 3 REQUIRED",
-    "stamp_text": "PENDING..."
+    "stamp_text": "PENDING...",
+    "king_face": "troll",
+    "envoy_face": "terrified"
    },
    "characters": [],
    "anchors": [

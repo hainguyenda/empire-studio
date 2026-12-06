@@ -5,7 +5,7 @@
 > - *"Đọc packet. Làm PHẦN D: vẽ 10 cảnh mới theo chuẩn scene pack: …"* → Gemini trả file `.mjs`, gửi Claude để gắn vào app.
 > - *"Đọc packet. Góp ý / gợi ý 10 đề tài tập mới cho kênh."*
 >
-> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-05.
+> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-06.
 
 ---
 
@@ -68,7 +68,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - empire_map: map of 4 regions (home, north, west, south) with a tag on each and attack arrows. params {tags:{home:"BROKE",north:"RAIDS",west:"COUP",south:"BLOCKADE"}, arrows?:[{from,to,color?,label?,dashed?}] (from/to = home|north|west|south; draw exactly the attacks the line talks about), focus?:"south", zoom?:1.1}. Region names come from the episode map.
 - stats_dashboard: KPI board of gold, food (days), army, morale (0-100). params {focus:"gold"|"food"|"army"|"morale", caption:"OFFICE-STYLE CAPTION", king_face?: any throne_hall face, e.g. "money" (gold up), "starstruck", "cool", "smug", "nervous" (number down), "terrified" (number in danger), "crying", "dizzy" (default: follows the focus number)}. characters [{who:"king", face}]. The corner king is the same cartoon king as throne_hall. Put stats_delta on the beat when numbers change; event "tick" with target = the stat, anchored on the word where the number is said.
 - king_meme_closeup: huge king reaction face on a burst background with a stamp. params {face:"terrified"|"angry"|"rage"|"troll"|"delight"|"ko", pop_text:"PUNCHLINE IN 2-4 WORDS"}. Max once every ~5 beats.
-- diplomacy_envoy: king facing a foreign envoy holding an ultimatum scroll, then a stamp. params {title:"ULTIMATUM", line1:"GRAIN PRICE +300%", line2:"PAY 50 GOLD TODAY", stamp_text:"REJECTED!"}.
+- diplomacy_envoy: (king_face?, envoy_face? pick who wins the talk) king facing a foreign envoy holding an ultimatum scroll, then a stamp. params {title:"ULTIMATUM", line1:"GRAIN PRICE +300%", line2:"PAY 50 GOLD TODAY", stamp_text:"REJECTED!"}.
 - crisis_decree: the king chooses between 3 options A/B/C, one gets picked. params {title:"EMERGENCY DECISION:", options:[{label:"Pay 50 gold now", hint:"-50 Gold · Coup risk"}, {label, hint}, {label, hint}] (normal case, short), pick:0|1|2}.
 - war_camp: army camp at night around a campfire. params {}. Use for the night before a battle, war councils, plotting.
 - army_march: Roman army marching past an aqueduct. params {}. Use for setting out, long marches.
@@ -136,7 +136,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - imperial_email_inbox: a parchment "SPQR-MAIL" inbox with 999+ unread urgent messages (war, payroll, invoices, audit, out-of-office) and a "MARK ALL AS READ" gag params {} (defaults; replace the texts for the episode).
 - kingdom_calendar: a weekly imperial calendar grid overbooked with crises (civil war, plague sync, tax audit, Persia call, city fire, bread riot, coup review) params {} (defaults; replace the texts for the episode).
 - recruiting_interview: HR asks the barbarian candidate: "Where do you see yourself in five raids?" params {} (defaults; replace the texts for the episode).
-- performance_review: Senator Cassius scores F- on loyalty and receives an official flaming PIP scroll! params {} (defaults; replace the texts for the episode).
+- performance_review: Senator Cassius scores F- on loyalty and receives an official flaming PIP scroll! to_king:true reverses it: the official hands the bad report to the panicking king. params {"to_king":false} (defaults; replace the texts for the episode).
 - hr_complaint_box: Citizens drop feedback into the golden HR box—plumbed straight into the palace furnace! params {} (defaults; replace the texts for the episode).
 - salary_payday_queue: Four thousand legionaries line up for payday while the chest holds three copper coins. params {} (defaults; replace the texts for the episode).
 - ambush_forest: Enemy legions march straight into the dark pine forest—and arrows rain from every tree! params {} (defaults; replace the texts for the episode).
@@ -473,6 +473,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-06** — performance_review: params to_king:true = quan bên phải đưa bản đánh giá xấu cho VUA và vua hoảng (mặc định vẫn là vua đưa cho quan). diplomacy_envoy: params king_face / envoy_face chọn ai thắng ai thua (vd vua troll, sứ giả terrified). Cờ phe mình thống nhất: nền đỏ + thánh giá vàng (army_rally_cheer hết hình tròn). Bong bóng chữ cảnh bến cảng tự thu nhỏ chữ dài, không bị cắt.
 - **2026-12-05** — empire_map: mũi tên giờ vẽ ĐÚNG theo params.arrows trong JSON (from/to là home, north, west, south; color; label hiện thành nhãn trên mũi tên; dashed:true = nét đứt). focus + zoom (tối đa 1.18) đẩy camera về vùng được nói tới. Không có arrows = 2 mũi tên mặc định như cũ; muốn tắt hết thì show_arrows:false.
 - **2026-12-05** — Chốt màu phe: phe mình luôn ĐỎ (vua áo đỏ, tướng, lính, tàu, cờ). Gemini vẽ lại 4 cảnh chiến trận (ambush_forest, bridge_chokepoint, battle_clash, retreat_stampede) có ally_look / enemy_look (gaul, seljuk, mongol, crusader, bulgar); đặt 1 lần trong meta, theo chương trong chapters[].enemy_look, hoặc từng câu trong params. Lính Viking đồng minh trong throne_hall đổi sang áo nâu. cast.outfit_pal đổi màu áo nhân vật. Mọi cảnh cũ (chợ, ngân khố, quốc hội, ghost, trapdoor, sa bàn, hiệp ước, thuyền lửa, cờ Viking…) cũng đã đổi vua / cờ / thuyền phe mình từ tím sang đỏ.
 - **2026-12-05** — Thêm 7 mặt mới cho nhân vật hoạt hình (vua, quan, sứ giả…): money (mắt đô la), starstruck (mắt sao), cool (kính đen), smug (nhếch mép), nervous (đổ mồ hôi), crying (khóc), dizzy (chóng mặt). Dùng được trong throne_hall (king_face, left_face, right_face) và stats_dashboard.

@@ -93,6 +93,7 @@ function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 540) {
   ctx.font = `900 30px ${FONT}`;
   const bw = Math.min(maxW, Math.max(220, ctx.measureText(text).width + 58));
   const bh = 78;
+  const fit = Math.min(30, Math.floor(30 * (bw - 44) / Math.max(1, ctx.measureText(text).width)));   // long text: shrink to fit the bubble
   ctx.fillStyle = '#ffffff';
   ctx.strokeStyle = INK;
   ctx.lineWidth = 6;
@@ -116,6 +117,7 @@ function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 540) {
   else if (tail === 'left') ctx.fillRect(-bw / 2 - 2, -9, 10, 24);
   else ctx.fillRect(bw / 2 - 8, -9, 10, 24);
   ctx.fillStyle = INK;
+  ctx.font = `900 ${fit}px ${FONT}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, 0, 2);
@@ -1190,7 +1192,7 @@ function render_pier_shield_wall(ctx, t, p) {
 
   // Optional Speech Bubble if p.cry is non-empty
   if (p && p.cry && lt > 1.1) {
-    drawBubble(ctx, phase === 'rout' ? 1180 : Math.max(330, wallX - 150), 315, p.cry, popEase((lt - 1.1) / 0.28), 'down', 480);
+    drawBubble(ctx, phase === 'rout' ? 1180 : Math.max(380, wallX - 150), 315, p.cry, popEase((lt - 1.1) / 0.28), 'down', 660);
   }
 
   // Final Stamp at y = 175

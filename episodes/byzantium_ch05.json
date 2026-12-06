@@ -208,14 +208,16 @@
   },
   {
    "chapter": "ch05",
-   "scene": "army_rally_cheer",
+   "scene": "pier_shield_wall",
    "text": "Nobody touches my five percent bonus! Throw them into the bay!",
    "text_vi": "Không thằng nào được đụng vào khoản thưởng năm phần trăm của tao! Quăng chúng xuống vịnh!",
    "params": {
-    "bubble1": "MY 5%!",
-    "bubble2": "INTO THE BAY!",
-    "bubble3": "NOBODY TOUCHES MY BONUS!",
-    "stamp_text": "SHAREHOLDERS: FURIOUS!"
+    "phase": "push",
+    "ally_label": "3,000 SHAREHOLDERS",
+    "enemy_label": "20,000 CRUSADERS",
+    "clash_text": "SPLASH!",
+    "cry": "NOBODY TOUCHES MY BONUS!",
+    "stamp_text": "INTO THE BAY!"
    },
    "characters": [],
    "anchors": [

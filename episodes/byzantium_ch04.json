@@ -641,11 +641,11 @@
   {
    "chapter": "ch04",
    "scene": "naval_chain_breach",
-   "text": "Suddenly, an armored Venetian galley tears through the night and snaps the harbor chain!",
-   "text_vi": "Đột ngột, chiến thuyền bọc thép Venice lao xé màn đêm húc đứt phựt sợi xích sắt chắn cảng!",
+   "text": "Suddenly, an armored Venetian galley rams the harbor chain and snaps open a gap just one ship wide!",
+   "text_vi": "Đột ngột, chiến thuyền bọc thép Venice húc vào xích chắn cảng, làm đứt một khe hở chỉ vừa lọt đúng một chiếc tàu!",
    "params": {
     "break_text": "SNAP!",
-    "stamp_text": "CHAIN BREACHED! TRAP SPRUNG!"
+    "stamp_text": "GAP: ONE SHIP WIDE!"
    },
    "characters": [],
    "anchors": [
@@ -662,17 +662,17 @@
   {
    "chapter": "ch04",
    "scene": "fire_barge_launch",
-   "text": "Exactly as planned. You drop the torch, launch the fire barges, and cancel their invoice.",
-   "text_vi": "Đúng như kế hoạch. Bạn hạ đuốc, tung đội hình hỏa thuyền xuất kích và hủy luôn hóa đơn nợ cho chúng.",
+   "text": "Exactly as planned. The chain was bait. Now two hundred ships race for one tiny gap, and you light the torch.",
+   "text_vi": "Đúng như kế hoạch. Sợi xích chỉ là mồi nhử. Giờ hai trăm chiến thuyền chen nhau lao vào đúng một khe hở bé tí, và bạn châm đuốc.",
    "params": {
-    "order_text": "FIRE!",
-    "stamp_text": "CANCEL THE INVOICE!"
+    "order_text": "LIGHT IT UP!",
+    "stamp_text": "TRAP SPRUNG!"
    },
    "characters": [],
    "anchors": [
     {
      "at": [
-      "invoice",
+      "torch",
       1
      ],
      "event": "stamp"

@@ -92,10 +92,10 @@
   {
    "chapter": "ch05",
    "scene": "chain_bottleneck_fire",
-   "text": "The chain trap squeezes two hundred enemy ships into one burning bottleneck.",
-   "text_vi": "Cái bẫy xích sắt dồn gọn hai trăm chiến thuyền địch vào đúng một nút thắt cổ chai rực lửa.",
+   "text": "Squeezing through that one broken gap, two hundred enemy ships pile up into a single burning bottleneck.",
+   "text_vi": "Chen nhau qua đúng một khe xích đứt, hai trăm chiến thuyền địch dồn cục thành một nút thắt cổ chai rực lửa.",
    "params": {
-    "chain_label": "IRON CHAIN",
+    "chain_label": "BROKEN CHAIN",
     "jam_text": "200 SHIPS STUCK",
     "stamp_text": "BOTTLENECK ON FIRE!"
    },

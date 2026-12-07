@@ -799,8 +799,8 @@
         },
 
         // #88: statue_unveil (Crimson Velvet Curtain Drops -> Reveals Hilariously Derpy Lopsided Emperor Statue!)
-        88(ctx, lt) {
-          const unveilT = 1.35, unveiled = lt >= unveilT;
+        88(ctx, lt, p = {}) {
+          const unveilT = 1.35, unveiled = lt >= unveilT, who = p.who || 'king', held = p.held_item || 'none';
           const sky = ctx.createLinearGradient(0, 0, 0, 660);
           sky.addColorStop(0, '#38bdf8'); sky.addColorStop(1, '#fef3c7');
           ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 660);
@@ -826,9 +826,38 @@
           ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-42, -310, 22, 0, Math.PI * 2); ctx.arc(28, -268, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-32, -310, 7, 0, Math.PI * 2); ctx.arc(20, -268, 6, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.moveTo(-36, -230); ctx.quadraticCurveTo(10, -205, 42, -238); ctx.stroke();
-          // Crooked tiny crown slipping off side!
-          ctx.fillStyle = '#e7e5e4';
-          ctx.beginPath(); ctx.moveTo(15, -365); ctx.lineTo(40, -425); ctx.lineTo(78, -380); ctx.lineTo(105, -415); ctx.lineTo(95, -345); ctx.closePath(); ctx.fill(); ctx.stroke();
+          if (who === 'king' || who === 'you') {
+            // Crooked tiny crown slipping off side!
+            ctx.fillStyle = '#e7e5e4';
+            ctx.beginPath(); ctx.moveTo(15, -365); ctx.lineTo(40, -425); ctx.lineTo(78, -380); ctx.lineTo(105, -415); ctx.lineTo(95, -345); ctx.closePath(); ctx.fill(); ctx.stroke();
+          } else if (who === 'general') {
+            // marble bicorne buried under a ridiculous plume of feathers (the show-off marshal)
+            ctx.fillStyle = '#e7e5e4'; ctx.lineWidth = 6;
+            for (let i = 0; i < 5; i++) { ctx.save(); ctx.translate(-40 + i * 22, -372); ctx.rotate(-0.6 + i * 0.3);
+              ctx.beginPath(); ctx.ellipse(0, -34, 15, 40, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); }
+            ctx.fillStyle = '#d6d3d1';
+            ctx.beginPath(); ctx.moveTo(-110, -330); ctx.quadraticCurveTo(-60, -430, -8, -402); ctx.quadraticCurveTo(50, -430, 100, -330); ctx.quadraticCurveTo(-8, -360, -110, -330); ctx.closePath(); ctx.fill(); ctx.stroke();
+          } else {
+            // plain bald marble head with a laurel band
+            ctx.strokeStyle = '#a8a29e'; ctx.lineWidth = 9;
+            ctx.beginPath(); ctx.ellipse(-8, -330, 74, 30, 0.22, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+            ctx.strokeStyle = INK; ctx.lineWidth = 7;
+          }
+          if (held === 'bucket') {
+            // proudly raised marble laundry bucket
+            ctx.save(); ctx.translate(-150, -262); ctx.rotate(-0.12); ctx.lineWidth = 6;
+            ctx.fillStyle = '#e7e5e4';
+            ctx.beginPath(); ctx.moveTo(-48, -70); ctx.lineTo(48, -70); ctx.lineTo(36, 10); ctx.lineTo(-36, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#a8a29e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-44, -44); ctx.lineTo(44, -44); ctx.moveTo(-40, -16); ctx.lineTo(40, -16); ctx.stroke();
+            ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(0, -70, 48, 12, 0, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, -70, 52, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+            ctx.restore();
+          } else if (held === 'sword') {
+            ctx.save(); ctx.translate(-150, -250); ctx.rotate(-0.5); ctx.fillStyle = '#e7e5e4'; ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.moveTo(-10, 0); ctx.lineTo(-8, -170); ctx.lineTo(0, -196); ctx.lineTo(8, -170); ctx.lineTo(10, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+            rRect(ctx, -34, -6, 68, 14, 5); ctx.fill(); ctx.stroke();
+            ctx.restore();
+          }
           ctx.restore();
 
           // Giant Crimson Velvet Curtain dropping cleanly down when rope is pulled at 1.35s!
@@ -970,8 +999,8 @@ export default {
       doc: 'Inside the steamy Roman bathhouse, senators in towels quietly trade insider $ROME tips!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[87](ctx, t); } },
     { id: 'statue_unveil', name_vi: 'Khánh Thành Tượng Vua', dur: 4.5,
-      doc: 'The crimson velvet curtain drops—revealing a hilariously lopsided marble statue of you!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[88](ctx, t); } },
+      doc: 'The crimson velvet curtain drops, revealing a hilariously lopsided marble statue; params: who (king|you = crown, general = feathered bicorne, anyone else = laurel band), held_item (none|bucket|sword) in the raised arm.',
+      params: { who: 'king', held_item: 'none' }, render: (ctx, t, p) => { ready(); RENDERERS[88](ctx, t, p || {}); } },
     { id: 'angry_mob_gates', name_vi: 'Đám Đông Đốt Đuốc', dur: 4.5,
       doc: 'Furious citizens wave torches and rattle your palace gates while you sweat on the balcony!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[89](ctx, t); } },

@@ -62,7 +62,7 @@ Replace `<<ĐỀ TÀI>>` with the topic (Vietnamese is fine) and the chapter cou
 ## PHẦN 0 — Cách làm việc (đọc trước) / How we work
 
 **Quy trình 3 bên (tiết kiệm credit):**
-1. **Gemini** vẽ cảnh mới theo PHẦN D, gửi code (file `.mjs` theo hợp đồng pack, hoặc file HTML có các cảnh). Ghi rõ **mã + id cảnh** ở đầu (vd `#139 desert_ambush`). Cảnh mới dùng **id mới, số từ #139 trở đi** (không trùng PHẦN E). Muốn nâng cấp cảnh cũ thì giữ đúng id cũ.
+1. **Gemini** vẽ cảnh mới theo PHẦN D, gửi code (file `.mjs` theo hợp đồng pack, hoặc file HTML có các cảnh). Ghi rõ **mã + id cảnh** ở đầu (vd `#154 desert_ambush`). Cảnh mới dùng **id mới, số từ #154 trở đi** (không trùng PHẦN E; #147–#153 là 7 cảnh Napoleon 1812). Muốn nâng cấp cảnh cũ thì giữ đúng id cũ.
 2. **Người dùng** gửi file cho Claude (hội thoại mới cũng được) với câu: *"Cảnh mới #…, chỉ check bug rồi gộp, không cần chụp ảnh."*
 3. **Claude** chỉ đọc phần code cảnh mới, sửa lỗi rõ ràng, đóng gói vào `engine/scenes/packs/`, chạy thử 1 lần, commit, gộp main (Vercel tự cập nhật app), cập nhật packet này trên Drive. Cảnh nào người dùng xem thấy xấu thì báo đúng cảnh đó để sửa riêng.
 
@@ -85,11 +85,11 @@ Replace `<<ĐỀ TÀI>>` with the topic (Vietnamese is fine) and the chapter cou
 
 Quy tắc: câu thoại nhân vật ngắn (1 câu), khoảng 1–2 câu thoại mỗi chương cho mỗi vai; `"tone"` tùy chọn: excited, deadpan, sarcastic, dramatic, panic, whisper, proud. Đổi giọng một vai cho cả tập: ô 3 trong app (lưu vào `meta.voices`).
 
-**Workflow for Gemini (English):** draw only NEW scenes (new ids, #139+) or improved versions that keep an existing id; follow PHẦN D exactly; put a header listing `#number id — name_vi` for each scene; no need to send the whole HTML page if a `.mjs` pack works.
+**Workflow for Gemini (English):** draw only NEW scenes (new ids, #154+) or improved versions that keep an existing id; follow PHẦN D exactly; put a header listing `#number id — name_vi` for each scene; no need to send the whole HTML page if a `.mjs` pack works.
 
 ## PHẦN D — Prompt: draw NEW scenes for the app
 
-You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. A **new scene** gets a new id that is not in PHẦN E. To **improve an existing scene**, keep its exact id: a pack scene with the same id replaces the old drawing everywhere (scripts that use it change automatically).
+You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. A **new scene** gets a new id that is not in PHẦN E, numbered **#154 and up** (#147–#153 are the Napoleon 1812 scenes). To **improve an existing scene**, keep its exact id: a pack scene with the same id replaces the old drawing everywhere (scripts that use it change automatically).
 
 ### Scene pack contract
 
@@ -128,6 +128,7 @@ Rules (please follow exactly):
 4. **Keep the bottom 130 px clear** (y > 950): the app draws the subtitle bar there.
 5. Draw the full background each frame (the canvas is cleared to black before `render`).
 6. Style: thick ink outlines `#2a1a1f`, round white heads, flat bright colors, comic stamps — same look as the existing round-head scenes.
+   **Faction colours are fixed:** the player's side (king, generals, soldiers, flags, carts, ships) is always RED (flags red with a gold cross); enemies use their episode colour (Venice purple, Russia dark green), never red.
 7. Every scene must look **different**: own background, layout and action. Do not reuse one template for many scenes with only a different title.
 8. Return: the `.mjs` file(s) + a short list `id — Vietnamese name — what it shows — params`.
 
@@ -147,6 +148,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-07** — Video 2 "Napoleon 1812": 7 cảnh mới #147–#153 (niemen_river_crossing, grande_armee_march với season summer/spring, scorched_earth_village, supply_depot_wagons, lice_laundry_camp, cannon_battery_fire, river_raft_summit). Kiểu quân mới: ally_look "french" (áo đỏ, mũ shako, súng hỏa mai có lưỡi lê), enemy_look "russian" (áo xanh lá đậm, mũ lông) và "cossack" (giáo dài) cho ambush_forest, bridge_chokepoint, battle_clash, retreat_stampede, cavalry_charge (cavalry_charge thêm ally_look, enemy_look, stamp_text; ambush_forest bắn súng thay vì tên khi quân phục kích cầm súng). statue_unveil thêm who và held_item (bucket, sword); construction_wonder thêm structure "fortress_walls". Mũ mới "bicorne" trong thư viện nhân vật (4 góc nhìn). Giọng: Kokoro đọc lời người kể, câu có speaker đọc bằng giọng Edge của nhân vật; nhấn nhá theo tone dùng được cho cả Kokoro; tốc độ mặc định 1,15x. Danh sách cảnh bỏ 3 id bị liệt kê trùng: 151 cảnh.
 - **2026-12-07** — Âm thanh và camera theo chuẩn đo của skill RicksClips: bản xuất được nén nhẹ giọng và chuẩn −14 LUFS, đỉnh −1,5 dB (chuẩn YouTube); hiệu ứng âm thanh tự gắn theo hiệu ứng hình (bụp khi zoom, rầm khi rung, cộp khi đóng dấu, vút khi sang chương); nhạc nền tuỳ chọn (file của bạn) tự hạ khi có giọng; nghỉ giữa các câu 0,45 → 0,3 giây; camera luôn đẩy cận chậm trong mỗi câu, rung đổi chiều từng khung có nghiêng nhẹ, đổi bối cảnh thì hòa cảnh 7 khung thay cho cắt cứng.
 - **2026-12-06** — Sửa từ neo hiệu ứng ở cảnh 49 (Admin) và 73 (soars) cho hết lỗi "Từ neo có trong câu".
 - **2026-12-06** — Mục 4 có thêm 2 nút tải phụ đề **.srt** (tiếng Anh / tiếng Việt) để đăng kèm YouTube: tiếng Anh khớp từng chữ theo giọng đọc, tiếng Việt chia theo thời lượng từng câu; mỗi dòng phụ đề tối đa 2 dòng × 42 ký tự.

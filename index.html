@@ -75,8 +75,9 @@
         <div class="seg"><button data-eng="edge" class="on">Edge · nhanh</button><button data-eng="kokoro">Kokoro · onyx</button><button data-eng="file">File của bạn</button></div>
         <div id="eng-ai">
           <label>Giọng <select id="voice"></select></label>
-          <label>Tốc độ đọc: <b id="speed-v">1.00</b>x <input id="speed" type="range" min="0.8" max="1.2" step="0.05" value="1"></label>
-          <label class="chk" id="expressive-wrap"><input id="expressive" type="checkbox" checked> Nhấn nhá (Edge): đọc từng vế với cao độ riêng, ngừng trước câu chốt. Giọng điệu từng câu chọn trên thẻ câu.</label>
+          <label>Tốc độ đọc (người kể, mặc định 1,15x): <b id="speed-v">1.15</b>x <input id="speed" type="range" min="0.8" max="1.3" step="0.05" value="1.15"></label>
+          <label class="chk" id="expressive-wrap"><input id="expressive" type="checkbox" checked> Nhấn nhá: đọc từng vế với tốc độ và cao độ riêng, ngừng trước câu chốt. Giọng điệu từng câu (tỉnh bơ, hoảng loạn, mỉa mai…) chọn trên thẻ câu. Dùng được cho cả Edge và Kokoro.</label>
+          <label class="chk" id="dlg-edge-wrap" hidden><input id="dlg-edge" type="checkbox" checked> Kokoro đọc lời người kể, còn câu thoại của nhân vật (có speaker) đọc bằng giọng Edge riêng của từng nhân vật</label>
           <p id="eng-note" class="hint"></p>
           <details id="spk-voices" class="spk-voices"></details>
           <button id="gen-all" class="primary big">🎙️ Tạo toàn bộ giọng đọc</button> <button id="gen-stop" class="ghost" hidden>Dừng</button>

@@ -3,6 +3,7 @@
 // #42 bridge_chokepoint — Tử Thủ Cầu Đá (Nút Cổ Chai)
 // battle_clash — Giáp Chiến
 // #46 retreat_stampede — Vỡ Trận Tháo Chạy
+// Looks: ally roman | byzantine | viking | french; enemy gaul | seljuk | mongol | crusader | bulgar | russian | cossack
 
 const W = 1920, H = 1080;
 const INK = '#2a1a1f';
@@ -83,6 +84,25 @@ const LOOKS = {
     armor: 'cross', helmet: 'crusader', beard: null,
     shield: 'kite_cross', weapon: 'sword',
     bannerBg: '#b91c1c', bannerEmblem: 'cross_red', tagCol: '#b91c1c',
+  },
+  // Napoleonic looks (Napoleon 1812): the player's French are RED by channel rule, Russians dark green
+  french: {
+    tunic: '#dc2626', shade: '#991b1b', trim: '#facc15',
+    armor: 'crossbelt', helmet: 'shako', beard: null,
+    shield: 'none', weapon: 'musket',
+    bannerBg: '#b91c1c', bannerEmblem: 'cross_gold', tagCol: '#b91c1c',
+  },
+  russian: {
+    tunic: '#166534', shade: '#14532d', trim: '#dc2626',
+    armor: 'crossbelt', helmet: 'russian_fur', beard: null,
+    shield: 'none', weapon: 'musket',
+    bannerBg: '#166534', bannerEmblem: 'saltire', tagCol: '#166534',
+  },
+  cossack: {
+    tunic: '#14532d', shade: '#052e16', trim: '#dc2626',
+    armor: 'cossack', helmet: 'papakha', beard: '#3f2a1d',
+    shield: 'none', weapon: 'lance',
+    bannerBg: '#166534', bannerEmblem: 'saltire', tagCol: '#166534',
   },
   bulgar: {
     tunic: '#7f1d1d', shade: '#450a0a', trim: '#facc15',
@@ -271,6 +291,9 @@ function drawBanner(ctx, x, y, look, t, dir = 1, scale = 1, snapped = false) {
   if (look.bannerEmblem === 'crescent') {
     ctx.beginPath(); ctx.arc(ex, ey, 20, 0, TAU); ctx.fill();
     ctx.fillStyle = look.bannerBg; ctx.beginPath(); ctx.arc(ex + dir * 7, ey - 3, 16, 0, TAU); ctx.fill();
+  } else if (look.bannerEmblem === 'saltire') {
+    ctx.strokeStyle = '#1d4ed8'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(ex - 20, ey - 20); ctx.lineTo(ex + 20, ey + 20); ctx.moveTo(ex + 20, ey - 20); ctx.lineTo(ex - 20, ey + 20); ctx.stroke();
   } else if (look.bannerEmblem === 'cross_gold' || look.bannerEmblem === 'cross_red') {
     ctx.fillRect(ex - 6, ey - 22, 12, 44);
     ctx.fillRect(ex - 20, ey - 6, 40, 12);
@@ -478,6 +501,32 @@ function drawHelmet(ctx, type, R, dir = 1) {
     ctx.fillStyle = '#facc15';
     ctx.fillRect(-R * 0.12, -R * 1.32, R * 0.24, R * 0.88);
     ctx.fillRect(-R * 0.52, -R * 0.92, R * 1.04, R * 0.2);
+  } else if (type === 'shako') {
+    // French shako: flared black cylinder, gold plate, black visor, red pompom
+    ctx.fillStyle = '#1f1720';
+    ctx.beginPath();
+    ctx.moveTo(-R * 0.8, -R * 0.52); ctx.lineTo(-R * 0.92, -R * 1.66); ctx.lineTo(R * 0.92, -R * 1.66); ctx.lineTo(R * 0.8, -R * 0.52);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(-R * 0.9, -R * 1.62, R * 1.8, R * 0.14);
+    ctx.beginPath(); ctx.moveTo(0, -R * 1.34); ctx.lineTo(R * 0.26, -R * 1.05); ctx.lineTo(0, -R * 0.76); ctx.lineTo(-R * 0.26, -R * 1.05); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.ellipse(dir * R * 0.3, -R * 0.52, R * 0.78, R * 0.15, dir * 0.12, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath(); ctx.ellipse(0, -R * 1.92, R * 0.2, R * 0.34, 0, 0, TAU); ctx.fill(); ctx.stroke();
+  } else if (type === 'russian_fur' || type === 'papakha') {
+    // tall Russian fur hat (grenadier) / short Cossack papakha with a red top
+    const k = type === 'papakha' ? 0.86 : 1;
+    ctx.fillStyle = type === 'papakha' ? '#3f2a1d' : '#2b1d16';
+    ctx.beginPath();
+    ctx.moveTo(-R * 0.92 * k, -R * 0.5); ctx.lineTo(-R * 0.98 * k, -R * 1.5 * k);
+    for (let i = 0; i < 6; i++) { const x0 = -R * 0.98 * k + i * R * 0.392 * k; ctx.quadraticCurveTo(x0 + R * 0.196 * k, -R * 1.78 * k, x0 + R * 0.392 * k, -R * 1.5 * k); }
+    ctx.lineTo(R * 0.92 * k, -R * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = Math.max(2, R * 0.06);
+    for (let i = 0; i < 5; i++) { const xx = (-R * 0.66 + i * R * 0.33) * k; ctx.beginPath(); ctx.moveTo(xx, -R * 0.66); ctx.lineTo(xx + R * 0.08, -R * 1.38 * k); ctx.stroke(); }
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3.2, R * 0.095);
+    if (type === 'papakha') { ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.ellipse(0, -R * 1.32 * k, R * 0.6, R * 0.2, 0, 0, TAU); ctx.fill(); ctx.stroke(); }
+    else { ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, -R * 1.0, R * 0.2, 0, TAU); ctx.fill(); ctx.stroke(); }
   } else if (type === 'bulgar') {
     // Rounded dark brown fluffy fur cap with gold clasp
     ctx.fillStyle = '#3f2a1d';
@@ -489,6 +538,7 @@ function drawHelmet(ctx, type, R, dir = 1) {
 }
 
 function drawShield(ctx, type, x, y, scale = 1, rot = 0) {
+  if (type === 'none') return;
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot);
@@ -588,6 +638,24 @@ function drawWeapon(ctx, type, x, y, dir = 1, rot = 0, scale = 1) {
     ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#facc15';
     rRect(ctx, -dir * 4, -10, dir * 7, 20, 2); ctx.fill(); ctx.stroke();
+  } else if (type === 'musket') {
+    // flintlock musket with a fixed bayonet
+    ctx.fillStyle = '#92400e'; ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    ctx.moveTo(-dir * 34, -5); ctx.lineTo(dir * 60, -3); ctx.lineTo(dir * 60, 3); ctx.lineTo(-dir * 14, 4);
+    ctx.lineTo(-dir * 36, 12); ctx.lineTo(-dir * 42, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-dir * 6, -6); ctx.lineTo(dir * 86, -6); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(dir * 82, -9); ctx.lineTo(dir * 118, -6); ctx.lineTo(dir * 82, -3); ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (type === 'lance') {
+    // long Cossack lance with a small pennant
+    ctx.strokeStyle = '#78350f'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(-dir * 50, 0); ctx.lineTo(dir * 140, 0); ctx.stroke();
+    ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(dir * 136, -6); ctx.lineTo(dir * 162, 0); ctx.lineTo(dir * 136, 6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#dc2626';
+    ctx.beginPath(); ctx.moveTo(dir * 112, 0); ctx.lineTo(dir * 90, -18); ctx.lineTo(dir * 96, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
   } else if (type === 'bow') {
     ctx.strokeStyle = '#78350f'; ctx.lineWidth = 5.5;
     ctx.beginPath();
@@ -743,6 +811,15 @@ function drawSoldier(ctx, opts = {}) {
     ctx.fillStyle = '#dc2626';
     ctx.fillRect(-5, -torsoH * 0.85, 10, torsoH * 0.68);
     ctx.fillRect(-15, -torsoH * 0.6, 30, 10);
+  } else if (look.armor === 'crossbelt') {
+    ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(torsoW * 0.6, -torsoH * 0.16);
+    ctx.moveTo(torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(-torsoW * 0.6, -torsoH * 0.16); ctx.stroke();
+    ctx.fillStyle = look.trim; rRect(ctx, -torsoW * 0.5, -torsoH * 1.0, torsoW, 8, 3); ctx.fill();
+  } else if (look.armor === 'cossack') {
+    ctx.fillStyle = '#dc2626'; ctx.fillRect(-torsoW * 0.84, -torsoH * 0.36, torsoW * 1.68, 9);
+    ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 3;
+    for (const k of [-0.5, 0.5]) { ctx.beginPath(); ctx.moveTo(torsoW * k, -torsoH * 0.88); ctx.lineTo(torsoW * k, -torsoH * 0.6); ctx.stroke(); }
   } else if (look.armor === 'frogs') {
     ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4;
     [-0.74, -0.56, -0.38].forEach(k => {
@@ -891,8 +968,16 @@ function render_ambush_forest(ctx, t, p) {
         x: sp.x, y: sp.y + (1 - archReveal) * 45, scale: 1.22, dir: sp.dir,
         lookName: cfg.ally_look, fallback: 'roman',
         face: 'smug', pose: 'bow', phase: lt,
-        hasShield: false, weaponOverride: 'bow', shadow: false
+        hasShield: false, weaponOverride: allyLook.weapon === 'musket' ? 'musket' : 'bow', shadow: false
       });
+      // musket looks: muzzle flash + white powder smoke instead of bow strings
+      if (allyLook.weapon === 'musket' && ambushOn) {
+        const ph = ((lt - 1.9) * 1.6 + i * 0.27) % 1;
+        const mx = sp.x + sp.dir * 150, my = sp.y - 70;
+        if (ph < 0.18) { ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(mx, my, 22 * (1 - ph / 0.18) + 6, 0, TAU); ctx.fill(); }
+        ctx.fillStyle = `rgba(241,245,249,${(0.75 * (1 - ph)).toFixed(3)})`;
+        for (const [dx, dy, r] of [[0, 0, 26], [sp.dir * 30, -14, 22], [sp.dir * 14, 16, 20]]) { ctx.beginPath(); ctx.arc(mx + dx + sp.dir * ph * 60, my + dy - ph * 30, r * (0.6 + ph), 0, TAU); ctx.fill(); }
+      }
     });
   }
 
@@ -938,7 +1023,7 @@ function render_ambush_forest(ctx, t, p) {
       lookName: cfg.enemy_look, fallback: 'gaul',
       face, sweat: panic || isLead,
       pose, phase: lt * (panic ? 3.2 : 1.8) + i * 0.25,
-      arrowInHelm: panic && i === 4
+      arrowInHelm: panic && i === 4 && allyLook.weapon !== 'musket'
     });
   }
 
@@ -955,13 +1040,14 @@ function render_ambush_forest(ctx, t, p) {
       const ax = lerp(sx, ex, cycle);
       const ay = lerp(sy, ey, cycle);
       const ang = Math.atan2(ey - sy, ex - sx);
-      drawArrow(ctx, ax, ay, ang, 72);
+      if (allyLook.weapon === 'musket') { ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ax, ay, 6, 0, TAU); ctx.fill(); }
+      else drawArrow(ctx, ax, ay, ang, 72);
       if (cycle > 0.88) {
         drawDust(ctx, ex, ey, 18 * (1 - (cycle - 0.88) / 0.12), 0.65);
       }
     }
     // Arrows already pinned into dirt road
-    for (let k = 0; k < 8; k++) {
+    for (let k = 0; k < 8 && allyLook.weapon !== 'musket'; k++) {
       const px = 480 + k * 135;
       const py = 865 + (k % 2) * 32;
       drawArrow(ctx, px, py, k % 2 ? 0.95 : 2.2, 54);
@@ -1417,7 +1503,7 @@ export default {
       id: 'ambush_forest',
       name_vi: 'Phục Kích Rừng Rậm',
       dur: 5,
-      doc: 'Enemy vanguard marches into a dark pine forest where hidden ally archers with glowing eyes unleash a dense arrow rain from every tree; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, bubble_text, stamp_text.',
+      doc: 'Enemy vanguard marches into a dark pine forest where hidden ally archers with glowing eyes unleash a dense arrow rain from every tree; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, bubble_text, stamp_text.',
       params: Object.assign({}, AMBUSH_DEFAULTS),
       render: render_ambush_forest,
     },
@@ -1425,7 +1511,7 @@ export default {
       id: 'bridge_chokepoint',
       name_vi: 'Tử Thủ Cầu Đá (Nút Cổ Chai)',
       dur: 5,
-      doc: 'Narrow arched stone bridge over a canyon river where an ally shield wall holds back a jammed enemy column with BONK impacts and enemies knocked into the river; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, clash_word, stamp_text.',
+      doc: 'Narrow arched stone bridge over a canyon river where an ally shield wall holds back a jammed enemy column with BONK impacts and enemies knocked into the river; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, clash_word, stamp_text.',
       params: Object.assign({}, BRIDGE_DEFAULTS),
       render: render_bridge_chokepoint,
     },
@@ -1433,7 +1519,7 @@ export default {
       id: 'battle_clash',
       name_vi: 'Giáp Chiến',
       dur: 4.8,
-      doc: 'Two opposing battle lines collide in an open battlefield with a huge CLASH burst while the cartoon king reacts in a corner circle shifting from king_before to king_after; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, clash_text, king_before, king_after.',
+      doc: 'Two opposing battle lines collide in an open battlefield with a huge CLASH burst while the cartoon king reacts in a corner circle shifting from king_before to king_after; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, clash_text, king_before, king_after.',
       params: Object.assign({}, CLASH_DEFAULTS),
       render: render_battle_clash,
     },
@@ -1441,7 +1527,7 @@ export default {
       id: 'retreat_stampede',
       name_vi: 'Vỡ Trận Tháo Chạy',
       dur: 4.8,
-      doc: 'Enemy battle line shatters as panicked enemy troops drop their shields and weapons, trample each other, and sprint away in dust while ally soldiers chase them; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, bubble_text, stamp_text.',
+      doc: 'Enemy battle line shatters as panicked enemy troops drop their shields and weapons, trample each other, and sprint away in dust while ally soldiers chase them; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, bubble_text, stamp_text.',
       params: Object.assign({}, STAMPEDE_DEFAULTS),
       render: render_retreat_stampede,
     },

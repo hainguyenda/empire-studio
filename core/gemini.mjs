@@ -1,7 +1,9 @@
 import { ALL_SCENES, HIDDEN_SCENES } from './validate.mjs';
 import { SPEAKER_IDS } from './speakers.mjs';
 import { PACKS } from '../engine/scenes/packs/index.mjs';
-const PACK_DOC = PACKS.flatMap(pk => pk.scenes).map(sc => `- ${sc.id}: ${sc.doc || ''} params ${JSON.stringify(sc.params || {})} (defaults; replace the texts for the episode).`).join('\n');
+// one line per scene id: when several packs draw the same id the later pack wins (same rule as the player), so list it once
+const PACK_BY_ID = new Map(); for (const sc of PACKS.flatMap(pk => pk.scenes)) PACK_BY_ID.set(sc.id, sc);
+const PACK_DOC = [...PACK_BY_ID.values()].map(sc => `- ${sc.id}: ${sc.doc || ''} params ${JSON.stringify(sc.params || {})} (defaults; replace the texts for the episode).`).join('\n');
 // Write an episode with Gemini (user's own free API key). Two steps: outline (cast, map, chapters), then the beats of each chapter.
 export const MAP_TEMPLATE = {
   regions: {
@@ -24,7 +26,7 @@ const SCENE_DOC = `SCENES (use only these ids; params exactly as listed; every t
 - crisis_decree: the king chooses between 3 options A/B/C, one gets picked. params {title:"EMERGENCY DECISION:", options:[{label:"Pay 50 gold now", hint:"-50 Gold · Coup risk"}, {label, hint}, {label, hint}] (normal case, short), pick:0|1|2}.
 - war_camp: army camp at night around a campfire. params {}. Use for the night before a battle, war councils, plotting.
 - army_march: Roman army marching past an aqueduct. params {}. Use for setting out, long marches.
-- battle_clash: two battle lines collide, a "CLASH!" stamp and the king reacting in a corner circle. params {clash_text?:"CLASH!", king_before?:"YOU: HOLD!", king_after?:"YOU: PERFECT!", ally_label?, enemy_label?}. Battle scenes (battle_clash, ambush_forest, bridge_chokepoint, retreat_stampede) also take ally_look:"roman"|"byzantine"|"viking" and enemy_look:"gaul"|"seljuk"|"mongol"|"crusader"|"bulgar"; better set them once in meta.ally_look / meta.enemy_look or per chapter in chapters[].enemy_look. The player's side is always RED; give the king cast an outfit_pal {a:"#c0262d", b:"#e2b13c", c:"#ffffff"} so his clothes are red.
+- battle_clash: two battle lines collide, a "CLASH!" stamp and the king reacting in a corner circle. params {clash_text?:"CLASH!", king_before?:"YOU: HOLD!", king_after?:"YOU: PERFECT!", ally_label?, enemy_label?}. Battle scenes (battle_clash, ambush_forest, bridge_chokepoint, retreat_stampede, cavalry_charge) also take ally_look:"roman"|"byzantine"|"viking"|"french" and enemy_look:"gaul"|"seljuk"|"mongol"|"crusader"|"bulgar"|"russian"|"cossack" (french = red coat + shako + musket, russian = dark green coat + fur hat + musket, cossack = green rider with a long lance); better set them once in meta.ally_look / meta.enemy_look or per chapter in chapters[].enemy_look. The player's side is always RED; give the king cast an outfit_pal {a:"#c0262d", b:"#e2b13c", c:"#ffffff"} so his clothes are red.
 - battle_topdown: the whole battle seen from above, fire barges, the enemy routing, live strength bar. params {ally_name:"ROME", enemy_name:"REBELS", ally_count:n, enemy_count:n, ally_cry?:"NAME: FIRE!", enemy_cry?:"NAME: RUN!", rout_text?:"TOTAL ROUT!", phase?:"clash"|"rout"}.
 - village_market: festive town square, cheering citizens, a stat card counting up, a stamp banner and the king laughing. params {stat_label:"SHORT CAPS", stat_from:n, stat_to:n, stat_unit:"%"|"", pop_text:"2-3 WORDS"}. Use for celebrations and good news (pair with stats_delta).
 - time_transition: hourglass and a year counter rolling on (between chapters / time skips). params {year_from:n, year_to:n, subtitle:"CHAPTER 2 · NEW FISCAL QUARTER"}.

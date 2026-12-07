@@ -192,6 +192,16 @@ hat('deerstalker', 'Deerstalker', '1890s detective, hunter', PP => { const { v, 
   return o; });
 hat('propeller', 'Propeller beanie', '1950s kid, nerd, comic fan', PP => { const { v, y, w, top } = G(PP, -16, -6, 20), cs = ['#d8473c', '#f2c230', '#3aa0d8', '#3fb66a'];
   return [...[0, 1, 2, 3].map(k => P(`M${f(-w + k * w / 2)},${f(y - (1 - Math.abs(-1 + k / 2) ** 2) * 0)} Q${f(-w + k * w / 2)},${f(top - 18)} 0,${f(top - 20)} Q${f(-w + (k + 1) * w / 2)},${f(top - 18)} ${f(-w + (k + 1) * w / 2)},${f(y)} Z`, cs[k], 5.5)), L(`M${f(-w)},${f(y)} Q0,${f(y + 10)} ${f(w)},${f(y)}`, 7, INK), L(`M0,${f(top - 20)} l0,-22`, 5), P(`M0,${f(top - 44)} Q-40,${f(top - 62)} -50,${f(top - 40)} Q-30,${f(top - 34)} 0,${f(top - 44)} Z`, '#d8473c', 4), P(`M0,${f(top - 44)} Q40,${f(top - 26)} 50,${f(top - 48)} Q30,${f(top - 54)} 0,${f(top - 44)} Z`, '#3aa0d8', 4), ring(0, top - 44, 5, GOLD, 3)]; });
+// Bicorne worn sideways ("en bataille", Napoleon 1812): from the front and back you see the broad half-moon; from the side its narrow edge.
+// Black felt, gold edge trim, round tricolour cockade (blue, white, red) on the front.
+hat('bicorne', 'Bicorne (Napoleon)', '1800s Napoleonic emperor, marshal, admiral', PP => { const { v, y, w, top } = G(PP, 4, 6, 40), c = PP.wearCol || '#1f1c24';
+  const cock = (x, yy) => ring(x, yy, 17, '#2f5fb8', 4.5) + ring(x, yy, 11.5, WHITE, 0.01) + dot(x, yy, 6.5, RED);
+  if (v === 'side') return [P(`M${f(-w * .58)},${f(y + 8)} Q${f(-w * .78)},${f(top - 6)} ${f(-w * .06)},${f(top - 34)} Q${f(w * .8)},${f(top - 4)} ${f(w * .62)},${f(y + 8)} Q0,${f(y - 4)} ${f(-w * .58)},${f(y + 8)} Z`, c, 7),
+    L(`M${f(-w * .5)},${f(y + 2)} Q${f(-w * .68)},${f(top - 2)} ${f(-w * .06)},${f(top - 26)} Q${f(w * .7)},${f(top)} ${f(w * .54)},${f(y + 2)}`, 4.5, GOLD), cock(w * .3, y - 34)];
+  const o = [P(`M${f(-w - 58)},${f(y + 6)} Q${f(-w * .7)},${f(top - 26)} 0,${f(top - 10)} Q${f(w * .7)},${f(top - 26)} ${f(w + 58)},${f(y + 6)} Q0,${f(y - 18)} ${f(-w - 58)},${f(y + 6)} Z`, c, 7),
+    L(`M${f(-w - 48)},${f(y)} Q${f(-w * .7)},${f(top - 16)} 0,${f(top - 2)} Q${f(w * .7)},${f(top - 16)} ${f(w + 48)},${f(y)}`, 5, GOLD)];
+  if (v !== 'back') o.push(cock(-w * .52, y - 40), L(`M${f(-w * .52)},${f(y - 58)} L${f(-w * .52)},${f(y - 22)}`, 3.2, GOLD, .9));
+  return o; });
 export const HATS2 = H;
 
 // ============ HEAD PIECES ============  p(Pp) -> svg[]   (sit ON the hair edge via Pp.onHair)

@@ -20,7 +20,8 @@ const sceneName = s => SCENE_VI[s] || HUB_NAMES[s] || s;
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let EP = null, BUFS = {}, FULL = null, TL = null, TRACK = null, trackDirty = true, assets, keys, sample, busy = false;
 const player = createPlayer($('screen'));
-const S = Object.assign({ engine: 'edge', edgeVoice: 'en-US-ChristopherNeural', kokoroVoice: 'am_onyx', speed: 1, expressive: true }, JSON.parse(LS.getItem('empire_voice_cfg') || '{}'));
+const S = Object.assign({ engine: 'edge', edgeVoice: 'en-US-ChristopherNeural', kokoroVoice: 'am_onyx', speed: 1.15, expressive: true, dialogEdge: true }, JSON.parse(LS.getItem('empire_voice_cfg') || '{}'));
+if (!(S.cfgV >= 2)) { if (+S.speed === 1) S.speed = 1.15; S.cfgV = 2; }   // 2026-12: narrator default speed 1.15x
 const saveCfg = () => LS.setItem('empire_voice_cfg', JSON.stringify(S));
 
 // ---------------- timeline ----------------
@@ -191,16 +192,17 @@ if (LS.getItem('empire_guide') === '0') $('guide').hidden = true;
 // ---------------- voice ----------------
 const vmsg = m => $('voice-msg').textContent = m;
 function setEngine(e) { S.engine = e; saveCfg(); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.eng === e));
-  $('eng-ai').hidden = e === 'file'; $('eng-file').hidden = e !== 'file'; $('expressive-wrap').hidden = e !== 'edge';
+  $('eng-ai').hidden = e === 'file'; $('eng-file').hidden = e !== 'file'; $('expressive-wrap').hidden = e === 'file'; $('dlg-edge-wrap').hidden = e !== 'kokoro';
   const list = e === 'kokoro' ? KOKORO_VOICES : EDGE_VOICES; $('voice').innerHTML = list.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
   $('voice').value = e === 'kokoro' ? S.kokoroVoice : S.edgeVoice; renderSpeakerVoices();
   $('eng-note').textContent = e === 'kokoro' ? 'Kokoro chạy ngay trên máy bạn: lần đầu tải ~90 MB, sau đó dùng mãi miễn phí. Chậm hơn Edge.' : e === 'edge' ? 'Giọng Microsoft Edge miễn phí, tạo rất nhanh, không cần tải gì.' : ''; }
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setEngine(b.dataset.eng));
 $('voice').onchange = e => { if (S.engine === 'kokoro') S.kokoroVoice = e.target.value; else S.edgeVoice = e.target.value; saveCfg(); };
 $('expressive').checked = S.expressive !== false; $('expressive').onchange = e => { S.expressive = e.target.checked; saveCfg(); dropStaleVoices(); };
+$('dlg-edge').checked = S.dialogEdge !== false; $('dlg-edge').onchange = e => { S.dialogEdge = e.target.checked; saveCfg(); renderSpeakerVoices(); dropStaleVoices(); };
 // voices made with the other delivery mode (or before 'nhấn nhá' existed) are dropped so they get made again
-function dropStaleVoices() { if (S.engine !== 'edge' || !EP) return; let n = 0;
-  for (const b of EP.beats) if (BUFS[b.id] && BUFS[b.id]._text !== voiceSig(b, expressiveOn())) { delete BUFS[b.id]; delVoice(b.id); n++; }
+function dropStaleVoices() { if (S.engine === 'file' || !EP) return; let n = 0;
+  for (const b of EP.beats) if (BUFS[b.id] && BUFS[b.id]._text !== sigOf(b)) { delete BUFS[b.id]; delVoice(b.id); n++; }
   if (n) { FULL = null; changed({ voice: true }); updVoiceInfo(); vmsg(`Đã bỏ ${n} câu có giọng kiểu cũ. Bấm "Tạo toàn bộ giọng đọc" để đọc lại.`); } }
 $('speed').value = S.speed; $('speed-v').textContent = (+S.speed).toFixed(2);
 $('sfx').checked = S.sfx !== false; $('sfx').onchange = e => { S.sfx = e.target.checked; saveCfg(); };
@@ -217,7 +219,7 @@ $('speed').oninput = e => { S.speed = +e.target.value; $('speed-v').textContent 
 
 // panel 3: one voice per speaker (stored in the episode: meta.voices)
 function renderSpeakerVoices() {
-  const box = $('spk-voices'); if (!box || !EP) return; const eng = S.engine === 'kokoro' ? 'kokoro' : 'edge', list = eng === 'kokoro' ? KOKORO_VOICES : EDGE_VOICES;
+  const box = $('spk-voices'); if (!box || !EP) return; const eng = S.engine === 'kokoro' && !dialogEdge() ? 'kokoro' : 'edge', list = eng === 'kokoro' ? KOKORO_VOICES : EDGE_VOICES;
   box.hidden = S.engine === 'file';
   const used = new Set(EP.beats.map(b => b.speaker).filter(Boolean));
   box.innerHTML = `<summary>🗣 Giọng từng nhân vật (${used.size ? [...used].map(k => SPEAKERS[k] ? SPEAKERS[k].vi : k).join(', ') : 'chưa có câu thoại'})</summary>` +
@@ -225,15 +227,21 @@ function renderSpeakerVoices() {
   box.querySelectorAll('select').forEach(sel => sel.onchange = () => { const k = sel.dataset.spk; EP.meta.voices = EP.meta.voices || {}; EP.meta.voices[k] = { ...(EP.meta.voices[k] || {}), [eng]: sel.value };
     for (const b of EP.beats) if (b.speaker === k) { delete BUFS[b.id]; delVoice(b.id); } FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); vmsg(`Đã đổi giọng ${SPEAKERS[k].vi}. Bấm "Tạo toàn bộ giọng đọc" để đọc lại các câu của nhân vật này.`); });
 }
-const expressiveOn = () => S.engine === 'edge' && S.expressive;
+const expressiveOn = () => S.engine !== 'file' && S.expressive !== false;
+const dialogEdge = () => S.engine === 'kokoro' && S.dialogEdge !== false;
+// cache key: text + tone + delivery mode (+ 'k' when Kokoro reads it), so switching engine or mode re-reads the line
+const sigOf = b => voiceSig(b, expressiveOn()) + (engineOf(b) === 'kokoro' ? '|k' : '');
+// which engine reads this line: Kokoro narrator + Edge characters when "dialogEdge" is on
+const engineOf = b => S.engine === 'kokoro' && !(dialogEdge() && speakerVoice(EP, b, 'edge')) ? 'kokoro' : 'edge';
 async function synth(b) {
-  if (S.engine === 'kokoro') return kokoroVoice(b.text, speakerVoice(EP, b, 'kokoro') || S.kokoroVoice, S.speed, vmsg);
-  return edgeVoice(b.text, speakerVoice(EP, b, 'edge') || S.edgeVoice, S.speed, { tone: b.tone || 'auto', expressive: S.expressive });
+  const opt = { tone: b.tone || 'auto', expressive: S.expressive !== false };
+  if (engineOf(b) === 'kokoro') return kokoroVoice(b.text, speakerVoice(EP, b, 'kokoro') || S.kokoroVoice, S.speed, vmsg, opt);
+  return edgeVoice(b.text, speakerVoice(EP, b, 'edge') || S.edgeVoice, S.speed, opt);
 }
 async function genBeat(b, force = false) {
   if (BUFS[b.id] && !force) return BUFS[b.id];
-  const sig = voiceSig(b, expressiveOn()), bytes = await synth(b), buf = await decode(bytes); buf._text = sig; b._voiceText = sig;
-  BUFS[b.id] = buf; FULL = null; await putVoice(b.id, { bytes, text: sig, voice: S.engine === 'kokoro' ? S.kokoroVoice : S.edgeVoice });
+  const sig = sigOf(b), bytes = await synth(b), buf = await decode(bytes); buf._text = sig; b._voiceText = sig;
+  BUFS[b.id] = buf; FULL = null; await putVoice(b.id, { bytes, text: sig, voice: engineOf(b) === 'kokoro' ? S.kokoroVoice : S.edgeVoice });
   changed({ voice: true }); return buf;
 }
 let lctx = null;
@@ -334,7 +342,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && /�
   let ep; try { ep = JSON.parse(LS.getItem('empire_ep')); } catch (e) {} EP = normalizeEpisode(ep && ep.beats ? ep : sample, assets);
   // restore saved voices whose text still matches
   const saved = await loadVoices(); let n = 0;
-  for (const b of EP.beats) { const v = saved[b.id]; if (v && v.text === voiceSig(b, expressiveOn())) { try { const buf = await decode(v.bytes); buf._text = v.text; b._voiceText = v.text; BUFS[b.id] = buf; n++; } catch (e) {} } }
+  for (const b of EP.beats) { const v = saved[b.id]; if (v && v.text === sigOf(b)) { try { const buf = await decode(v.bytes); buf._text = v.text; b._voiceText = v.text; BUFS[b.id] = buf; n++; } catch (e) {} } }
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
   setEpisode(EP, { keepVoices: true });
 })();

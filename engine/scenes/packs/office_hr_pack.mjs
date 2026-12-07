@@ -210,6 +210,23 @@
           ctx.quadraticCurveTo(R * 0.78, -R * 1.06, R * 0.44, -R * 0.82); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#4b5563';
           ctx.beginPath(); ctx.arc(0, -R * 0.24, R * 1.05, Math.PI * 1.03, Math.PI * 1.97); ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else if (role === 'french') {
+          // shako: flared black cylinder, gold plate, red pompom
+          ctx.fillStyle = '#1f1720';
+          ctx.beginPath(); ctx.moveTo(-R * 0.8, -R * 0.52); ctx.lineTo(-R * 0.92, -R * 1.66); ctx.lineTo(R * 0.92, -R * 1.66); ctx.lineTo(R * 0.8, -R * 0.52); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#facc15'; ctx.fillRect(-R * 0.9, -R * 1.62, R * 1.8, R * 0.14);
+          ctx.beginPath(); ctx.moveTo(0, -R * 1.34); ctx.lineTo(R * 0.26, -R * 1.05); ctx.lineTo(0, -R * 0.76); ctx.lineTo(-R * 0.26, -R * 1.05); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(dir * R * 0.3, -R * 0.52, R * 0.78, R * 0.15, dir * 0.12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.ellipse(0, -R * 1.92, R * 0.2, R * 0.34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (role === 'russian' || role === 'cossack') {
+          const k = role === 'cossack' ? 0.86 : 1;
+          ctx.fillStyle = role === 'cossack' ? '#3f2a1d' : '#2b1d16';
+          ctx.beginPath(); ctx.moveTo(-R * 0.92 * k, -R * 0.5); ctx.lineTo(-R * 0.98 * k, -R * 1.5 * k);
+          for (let i = 0; i < 6; i++) { const x0 = -R * 0.98 * k + i * R * 0.392 * k; ctx.quadraticCurveTo(x0 + R * 0.196 * k, -R * 1.78 * k, x0 + R * 0.392 * k, -R * 1.5 * k); }
+          ctx.lineTo(R * 0.92 * k, -R * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = role === 'cossack' ? '#dc2626' : '#facc15';
+          if (role === 'cossack') { ctx.beginPath(); ctx.ellipse(0, -R * 1.32 * k, R * 0.6, R * 0.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+          else { ctx.beginPath(); ctx.arc(0, -R * 1.0, R * 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
         } else if (role === 'senator') {
           ctx.fillStyle = '#cbd5e1';
           ctx.beginPath(); ctx.arc(-R * 0.95, -R * 0.14, R * 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -298,6 +315,8 @@
         else if (role === 'senator') { col = '#f5f0e6'; shade = '#d6cfc2'; }
         else if (role === 'rebel' || role === 'barbarian') { col = '#6b46c1'; shade = '#4c1d95'; }
         else if (role === 'citizen') { col = tunicCol || '#d97706'; shade = '#92400e'; }
+        else if (role === 'french') { col = '#dc2626'; shade = '#991b1b'; }
+        else if (role === 'russian' || role === 'cossack') { col = '#166534'; shade = '#14532d'; }
 
         const tg = ctx.createLinearGradient(-torsoW, 0, torsoW, 0);
         tg.addColorStop(0, col); tg.addColorStop(0.65, col); tg.addColorStop(1, shade);
@@ -316,6 +335,11 @@
         } else if (role === 'rebel' || role === 'barbarian') {
           ctx.strokeStyle = '#4a3a2c'; ctx.lineWidth = 8;
           ctx.beginPath(); ctx.moveTo(-torsoW * 0.62, -torsoH * 0.88); ctx.lineTo(torsoW * 0.62, -torsoH * 0.22); ctx.stroke();
+        } else if (role === 'french' || role === 'russian') {
+          ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(-torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(torsoW * 0.6, -torsoH * 0.16); ctx.moveTo(torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(-torsoW * 0.6, -torsoH * 0.16); ctx.stroke();
+        } else if (role === 'cossack') {
+          ctx.fillStyle = '#dc2626'; ctx.fillRect(-torsoW * 0.84, -torsoH * 0.36, torsoW * 1.68, 9);
         } else if (role === 'king' || role === 'senator') {
           ctx.strokeStyle = role === 'king' ? '#facc15' : '#991b1b'; ctx.lineWidth = 8;
           ctx.beginPath(); ctx.moveTo(-torsoW * 0.6, -torsoH * 0.88); ctx.lineTo(torsoW * 0.65, -torsoH * 0.2); ctx.stroke();
@@ -398,7 +422,7 @@
 
       function initSprites() {
         // Sheet 1: Roman Heavy Cavalry Gallop (Horse + Armored Rider + Pennant Lance)
-        bakeSprite('cavalry_gallop', '1. Roman Heavy Cavalry Gallop (10 frames)', (g, p) => {
+        const cavalrySheet = (role, blanket, shield) => (g, p) => {
           const cyc = p * Math.PI * 2;
           const hop = Math.sin(cyc) * 9;
           const tilt = Math.cos(cyc) * 0.08;
@@ -422,7 +446,7 @@
           // Horse body + saddle blanket
           g.fillStyle = '#92400e'; g.strokeStyle = INK; g.lineWidth = 4.5;
           rRect(g, -56, -84, 108, 44, 20); g.fill(); g.stroke();
-          g.fillStyle = '#dc2626'; rRect(g, -22, -84, 42, 24, 6); g.fill(); g.stroke();
+          g.fillStyle = blanket; rRect(g, -22, -84, 42, 24, 6); g.fill(); g.stroke();
 
           // Neck & Head
           g.fillStyle = '#92400e';
@@ -437,9 +461,12 @@
           g.beginPath(); g.moveTo(-26, -44); g.lineTo(-34 + f2, -2); g.moveTo(42, -44); g.lineTo(54 - f1, -2); g.stroke();
 
           // Armored Roman Rider with lance & cape
-          drawChar(g, { x: -4, y: -56, scale: 0.78, dir: 1, role: 'roman', weapon: 'lance', shield: true, cape: true, face: 'rage', phase: p, pose: 'sit' });
+          drawChar(g, { x: -4, y: -56, scale: 0.78, dir: 1, role, weapon: 'lance', shield, cape: true, face: 'rage', phase: p, pose: 'sit' });
           g.restore();
-        });
+        };
+        bakeSprite('cavalry_gallop', '1. Roman Heavy Cavalry Gallop (10 frames)', cavalrySheet('roman', '#dc2626', true));
+        bakeSprite('cavalry_gallop_french', '1b. French Lancer Gallop (10 frames)', cavalrySheet('french', '#dc2626', false));
+        bakeSprite('cavalry_gallop_cossack', '1c. Cossack Gallop (10 frames)', cavalrySheet('cossack', '#166534', false));
 
         // Sheet 2: Impatient Roman Legionary waiting in Payday Queue
         bakeSprite('legion_wait', '2. Impatient Legionary in Payday Queue (10 frames)', (g, p) =>
@@ -983,7 +1010,9 @@
         },
 
         // #39: cavalry_charge (Epic 3-Layer Pre-Baked Heavy Roman Cavalry Thunder!)
-        39(ctx, lt) {
+        39(ctx, lt, p = {}) {
+          const cavKey = p.ally_look === 'french' ? 'cavalry_gallop_french' : p.ally_look === 'cossack' || p.ally_look === 'russian' ? 'cavalry_gallop_cossack' : 'cavalry_gallop';
+          const scoutRole = p.enemy_look === 'russian' || p.enemy_look === 'cossack' ? p.enemy_look : p.enemy_look === 'french' ? 'french' : 'rebel';
           // Camera hoofbeat rumble
           const rumbleY = Math.sin(lt * 42) * 5.5;
           ctx.save(); ctx.translate(0, rumbleY);
@@ -1029,17 +1058,17 @@
                 ctx.fillStyle = `rgba(235, 210, 175, ${(0.34 - d * 0.08).toFixed(2)})`;
                 ctx.beginPath(); ctx.arc(cx - 85 - d * 42, c.y - 12 - d * 10, (24 + d * 14) * c.sc, 0, Math.PI * 2); ctx.fill();
               }
-              stamp(ctx, 'cavalry_gallop', lt * 16 + c.ph * SP_F, cx, c.y, c.sc, false);
+              stamp(ctx, cavKey, lt * 16 + c.ph * SP_F, cx, c.y, c.sc, false);
             }
           }
 
           // Panicked enemy scouts sprinting ahead on far right!
           const scoutX = 1680 + lt * 75;
           if (scoutX < W + 120) {
-            drawChar(ctx, { x: scoutX, y: 880, scale: 1.9, dir: 1, role: 'rebel', face: 'panic', sweat: true, phase: lt * 3.5, pose: 'hop' });
+            drawChar(ctx, { x: scoutX, y: 880, scale: 1.9, dir: 1, role: scoutRole, face: 'panic', sweat: true, phase: lt * 3.5, pose: 'hop' });
           }
 
-          drawStamp(ctx, 'CAVALRY CHARGE!! 🐎', W / 2, 185, popEase(clamp((lt - 0.35) / 0.3, 0, 1)), '#b91c1c', '#fef08a', -0.05);
+          drawStamp(ctx, p.stamp_text || 'CAVALRY CHARGE!! 🐎', W / 2, 185, popEase(clamp((lt - 0.35) / 0.3, 0, 1)), '#b91c1c', '#fef08a', -0.05);
           ctx.restore();
         },
 
@@ -1136,8 +1165,8 @@ export default {
       doc: '$ROME crashes 48% on coup rumors—then rockets +180% the second you win the Tiber!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[32](ctx, t); } },
     { id: 'cavalry_charge', name_vi: 'Kỵ Binh Xung Phong', dur: 4.5,
-      doc: 'Heavy Roman cavalry thunders across the golden plain in a storm of lances and dust!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[39](ctx, t); } },
+      doc: 'Heavy cavalry thunders across the golden plain in a storm of lances and dust while an enemy scout flees; params: ally_look (roman|french|cossack), enemy_look (rebel|russian|cossack|french) for the fleeing scout, stamp_text.',
+      params: { ally_look: 'roman', enemy_look: 'rebel', stamp_text: '' }, render: (ctx, t, p) => { ready(); RENDERERS[39](ctx, t, p || {}); } },
     { id: 'recruiting_interview', name_vi: 'Phỏng Vấn Tuyển Tướng', dur: 4.5,
       doc: 'HR asks the barbarian candidate: "Where do you see yourself in five raids?"',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[33](ctx, t); } },

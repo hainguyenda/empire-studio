@@ -613,7 +613,8 @@
         },
 
         // #54: construction_wonder (Roman Grand Aqueduct Rising from 35% to 100% + Swinging Crane!)
-        54(ctx, lt) {
+        54(ctx, lt, p = {}) {
+          const fort = p.structure === 'fortress_walls';
           const pct = Math.round(lerp(35, 100, smooth(0.25, 3.4, lt)));
           const done = pct >= 100;
 
@@ -625,6 +626,34 @@
 
           // Grand 2-Tier Roman Stone Aqueduct assembling block by block!
           const buildH = smooth(0.25, 3.4, lt);
+          if (fort) {
+            // Stone fortress: curtain wall + 3 towers rising course by course, battlements and red flags at 100%
+            const top = lerp(560, 300, buildH);
+            ctx.save(); ctx.beginPath(); ctx.rect(0, top - 140, W, 700); ctx.clip();
+            ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+            ctx.fillRect(150, 330, 1440, 360); ctx.strokeRect(150, 330, 1440, 360);
+            ctx.strokeStyle = 'rgba(42,26,31,0.35)'; ctx.lineWidth = 3;
+            for (let r = 0; r < 9; r++) { const yy = 350 + r * 38; ctx.beginPath(); ctx.moveTo(150, yy); ctx.lineTo(1590, yy); ctx.stroke();
+              for (let c = 0; c < 24; c++) { const xx = 150 + c * 60 + (r % 2) * 30; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, yy + 38); ctx.stroke(); } }
+            ctx.strokeStyle = INK; ctx.lineWidth = 6;
+            for (let c = 0; c < 24; c++) { ctx.fillStyle = '#a8a29e'; ctx.fillRect(150 + c * 60, 300, 36, 32); ctx.strokeRect(150 + c * 60, 300, 36, 32); }
+            // gate
+            ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.moveTo(800, 690); ctx.lineTo(800, 520); ctx.arc(870, 520, 70, Math.PI, 0); ctx.lineTo(940, 690); ctx.closePath(); ctx.fill(); ctx.stroke();
+            for (const tx of [150, 870, 1590]) {
+              ctx.fillStyle = '#d6d3d1'; ctx.fillRect(tx - 95, 220, 190, 470); ctx.strokeRect(tx - 95, 220, 190, 470);
+              for (let c = 0; c < 4; c++) { ctx.fillRect(tx - 95 + c * 52, 188, 34, 34); ctx.strokeRect(tx - 95 + c * 52, 188, 34, 34); }
+              ctx.fillStyle = '#1f2937'; rRect(ctx, tx - 16, 300, 32, 60, 14); ctx.fill(); ctx.stroke();
+            }
+            ctx.restore();
+            // scaffolding on the unfinished top
+            if (!done) { ctx.strokeStyle = '#92400e'; ctx.lineWidth = 8;
+              for (const sx of [360, 620, 1120, 1380]) { ctx.beginPath(); ctx.moveTo(sx, 690); ctx.lineTo(sx, top - 40); ctx.moveTo(sx - 60, top - 10); ctx.lineTo(sx + 60, top - 10); ctx.stroke(); } }
+            else for (const tx of [150, 870, 1590]) {
+              ctx.strokeStyle = '#5c3317'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(tx, 190); ctx.lineTo(tx, 80); ctx.stroke();
+              const wv = Math.sin(lt * 6 + tx) * 6; ctx.fillStyle = '#dc2626'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+              ctx.beginPath(); ctx.moveTo(tx, 84); ctx.quadraticCurveTo(tx + 40, 76 + wv, tx + 80, 88 + wv); ctx.lineTo(tx + 80, 132 + wv); ctx.quadraticCurveTo(tx + 40, 122 + wv, tx, 128); ctx.closePath(); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#facc15'; ctx.fillRect(tx + 36, 94 + wv * 0.5, 8, 30); ctx.fillRect(tx + 26, 104 + wv * 0.5, 28, 8); }
+          } else {
           ctx.save();
           // Lower tier (always built)
           ctx.fillStyle = '#d6cfc2'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
@@ -648,6 +677,7 @@
           ctx.fillStyle = '#e7dec8'; ctx.fillRect(190, 235, 1340, 38); ctx.strokeRect(190, 235, 1340, 38);
           ctx.restore();
           ctx.restore();
+          }
 
           // Wooden Construction Crane hoisting stone block into top right!
           if (!done) {
@@ -667,7 +697,7 @@
           ctx.fillStyle = '#0f172a'; ctx.strokeStyle = done ? '#22c55e' : '#facc15'; ctx.lineWidth = 5;
           rRect(ctx, 510, 44, 900, 96, 18); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#ffffff'; ctx.font = `900 28px ${FONT}`; ctx.textAlign = 'left';
-          ctx.fillText('GREAT ROMAN AQUEDUCT', 548, 80);
+          if (fort) ctx.fillText('FORTRESS WALLS', 548, 80); else ctx.fillText('GREAT ROMAN AQUEDUCT', 548, 80);
           ctx.textAlign = 'right'; ctx.fillStyle = done ? '#4ade80' : '#facc15';
           ctx.fillText(`${pct}%`, 1372, 80);
           ctx.fillStyle = '#1e293b'; rRect(ctx, 548, 98, 824, 24, 12); ctx.fill();
@@ -994,8 +1024,8 @@ export default {
       doc: 'Deep underground, miners swing pickaxes filling railcars with gleaming gold ore!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[53](ctx, t); } },
     { id: 'construction_wonder', name_vi: 'Xây Kỳ Quan Cầu Dẫn Nước', dur: 4.5,
-      doc: 'Wooden cranes hoist stone blocks as your grand aqueduct jumps from 35% to 100%!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[54](ctx, t); } },
+      doc: 'Wooden cranes hoist stone blocks as a great structure jumps from 35% to 100%; params: structure (aqueduct = two-tier Roman aqueduct | fortress_walls = stone curtain wall with three towers, red flags at 100%).',
+      params: { structure: 'aqueduct' }, render: (ctx, t, p) => { ready(); RENDERERS[54](ctx, t, p || {}); } },
     { id: 'tax_collector_door', name_vi: 'Quan Thu Thuế Gõ Cửa', dur: 4.5,
       doc: 'Knock knock! Imperial tax audit—peasants frantically hide chickens, pigs, and gold!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[55](ctx, t); } },

@@ -25,7 +25,7 @@
 
 **Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies.
 
-**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 147 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
+**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 151 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -72,7 +72,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - crisis_decree: the king chooses between 3 options A/B/C, one gets picked. params {title:"EMERGENCY DECISION:", options:[{label:"Pay 50 gold now", hint:"-50 Gold · Coup risk"}, {label, hint}, {label, hint}] (normal case, short), pick:0|1|2}.
 - war_camp: army camp at night around a campfire. params {}. Use for the night before a battle, war councils, plotting.
 - army_march: Roman army marching past an aqueduct. params {}. Use for setting out, long marches.
-- battle_clash: two battle lines collide, a "CLASH!" stamp and the king reacting in a corner circle. params {clash_text?:"CLASH!", king_before?:"YOU: HOLD!", king_after?:"YOU: PERFECT!", ally_label?, enemy_label?}. Battle scenes (battle_clash, ambush_forest, bridge_chokepoint, retreat_stampede) also take ally_look:"roman"|"byzantine"|"viking" and enemy_look:"gaul"|"seljuk"|"mongol"|"crusader"|"bulgar"; better set them once in meta.ally_look / meta.enemy_look or per chapter in chapters[].enemy_look. The player's side is always RED; give the king cast an outfit_pal {a:"#c0262d", b:"#e2b13c", c:"#ffffff"} so his clothes are red.
+- battle_clash: two battle lines collide, a "CLASH!" stamp and the king reacting in a corner circle. params {clash_text?:"CLASH!", king_before?:"YOU: HOLD!", king_after?:"YOU: PERFECT!", ally_label?, enemy_label?}. Battle scenes (battle_clash, ambush_forest, bridge_chokepoint, retreat_stampede, cavalry_charge) also take ally_look:"roman"|"byzantine"|"viking"|"french" and enemy_look:"gaul"|"seljuk"|"mongol"|"crusader"|"bulgar"|"russian"|"cossack" (french = red coat + shako + musket, russian = dark green coat + fur hat + musket, cossack = green rider with a long lance); better set them once in meta.ally_look / meta.enemy_look or per chapter in chapters[].enemy_look. The player's side is always RED; give the king cast an outfit_pal {a:"#c0262d", b:"#e2b13c", c:"#ffffff"} so his clothes are red.
 - battle_topdown: the whole battle seen from above, fire barges, the enemy routing, live strength bar. params {ally_name:"ROME", enemy_name:"REBELS", ally_count:n, enemy_count:n, ally_cry?:"NAME: FIRE!", enemy_cry?:"NAME: RUN!", rout_text?:"TOTAL ROUT!", phase?:"clash"|"rout"}.
 - village_market: festive town square, cheering citizens, a stat card counting up, a stamp banner and the king laughing. params {stat_label:"SHORT CAPS", stat_from:n, stat_to:n, stat_unit:"%"|"", pop_text:"2-3 WORDS"}. Use for celebrations and good news (pair with stats_delta).
 - time_transition: hourglass and a year counter rolling on (between chapters / time skips). params {year_from:n, year_to:n, subtitle:"CHAPTER 2 · NEW FISCAL QUARTER"}.
@@ -129,7 +129,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - post_battle_field: sunset post-battle field with rising smoke, planted victory banner, and cheering soldiers hauling captured gold chests params {"banner_text":"VICTORY","loot_text":"+320 GOLD LOOTED","stamp_text":"SPOILS SECURED!"} (defaults; replace the texts for the episode).
 - war_room_sandtable: torchlit war room with a giant wooden tactical sandtable, miniature army blocks, chalk arrows, and a royal hand planning a flank params {"plan_title":"OPERATION: BREAK MERGER","label_a":"NORTH 20K","label_b":"SOUTH 30K","stamp_text":"DIVIDE & CONQUER!"} (defaults; replace the texts for the episode).
 - peace_partition_cake: three rulers at a banquet table slicing up a territory map cake to bribe one rival and break an enemy coalition params {"cake_label":"BORDER LANDS","slice_label":"FREE TRADE ZONE","bubble_text":"HEY! WHAT ABOUT US?!","stamp_text":"COALITION: BROKEN!"} (defaults; replace the texts for the episode).
-- bridge_chokepoint: narrow stone bridge over a canyon river where a disciplined shield wall holds back a massive jammed wave of invaders params {"ally_label":"2,600 VETERANS","enemy_label":"30,000 INVADERS","clash_word":"BONK!","stamp_text":"NONE SHALL PASS!"} (defaults; replace the texts for the episode).
+- bridge_chokepoint: Narrow arched stone bridge over a canyon river where an ally shield wall holds back a jammed enemy column with BONK impacts and enemies knocked into the river; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, clash_word, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","clash_word":"BONK!","stamp_text":"NONE SHALL PASS!"} (defaults; replace the texts for the episode).
 - map_frontline_sweep: parchment war map with animated sweeping frontline borders, curved offensive arrows, battle bursts, and rolling date counter params {"date_start":"SPRING 1203","date_end":"AUTUMN 1203","front_label":"COUNTER-OFFENSIVE","stamp_text":"BORDERS SECURED!"} (defaults; replace the texts for the episode).
 - royal_powerpoint: marble senate hall turned corporate boardroom as the emperor presents a glowing Q4 victory slide deck with a pointer stick params {"slide_title":"Q4 IMPERIAL EARNINGS","metric1":"DEBT: ZERO","metric2":"GOLD: +900%","metric3":"RIVALS: SPLIT","stamp_text":"SYNERGY ACHIEVED!"} (defaults; replace the texts for the episode).
 - all_hands_balcony: grand sunset palace balcony where the emperor rallies a massive cheering crowd of citizens with banners and confetti params {"banner_text":"EMPIRE 2.0","speech_text":"NO TAX HIKE! FREE BREAD!","stamp_text":"99% APPROVAL RATING!"} (defaults; replace the texts for the episode).
@@ -137,24 +137,24 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - kingdom_calendar: a weekly imperial calendar grid overbooked with crises (civil war, plague sync, tax audit, Persia call, city fire, bread riot, coup review) params {} (defaults; replace the texts for the episode).
 - royal_zoom_call: Cassius is ranting on mute, Ptolemy froze on Wi-Fi, and Clodius just raged off the call! params {} (defaults; replace the texts for the episode).
 - empire_stock_ticker: $ROME crashes 48% on coup rumors—then rockets +180% the second you win the Tiber! params {} (defaults; replace the texts for the episode).
-- cavalry_charge: Heavy Roman cavalry thunders across the golden plain in a storm of lances and dust! params {} (defaults; replace the texts for the episode).
+- cavalry_charge: Heavy cavalry thunders across the golden plain in a storm of lances and dust while an enemy scout flees; params: ally_look (roman|french|cossack), enemy_look (rebel|russian|cossack|french) for the fleeing scout, stamp_text. params {"ally_look":"roman","enemy_look":"rebel","stamp_text":""} (defaults; replace the texts for the episode).
 - recruiting_interview: HR asks the barbarian candidate: "Where do you see yourself in five raids?" params {} (defaults; replace the texts for the episode).
 - performance_review: Senator Cassius scores F- on loyalty and receives an official flaming PIP scroll! to_king:true reverses it: the official hands the bad report to the panicking king. params {"to_king":false} (defaults; replace the texts for the episode).
 - hr_complaint_box: Citizens drop feedback into the golden HR box—plumbed straight into the palace furnace! params {} (defaults; replace the texts for the episode).
 - salary_payday_queue: Four thousand legionaries line up for payday while the chest holds three copper coins. params {} (defaults; replace the texts for the episode).
-- ambush_forest: Enemy legions march straight into the dark pine forest—and arrows rain from every tree! params {} (defaults; replace the texts for the episode).
+- ambush_forest: Enemy vanguard marches into a dark pine forest where hidden ally archers with glowing eyes unleash a dense arrow rain from every tree; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, bubble_text, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","bubble_text":"Huh... why did the birds stop singing?","stamp_text":"IT'S A TRAP!!"} (defaults; replace the texts for the episode).
 - night_raid_camp: Midnight raid! Enemy soldiers scramble out of burning tents in striped pajamas! params {} (defaults; replace the texts for the episode).
 - duel_champion: Two champions clash 1v1 in the arena dust with live arcade health bars and combos! params {} (defaults; replace the texts for the episode).
 - war_elephants_chariots: Armored war elephants plow straight through the enemy ranks—tossing rebels sky-high! params {} (defaults; replace the texts for the episode).
 - archer_rain_hill: Two thousand archers on the sunlit ridge fire a volley so dense it blots out the sun! params {} (defaults; replace the texts for the episode).
-- retreat_stampede: Their flank snaps—enemy troops drop shields and sprint for the hills in pure panic! params {} (defaults; replace the texts for the episode).
+- retreat_stampede: Enemy battle line shatters as panicked enemy troops drop their shields and weapons, trample each other, and sprint away in dust while ally soldiers chase them; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, bubble_text, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","bubble_text":"RUN FOR THE HILLS!!","stamp_text":"TOTAL STAMPEDE!"} (defaults; replace the texts for the episode).
 - silk_road_caravan: Silk Road caravans cross your desert tollgate while the tax clerk rings +15 GOLD! params {} (defaults; replace the texts for the episode).
 - mint_coin_factory: Secret Roman stimulus: you dump cheap copper into the gold vat to mint triple coins! params {} (defaults; replace the texts for the episode).
 - secret_eavesdrop: Hidden cleanly behind a marble pillar, your giant ear catches Cassius plotting a coup! params {} (defaults; replace the texts for the episode).
 - blacksmith_forge: Glowing sparks fly as your imperial smithies mass-produce shields and swords! params {} (defaults; replace the texts for the episode).
 - farm_harvest: Opening your new irrigation canal turns cracked dust into endless golden wheat! params {} (defaults; replace the texts for the episode).
 - gold_silver_mine: Deep underground, miners swing pickaxes filling railcars with gleaming gold ore! params {} (defaults; replace the texts for the episode).
-- construction_wonder: Wooden cranes hoist stone blocks as your grand aqueduct jumps from 35% to 100%! params {} (defaults; replace the texts for the episode).
+- construction_wonder: Wooden cranes hoist stone blocks as a great structure jumps from 35% to 100%; params: structure (aqueduct = two-tier Roman aqueduct | fortress_walls = stone curtain wall with three towers, red flags at 100%). params {"structure":"aqueduct"} (defaults; replace the texts for the episode).
 - tax_collector_door: Knock knock! Imperial tax audit—peasants frantically hide chickens, pigs, and gold! params {} (defaults; replace the texts for the episode).
 - bank_lender_desk: Venetian bankers smile warmly and slide over an emergency loan at 38.5% APR! params {} (defaults; replace the texts for the episode).
 - smuggler_cove: Under moonlight, smugglers paddle untaxed olive oil crates right past patrol spotlights! params {} (defaults; replace the texts for the episode).
@@ -184,7 +184,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - religious_schism: Two religious sects argue over hat colors—and lightning literally splits the marble floor! params {} (defaults; replace the texts for the episode).
 - astronomer_comet: A blazing red comet streaks across the sky—instant -20 stability panic in the streets! params {} (defaults; replace the texts for the episode).
 - bathhouse_gossip: Inside the steamy Roman bathhouse, senators in towels quietly trade insider $ROME tips! params {} (defaults; replace the texts for the episode).
-- statue_unveil: The crimson velvet curtain drops—revealing a hilariously lopsided marble statue of you! params {} (defaults; replace the texts for the episode).
+- statue_unveil: The crimson velvet curtain drops, revealing a hilariously lopsided marble statue; params: who (king|you = crown, general = feathered bicorne, anyone else = laurel band), held_item (none|bucket|sword) in the raised arm. params {"who":"king","held_item":"none"} (defaults; replace the texts for the episode).
 - angry_mob_gates: Furious citizens wave torches and rattle your palace gates while you sweat on the balcony! params {} (defaults; replace the texts for the episode).
 - refugee_exodus: Wagons roll out past the highway exit sign: "Now Leaving Rome — Taxes 60%!" params {} (defaults; replace the texts for the episode).
 - winter_freeze_camp: A brutal blizzard drops temperatures to -32°C—freezing your whole army into ice cubes! params {} (defaults; replace the texts for the episode).
@@ -221,11 +221,15 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - chain_bottleneck_fire: top-down map of a narrow strait: an iron chain blocks the harbor mouth, the enemy fleet jams against it ship by ship, then the whole jam catches fire and smokes params {"chain_label":"IRON CHAIN","jam_text":"200 SHIPS STUCK","stamp_text":"TRAFFIC JAM ON FIRE!"} (defaults; replace the texts for the episode).
 - pier_shield_wall: side view on a wooden harbor pier (empty clash_text/stamp_text = phase defaults BONK!/SHOVE!/CHARGE! and NOT ON OUR PIER!/PUSHED INTO THE BAY!/ENEMY ROUTED!) at night with burning ships behind: phase "hold" = the shield wall blocks a jammed enemy column (BONK), "push" = the wall advances and shoves the front ranks into the sea, "rout" = Viking axemen charge in and the enemy runs into a wall of fire and jumps into the bay params {"phase":"hold","ally_label":"3,000 SHAREHOLDERS","enemy_label":"20,000 CRUSADERS","clash_text":"","cry":"","stamp_text":""} (defaults; replace the texts for the episode).
 - viking_bonus_payout: the ruler shovels gold from an overflowing chest into a line of Viking mercenaries one by one; each one jumps for joy with a +5% tag while a BONUS PAID bar fills to 100% params {"bonus_text":"+5%","bubble_text":"PAID ON TIME?!","bar_label":"BONUS PAID","stamp_text":"BONUS PAID IN FULL!"} (defaults; replace the texts for the episode).
-- ambush_forest: Enemy vanguard marches into a dark pine forest where hidden ally archers with glowing eyes unleash a dense arrow rain from every tree; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, bubble_text, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","bubble_text":"Huh... why did the birds stop singing?","stamp_text":"IT'S A TRAP!!"} (defaults; replace the texts for the episode).
-- bridge_chokepoint: Narrow arched stone bridge over a canyon river where an ally shield wall holds back a jammed enemy column with BONK impacts and enemies knocked into the river; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, clash_word, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","clash_word":"BONK!","stamp_text":"NONE SHALL PASS!"} (defaults; replace the texts for the episode).
-- battle_clash: Two opposing battle lines collide in an open battlefield with a huge CLASH burst while the cartoon king reacts in a corner circle shifting from king_before to king_after; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, clash_text, king_before, king_after. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","clash_text":"CLASH!","king_before":"YOU: HOLD!","king_after":"YOU: PERFECT!"} (defaults; replace the texts for the episode).
-- retreat_stampede: Enemy battle line shatters as panicked enemy troops drop their shields and weapons, trample each other, and sprint away in dust while ally soldiers chase them; params: ally_look (roman|byzantine|viking), enemy_look (gaul|seljuk|mongol|crusader|bulgar), ally_label, enemy_label, bubble_text, stamp_text. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","bubble_text":"RUN FOR THE HILLS!!","stamp_text":"TOTAL STAMPEDE!"} (defaults; replace the texts for the episode).
+- battle_clash: Two opposing battle lines collide in an open battlefield with a huge CLASH burst while the cartoon king reacts in a corner circle shifting from king_before to king_after; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, clash_text, king_before, king_after. params {"ally_look":"roman","enemy_look":"gaul","ally_label":"","enemy_label":"","clash_text":"CLASH!","king_before":"YOU: HOLD!","king_after":"YOU: PERFECT!"} (defaults; replace the texts for the episode).
 - noble_grain_seizure: Inside a noble mansion, red imperial soldiers carry hoarded wheat sacks out to the granary cart one by one while fat nobles scream, cling and faint; params bubble1, bubble2, stamp_text, counter_label, counter_from, counter_to, counter_unit, show_king. params {"bubble1":"NOT MY WHEAT!!","bubble2":"I HAVE RIGHTS!","stamp_text":"WHEAT SEIZED!","counter_label":"FOOD","counter_from":14,"counter_to":30,"counter_unit":" DAYS","show_king":true} (defaults; replace the texts for the episode).
+- niemen_river_crossing: Dawn on the Niemen: a huge red army crosses a pontoon bridge into Russia while Napoleon watches on a white horse; a tear-off calendar shows the date. params calendar_text, calendar_day, stamp_text. params {"calendar_text":"JUNE 1812","calendar_day":"24","stamp_text":"600,000 MEN"} (defaults; replace the texts for the episode).
+- grande_armee_march: The red Grand Army marches along a dirt road to the horizon with supply wagons; season "summer" marches east (sunflowers), "spring" marches home (blossoms). params season, banner_text, stamp_text. params {"season":"summer","banner_text":"THE GRAND ARMY","stamp_text":""} (defaults; replace the texts for the episode).
+- scorched_earth_village: A Russian log village burns house by house, a barn collapses and a wooden bridge snaps, while green Russian soldiers with torches retreat into the distance. params stamp_text. params {"stamp_text":"NOTHING LEFT!"} (defaults; replace the texts for the episode).
+- supply_depot_wagons: Wagons of bread, flour barrels and salted meat roll through the gate of a fenced supply depot while a food counter climbs. params sign_text, count_label, count_from, count_to, count_max, count_unit, stamp_text. params {"sign_text":"DEPOT #3","count_label":"FOOD SUPPLY","count_from":24,"count_to":45,"count_max":60,"count_unit":" DAYS","stamp_text":"SUPPLY CHAIN: ONLINE"} (defaults; replace the texts for the episode).
+- lice_laundry_camp: Red soldiers scrub uniforms in wooden tubs, red coats dry on a line, straw beds burn and panicking cartoon lice run away. params sign_text, stamp_text. params {"sign_text":"LAUNDRY DAY","stamp_text":"LICE: EVICTED!"} (defaults; replace the texts for the episode).
+- cannon_battery_fire: A row of red cannons fires in sequence with smoke and BOOM bursts, drummers pound, the screen shakes on every shot and Russians in the tree line flee; a fake meeting-invite card pops up. params banner_text, when_text, where_text, boom_text, stamp_text. params {"banner_text":"FAKE MEETING INVITE","when_text":"WHEN: RIGHT NOW","where_text":"WHERE: BEHIND YOU","boom_text":"BOOM!","stamp_text":"BOOM! BOOM!"} (defaults; replace the texts for the episode).
+- river_raft_summit: Napoleon and the Tsar meet on a wooden raft with a striped pavilion in the middle of a river and shake hands; red troops cheer on the left bank, green troops on the right. params banner_text, stamp_text. params {"banner_text":"PEACE SUMMIT","stamp_text":"DEAL!"} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -243,7 +247,7 @@ CÁCH TRẢ LỜI:
 KEY HỢP LỆ
 forms: standard, chad, bigboi, noodle, kid, dad, lady, elder, baby, toddler, teen, teengirl, brute, ghost
 hair: sidePart, cowlick, spiky, curlyCrop, slickBack, buzz, pompadour, mohawk, baldTufts, combOver, afro, mullet, topknot, romanCurls, bowlCut, longWild, queue, dreads, gibson, lowBun, longStraight, ponytail, braids, fingerWave, beehive, perm, flowing, egyptBob, pigtails, pixie, geisha, doubleBun, babyWisp, toddlerCurls, centrePart1840, curtains90, emoFringe, wildWhite, grannyBun, elderGrey, tonsure, victoryRolls, ringlets, feathered, flattop, moptop, powderWig, manBun, twoBlock, afroPuffs, cornrows, bantuKnots, fade, plainsBraids, vikingBraids, sangtu, indianBraid, himeCut, mongolBraids, maoriTopknot, mexicanBraids, quiffFade, texturedCrop, slickUnder, messyBun, wolfCut, sleekBob, beachWaves, halfUp, sideShave, boxBraids, curlyLong, curtainLong, braidedPony, splitDye
-hats: pirateBandana, tricorn, kepi, bucket, cowboy, fedora, bowler, stovepipe, slouch, nightcap, boater, witch, sunHat, farmStraw, conical, pith, baseball, capBack, beanie, police, sailor, graduation, nurse, chef, crown, jester, wizard, party, santa, fez, ushanka, nemes, mitre, headscarf, hood, kippah, deerstalker, propeller, helmet, flatcap, beret, tophat, straw, turban, hijab, kufi, sombrero
+hats: pirateBandana, tricorn, kepi, bucket, cowboy, fedora, bowler, stovepipe, slouch, nightcap, boater, witch, sunHat, farmStraw, conical, pith, baseball, capBack, beanie, police, sailor, graduation, nurse, chef, crown, jester, wizard, party, santa, fez, ushanka, nemes, mitre, headscarf, hood, kippah, deerstalker, propeller, bicorne, helmet, flatcap, beret, tophat, straw, turban, hijab, kufi, sombrero
 gear (mũ giáp): knight, greatHelm, viking, roman, spartan, kabuto, soldier, pilot, moto, bike, hardhat, fire, astronaut, football, diver, ninja, luchador, balaclava
 faces: troll, bruh, jawdrop, wail, hysterical, rage, evil, disgust, terrified, heartEyes, money, tired, sus, starstruck, awkward, ko, puppy, proud, confused, scream, deadInside, flirty, sick, cool, strain, delight, sideeye, soul
 poses: stand, hold_watch, press_watch, point_up, point_out, hands_hips, flinch, finger_up, show_wrist, hand_mouth, clap, reach_up, hold_up, hold_out, push, write, knock, heave, crouch, crouch_low, kneel, kneel_work, sit, cheer, sit_chair, shrug, cool, dust, tiltL, tiltR, bend_down, lean_in
@@ -258,7 +262,7 @@ VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
 ## PHẦN 0 — Cách làm việc (đọc trước) / How we work
 
 **Quy trình 3 bên (tiết kiệm credit):**
-1. **Gemini** vẽ cảnh mới theo PHẦN D, gửi code (file `.mjs` theo hợp đồng pack, hoặc file HTML có các cảnh). Ghi rõ **mã + id cảnh** ở đầu (vd `#139 desert_ambush`). Cảnh mới dùng **id mới, số từ #139 trở đi** (không trùng PHẦN E). Muốn nâng cấp cảnh cũ thì giữ đúng id cũ.
+1. **Gemini** vẽ cảnh mới theo PHẦN D, gửi code (file `.mjs` theo hợp đồng pack, hoặc file HTML có các cảnh). Ghi rõ **mã + id cảnh** ở đầu (vd `#154 desert_ambush`). Cảnh mới dùng **id mới, số từ #154 trở đi** (không trùng PHẦN E; #147–#153 là 7 cảnh Napoleon 1812). Muốn nâng cấp cảnh cũ thì giữ đúng id cũ.
 2. **Người dùng** gửi file cho Claude (hội thoại mới cũng được) với câu: *"Cảnh mới #…, chỉ check bug rồi gộp, không cần chụp ảnh."*
 3. **Claude** chỉ đọc phần code cảnh mới, sửa lỗi rõ ràng, đóng gói vào `engine/scenes/packs/`, chạy thử 1 lần, commit, gộp main (Vercel tự cập nhật app), cập nhật packet này trên Drive. Cảnh nào người dùng xem thấy xấu thì báo đúng cảnh đó để sửa riêng.
 
@@ -281,11 +285,11 @@ VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
 
 Quy tắc: câu thoại nhân vật ngắn (1 câu), khoảng 1–2 câu thoại mỗi chương cho mỗi vai; `"tone"` tùy chọn: excited, deadpan, sarcastic, dramatic, panic, whisper, proud. Đổi giọng một vai cho cả tập: ô 3 trong app (lưu vào `meta.voices`).
 
-**Workflow for Gemini (English):** draw only NEW scenes (new ids, #139+) or improved versions that keep an existing id; follow PHẦN D exactly; put a header listing `#number id — name_vi` for each scene; no need to send the whole HTML page if a `.mjs` pack works.
+**Workflow for Gemini (English):** draw only NEW scenes (new ids, #154+) or improved versions that keep an existing id; follow PHẦN D exactly; put a header listing `#number id — name_vi` for each scene; no need to send the whole HTML page if a `.mjs` pack works.
 
 ## PHẦN D — Prompt: draw NEW scenes for the app
 
-You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. A **new scene** gets a new id that is not in PHẦN E. To **improve an existing scene**, keep its exact id: a pack scene with the same id replaces the old drawing everywhere (scripts that use it change automatically).
+You are drawing new animated scenes for Empire Studio. Follow the contract below exactly; the result is dropped into the app without changes. A **new scene** gets a new id that is not in PHẦN E, numbered **#154 and up** (#147–#153 are the Napoleon 1812 scenes). To **improve an existing scene**, keep its exact id: a pack scene with the same id replaces the old drawing everywhere (scripts that use it change automatically).
 
 ### Scene pack contract
 
@@ -324,6 +328,7 @@ Rules (please follow exactly):
 4. **Keep the bottom 130 px clear** (y > 950): the app draws the subtitle bar there.
 5. Draw the full background each frame (the canvas is cleared to black before `render`).
 6. Style: thick ink outlines `#2a1a1f`, round white heads, flat bright colors, comic stamps — same look as the existing round-head scenes.
+   **Faction colours are fixed:** the player's side (king, generals, soldiers, flags, carts, ships) is always RED (flags red with a gold cross); enemies use their episode colour (Venice purple, Russia dark green), never red.
 7. Every scene must look **different**: own background, layout and action. Do not reuse one template for many scenes with only a different title.
 8. Return: the `.mjs` file(s) + a short list `id — Vietnamese name — what it shows — params`.
 
@@ -331,7 +336,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (147):
+Offered in the scene picker and the AI prompt (151):
 
 | id | Tên |
 |---|---|
@@ -478,10 +483,14 @@ Offered in the scene picker and the AI prompt (147):
 | `chain_bottleneck_fire` | Bẫy Xích Thắt Cổ Chai Rực Lửa |
 | `pier_shield_wall` | Tường Khiên Giữ Bến Cảng |
 | `viking_bonus_payout` | Trả Thưởng Cho Lính Viking |
-| `ambush_forest` | Phục Kích Rừng Rậm |
-| `bridge_chokepoint` | Tử Thủ Cầu Đá (Nút Cổ Chai) |
-| `retreat_stampede` | Vỡ Trận Tháo Chạy |
 | `noble_grain_seizure` | Tịch Thu Lúa Nhà Quý Tộc |
+| `niemen_river_crossing` | Vượt Sông Niemen |
+| `grande_armee_march` | Đại Quân Hành Quân |
+| `scorched_earth_village` | Làng Nga Tiêu Thổ |
+| `supply_depot_wagons` | Kho Lương Và Đoàn Xe |
+| `lice_laundry_camp` | Ngày Giặt Đồ Diệt Chấy |
+| `cannon_battery_fire` | Dàn Đại Bác Khai Hỏa |
+| `river_raft_summit` | Thượng Đỉnh Trên Bè |
 
 No hidden scenes left: every scene has its own drawing and is in the list above.
 
@@ -489,6 +498,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-07** — Video 2 "Napoleon 1812": 7 cảnh mới #147–#153 (niemen_river_crossing, grande_armee_march với season summer/spring, scorched_earth_village, supply_depot_wagons, lice_laundry_camp, cannon_battery_fire, river_raft_summit). Kiểu quân mới: ally_look "french" (áo đỏ, mũ shako, súng hỏa mai có lưỡi lê), enemy_look "russian" (áo xanh lá đậm, mũ lông) và "cossack" (giáo dài) cho ambush_forest, bridge_chokepoint, battle_clash, retreat_stampede, cavalry_charge (cavalry_charge thêm ally_look, enemy_look, stamp_text; ambush_forest bắn súng thay vì tên khi quân phục kích cầm súng). statue_unveil thêm who và held_item (bucket, sword); construction_wonder thêm structure "fortress_walls". Mũ mới "bicorne" trong thư viện nhân vật (4 góc nhìn). Giọng: Kokoro đọc lời người kể, câu có speaker đọc bằng giọng Edge của nhân vật; nhấn nhá theo tone dùng được cho cả Kokoro; tốc độ mặc định 1,15x. Danh sách cảnh bỏ 3 id bị liệt kê trùng: 151 cảnh.
 - **2026-12-07** — Âm thanh và camera theo chuẩn đo của skill RicksClips: bản xuất được nén nhẹ giọng và chuẩn −14 LUFS, đỉnh −1,5 dB (chuẩn YouTube); hiệu ứng âm thanh tự gắn theo hiệu ứng hình (bụp khi zoom, rầm khi rung, cộp khi đóng dấu, vút khi sang chương); nhạc nền tuỳ chọn (file của bạn) tự hạ khi có giọng; nghỉ giữa các câu 0,45 → 0,3 giây; camera luôn đẩy cận chậm trong mỗi câu, rung đổi chiều từng khung có nghiêng nhẹ, đổi bối cảnh thì hòa cảnh 7 khung thay cho cắt cứng.
 - **2026-12-06** — Sửa từ neo hiệu ứng ở cảnh 49 (Admin) và 73 (soars) cho hết lỗi "Từ neo có trong câu".
 - **2026-12-06** — Mục 4 có thêm 2 nút tải phụ đề **.srt** (tiếng Anh / tiếng Việt) để đăng kèm YouTube: tiếng Anh khớp từng chữ theo giọng đọc, tiếng Việt chia theo thời lượng từng câu; mỗi dòng phụ đề tối đa 2 dòng × 42 ký tự.

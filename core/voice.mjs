@@ -15,9 +15,25 @@ export async function edgeVoice(text, voice, rate, { tone = 'auto', expressive =
   if (!r.ok) { const j = await r.json().catch(() => ({ error: r.statusText })); throw new Error(j.error || 'Lỗi ' + r.status); }
   return await r.arrayBuffer();
 }
-export async function kokoroVoice(text, voice, rate, onLoad) {
+export async function kokoroVoice(text, voice, rate, onLoad, { tone = 'auto', expressive = false } = {}) {
   const { loadTTS, speak, toWav } = await import('./tts.mjs'); await loadTTS(onLoad);
-  const a = await speak(text, { voice, speed: rate }); return await toWav(a.x, a.sr).arrayBuffer();
+  if (!expressive) { const a = await speak(text, { voice, speed: rate }); return await toWav(a.x, a.sr).arrayBuffer(); }
+  // expressive Kokoro ("nhấn nhá"): the same phrase plan as Edge (core/prosody.mjs). Kokoro only takes a speed, so pitch is made
+  // by resampling: speak at speed/p, then play p times faster -> same length, pitch moved by p. Volume is a gain, pauses are silence.
+  const { plan } = await import('./prosody.mjs');
+  const parts = [], gaps = []; let sr = 24000;
+  for (const ph of plan(text, tone)) {
+    const semis = Math.max(-3, Math.min(3, 12 * Math.log2((120 + ph.pitch) / 120))), pf = Math.pow(2, semis / 12);
+    const spd = Math.max(0.5, Math.min(2, rate * (1 + ph.rate / 100) / pf));
+    const a = await speak(ph.text, { voice, speed: spd }); sr = a.sr;
+    const n = Math.floor(a.x.length / pf), y = new Float32Array(n), g = Math.max(0.3, Math.min(1.6, 1 + ph.vol / 100));
+    for (let i = 0; i < n; i++) { const t = i * pf, k = Math.floor(t), u = t - k; y[i] = ((a.x[k] || 0) * (1 - u) + (a.x[k + 1] || 0) * u) * g; }
+    let s = 0, e = n - 1; while (s < n && Math.abs(y[s]) < 0.01) s++; while (e > s && Math.abs(y[e]) < 0.01) e--;
+    parts.push(y.subarray(Math.max(0, s - Math.round(sr * .02)), Math.min(n, e + Math.round(sr * .05)))); gaps.push(ph.gap);
+  }
+  const len = parts.reduce((m, p, i) => m + p.length + Math.round((gaps[i] || 0) * sr), 0), x = new Float32Array(len);
+  let o = 0; parts.forEach((p, i) => { x.set(p, o); o += p.length + Math.round((gaps[i] || 0) * sr); });
+  return await toWav(x, sr).arrayBuffer();
 }
 
 // expressive Edge read: phrases (mp3, base64) joined with the planned pauses -> one WAV

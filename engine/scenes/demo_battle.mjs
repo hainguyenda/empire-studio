@@ -651,7 +651,7 @@ export const TX = {};
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
-        } else if (helmet === 'crown') {
+        } else if (helmet === 'crown') { if (globalThis.EMPIRE_KING_HAT === 'bicorne' && globalThis.EMPIRE_DRAW_BICORNE) globalThis.EMPIRE_DRAW_BICORNE(ctx, headR, typeof dir !== 'undefined' ? dir : 1); else {
           ctx.fillStyle = '#facc15';
           ctx.strokeStyle = INK;
           ctx.lineWidth = 3.5;
@@ -671,6 +671,7 @@ export const TX = {};
           ctx.beginPath();
           ctx.arc(0, -headR * 0.88, 4.5, 0, Math.PI * 2);
           ctx.fill();
+        }
         }
 
         ctx.restore(); // End head

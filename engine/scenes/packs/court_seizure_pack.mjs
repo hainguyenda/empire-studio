@@ -301,7 +301,7 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
 
   ctx.lineWidth = Math.max(3.2, R * 0.095);
   ctx.lineJoin = 'round';
-  if (role === 'king') {
+  if (role === 'king') { if (globalThis.EMPIRE_KING_HAT === 'bicorne' && globalThis.EMPIRE_DRAW_BICORNE) globalThis.EMPIRE_DRAW_BICORNE(ctx, R, typeof dir !== 'undefined' ? dir : 1); else {
     ctx.fillStyle = '#facc15';
     ctx.beginPath();
     ctx.moveTo(-R * 0.84, -R * 0.62); ctx.lineTo(-R * 0.96, -R * 1.44);
@@ -311,7 +311,8 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
     ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#dc2626';
     ctx.beginPath(); ctx.arc(0, -R * 0.88, R * 0.14, 0, TAU); ctx.fill();
-  } else if (role === 'general' || role === 'byzantine') {
+  }
+        } else if (role === 'general' || role === 'byzantine') {
     ctx.fillStyle = role === 'general' ? '#dc2626' : '#dc2626';
     ctx.beginPath();
     ctx.moveTo(-dir * R * 0.86, -R * 0.62); ctx.quadraticCurveTo(0, -R * 1.88, dir * R * 0.92, -R * 0.92);

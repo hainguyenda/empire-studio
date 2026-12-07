@@ -681,7 +681,8 @@ function drawKingHead(ctx, x, y, R, face, sweat = false) {
 
   drawFace(ctx, face, R, 1, sweat);
 
-  // Golden imperial crown
+  // Golden imperial crown (or Napoleon's bicorne when the episode sets meta.king_hat)
+  if (globalThis.EMPIRE_KING_HAT === 'bicorne' && globalThis.EMPIRE_DRAW_BICORNE) globalThis.EMPIRE_DRAW_BICORNE(ctx, R, 1); else {
   ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3.5, R * 0.095); ctx.lineJoin = 'round';
   ctx.beginPath();
   ctx.moveTo(-R * 0.84, -R * 0.62); ctx.lineTo(-R * 0.96, -R * 1.44);
@@ -691,6 +692,7 @@ function drawKingHead(ctx, x, y, R, face, sweat = false) {
   ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#dc2626';
   ctx.beginPath(); ctx.arc(0, -R * 0.88, R * 0.14, 0, TAU); ctx.fill();
+  }
   ctx.restore();
 }
 

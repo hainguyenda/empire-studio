@@ -354,7 +354,7 @@
         drawMemeFace(ctx, face, 0, 2, headR, dir);
 
         // Headgear
-        if (role === 'king') {
+        if (role === 'king') { if (globalThis.EMPIRE_KING_HAT === 'bicorne' && globalThis.EMPIRE_DRAW_BICORNE) globalThis.EMPIRE_DRAW_BICORNE(ctx, headR, typeof dir !== 'undefined' ? dir : 1); else {
           ctx.fillStyle = '#facc15'; ctx.lineWidth = 3.4;
           ctx.beginPath();
           ctx.moveTo(-headR * 0.8, -headR * 0.62); ctx.lineTo(-headR * 0.92, -headR * 1.4);
@@ -362,6 +362,7 @@
           ctx.lineTo(headR * 0.34, -headR * 1.0); ctx.lineTo(headR * 0.92, -headR * 1.4);
           ctx.lineTo(headR * 0.8, -headR * 0.62); ctx.closePath();
           ctx.fill(); ctx.stroke();
+        }
         } else if (role === 'roman') {
           ctx.fillStyle = '#dc2626'; ctx.lineWidth = 3.2;
           ctx.beginPath();

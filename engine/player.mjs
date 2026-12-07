@@ -128,7 +128,10 @@ export function createPlayer(canvas, opts = {}) {
     get timeline() { return TL; },
     subtitles: opts.subtitles ?? true,
     async load(tl, onProgress) {
-      TL = tl; makeCast(tl.cast); const jobs = []; let done = 0;
+      TL = tl; globalThis.EMPIRE_KING_HAT = (tl.meta && tl.meta.king_hat) || null;
+      // meta.king_hat = "bicorne": the king's own puppet wears Napoleon's hat too (episodes without it keep the crown)
+      const cast = globalThis.EMPIRE_KING_HAT && tl.cast && tl.cast.king ? { ...tl.cast, king: { ...tl.cast.king, hat: globalThis.EMPIRE_KING_HAT, gear: null } } : tl.cast;
+      makeCast(cast); const jobs = []; let done = 0;
       for (const b of tl.beats) for (const c of b.characters || []) {
         const st = stateOf(c), k = keyOf(c.who, st);
         if (!IMG.has(k)) { IMG.set(k, null); jobs.push(charImage(c.who, st).then(im => IMG.set(k, im)).catch(e => console.error('char', k, e)).finally(() => onProgress && onProgress(++done, jobs.length))); }
@@ -138,6 +141,7 @@ export function createPlayer(canvas, opts = {}) {
     },
     beatAt(f) { const i = TL.beats.findIndex(b => f >= b.f0 && f < b.f1); return i < 0 ? TL.beats.length - 1 : i; },
     render(f, c2 = ctx, noSubs = false) {
+      globalThis.EMPIRE_KING_HAT = (TL.meta && TL.meta.king_hat) || null;
       const bi = P.beatAt(f), beat = TL.beats[bi];
       const S = { f, beat, prev: TL.beats[bi - 1], next: TL.beats[bi + 1], tl: TL, d: f - beat.f0, len: beat.f1 - beat.f0, fps: TL.fps };
       S.u = clamp(S.d / S.len); S.img = c => IMG.get(keyOf(c.who, stateOf(c)));

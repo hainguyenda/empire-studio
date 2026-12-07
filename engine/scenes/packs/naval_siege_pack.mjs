@@ -258,7 +258,7 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
 
         ctx.lineWidth = Math.max(3.2, R * 0.095);
         ctx.lineJoin = 'round';
-        if (role === 'king') {
+        if (role === 'king') { if (globalThis.EMPIRE_KING_HAT === 'bicorne' && globalThis.EMPIRE_DRAW_BICORNE) globalThis.EMPIRE_DRAW_BICORNE(ctx, R, typeof dir !== 'undefined' ? dir : 1); else {
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
           ctx.moveTo(-R * 0.82, -R * 0.62); ctx.lineTo(-R * 0.94, -R * 1.42);
@@ -268,6 +268,7 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
           ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#dc2626';
           ctx.beginPath(); ctx.arc(0, -R * 0.88, R * 0.13, 0, Math.PI * 2); ctx.fill();
+        }
         } else if (role === 'viking') {
           // Horned Varangian helmet
           ctx.fillStyle = '#f1f5f9';

@@ -145,7 +145,7 @@
         drawFace(ctx, face, R, dir, sweat);
 
         ctx.lineWidth = Math.max(3, R * 0.09); ctx.lineJoin = 'round';
-        if (role === 'king') {
+        if (role === 'king') { if (globalThis.EMPIRE_KING_HAT === 'bicorne' && globalThis.EMPIRE_DRAW_BICORNE) globalThis.EMPIRE_DRAW_BICORNE(ctx, R, typeof dir !== 'undefined' ? dir : 1); else {
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
           ctx.moveTo(-R * 0.82, -R * 0.62); ctx.lineTo(-R * 0.94, -R * 1.42);
@@ -154,6 +154,7 @@
           ctx.lineTo(R * 0.82, -R * 0.62); ctx.closePath();
           ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, -R * 0.88, R * 0.12, 0, Math.PI * 2); ctx.fill();
+        }
         } else if (role === 'roman' || role === 'knight') {
           ctx.fillStyle = role === 'knight' ? '#2563eb' : '#dc2626';
           ctx.beginPath(); ctx.moveTo(-dir * R * 0.85, -R * 0.62); ctx.quadraticCurveTo(0, -R * 1.85, dir * R * 0.9, -R * 0.92); ctx.closePath();

@@ -253,7 +253,7 @@
         // Headgear
         ctx.lineWidth = Math.max(3.4, R * 0.09);
         ctx.lineJoin = 'round';
-        if (role === 'king') {
+        if (role === 'king') { if (globalThis.EMPIRE_KING_HAT === 'bicorne' && globalThis.EMPIRE_DRAW_BICORNE) globalThis.EMPIRE_DRAW_BICORNE(ctx, R, typeof dir !== 'undefined' ? dir : 1); else {
           ctx.fillStyle = '#facc15';
           ctx.beginPath();
           ctx.moveTo(-R * 0.82, -R * 0.62); ctx.lineTo(-R * 0.94, -R * 1.42);
@@ -263,6 +263,7 @@
           ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#dc2626';
           ctx.beginPath(); ctx.arc(0, -R * 0.88, R * 0.12, 0, Math.PI * 2); ctx.fill();
+        }
         } else if (role === 'senator') {
           ctx.fillStyle = '#cbd5e1';
           ctx.beginPath(); ctx.arc(-R * 0.95, -R * 0.12, R * 0.26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();

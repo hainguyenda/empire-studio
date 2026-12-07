@@ -8,6 +8,30 @@ export const easeOut = u => 1 - Math.pow(1 - clamp(u), 3);
 export const backOut = u => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
 export const rnd = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
+// Napoleon's bicorne for the king's head (episodes with meta.king_hat = "bicorne"). Scenes call it through
+// globalThis.EMPIRE_DRAW_BICORNE(ctx, R, dir) where they would draw the crown; R = head radius, head centre at 0,0.
+export function drawKingBicorne(ctx, R, dir = 1) {
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.strokeStyle = '#2a1a1f'; ctx.lineWidth = Math.max(3.2, R * 0.1); ctx.fillStyle = '#111014';
+  ctx.beginPath();
+  ctx.moveTo(-R * 1.55, -R * 0.56);
+  ctx.quadraticCurveTo(-R * 0.72, -R * 1.8, 0, -R * 1.5);
+  ctx.quadraticCurveTo(R * 0.72, -R * 1.8, R * 1.55, -R * 0.56);
+  ctx.quadraticCurveTo(0, -R * 0.92, -R * 1.55, -R * 0.56);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(2.4, R * 0.075);
+  ctx.beginPath(); ctx.moveTo(-R * 1.4, -R * 0.64); ctx.quadraticCurveTo(-R * 0.72, -R * 1.68, 0, -R * 1.41);
+  ctx.quadraticCurveTo(R * 0.72, -R * 1.68, R * 1.4, -R * 0.64); ctx.stroke();
+  // round tricolour cockade on the side the king faces
+  const cx = -dir * R * 0.62, cy = -R * 1.1;
+  ctx.strokeStyle = '#2a1a1f'; ctx.lineWidth = Math.max(2.2, R * 0.06);
+  ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(cx, cy, R * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(cx, cy, R * 0.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(cx, cy, R * 0.1, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+globalThis.EMPIRE_DRAW_BICORNE = drawKingBicorne;
+
 // time since an event (frames); Infinity if not fired yet
 export function since(S, name, target) {
   let best = Infinity;

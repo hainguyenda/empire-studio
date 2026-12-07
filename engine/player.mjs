@@ -137,19 +137,24 @@ export function createPlayer(canvas, opts = {}) {
       return { beats: tl.beats.length, frames: tl.frames, images: IMG.size, missing: [...IMG.values()].filter(v => !v).length };
     },
     beatAt(f) { const i = TL.beats.findIndex(b => f >= b.f0 && f < b.f1); return i < 0 ? TL.beats.length - 1 : i; },
-    render(f, c2 = ctx) {
+    render(f, c2 = ctx, noSubs = false) {
       const bi = P.beatAt(f), beat = TL.beats[bi];
       const S = { f, beat, prev: TL.beats[bi - 1], next: TL.beats[bi + 1], tl: TL, d: f - beat.f0, len: beat.f1 - beat.f0, fps: TL.fps };
       S.u = clamp(S.d / S.len); S.img = c => IMG.get(keyOf(c.who, stateOf(c)));
       const scene = SCENES[beat.scene];
       c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.fillStyle = '#111'; c2.fillRect(0, 0, W, H);
       const cam = cameraFx(S);
-      c2.save(); c2.translate(W / 2 + cam.dx, H / 2 + cam.dy); c2.scale(cam.z, cam.z); c2.translate(-W / 2, -H / 2);
+      c2.save(); c2.translate(W / 2 + cam.dx, H / 2 + cam.dy); c2.rotate(cam.rot || 0); c2.scale(cam.z, cam.z); c2.translate(-W / 2, -H / 2);
       try { if (scene) scene(c2, S); else throw new Error('missing scene ' + beat.scene); }
       catch (e) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#400'; c2.fillRect(0, 0, W, H); c2.fillStyle = '#fff'; c2.font = `bold 50px ${FONT}`; c2.fillText(beat.id + ': ' + e.message, 80, 200); }
       c2.restore();
-      if (S.d < 3) { c2.fillStyle = `rgba(0,0,0,${0.35 * (1 - S.d / 3)})`; c2.fillRect(0, 0, W, H); }
-      if (P.subtitles) subtitles(c2, S);
+      // place change: 7-frame crossfade from the last frame of the previous line (the reference films almost never hard-cut)
+      const XF = 7;
+      if (S.prev && S.d < XF && S.prev.scene !== beat.scene && beat.f0 > 0 && typeof document !== 'undefined') {
+        const xf = P._xf || (P._xf = Object.assign(document.createElement('canvas'), { width: W, height: H })), xc = xf.getContext('2d');
+        P.render(beat.f0 - 1, xc, true); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;
+      } else if (S.d < 3) { c2.fillStyle = `rgba(0,0,0,${0.2 * (1 - S.d / 3)})`; c2.fillRect(0, 0, W, H); }
+      if (P.subtitles && !noSubs) subtitles(c2, S);
     },
   };
   return P;

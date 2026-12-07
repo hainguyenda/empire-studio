@@ -86,6 +86,13 @@
           <button id="copy-text" class="ghost">📋 Copy toàn bộ lời đọc</button>
           <label class="file">Chọn file giọng<input id="voice-file" type="file" accept="audio/*"></label>
         </div>
+        <details class="mixbox" open><summary>🔊 Âm thanh hoàn thiện (hiệu ứng + nhạc nền)</summary>
+          <label class="chk"><input id="sfx" type="checkbox" checked> Hiệu ứng âm thanh theo hình: bụp khi zoom, rầm khi rung, cộp khi đóng dấu, vút khi sang chương</label>
+          <label class="file">🎵 Chọn nhạc nền (file của bạn, không lời)<input id="music-file" type="file" accept="audio/*"></label>
+          <label class="chk"><input id="music-on" type="checkbox"> Bật nhạc nền <span id="music-name" class="hint"></span></label>
+          <label>Nhạc nhỏ hơn giọng: <b id="music-v">12</b> dB <input id="music-db" type="range" min="6" max="20" step="1" value="12"></label>
+          <p class="hint">Bản xuất được chuẩn âm lượng YouTube (−14 LUFS, đỉnh −1,5 dB) và nén nhẹ cho giọng đều, rõ. Nhạc tự hạ khi có giọng, lên lại ở chỗ nghỉ.</p>
+        </details>
         <div class="bar"><div id="gen-bar"></div></div>
         <div id="voice-msg" class="log"></div>
         <div class="row wrap"><button id="dl-voice" class="ghost">⬇ Tải giọng cả bài (WAV)</button><button id="clear-voice" class="ghost">Xoá hết giọng</button></div>

@@ -5,7 +5,7 @@
 > - *"Đọc packet. Làm PHẦN D: vẽ 10 cảnh mới theo chuẩn scene pack: …"* → Gemini trả file `.mjs`, gửi Claude để gắn vào app.
 > - *"Đọc packet. Góp ý / gợi ý 10 đề tài tập mới cho kênh."*
 >
-> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-06.
+> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-07.
 
 ---
 
@@ -489,6 +489,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-07** — Âm thanh và camera theo chuẩn đo của skill RicksClips: bản xuất được nén nhẹ giọng và chuẩn −14 LUFS, đỉnh −1,5 dB (chuẩn YouTube); hiệu ứng âm thanh tự gắn theo hiệu ứng hình (bụp khi zoom, rầm khi rung, cộp khi đóng dấu, vút khi sang chương); nhạc nền tuỳ chọn (file của bạn) tự hạ khi có giọng; nghỉ giữa các câu 0,45 → 0,3 giây; camera luôn đẩy cận chậm trong mỗi câu, rung đổi chiều từng khung có nghiêng nhẹ, đổi bối cảnh thì hòa cảnh 7 khung thay cho cắt cứng.
 - **2026-12-06** — Sửa từ neo hiệu ứng ở cảnh 49 (Admin) và 73 (soars) cho hết lỗi "Từ neo có trong câu".
 - **2026-12-06** — Mục 4 có thêm 2 nút tải phụ đề **.srt** (tiếng Anh / tiếng Việt) để đăng kèm YouTube: tiếng Anh khớp từng chữ theo giọng đọc, tiếng Việt chia theo thời lượng từng câu; mỗi dòng phụ đề tối đa 2 dòng × 42 ký tự.
 - **2026-12-06** — Viết lại mạch trận hải chiến (cảnh 105–122) cho logic: một mắt xích được cố tình để yếu → Venice húc đứt, chỉ hở khe một tàu (109) → vua cười "TRAP SPRUNG!" (110, đổi sang king_meme_closeup) → hỏa thuyền xuất kích (112) → 200 tàu kẹt trong khe bị đốt (113, chain_bottleneck_fire chuyển lên) → cận cảnh ống phun (114) → meme trả nợ bằng lửa (115) → lính địch nhảy khỏi tàu cháy lên cầu tàu (118) → giữa buổi sáng quét sạch eo biển (122). Lính Venice (role venetian) đổi áo tím cho khác quân mình.

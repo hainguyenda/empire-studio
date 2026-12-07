@@ -1,5 +1,6 @@
 // Empire Studio: one page like Kai 3D Studio. Script cards (left) | preview, voice, export (right).
 import { buildSrt } from './core/srt.mjs';
+import { finalMix } from './core/mix.mjs';
 import { bake } from './core/bake.mjs';
 import { align } from './core/align.mjs';
 import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
@@ -28,11 +29,23 @@ function timeline() {
   return TL;
 }
 function changed({ voice = false } = {}) { TL = null; if (voice) { trackDirty = true; } refresh(); }
-async function track() {
-  if (FULL) return FULL.buffer;
-  if (!Object.keys(BUFS).length) return null;
-  if (trackDirty || !TRACK) { TRACK = await mixTrack(EP.beats, BUFS, layout(EP.beats, BUFS)); trackDirty = false; }
+let RAW = null, MIXKEY = '', MUSIC = null;
+// voice -> final mix (compression, SFX on the picture hits, ducked music, -14 LUFS), cached until something changes
+async function finish(raw) {
+  const tl = timeline(), fps = tl.fps, music = S.musicOn && MUSIC ? MUSIC : null;
+  const key = [S.sfx !== false, !!music, S.musicDb, tl.frames, tl.beats.map(b => b.f0 + b.chapter + b.events.map(e => e.f + e.event).join()).join('|')].join('#');
+  if (TRACK && TRACK._raw === raw && MIXKEY === key) return TRACK;
+  const events = tl.beats.flatMap(b => b.events.filter(e => !e.missing && e.f != null).map(e => ({ t: e.f / fps, type: e.event })));
+  const cuts = tl.beats.filter((b, i) => i && b.chapter !== tl.beats[i - 1].chapter).map(b => b.f0 / fps);
+  const speech = tl.beats.filter(b => b.words && b.words.length).map(b => [b.words[0].f0 / fps, b.words[b.words.length - 1].f1 / fps]);
+  TRACK = await finalMix(raw, { events, cuts, speech, music, sfx: S.sfx !== false, musicDb: -(S.musicDb || 12) }); TRACK._raw = raw; MIXKEY = key;
   return TRACK;
+}
+async function track() {
+  if (FULL) return finish(FULL.buffer);
+  if (!Object.keys(BUFS).length) return null;
+  if (trackDirty || !RAW) { RAW = await mixTrack(EP.beats, BUFS, layout(EP.beats, BUFS)); trackDirty = false; }
+  return finish(RAW);
 }
 let refreshT = 0;
 function refresh() { clearTimeout(refreshT); refreshT = setTimeout(async () => { renderGates(); updVoiceInfo(); await loadPlayer(); draw(+$('seek').value || 0); updYT(); }, 60); }
@@ -190,6 +203,16 @@ function dropStaleVoices() { if (S.engine !== 'edge' || !EP) return; let n = 0;
   for (const b of EP.beats) if (BUFS[b.id] && BUFS[b.id]._text !== voiceSig(b, expressiveOn())) { delete BUFS[b.id]; delVoice(b.id); n++; }
   if (n) { FULL = null; changed({ voice: true }); updVoiceInfo(); vmsg(`Đã bỏ ${n} câu có giọng kiểu cũ. Bấm "Tạo toàn bộ giọng đọc" để đọc lại.`); } }
 $('speed').value = S.speed; $('speed-v').textContent = (+S.speed).toFixed(2);
+$('sfx').checked = S.sfx !== false; $('sfx').onchange = e => { S.sfx = e.target.checked; saveCfg(); };
+$('music-on').checked = !!S.musicOn; $('music-on').onchange = e => { S.musicOn = e.target.checked; saveCfg(); if (S.musicOn && !MUSIC) vmsg('Chọn file nhạc nền trước.'); };
+$('music-db').value = S.musicDb || 12; $('music-v').textContent = S.musicDb || 12; $('music-db').oninput = e => { S.musicDb = +e.target.value; $('music-v').textContent = S.musicDb; saveCfg(); };
+async function setMusic(bytes, name) {
+  try { MUSIC = await new OfflineAudioContext(1, 1, SR).decodeAudioData(bytes.slice(0)); $('music-name').textContent = `(${name}, ${fmt(MUSIC.duration)})`; return true; }
+  catch (e) { MUSIC = null; $('music-name').textContent = '(không đọc được file nhạc)'; return false; }
+}
+$('music-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; const bytes = await f.arrayBuffer();
+  if (await setMusic(bytes, f.name)) { S.musicOn = true; $('music-on').checked = true; saveCfg(); putVoice('__music__', { bytes, name: f.name }); vmsg(`✓ Đã nạp nhạc nền: ${f.name}`); } };
+loadVoices().then(v => { const m = v.__music__; if (m) setMusic(m.bytes, m.name); });
 $('speed').oninput = e => { S.speed = +e.target.value; $('speed-v').textContent = S.speed.toFixed(2); saveCfg(); };
 
 // panel 3: one voice per speaker (stored in the episode: meta.voices)

@@ -1,6 +1,6 @@
 // Voice for every beat: Edge (server, instant) or Kokoro (in the browser). Kept per beat in IndexedDB, mixed into one track.
 import { WPS } from './bake.mjs';
-export const SR = 48000, LEAD = 0.4, PAUSE = 0.45;
+export const SR = 48000, LEAD = 0.4, PAUSE = 0.3;   // tight narration: the reference films keep word gaps short
 export const EDGE_VOICES = [
   ['en-US-ChristopherNeural', 'Christopher – nam, trầm, kể chuyện ★'], ['en-US-AndrewMultilingualNeural', 'Andrew – nam, ấm'], ['en-US-BrianMultilingualNeural', 'Brian – nam, trẻ trung'],
   ['en-US-GuyNeural', 'Guy – nam, phát thanh'], ['en-US-EricNeural', 'Eric – nam'], ['en-US-RogerNeural', 'Roger – nam, lớn tuổi'], ['en-US-SteffanNeural', 'Steffan – nam'],

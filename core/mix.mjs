@@ -1,0 +1,89 @@
+// Final sound mix, following the measured targets of the RicksClips skill (references/reports/sound.md):
+// integrated loudness -14 LUFS, true peak <= -1.5 dBFS, heavy compression (small loudness range),
+// SFX on every visual hit (punch / shake / stamp anchors), optional music bed under the voice
+// (ducked to ~ -12 dB below speech while someone talks, a bit louder in the gaps).
+const TARGET_LUFS = -14, CEIL = Math.pow(10, -1.5 / 20);
+
+// ---- loudness (EBU R128 style gating; K-weighting approximated by a 100 Hz high-pass) ----
+export function loudness(x, sr) {
+  const blk = Math.round(sr * 0.4), hop = Math.round(sr * 0.1), ms = [];
+  // one-pole high-pass ~100 Hz as a cheap stand-in for the K-weighting filter
+  const a = Math.exp(-2 * Math.PI * 100 / sr); let px = 0, py = 0; const y = new Float32Array(x.length);
+  for (let i = 0; i < x.length; i++) { py = a * (py + x[i] - px); px = x[i]; y[i] = py; }
+  for (let s = 0; s + blk <= y.length; s += hop) { let e = 0; for (let i = s; i < s + blk; i++) e += y[i] * y[i]; ms.push(e / blk); }
+  const L = m => -0.691 + 10 * Math.log10(m + 1e-12);
+  let g = ms.filter(m => L(m) > -70); if (!g.length) return -70;
+  const rel = L(g.reduce((p, q) => p + q, 0) / g.length) - 10; g = g.filter(m => L(m) > rel);
+  return L(g.reduce((p, q) => p + q, 0) / g.length);
+}
+
+// ---- synthesized cartoon SFX (used when no sample library is given) ----
+function noise(oc, dur) { const b = oc.createBuffer(1, Math.ceil(dur * oc.sampleRate), oc.sampleRate), d = b.getChannelData(0); let s = 12345; for (let i = 0; i < d.length; i++) { s = (s * 1103515245 + 12345) >>> 0; d[i] = s / 2147483648 - 1; } return b; }
+function env(oc, node, t, peak, att, dec) { const g = oc.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + att); g.gain.exponentialRampToValueAtTime(0.0008, t + att + dec); node.connect(g); return g; }
+function thump(oc, out, t, v, f0 = 140, f1 = 45, dec = 0.22) {
+  const o = oc.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dec);
+  env(oc, o, t, v, 0.004, dec).connect(out); o.start(t); o.stop(t + dec + 0.05);
+}
+function burst(oc, out, t, v, dur, type, freq, q = 0.7) {
+  const n = oc.createBufferSource(); n.buffer = noise(oc, dur + 0.05); const f = oc.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+  n.connect(f); env(oc, f, t, v, 0.003, dur).connect(out); n.start(t); n.stop(t + dur + 0.05);
+}
+function whoosh(oc, out, t, v, dur = 0.32) {
+  const n = oc.createBufferSource(); n.buffer = noise(oc, dur + 0.05); const f = oc.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2;
+  f.frequency.setValueAtTime(400, t); f.frequency.exponentialRampToValueAtTime(2600, t + dur * 0.6); f.frequency.exponentialRampToValueAtTime(900, t + dur);
+  n.connect(f); const g = oc.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + dur * 0.55); g.gain.linearRampToValueAtTime(0, t + dur); f.connect(g); g.connect(out); n.start(t); n.stop(t + dur + 0.05);
+}
+export const SFX = {
+  punch: (oc, out, t) => { thump(oc, out, t, 0.9, 160, 55, 0.18); burst(oc, out, t, 0.25, 0.06, 'highpass', 2500); },
+  shake: (oc, out, t) => { thump(oc, out, t, 1.0, 90, 32, 0.55); burst(oc, out, t, 0.6, 0.5, 'lowpass', 420); },
+  stamp: (oc, out, t) => { thump(oc, out, t, 1.0, 120, 40, 0.14); burst(oc, out, t, 0.55, 0.05, 'bandpass', 1800, 2); },
+  whoosh: (oc, out, t) => whoosh(oc, out, t, 0.35),
+};
+
+// render each SFX once into a short buffer, then mix by plain sample math (a 15-minute Web Audio graph with
+// hundreds of nodes renders slowly; arrays are fast)
+const SFX_CACHE = {};
+async function sfxSample(type, sr) {
+  const k = type + sr; if (SFX_CACHE[k]) return SFX_CACHE[k];
+  const oc = new OfflineAudioContext(1, Math.round(sr * 0.8), sr); SFX[type](oc, oc.destination, 0.01);
+  return (SFX_CACHE[k] = (await oc.startRendering()).getChannelData(0));
+}
+
+// voice: AudioBuffer (mono); events: [{ t, type }] in seconds; cuts: [seconds] where a chapter starts;
+// music: AudioBuffer | null; speech: [[start, end]] seconds where the voice is talking
+export async function finalMix(voice, { events = [], cuts = [], speech = [], music = null, sfx = true, musicDb = -12 } = {}) {
+  const sr = voice.sampleRate, len = voice.length, v = voice.getChannelData(0);
+  const out = new AudioBuffer({ length: len, numberOfChannels: 1, sampleRate: sr }), x = out.getChannelData(0);
+  // 1. voice through a compressor (threshold -24 dB, ratio 4, attack 5 ms, release 120 ms)
+  const at = Math.exp(-1 / (0.005 * sr)), rl = Math.exp(-1 / (0.12 * sr)), thr = Math.pow(10, -24 / 20);
+  let e = 0; for (let i = 0; i < len; i++) { const a = Math.abs(v[i]); e = a > e ? a + (e - a) * at : a + (e - a) * rl;
+    x[i] = v[i] * (e > thr ? Math.pow(e / thr, 1 / 4 - 1) : 1); }
+  const vl = loudness(x, sr);
+  // 2. SFX about 6 dB under the voice
+  if (sfx) {
+    const hits = events.filter(h => SFX[h.type]).concat(cuts.map(t => ({ t: Math.max(0, t - 0.18), type: 'whoosh' })));
+    const g = Math.pow(10, (vl - 6 - (-12)) / 20) * 0.5;               // samples peak near -6 dBFS (~ -12 LUFS-ish)
+    for (const h of hits) { const smp = await sfxSample(h.type, sr), o = Math.round(h.t * sr);
+      for (let j = 0; j < smp.length && o + j < len; j++) if (o + j >= 0) x[o + j] += smp[j] * g; }
+  }
+  // 3. music bed, looped, ducked under speech (-musicDb vs voice while talking, +4 dB in gaps), fades out at the end
+  if (music) {
+    const m = music.getChannelData(0), mn = m.length, ml = loudness(m, music.sampleRate), base = Math.pow(10, (vl + musicDb - ml) / 20), gap = base * Math.pow(10, 4 / 20);
+    const step = Math.max(1, music.sampleRate / sr), talk = new Uint8Array(Math.ceil(len / sr * 100));
+    for (const [a, b] of speech) for (let c = Math.max(0, Math.floor((a - 0.15) * 100)); c < Math.min(talk.length, Math.ceil((b + 0.1) * 100)); c++) talk[c] = 1;
+    const kd = 1 - Math.exp(-1 / (0.05 * sr)), ku = 1 - Math.exp(-1 / (0.25 * sr)), fade = len - Math.round(2.5 * sr); let gn = gap;
+    for (let i = 0; i < len; i++) { const want = talk[Math.floor(i / sr * 100)] ? base : gap; gn += (want - gn) * (want < gn ? kd : ku);
+      const f = i > fade ? Math.max(0, 1 - (i - fade) / (2.5 * sr)) : 1; x[i] += m[Math.floor(i * step) % mn] * gn * f; }
+  }
+  // 4. gain to -14 LUFS, then a look-ahead peak limiter at -1.5 dBFS (twice: the limiter costs a few tenths of a dB)
+  for (let pass = 0; pass < 2; pass++) { const l = loudness(x, sr); if (pass && Math.abs(l - TARGET_LUFS) < 0.2) break; limit(x, sr, Math.pow(10, (TARGET_LUFS - l) / 20)); }
+  return out;
+}
+
+function limit(x, sr, gain) {
+  const len = x.length; let env2 = 1; const rel = Math.exp(-1 / (0.08 * sr)), look = Math.round(0.003 * sr), pk = new Float32Array(len), hold = new Float32Array(len);
+  for (let i = 0; i < len; i++) pk[i] = Math.abs(x[i] * gain);
+  { const dq = new Int32Array(len); let h = 0, t = 0;              // sliding max of pk[i .. i+look] (monotonic deque)
+    for (let j = len - 1; j >= 0; j--) { while (t > h && pk[dq[t - 1]] <= pk[j]) t--; dq[t++] = j; while (dq[h] > j + look) h++; hold[j] = pk[dq[h]]; } }
+  for (let i = 0; i < len; i++) { const need = hold[i] > CEIL ? CEIL / hold[i] : 1; env2 = need < env2 ? need : need + (env2 - need) * rel; x[i] = Math.max(-CEIL, Math.min(CEIL, x[i] * gain * env2)); }
+}

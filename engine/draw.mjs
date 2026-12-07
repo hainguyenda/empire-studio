@@ -17,14 +17,21 @@ export function since(S, name, target) {
 export const fired = (S, name, target) => since(S, name, target) < Infinity;
 
 // camera kick from "punch" and "shake" events, applied by the player around every scene
+// camera life, from the RicksClips skill measurements (references/reports/motion.md, STYLE_BIBLE):
+// the camera is almost never still: a slow symmetric ease-in-out push-in across each line,
+// punch-ins on emphasis words, impact shakes that flip sign every frame and decay in ~8 frames with a little roll.
 export function cameraFx(S) {
-  let z = 1, dx = 0, dy = 0;
+  const u = Math.min(1, Math.max(0, S.u || 0)), ease = u * u * (3 - 2 * u);
+  let z = S.beat.scene === 'chapter_title_card' ? 1 : 1 + 0.035 * ease, dx = 0, dy = 0, rot = 0;
   for (const e of S.beat.events) {
     const d = S.f - e.f; if (d < 0) continue;
     if (e.event === 'punch' && d < 14) z *= 1 + 0.06 * Math.sin(Math.PI * Math.min(1, d / 14)) * (d < 5 ? d / 5 : 1);
-    if ((e.event === 'shake' || e.event === 'stamp') && d < (e.event === 'shake' ? 12 : 6)) { const k = (e.event === 'shake' ? 14 : 8) * (1 - d / 12); dx += (rnd(S.f * 1.3) - .5) * 2 * k; dy += (rnd(S.f * 2.1 + 9) - .5) * 2 * k; }
+    if ((e.event === 'shake' || e.event === 'stamp') && d < 8) {
+      const k = (e.event === 'shake' ? 12 : 7) * (1 - d / 8), sgn = d % 2 ? -1 : 1;
+      dx += sgn * k; dy += sgn * k * 0.45 * (rnd(e.f) - .5) * 2; rot += sgn * (e.event === 'shake' ? 0.006 : 0.003) * (1 - d / 8);
+    }
   }
-  return { z, dx, dy };
+  return { z, dx, dy, rot };
 }
 
 export function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }

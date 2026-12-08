@@ -1201,20 +1201,35 @@
           drawPuppet(ctx, { x: 1240, y: 880, scale: 2.15, dir: -1, role: 'roman', weapon: 'sword', shield: true, cape: true, face: 'proud', phase: (t * 0.7) % 1, mode: 'idle' });
           return;
         }
-        if (p.left === 'none' && p.right === 'none') {   // empty camp: only the king at his fire, many small fires of the army far away
-          [[180, 690], [520, 700], [860, 676], [1080, 684], [1420, 702], [1760, 688], [1240, 668], [300, 672]].forEach(([fx, fy], i) => {
-            const f = 1 + Math.sin(t * 14 + i * 1.7) * 0.18, gl = ctx.createRadialGradient(fx, fy, 2, fx, fy, 70);
-            gl.addColorStop(0, 'rgba(251,146,60,0.45)'); gl.addColorStop(1, 'rgba(251,146,60,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(fx, fy, 70, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.moveTo(fx - 9, fy); ctx.quadraticCurveTo(fx - 6, fy - 14 * f, fx, fy - 24 * f); ctx.quadraticCurveTo(fx + 6, fy - 14 * f, fx + 9, fy); ctx.closePath(); ctx.fill();
-            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(fx, fy - 5, 4, 0, Math.PI * 2); ctx.fill();
-          });
+        const emptyCamp = p.left === 'none' && p.right === 'none';
+        if (emptyCamp) {   // fake empty camp: dozens of small fires all over the far field, nobody at them
+          for (let i = 0; i < 34; i++) {
+            const fx = 40 + hash01(i * 2.3 + 1) * (W - 80), fy = 668 + hash01(i * 5.7 + 2) * 120, sc = 0.6 + (fy - 668) / 240;
+            if (Math.abs(fx - W / 2) < 260 && fy > 740) continue;   // keep the king's fire clear
+            const f = 1 + Math.sin(t * 14 + i * 1.7) * 0.18, gl = ctx.createRadialGradient(fx, fy, 2, fx, fy, 60 * sc);
+            gl.addColorStop(0, 'rgba(251,146,60,0.42)'); gl.addColorStop(1, 'rgba(251,146,60,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(fx, fy, 60 * sc, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.moveTo(fx - 9 * sc, fy); ctx.quadraticCurveTo(fx - 6 * sc, fy - 14 * f * sc, fx, fy - 24 * f * sc); ctx.quadraticCurveTo(fx + 6 * sc, fy - 14 * f * sc, fx + 9 * sc, fy); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(fx, fy - 5 * sc, 4 * sc, 0, Math.PI * 2); ctx.fill();
+          }
+          if (p.sign_text) {   // wooden sign stuck in the ground next to the fire
+            const sx = 1220, sy = 880; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillStyle = '#78350f';
+            ctx.fillRect(sx - 9, sy - 210, 18, 210); ctx.strokeRect(sx - 9, sy - 210, 18, 210);
+            ctx.font = `900 34px ${FONT_UI}`; const tw = Math.max(260, ctx.measureText(String(p.sign_text)).width + 60);
+            ctx.save(); ctx.translate(sx, sy - 220); ctx.rotate(-0.04); ctx.fillStyle = '#a16207'; rrect(ctx, -tw / 2, -50, tw, 90, 10); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.sign_text), 0, -4); ctx.restore();
+          }
         }
         // around the campfire: the king just left of the fire, the right-hand guest across the fire, the left-hand guest behind the king
         for (let i = 0; i < 3; i++) { const fx = W / 2 - 30 + i * 30, fh = 70 + Math.sin(t * 18 + i * 2) * 16;   // taller flames
           ctx.fillStyle = i === 1 ? '#fde047' : '#f97316'; ctx.beginPath(); ctx.moveTo(fx - 18, 800); ctx.quadraticCurveTo(fx - 14, 800 - fh * 0.6, fx + Math.sin(t * 9 + i) * 6, 800 - fh); ctx.quadraticCurveTo(fx + 14, 800 - fh * 0.6, fx + 18, 800); ctx.closePath(); ctx.fill(); }
         ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
         for (const r of [-0.3, 0.3]) { ctx.save(); ctx.translate(W / 2, 828); ctx.rotate(r); rrect(ctx, -70, -10, 140, 20, 8); ctx.fill(); ctx.stroke(); ctx.restore(); }
-        drawPuppet(ctx, { x: 700, y: 880, scale: 2.1, dir: 1, role: 'king', cape: true, face: p.king_face || 'sus', phase: (t * 0.7) % 1, mode: 'idle' });
+        if (emptyCamp) {   // the king tiptoes out of the picture (left), slow high steps, leaning forward
+          const u = smoothstep(0.4, 3.9, t), kx = lerp(700, -220, u), hop = -Math.abs(Math.sin(t * 5)) * 18;
+          ctx.save(); ctx.translate(kx, 880 + hop); ctx.rotate(-0.12); ctx.translate(-kx, -880);
+          drawPuppet(ctx, { x: kx, y: 880, scale: 2.1, dir: -1, role: 'king', cape: true, face: p.king_face || 'sus', phase: (t * 0.9) % 1, mode: u > 0 && u < 1 ? 'march' : 'idle' });
+          ctx.restore();
+        } else drawPuppet(ctx, { x: 700, y: 880, scale: 2.1, dir: 1, role: 'king', cape: true, face: p.king_face || 'sus', phase: (t * 0.7) % 1, mode: 'idle' });
         const slot = (k, x0, dir, def) => {
           const who = p[k] === undefined ? def : p[k]; if (!who || who === 'none') return null;
           const R = castLook(who), ent = p.enter === k ? smoothstep(0, 1.5, t) : 1, onHorse = p.mounted === k;

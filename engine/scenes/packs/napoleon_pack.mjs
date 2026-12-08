@@ -1388,6 +1388,30 @@ function tentCast(who) {
   return T[who] || T.senator;
 }
 
+// horse for command_tent riders (same drawing as war_camp's steed), facing dir, hooves at y
+function tentSteed(ctx, x, y, s, dir, phase, gait) {
+  const rr = (X, Y, w, h, r) => { ctx.beginPath(); ctx.roundRect(X, Y, w, h, r); };
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s);
+  const cyc = phase * Math.PI * 2, k = gait === 'gallop' ? 1 : 0.06, bob = gait === 'gallop' ? -Math.abs(Math.sin(cyc)) * 8 : 0;
+  ctx.fillStyle = 'rgba(15,10,14,0.26)'; ctx.beginPath(); ctx.ellipse(0, 0, 78, 10, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.translate(0, bob); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const leg = (hx, a, c) => { ctx.strokeStyle = c; ctx.lineWidth = 11; const kx = hx + Math.sin(a) * 22, fx = hx + Math.sin(a) * 30;
+    ctx.beginPath(); ctx.moveTo(hx, -50); ctx.lineTo(kx, -26); ctx.lineTo(fx, -3 - bob); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(fx + 3, -3 - bob, 8, 5, 0, 0, Math.PI * 2); ctx.fill(); };
+  const sh = a => Math.sin(cyc + a) * 0.8 * k;
+  leg(-40, sh(Math.PI * 0.5), INK); leg(44, sh(Math.PI * 1.5), INK);
+  ctx.strokeStyle = '#3f230e'; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(-60, -78); ctx.quadraticCurveTo(-92, -70 + Math.sin(cyc * 2) * 8, -100, -40); ctx.stroke();
+  ctx.fillStyle = '#92400e'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
+  rr(-66, -96, 128, 52, 26); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(36, -88); ctx.lineTo(66, -134); ctx.lineTo(86, -122); ctx.lineTo(62, -62); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(84, -126, 22, 14, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#3f230e'; ctx.beginPath(); ctx.moveTo(40, -92); ctx.quadraticCurveTo(52, -128, 66, -142); ctx.lineTo(60, -118); ctx.quadraticCurveTo(50, -100, 44, -86); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(82, -131, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(83.5, -131, 2.2, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#dc2626'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5; rr(-22, -98, 50, 34, 6); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.strokeRect(-18, -94, 42, 26);
+  leg(-30, sh(0), '#78350f'); leg(52, sh(Math.PI), '#78350f');
+  ctx.restore();
+}
+
 function render_command_tent(ctx, t, p) {
   p = p || {};
   const light = p.light || 'night', dark = light === 'night' || light === 'torch';
@@ -1464,6 +1488,15 @@ function render_command_tent(ctx, t, p) {
     const x = viaDoor ? lerp(DX, x0, ent) : p.enter === k ? lerp(k === 'left' ? -200 : W + 200, x0, ent) : x0;
     const md = p[k + '_mode'], pose = ent < 1 ? 'run' : md === 'cheer' ? 'cheer' : md === 'slash' ? 'fight' : 'idle';
     const face = tentFace(p[k + '_face'] || C.face);
+    if (p.mounted === k) {   // on horseback: gallops in (door: bursts through the flap and the horse rears up)
+      const rear = viaDoor ? Math.sin(Math.PI * clamp((t - KT - 0.2) / 1.1, 0, 1)) : 0, hy = 915, rx0 = x - dir * 70;
+      ctx.save(); ctx.translate(rx0, hy); ctx.rotate(-dir * 0.42 * rear); ctx.translate(-rx0, -hy);
+      drawChar(ctx, { x: x - dir * 6, y: hy - 112, scale: 2.0, dir, role: C.role, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face, sweat: face === 'terrified' || face === 'panic', phase: t * 0.8, pose: md === 'cheer' ? 'cheer' : 'idle' });
+      tentSteed(ctx, x, hy, 1.75, dir, t * (ent < 1 ? 2.2 : 0.4), ent < 1 || rear > 0.05 ? 'gallop' : 'stand');
+      ctx.restore();
+      if (ent < 1) { ctx.fillStyle = 'rgba(200,180,150,.35)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(x - dir * (90 + i * 45), hy - 12 - i * 6, 26 + i * 8, 0, Math.PI * 2); ctx.fill(); } }
+      return x;
+    }
     drawChar(ctx, { x, y: 915, scale: 2.1, dir, role: C.role, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face, sweat: face === 'terrified' || face === 'panic', phase: t * (ent < 1 ? 1.8 : 0.8), pose });
     return x;
   };
@@ -1475,8 +1508,8 @@ function render_command_tent(ctx, t, p) {
   if (p.bubble) {
     const from = p.bubble_from || 'king', k = clamp((t - (p.enter || door ? 1.3 : 0.3)) / 0.25, 0, 1);
     if (from === 'king') drawBubble(ctx, 960, 330, p.bubble, popEase(k), 'down', 560);
-    else if (from === 'left' && lx !== null) drawBubble(ctx, Math.max(330, lx), 470, p.bubble, popEase(k), 'down', 520);
-    else if (from === 'right' && rx !== null) drawBubble(ctx, Math.min(1590, rx), 470, p.bubble, popEase(k), 'down', 520);
+    else if (from === 'left' && lx !== null) drawBubble(ctx, Math.max(330, lx), p.mounted === 'left' ? 330 : 470, p.bubble, popEase(k), 'down', 520);
+    else if (from === 'right' && rx !== null) drawBubble(ctx, Math.min(1590, rx), p.mounted === 'right' ? 330 : 470, p.bubble, popEase(k), 'down', 520);
   }
   ctx.restore();
 }
@@ -1503,7 +1536,7 @@ export default {
       doc: 'A row of red cannons fires in sequence with smoke and BOOM bursts, drummers pound, the screen shakes on every shot and Russians in the tree line flee; a fake meeting-invite card pops up. params banner_text, when_text, where_text, boom_text, stamp_text.',
       params: { banner_text: 'FAKE MEETING INVITE', when_text: 'WHEN: RIGHT NOW', where_text: 'WHERE: BEHIND YOU', boom_text: 'BOOM!', stamp_text: 'BOOM! BOOM!' }, render: render_cannon_battery_fire },
     { id: 'command_tent', name_vi: 'Lều Chỉ Huy Dã Chiến', dur: 4.5,
-      doc: 'Field command tent at night (canvas walls, wooden poles, a map table with candles, a red flag): the king stands at the map table with two cast members; use it instead of throne_hall while the army is on campaign. Same params as throne_hall: light (night|torch|sunset|morning), king_face, left / right (general|chancellor|soldier|guard|envoy|senator|none), left_face / right_face, left_mode / right_mode (idle|cheer|slash), enter (left|right walks in), door (left|right bursts in through the tent flap, SWOOSH!; door_text replaces it), bubble, bubble_from (king|left|right).',
+      doc: 'Field command tent at night (canvas walls, wooden poles, a map table with candles, a red flag): the king stands at the map table with two cast members; use it instead of throne_hall while the army is on campaign. Same params as throne_hall: light (night|torch|sunset|morning), king_face, left / right (general|chancellor|soldier|guard|envoy|senator|none), left_face / right_face, left_mode / right_mode (idle|cheer|slash), enter (left|right walks in), door (left|right bursts in through the tent flap, SWOOSH!; door_text replaces it), mounted (left|right: that person is on a horse; with enter it gallops in, with door on the same side it bursts through the flap and rears up; a later line without mounted shows them standing), bubble, bubble_from (king|left|right).',
       params: { light: 'night', king_face: 'sus' }, render: render_command_tent },
     { id: 'river_raft_summit', name_vi: 'Thượng Đỉnh Trên Bè', dur: 5,
       doc: 'Napoleon and the Tsar meet on a wooden raft with a striped pavilion in the middle of a river and shake hands; red troops cheer on the left bank, green troops on the right. params banner_text, stamp_text.',

@@ -989,7 +989,8 @@
         // #29: imperial_email_inbox (Detailed Parchment Gmail UI + 999+ Unread Counter + Mark All Read Gag)
         29(ctx, lt, P = {}) {
           // optional params: inbox_title, subject (top mail, highlighted), button_text (the big button the cursor clicks, it flashes), stamp_text
-          const BTN = P.button_text || null;
+          const BTN = P.button_text || null, CT = P._click_t ?? 3.1;   // CT: when the cursor clicks (the line's anchor word, e.g. "reply")
+          const NAPO = globalThis.EMPIRE_ERA === 'napoleonic';
           ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
 
           // Main Browser Window
@@ -1023,7 +1024,7 @@
           ctx.fillText('✎  NEW DECREE', wx + 170, wy + 162);
 
           // Unread Counter ticking up -> resets on Mark All Read at 3.1s!
-          const clicked = lt >= 3.1, cleared = clicked && !BTN;
+          const clicked = lt >= CT, cleared = clicked && !BTN;
           const unreadCount = cleared ? 0 : Math.min(999, Math.round(lerp(14, 999, smooth(0.1, 2.2, lt))));
           ctx.fillStyle = '#fee2e2'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 4;
           rRect(ctx, wx + 24, wy + 220, 294, 62, 12); ctx.fill(); ctx.stroke();
@@ -1034,14 +1035,14 @@
           ctx.fillStyle = '#ffffff'; ctx.font = `900 20px ${FONT}`; ctx.textAlign = 'center';
           ctx.fillText(cleared ? '0' : `${unreadCount}+`, wx + 264, wy + 252);
 
-          ['⭐  Starred (0)', '📤  Sent Bribes (42)', '🗑  HR Complaints (8k)', '🔥  Spam: Gaul (99)'].forEach((lbl, i) => {
+          (globalThis.EMPIRE_ERA === 'napoleonic' ? ['⭐  Starred (0)', '📤  Sent Orders (42)', '🗑  Complaints (8k)', '🔥  Spam: Britain (99)'] : ['⭐  Starred (0)', '📤  Sent Bribes (42)', '🗑  HR Complaints (8k)', '🔥  Spam: Gaul (99)']).forEach((lbl, i) => {
             ctx.fillStyle = '#4b5563'; ctx.font = `700 22px ${FONT}`; ctx.textAlign = 'left';
             ctx.fillText(lbl, wx + 42, wy + 332 + i * 56);
           });
 
           // Mark All Read button in toolbar
           const btnX = wx + 1260, btnY = wy + 124;
-          if (BTN && clicked) { const fl = clamp(1 - (lt - 3.1) / 0.5, 0, 1); ctx.fillStyle = `rgba(254,240,138,${(0.85 * fl).toFixed(2)})`; ctx.beginPath(); ctx.arc(btnX + 185, btnY + 28, 120 + 140 * (1 - fl), 0, Math.PI * 2); ctx.fill(); }
+          if (BTN && clicked) { const fl = clamp(1 - (lt - CT) / 0.5, 0, 1); ctx.fillStyle = `rgba(254,240,138,${(0.85 * fl).toFixed(2)})`; ctx.beginPath(); ctx.arc(btnX + 185, btnY + 28, 120 + 140 * (1 - fl), 0, Math.PI * 2); ctx.fill(); }
           ctx.fillStyle = BTN ? (clicked ? '#fef08a' : '#facc15') : cleared ? '#16a34a' : '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
           rRect(ctx, btnX, btnY, 370, 56, 12); ctx.fill(); ctx.stroke();
           ctx.fillStyle = cleared ? '#ffffff' : INK; ctx.font = `900 22px ${FONT}`; ctx.textAlign = 'center';
@@ -1055,6 +1056,8 @@
             { t0: 1.35, from: 'SENATE CFO', subj: 'Who deleted the Rome_Budget_FINAL_v9.xls?', tag: 'AUDIT', col: '#7e22ce' },
             { t0: 1.75, from: 'CASSIUS (AUTO)', subj: 'Out of Office: Currently stuck on palm island', tag: 'OOO', col: '#0f766e' }
           ];
+          if (NAPO) [['TSAR ALEXANDER', 'Your peace offer? Seen. No reply.', 'TSAR'], ['DARU (SUPPLY)', 'Depot #7 needs 40 more wagons', 'FOOD'], ['PARIS TREASURY', 'Russia project: over budget again', 'BILL'], ['MURAT (AUTO)', 'Out of Office: chasing a flag', 'OOO']]
+            .forEach(([f, sj, tg], k) => Object.assign(mails[k + 1], { from: f, subj: sj, tag: tg }));
           if (P.subject) { mails[0].subj = String(P.subject); mails[0].from = String(P.from || 'IMPORTANT'); mails[0].tag = '!'; mails[0].hot = true; }
           mails.forEach((m, i) => {
             const p = popEase(clamp((lt - m.t0) / 0.28, 0, 1));
@@ -1074,8 +1077,8 @@
           });
 
           // Animated Mouse Cursor clicking "MARK ALL AS READ" at 3.1s
-          const curP = smooth(2.2, 3.05, lt);
-          if (lt >= 2.1) {
+          const curP = smooth(CT - 0.9, CT - 0.05, lt);
+          if (lt >= CT - 1.0) {
             ctx.save(); ctx.translate(lerp(980, btnX + 190, curP), lerp(760, btnY + 34, curP));
             ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
             ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 52); ctx.lineTo(16, 38); ctx.lineTo(28, 62); ctx.lineTo(38, 56); ctx.lineTo(25, 34); ctx.lineTo(44, 34); ctx.closePath();
@@ -1089,7 +1092,7 @@
           drawHead(ctx, { x: 0, y: 10, R: 46, role: 'king', face: cleared ? 'troll' : 'deadInside', dir: 1, sweat: !cleared });
           ctx.restore();
 
-          if (P.stamp_text) { if (lt >= 3.2) drawStamp(ctx, String(P.stamp_text), W / 2 + 120, 540, popEase(clamp((lt - 3.2) / 0.28, 0, 1)), '#b91c1c', '#fef08a', -0.05); }
+          if (P.stamp_text) { if (lt >= CT + 0.1) drawStamp(ctx, String(P.stamp_text), W / 2 + 120, 540, popEase(clamp((lt - CT - 0.1) / 0.28, 0, 1)), '#b91c1c', '#fef08a', -0.05); }
           else if (cleared) drawStamp(ctx, 'INBOX ZERO! (PROBLEMS IGNORED)', W / 2 + 120, 540, popEase(clamp((lt - 3.15) / 0.28, 0, 1)), '#15803d', '#fef08a', -0.05);
         },
 
@@ -1186,7 +1189,9 @@ export default {
   scenes: [
     { id: 'imperial_email_inbox', name_vi: 'Hòm Thư Chiếu Chỉ (Gmail)', dur: 4.5,
       doc: 'a parchment "SPQR-MAIL" inbox with 999+ unread urgent messages (war, payroll, invoices, audit, out-of-office) and a "MARK ALL AS READ" gag. Optional params: inbox_title (replaces SPQR-MAIL), subject (the top mail, highlighted), button_text (e.g. "REPLY ALL": the cursor clicks it and it flashes), stamp_text (stamp at the end)',
-      params: {}, render: (ctx, t, p) => RENDERERS[29](ctx, t, p || {}) },
+      params: {}, render: (ctx, t, p, info) => { p = { ...(p || {}) };
+        if (p.button_text) { const ev = (info?.events || []).filter(e => !e.missing), hit = ev.find(e => /reply|click|send|hit|press/i.test(e.at?.[0] || '')) || ev[0]; if (hit) p._click_t = Math.min(3.9, Math.max(1.0, hit.t)); }
+        RENDERERS[29](ctx, t, p); } },
     { id: 'kingdom_calendar', name_vi: 'Lịch Tuần Hoàng Đế', dur: 4.5,
       doc: 'a weekly imperial calendar grid overbooked with crises (civil war, plague sync, tax audit, Persia call, city fire, bread riot, coup review)',
       params: {}, render: (ctx, t) => RENDERERS[30](ctx, t) },

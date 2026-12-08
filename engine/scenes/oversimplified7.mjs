@@ -860,6 +860,7 @@
         // 5 Roman Archers on ramparts firing downward
         for (let i = 0; i < 5; i++) {
           if (bucket && i === 2) continue;
+          if (p.defenders === 'few' && i !== 0 && i !== 4) continue;   // the wall is almost empty (the defenders ran elsewhere)
           drawPuppet(ctx, { x: 85 + i * 105, y: 222, scale: 1.05, dir: 1, role: defRole, face: 'angry', prop: defRole === 'roman' ? 'bow' : 'musket', phase: (lt + i * 0.2) % 1, mode: 'idle', breath: br });
           if (defRole !== 'roman') {   // muzzle flash + white powder smoke
             const a = (lt * 0.9 + i * 0.23) % 1, mx = 85 + i * 105 + 118, my = 222 - 66;

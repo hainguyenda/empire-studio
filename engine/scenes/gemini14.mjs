@@ -579,7 +579,8 @@
 
       // 1. office_isekai
       function renderOfficeIsekai(ctx, p, t) {
-        const isFlash = p.phase === 'flash' || t > 2.4;
+        // p.flash_t (scene seconds, 4 s scale): flash starts there (player sets it from the line's "flash" anchor); phase "desk" never flashes
+        const ft = p.flash_t ?? 2.4, isFlash = p.flash_t !== undefined ? (p.phase === 'flash' && t >= ft) : (p.phase === 'flash' || (p.phase !== 'desk' && t > 2.4));
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(0, 0, W, H);
         // Night window
@@ -601,7 +602,7 @@
         drawPuppet(ctx, { x: 960, y: 840, scale: 2.3, dir: -1, role: 'office', face: isFlash ? 'terrified' : 'deadInside', phase: (t * 2) % 1, mode: 'idle' });
         // Vortex Flash
         if (isFlash) {
-          const fp = clamp((t - 2.4) / 1.4, 0, 1);
+          const fp = clamp((t - ft) / 1.4, 0, 1);
           ctx.save();
           ctx.translate(W / 2, H / 2);
           ctx.rotate(t * 6);

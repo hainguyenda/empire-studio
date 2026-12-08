@@ -69,6 +69,8 @@ const REG = ['home', 'north', 'west', 'south'];
 function g14(id) {
   return (ctx, S) => { const p = { ...(S.beat.params || {}) }, ch = (S.beat.characters || [])[0];
     if (id === 'office_isekai' && !p.year_text && S.tl.meta?.era_year) p.year_text = `YEAR ${S.tl.meta.era_year} AD!`;
+    // Napoleonic episodes: the flash starts on the line's own "flash" anchor word, only in a phase "flash" line (older episodes keep the template timing)
+    if (id === 'office_isekai' && eraOf(S.tl) === 'napoleonic') { const ev = (S.beat.events || []).find(e => e.event === 'flash'); p.flash_t = ev ? clamp((ev.f - S.beat.f0) / S.len) * 4 : 0; if (p.phase !== 'flash') p.phase = 'desk'; }
     if (id === 'king_meme_closeup' && !p.face && ch?.face) p.face = ch.face;
     if (id === 'throne_hall') throneAuto(p, S.beat);
     if (id === 'empire_map') { for (const r of REG) { if (p.tags?.[r] && !p['tag_' + r]) p['tag_' + r] = p.tags[r]; const lb = S.tl.map?.regions?.[r]?.label; if (lb && !p['label_' + r]) p['label_' + r] = lb; }

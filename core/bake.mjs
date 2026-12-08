@@ -4,6 +4,10 @@ export const WPS = 2.55, PAUSE = 0.3, LEAD = 3;      // LEAD: events fire 3 fram
 export const norm = w => String(w).toLowerCase().replace(/[^a-z0-9%']/g, '');
 export const splitWords = t => t.split(/\s+/).filter(Boolean);
 
+// chapter change: "corner" (default) = the next line starts at once and a small "CHAPTER 2 · title" strip slides in at the top left;
+// "full" = the old full-screen chapter_title_card lines. Unset + the episode already has chapter_title_card lines -> "full" (older episodes unchanged).
+export const chapterCardMode = ep => ep.meta?.chapter_card || ((ep.beats || []).some(b => b.scene === 'chapter_title_card') ? 'full' : 'corner');
+
 export function bake(ep, { words = null, chapter = null } = {}) {
   const fps = ep.meta.fps || 30, beats = ep.beats.filter(b => !chapter || b.chapter === chapter);
   let t = 0.4, wi = 0; const stats = { ...ep.initial_stats };
@@ -29,5 +33,5 @@ export function bake(ep, { words = null, chapter = null } = {}) {
   out.forEach((b, i) => { b.f0 = i === 0 ? 0 : Math.round(b.t0 * fps) - 2; });
   const end = out.length ? Math.round((out[out.length - 1].t1 + 0.9) * fps) : fps;
   out.forEach((b, i) => { b.f1 = i + 1 < out.length ? out[i + 1].f0 : end; });
-  return { meta: ep.meta, fps, frames: end, chapter, timing: words ? 'audio' : 'estimate', cast: ep.cast, map: ep.map, beats: out };
+  return { meta: ep.meta, fps, frames: end, chapter, chapter_list: (ep.chapters || []).map((c, i) => ({ id: c.id, n: c.index || i + 1, title: c.title || '' })), card_mode: chapterCardMode(ep), timing: words ? 'audio' : 'estimate', cast: ep.cast, map: ep.map, beats: out };
 }

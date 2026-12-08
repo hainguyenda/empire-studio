@@ -167,10 +167,28 @@ export function createPlayer(canvas, opts = {}) {
         const xf = P._xf || (P._xf = Object.assign(document.createElement('canvas'), { width: W, height: H })), xc = xf.getContext('2d');
         P.render(beat.f0 - 1, xc, true); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;
       } else if (S.d < 3) { c2.fillStyle = `rgba(0,0,0,${0.2 * (1 - S.d / 3)})`; c2.fillRect(0, 0, W, H); }
+      if (!noSubs) chapterStrip(c2, S);
       if (P.subtitles && !noSubs) subtitles(c2, S);
     },
   };
   return P;
+}
+
+// corner chapter strip: on the first line of chapter 2+, "CHAPTER N · title" slides in at the top left (0.3 s), stays 2 s, slides out (0.3 s)
+function chapterStrip(ctx, S) {
+  const tl = S.tl; if (tl.card_mode !== 'corner' || !tl.chapter_list) return;
+  const bi = tl.beats.indexOf(S.beat); let b0 = bi; while (b0 > 0 && tl.beats[b0 - 1].chapter === S.beat.chapter) b0--;
+  if (b0 === 0) return;
+  const ch = tl.chapter_list.find(c => c.id === S.beat.chapter); if (!ch) return;
+  const t = (S.f - tl.beats[b0].f0) / tl.fps, IN = 0.3, HOLD = 2;
+  if (t < 0 || t > IN * 2 + HOLD) return;
+  const e = u => 1 - Math.pow(1 - clamp(u), 3), k = t < IN ? e(t / IN) : t < IN + HOLD ? 1 : 1 - e((t - IN - HOLD) / IN);
+  const txt = `CHAPTER ${ch.n}` + (ch.title ? ' · ' + ch.title.toUpperCase() : '');
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `bold 34px ${FONT}`; ctx.textBaseline = 'middle';
+  const w = ctx.measureText(txt).width + 64, x = 40 - (w + 60) * (1 - k), y = 40;
+  ctx.globalAlpha = clamp(k * 1.5); ctx.fillStyle = 'rgba(12,10,20,.82)'; roundRect(ctx, x, y, w, 64, 12); ctx.fill();
+  ctx.fillStyle = '#b91c1c'; roundRect(ctx, x, y, 12, 64, 6); ctx.fill();
+  ctx.fillStyle = '#fde68a'; ctx.textAlign = 'left'; ctx.fillText(txt, x + 34, y + 33); ctx.restore();
 }
 
 // narration line with the spoken word lit (preview only; switch off for the final video)

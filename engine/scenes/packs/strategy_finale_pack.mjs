@@ -666,7 +666,9 @@ function render_war_room_sandtable(ctx, t, p, info) {
 
         // King (left) & General (right) leaning over table
         drawChar(ctx, { x: 255, y: 740, scale: 2.25, dir: 1, role: 'king', cape: true, face: 'troll', phase: lt });
-        drawChar(ctx, { x: 1665, y: 740, scale: 2.25, dir: -1, role: 'general', cape: true, face: 'proud', phase: lt });
+        // the general follows the episode's era (Napoleonic: Murat, drawn by napoleon_pack); older episodes keep this general
+        if (globalThis.EMPIRE_ERA === 'napoleonic' && globalThis.EMPIRE_DRAW_CAST) globalThis.EMPIRE_DRAW_CAST(ctx, { x: 1665, y: 740, scale: 2.25, dir: -1, who: 'general', face: 'proud', phase: lt });
+        else drawChar(ctx, { x: 1665, y: 740, scale: 2.25, dir: -1, role: 'general', cape: true, face: 'proud', phase: lt });
 
         // Perspective Wooden Tactical Sandtable in Center
         ctx.fillStyle = '#5c3317'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
@@ -684,6 +686,24 @@ function render_war_room_sandtable(ctx, t, p, info) {
         ctx.fillRect(610, 545, 76, 56); ctx.strokeRect(610, 545, 76, 56);
         ctx.fillStyle = '#dc2626'; ctx.fillRect(638, 505, 22, 42);
 
+        // p.column: ONE file of blocks along the arrow, first label in front (nearest the target), sliding slowly forward
+        const column = Array.isArray(p && p.column) && p.column.length ? p.column.map(String) : null;
+        if (column) {
+          const go = smooth(0.2, 4, lt), ap = smooth(0.2, 1.4, lt), GAP = 200, n = column.length;
+          ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 9; ctx.setLineDash([18, 12]);
+          ctx.beginPath(); ctx.moveTo(470, 575); ctx.lineTo(lerp(470, 1440, ap), 575); ctx.stroke(); ctx.setLineDash([]);
+          if (ap > 0.95) { ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.moveTo(1470, 575); ctx.lineTo(1430, 550); ctx.lineTo(1430, 600); ctx.closePath(); ctx.fill(); }
+          const colOf = l => /YOU|EMPEROR|KING/i.test(l) ? '#dc2626' : /FOOD|WAGON|SUPPL|DEPOT|BREAD|GRAIN/i.test(l) ? '#059669' : /ENEM|RUSS|REBEL/i.test(l) ? '#2f6b3a' : '#d97706';
+          const front = lerp(1100, 1300, go);
+          column.forEach((lab, i) => {
+            const x = front - i * GAP, y = 575; ctx.font = `900 ${lab.length > 10 ? 20 : 24}px ${FONT}`;
+            const w = Math.max(150, Math.min(190, ctx.measureText(lab).width + 30));
+            ctx.fillStyle = colOf(lab); ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, x - w / 2, y - 36, w, 72, 10); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lab, x, y + 2);
+          });
+          if (lt > 2.3) drawStamp(ctx, stampText, W / 2, 235, popEase(clamp((lt - 2.3) / 0.28, 0, 1)), '#dc2626', '#fef08a', -0.04);
+          return;
+        }
         // Enemy miniature blocks splitting apart as strategy executes
         const splitP = smooth(1.2, 2.7, lt);
         const ax = lerp(1040, 1180, splitP), ay = lerp(495, 420, splitP);
@@ -1142,7 +1162,7 @@ export default {
       id: "war_room_sandtable",
       name_vi: "Bàn Sa Bàn Chiến Thuật",
       dur: 4,
-      doc: "torchlit war room with a giant wooden tactical sandtable, miniature army blocks, chalk arrows, and a royal hand planning a flank",
+      doc: "torchlit war room with a giant wooden tactical sandtable, miniature army blocks, chalk arrows, and a royal hand planning a flank. Optional column:['FOOD WAGONS','ARMY','YOU'] = one file of blocks along the arrow, first item in front, sliding forward (replaces label_a/label_b and the YOU block). In a Napoleonic episode the general is Murat.",
       params: {"plan_title":"OPERATION: BREAK MERGER","label_a":"NORTH 20K","label_b":"SOUTH 30K","stamp_text":"DIVIDE & CONQUER!"},
       render: render_war_room_sandtable,
     },

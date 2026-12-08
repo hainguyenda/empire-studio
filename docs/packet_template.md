@@ -148,6 +148,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-08** — war_room_sandtable: tướng cạnh sa bàn vẽ theo thời đại của tập (tập Napoleon = Murat); thêm param column (mảng nhãn, xếp một hàng dọc mũi tên, phần tử đầu đi trước, cả hàng trượt tới; FOOD/WAGON xanh lá, YOU đỏ, còn lại cam). Không có column thì cảnh như cũ.
 - **2026-12-08** — command_tent thêm param mounted:"left"|"right" (người đó cưỡi ngựa; với enter thì phi ngựa vào, với door cùng phía thì phi qua vạt lều, ngựa chồm lên, rung màn hình, door_text bật như chữ BAM). Câu sau không có mounted thì người đó đứng bình thường.
 - **2026-12-08** — Chuyển chương: meta.chapter_card "corner" (mặc định) = câu đầu chương mới vào ngay, giọng không ngắt, dải "CHAPTER N · tên chương" trượt vào góc trên trái 0,3 s, giữ 2 s, trượt ra, kèm tiếng vút; "full" = thẻ chương toàn màn hình kiểu cũ. Tập đã có câu chapter_title_card mà không đặt chapter_card thì giữ kiểu cũ. Kịch bản mới không viết câu "Chapter two..." nữa.
 - **2026-12-08** — office_isekai: phase "desk" không bao giờ tự bật tia sáng; ở tập Napoleon, câu phase "flash" chỉ lóe đúng lúc đọc từ neo "flash" (vd "flashes"), mỗi câu dùng params riêng, hai câu liền cùng cảnh thì cắt thẳng.

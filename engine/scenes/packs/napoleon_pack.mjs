@@ -1412,6 +1412,9 @@ function tentSteed(ctx, x, y, s, dir, phase, gait) {
   ctx.restore();
 }
 
+// other packs draw a cast member in the episode's era look through this (e.g. war_room_sandtable's general)
+globalThis.EMPIRE_DRAW_CAST = (ctx, o) => { const C = tentCast(o.who); drawChar(ctx, { x: o.x, y: o.y, scale: o.scale, dir: o.dir, role: C.role, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face: tentFace(o.face || C.face), phase: o.phase || 0, pose: 'idle' }); };
+
 function render_command_tent(ctx, t, p) {
   p = p || {};
   const light = p.light || 'night', dark = light === 'night' || light === 'torch';

@@ -987,7 +987,9 @@
         },
 
         // #29: imperial_email_inbox (Detailed Parchment Gmail UI + 999+ Unread Counter + Mark All Read Gag)
-        29(ctx, lt) {
+        29(ctx, lt, P = {}) {
+          // optional params: inbox_title, subject (top mail, highlighted), button_text (the big button the cursor clicks, it flashes), stamp_text
+          const BTN = P.button_text || null;
           ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, W, H);
 
           // Main Browser Window
@@ -1003,7 +1005,7 @@
           ctx.beginPath(); ctx.moveTo(wx, wy + 96); ctx.lineTo(wx + ww, wy + 96); ctx.stroke();
 
           ctx.fillStyle = '#fef08a'; ctx.font = `900 36px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-          ctx.fillText('✉  IMPERIAL MAIL (SPQR-MAIL)', wx + 38, wy + 49);
+          ctx.fillText('✉  ' + (P.inbox_title || 'IMPERIAL MAIL (SPQR-MAIL)'), wx + 38, wy + 49);
 
           // Search bar pill
           ctx.fillStyle = 'rgba(255,255,255,0.22)'; rRect(ctx, wx + 660, wy + 20, 620, 56, 28); ctx.fill();
@@ -1021,7 +1023,7 @@
           ctx.fillText('✎  NEW DECREE', wx + 170, wy + 162);
 
           // Unread Counter ticking up -> resets on Mark All Read at 3.1s!
-          const cleared = lt >= 3.1;
+          const clicked = lt >= 3.1, cleared = clicked && !BTN;
           const unreadCount = cleared ? 0 : Math.min(999, Math.round(lerp(14, 999, smooth(0.1, 2.2, lt))));
           ctx.fillStyle = '#fee2e2'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 4;
           rRect(ctx, wx + 24, wy + 220, 294, 62, 12); ctx.fill(); ctx.stroke();
@@ -1039,10 +1041,11 @@
 
           // Mark All Read button in toolbar
           const btnX = wx + 1260, btnY = wy + 124;
-          ctx.fillStyle = cleared ? '#16a34a' : '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+          if (BTN && clicked) { const fl = clamp(1 - (lt - 3.1) / 0.5, 0, 1); ctx.fillStyle = `rgba(254,240,138,${(0.85 * fl).toFixed(2)})`; ctx.beginPath(); ctx.arc(btnX + 185, btnY + 28, 120 + 140 * (1 - fl), 0, Math.PI * 2); ctx.fill(); }
+          ctx.fillStyle = BTN ? (clicked ? '#fef08a' : '#facc15') : cleared ? '#16a34a' : '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
           rRect(ctx, btnX, btnY, 370, 56, 12); ctx.fill(); ctx.stroke();
           ctx.fillStyle = cleared ? '#ffffff' : INK; ctx.font = `900 22px ${FONT}`; ctx.textAlign = 'center';
-          ctx.fillText(cleared ? '✓ ALL MARKED AS READ!' : '✓ MARK ALL AS READ', btnX + 185, btnY + 30);
+          ctx.fillText(BTN ? String(BTN).toUpperCase() : cleared ? '✓ ALL MARKED AS READ!' : '✓ MARK ALL AS READ', btnX + 185, btnY + 30);
 
           // 5 Incoming Urgent Email Rows
           const mails = [
@@ -1052,20 +1055,21 @@
             { t0: 1.35, from: 'SENATE CFO', subj: 'Who deleted the Rome_Budget_FINAL_v9.xls?', tag: 'AUDIT', col: '#7e22ce' },
             { t0: 1.75, from: 'CASSIUS (AUTO)', subj: 'Out of Office: Currently stuck on palm island', tag: 'OOO', col: '#0f766e' }
           ];
+          if (P.subject) { mails[0].subj = String(P.subject); mails[0].from = String(P.from || 'IMPORTANT'); mails[0].tag = '!'; mails[0].hot = true; }
           mails.forEach((m, i) => {
             const p = popEase(clamp((lt - m.t0) / 0.28, 0, 1));
             if (p <= 0.01) return;
             const ry = wy + 206 + i * 114;
             ctx.save(); ctx.globalAlpha = cleared ? 0.45 : 1;
             ctx.translate(wx + 375 + (1 - p) * 140, ry);
-            ctx.fillStyle = cleared ? '#e7e5e4' : '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+            ctx.fillStyle = cleared ? '#e7e5e4' : m.hot ? '#fef9c3' : '#ffffff'; ctx.strokeStyle = m.hot ? '#dc2626' : INK; ctx.lineWidth = m.hot ? 7 : 4;
             rRect(ctx, 0, 0, 1265, 96, 14); ctx.fill(); ctx.stroke();
 
             ctx.fillStyle = m.col; rRect(ctx, 18, 24, 96, 48, 10); ctx.fill();
             ctx.fillStyle = '#ffffff'; ctx.font = `900 20px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(m.tag, 66, 50);
 
             ctx.fillStyle = INK; ctx.font = `900 26px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText(m.from, 138, 36);
-            ctx.fillStyle = '#374151'; ctx.font = `700 24px ${FONT}`; ctx.fillText(m.subj, 138, 72);
+            ctx.fillStyle = m.hot ? '#991b1b' : '#374151'; ctx.font = `${m.hot ? 900 : 700} 24px ${FONT}`; ctx.fillText(m.subj, 138, 72);
             ctx.restore();
           });
 
@@ -1085,7 +1089,8 @@
           drawHead(ctx, { x: 0, y: 10, R: 46, role: 'king', face: cleared ? 'troll' : 'deadInside', dir: 1, sweat: !cleared });
           ctx.restore();
 
-          if (cleared) drawStamp(ctx, 'INBOX ZERO! (PROBLEMS IGNORED)', W / 2 + 120, 540, popEase(clamp((lt - 3.15) / 0.28, 0, 1)), '#15803d', '#fef08a', -0.05);
+          if (P.stamp_text) { if (lt >= 3.2) drawStamp(ctx, String(P.stamp_text), W / 2 + 120, 540, popEase(clamp((lt - 3.2) / 0.28, 0, 1)), '#b91c1c', '#fef08a', -0.05); }
+          else if (cleared) drawStamp(ctx, 'INBOX ZERO! (PROBLEMS IGNORED)', W / 2 + 120, 540, popEase(clamp((lt - 3.15) / 0.28, 0, 1)), '#15803d', '#fef08a', -0.05);
         },
 
         // #30: kingdom_calendar (Weekly Imperial Google Calendar Grid + Overbooked Crises)
@@ -1180,8 +1185,8 @@ export default {
   name: 'Office UI parodies (Tập 3 #29–#30)',
   scenes: [
     { id: 'imperial_email_inbox', name_vi: 'Hòm Thư Chiếu Chỉ (Gmail)', dur: 4.5,
-      doc: 'a parchment "SPQR-MAIL" inbox with 999+ unread urgent messages (war, payroll, invoices, audit, out-of-office) and a "MARK ALL AS READ" gag',
-      params: {}, render: (ctx, t) => RENDERERS[29](ctx, t) },
+      doc: 'a parchment "SPQR-MAIL" inbox with 999+ unread urgent messages (war, payroll, invoices, audit, out-of-office) and a "MARK ALL AS READ" gag. Optional params: inbox_title (replaces SPQR-MAIL), subject (the top mail, highlighted), button_text (e.g. "REPLY ALL": the cursor clicks it and it flashes), stamp_text (stamp at the end)',
+      params: {}, render: (ctx, t, p) => RENDERERS[29](ctx, t, p || {}) },
     { id: 'kingdom_calendar', name_vi: 'Lịch Tuần Hoàng Đế', dur: 4.5,
       doc: 'a weekly imperial calendar grid overbooked with crises (civil war, plague sync, tax audit, Persia call, city fire, bread riot, coup review)',
       params: {}, render: (ctx, t) => RENDERERS[30](ctx, t) },

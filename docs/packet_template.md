@@ -148,6 +148,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-08** — imperial_email_inbox thêm params inbox_title, subject (+from), button_text (con trỏ bấm, nút lóe), stamp_text. siege_wall thêm attacker:"ally" (phe mình áo đỏ leo thang + bắn đại bác, địch giữ tường). war_camp left+right "none" = vua một mình bên đống lửa, nhiều đống lửa nhỏ phía xa. Không truyền params thì như cũ.
 - **2026-12-08** — war_room_sandtable: tướng cạnh sa bàn vẽ theo thời đại của tập (tập Napoleon = Murat); thêm param column (mảng nhãn, xếp một hàng dọc mũi tên, phần tử đầu đi trước, cả hàng trượt tới; FOOD/WAGON xanh lá, YOU đỏ, còn lại cam). Không có column thì cảnh như cũ.
 - **2026-12-08** — command_tent thêm param mounted:"left"|"right" (người đó cưỡi ngựa; với enter thì phi ngựa vào, với door cùng phía thì phi qua vạt lều, ngựa chồm lên, rung màn hình, door_text bật như chữ BAM). Câu sau không có mounted thì người đó đứng bình thường.
 - **2026-12-08** — Chuyển chương: meta.chapter_card "corner" (mặc định) = câu đầu chương mới vào ngay, giọng không ngắt, dải "CHAPTER N · tên chương" trượt vào góc trên trái 0,3 s, giữ 2 s, trượt ra, kèm tiếng vút; "full" = thẻ chương toàn màn hình kiểu cũ. Tập đã có câu chapter_title_card mà không đặt chapter_card thì giữ kiểu cũ. Kịch bản mới không viết câu "Chapter two..." nữa.

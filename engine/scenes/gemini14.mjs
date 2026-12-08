@@ -1201,6 +1201,14 @@
           drawPuppet(ctx, { x: 1240, y: 880, scale: 2.15, dir: -1, role: 'roman', weapon: 'sword', shield: true, cape: true, face: 'proud', phase: (t * 0.7) % 1, mode: 'idle' });
           return;
         }
+        if (p.left === 'none' && p.right === 'none') {   // empty camp: only the king at his fire, many small fires of the army far away
+          [[180, 690], [520, 700], [860, 676], [1080, 684], [1420, 702], [1760, 688], [1240, 668], [300, 672]].forEach(([fx, fy], i) => {
+            const f = 1 + Math.sin(t * 14 + i * 1.7) * 0.18, gl = ctx.createRadialGradient(fx, fy, 2, fx, fy, 70);
+            gl.addColorStop(0, 'rgba(251,146,60,0.45)'); gl.addColorStop(1, 'rgba(251,146,60,0)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(fx, fy, 70, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.moveTo(fx - 9, fy); ctx.quadraticCurveTo(fx - 6, fy - 14 * f, fx, fy - 24 * f); ctx.quadraticCurveTo(fx + 6, fy - 14 * f, fx + 9, fy); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(fx, fy - 5, 4, 0, Math.PI * 2); ctx.fill();
+          });
+        }
         // around the campfire: the king just left of the fire, the right-hand guest across the fire, the left-hand guest behind the king
         for (let i = 0; i < 3; i++) { const fx = W / 2 - 30 + i * 30, fh = 70 + Math.sin(t * 18 + i * 2) * 16;   // taller flames
           ctx.fillStyle = i === 1 ? '#fde047' : '#f97316'; ctx.beginPath(); ctx.moveTo(fx - 18, 800); ctx.quadraticCurveTo(fx - 14, 800 - fh * 0.6, fx + Math.sin(t * 9 + i) * 6, 800 - fh); ctx.quadraticCurveTo(fx + 14, 800 - fh * 0.6, fx + 18, 800); ctx.closePath(); ctx.fill(); }

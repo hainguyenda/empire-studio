@@ -773,9 +773,13 @@
         // params (all optional; without them the scene is the original drawing):
         //   ally_look "french" = musketeers in shakos on the wall; enemy_look "russian"|"cossack"|"french" = musket attackers + cannons instead of the ram/catapult
         //   weather "snow"; defenders_extra "bucket" = the feather-hat marshal on the wall holding a laundry bucket
-        const defRole = p.ally_look === 'french' ? 'french' : p.ally_look === 'russian' ? 'russian' : 'roman';
-        const atkRole = p.enemy_look === 'russian' || p.enemy_look === 'cossack' ? 'russian' : p.enemy_look === 'french' ? 'french' : 'rebel';
-        const guns = atkRole !== 'rebel', snow = p.weather === 'snow', bucket = p.defenders_extra === 'bucket';
+        //   attacker "ally" = roles swapped: your side (ally_look) climbs the ladders and fires the cannons, the enemy (enemy_look) holds the wall
+        const swap = p.attacker === 'ally';
+        const allyR = p.ally_look === 'french' ? 'french' : p.ally_look === 'russian' ? 'russian' : 'roman';
+        const enemyR = p.enemy_look === 'russian' || p.enemy_look === 'cossack' ? 'russian' : p.enemy_look === 'french' ? 'french' : 'rebel';
+        const defRole = swap ? (enemyR === 'rebel' ? 'roman' : enemyR) : allyR;
+        const atkRole = swap ? allyR : enemyR;
+        const guns = atkRole === 'french' || atkRole === 'russian', snow = p.weather === 'snow', bucket = p.defenders_extra === 'bucket' && !swap;
         const br = snow ? 0.45 + 0.45 * Math.sin(lt * 3.2) : 0;
         const CAN = [{ x: 1250, ph: 0 }, { x: 1600, ph: 0.6 }], CP = 1.5, FLY = 0.5;
         const cTau = CAN.map(c => { const r = lt - 0.2 - c.ph; let a = r % CP; if (a < 0) a += CP; return r < 0 ? 99 : a; });

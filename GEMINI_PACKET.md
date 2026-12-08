@@ -5,7 +5,7 @@
 > - *"Đọc packet. Làm PHẦN D: vẽ 10 cảnh mới theo chuẩn scene pack: …"* → Gemini trả file `.mjs`, gửi Claude để gắn vào app.
 > - *"Đọc packet. Góp ý / gợi ý 10 đề tài tập mới cho kênh."*
 >
-> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-07.
+> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-08.
 
 ---
 
@@ -79,7 +79,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - EXTRA SCENES (no characters; their built-in texts can be replaced with params {texts:{"BUILT-IN TEXT":"NEW TEXT", ...}}, keep replacements about as long as the original):
   map_dialogue: the 4-region map with leaders shouting speech bubbles. texts: "Pay up or I take Rome!", "Grain prices up 300%!", "Can we put this in an email?!".
   newspaper_spin: spinning newspaper front page. texts: "THE ROME DAILY  ·  200 AD  ·  PRICE: 2 DENARII", "EMPIRE GOES BROKE!", "NEW CEO FORGOT TREASURY PASSWORD", "EMERGENCY AUDIT!".
-  siege_wall: enemy siege of the city walls with rams and ladders.
+  siege_wall: enemy siege of the city walls with rams and ladders. Optional params: ally_look "french" (red musketeers in shakos firing from the wall instead of archers), enemy_look "russian"|"cossack"|"french" (musket attackers on the ladders, field cannons pounding the wall instead of the ram and catapult), weather "snow" (snowfall, snowy ground and wall, cold grey sky, frosty breath), defenders_extra "bucket" (the feather-hat marshal on the wall holding a laundry bucket). Without them: the original Roman siege.
   sea_fleet: harbour and fire ships burning an enemy fleet. texts: "OSTIA PORT", "SUPPLY CHAIN: LIT!".
   senate_chaos: senators yelling at the king. texts: "Q2 ALL-HANDS", "FIRE HIM!", "NO AUDIT!", "RESIGN!".
   org_chart: org chart of the court as a company. texts: "ROMAN ORG CHART · Q3 RESTRUCTURE", "YOU", "EMPEROR (CEO)", "CASSIUS", "CFO (TRAITOR)", "MARCUS", "VP SALES", "PTOLEMY", "SOLE VENDOR", "CLODIUS", "RIVAL VP", "PROMOTED ★".
@@ -498,6 +498,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-08** — Nâng cấp siege_wall (giữ id, không truyền param mới thì hình y như cũ, câu 77 tập Byzantium kiểm tra trùng từng byte): ally_look "french" (lính shako bắn súng hỏa mai, chớp lửa, khói trắng thay cung thủ), enemy_look "russian"/"cossack"/"french" (quân leo thang cầm súng lưỡi lê; bỏ xe phá cổng và máy bắn đá, thay bằng 2 khẩu đại bác bắn vào tường: khói, đá vỡ, rung màn hình), weather "snow" (tuyết rơi, đất và tường phủ tuyết, trời xám xanh, thở ra khói), defenders_extra "bucket" (Murat mũ lông vũ đứng trên tường cầm xô).
 - **2026-12-07** — Tuỳ chọn mới cho từng tập: `meta.king_hat: "bicorne"` → vua (bạn) đội mũ nhị giác Napoleon thay vương miện ở mọi cảnh (điện chầu, cận mặt vua, bảng chỉ số, họp Zoom, khung vua ở giáp chiến…). Tập không ghi (như Byzantium) vẫn đội vương miện, hình giữ nguyên.
 - **2026-12-07** — Video 2 "Napoleon 1812": 7 cảnh mới #147–#153 (niemen_river_crossing, grande_armee_march với season summer/spring, scorched_earth_village, supply_depot_wagons, lice_laundry_camp, cannon_battery_fire, river_raft_summit). Kiểu quân mới: ally_look "french" (áo đỏ, mũ shako, súng hỏa mai có lưỡi lê), enemy_look "russian" (áo xanh lá đậm, mũ lông) và "cossack" (giáo dài) cho ambush_forest, bridge_chokepoint, battle_clash, retreat_stampede, cavalry_charge (cavalry_charge thêm ally_look, enemy_look, stamp_text; ambush_forest bắn súng thay vì tên khi quân phục kích cầm súng). statue_unveil thêm who và held_item (bucket, sword); construction_wonder thêm structure "fortress_walls". Mũ mới "bicorne" trong thư viện nhân vật (4 góc nhìn). Giọng: Kokoro đọc lời người kể, câu có speaker đọc bằng giọng Edge của nhân vật; nhấn nhá theo tone dùng được cho cả Kokoro; tốc độ mặc định 1,15x. Danh sách cảnh bỏ 3 id bị liệt kê trùng: 151 cảnh.
 - **2026-12-07** — Âm thanh và camera theo chuẩn đo của skill RicksClips: bản xuất được nén nhẹ giọng và chuẩn −14 LUFS, đỉnh −1,5 dB (chuẩn YouTube); hiệu ứng âm thanh tự gắn theo hiệu ứng hình (bụp khi zoom, rầm khi rung, cộp khi đóng dấu, vút khi sang chương); nhạc nền tuỳ chọn (file của bạn) tự hạ khi có giọng; nghỉ giữa các câu 0,45 → 0,3 giây; camera luôn đẩy cận chậm trong mỗi câu, rung đổi chiều từng khung có nghiêng nhẹ, đổi bối cảnh thì hòa cảnh 7 khung thay cho cắt cứng.

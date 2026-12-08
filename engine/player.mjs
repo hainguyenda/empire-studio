@@ -38,7 +38,7 @@ function extra(mod, id) {
     let u = S.u;   // treasury_vault: default / "broke" = only the empty vault, "rich" = only the gold, "both" = empty then full
     if (id === 'treasury_vault' && p.phase !== 'rich' && p.phase !== 'both') u = S.u * (2.15 / 4.5);
     if (id === 'treasury_vault' && p.phase === 'rich') u = (2.2 + S.u * 2.3) / 4.5;
-    mod.renderScene(ctx, id, u, { ...tx, ...(p.texts || {}) });
+    mod.renderScene(ctx, id, u, { ...tx, ...(p.texts || {}) }, { ...looksOf(S), ...p });
   };
 }
 const X = (mod) => Object.fromEntries(mod.IDS.map(id => [id, extra(mod, id)]));

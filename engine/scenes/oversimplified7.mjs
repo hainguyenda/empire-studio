@@ -210,7 +210,7 @@
       /**
        * Draws a standalone cartoon head + headgear (for map_dialogue, org_chart, etc.)
        */
-      function drawHead(ctx, { x, y, R = 48, role = 'king', face = 'angry', dir = 1, sweat = false }) {
+      function drawHead(ctx, { x, y, R = 48, role = 'king', face = 'angry', dir = 1, sweat = false, breath = 0 }) {
         ctx.save();
         ctx.translate(x, y);
 
@@ -295,6 +295,35 @@
           ctx.fillStyle = '#cbd5e1';
           ctx.beginPath(); ctx.arc(-R * 0.95, -R * 0.15, R * 0.26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.beginPath(); ctx.arc(R * 0.95, -R * 0.15, R * 0.26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (role === 'french') {
+          // shako: flared black cylinder, gold plate, black visor, red pompom
+          ctx.fillStyle = '#1f1720';
+          ctx.beginPath(); ctx.moveTo(-R * 0.8, -R * 0.52); ctx.lineTo(-R * 0.92, -R * 1.66); ctx.lineTo(R * 0.92, -R * 1.66); ctx.lineTo(R * 0.8, -R * 0.52); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#facc15'; ctx.fillRect(-R * 0.9, -R * 1.62, R * 1.8, R * 0.14);
+          ctx.beginPath(); ctx.moveTo(0, -R * 1.34); ctx.lineTo(R * 0.26, -R * 1.05); ctx.lineTo(0, -R * 0.76); ctx.lineTo(-R * 0.26, -R * 1.05); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(dir * R * 0.3, -R * 0.52, R * 0.78, R * 0.15, dir * 0.12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.ellipse(0, -R * 1.92, R * 0.2, R * 0.34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (role === 'russian') {
+          // tall dark fur hat with a brass badge
+          ctx.fillStyle = '#2b1d16';
+          ctx.beginPath(); ctx.moveTo(-R * 0.92, -R * 0.5); ctx.lineTo(-R * 0.98, -R * 1.5);
+          for (let i = 0; i < 6; i++) { const x0 = -R * 0.98 + i * R * 0.392; ctx.quadraticCurveTo(x0 + R * 0.196, -R * 1.78, x0 + R * 0.392, -R * 1.5); }
+          ctx.lineTo(R * 0.92, -R * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, -R * 1.0, R * 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (role === 'marshal') {
+          // the show-off marshal: bicorne buried under a plume of feathers
+          ['#f8fafc', '#dc2626', '#facc15', '#f8fafc', '#38bdf8'].forEach((c, i) => {
+            ctx.fillStyle = c; ctx.save(); ctx.translate(-R * 0.3 + i * R * 0.16, -R * 1.35); ctx.rotate(-0.7 + i * 0.32);
+            ctx.beginPath(); ctx.ellipse(0, -R * 0.38, R * 0.16, R * 0.46, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); });
+          ctx.fillStyle = '#111014';
+          ctx.beginPath(); ctx.moveTo(-R * 1.5, -R * 0.56); ctx.quadraticCurveTo(-R * 0.7, -R * 1.85, 0, -R * 1.55); ctx.quadraticCurveTo(R * 0.7, -R * 1.85, R * 1.5, -R * 0.56); ctx.quadraticCurveTo(0, -R * 0.9, -R * 1.5, -R * 0.56); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(-R * 1.36, -R * 0.64); ctx.quadraticCurveTo(-R * 0.7, -R * 1.72, 0, -R * 1.45); ctx.quadraticCurveTo(R * 0.7, -R * 1.72, R * 1.36, -R * 0.64); ctx.stroke();
+          ctx.strokeStyle = INK;
+        }
+        if (breath > 0.02) {
+          // frosty breath puff in front of the mouth
+          ctx.fillStyle = `rgba(241, 245, 249, ${(0.85 * breath).toFixed(3)})`;
+          for (const [bx, by, br] of [[1.25, 0.32, 0.22], [1.55, 0.18, 0.28], [1.9, 0.02, 0.2]]) { ctx.beginPath(); ctx.arc(dir * R * bx, R * by, R * br * (0.7 + breath * 0.5), 0, Math.PI * 2); ctx.fill(); }
         }
         ctx.restore();
       }
@@ -307,8 +336,8 @@
           x = 0, y = 0, scale = 1, dir = 1,
           role = 'king', face = 'angry', sweat = false,
           phase = 0, mode = 'idle', // 'idle' | 'hop' | 'kick' | 'spin'
-          prop = 'none', // 'none' | 'sack' | 'pointer' | 'bow'
-          togaStripe = '#991b1b'
+          prop = 'none', // 'none' | 'sack' | 'pointer' | 'bow' | 'musket' | 'bucket_up'
+          togaStripe = '#991b1b', breath = 0, musketRot = 0.22
         } = opts;
 
         ctx.save();
@@ -380,6 +409,8 @@
         else if (role === 'senator') { bodyCol = '#f8f5ee'; shadeCol = '#d6cfc2'; }
         else if (role === 'rebel') { bodyCol = '#6b46c1'; shadeCol = '#4c1d95'; }
         else if (role === 'egypt') { bodyCol = '#d97706'; shadeCol = '#92400e'; }
+        else if (role === 'french' || role === 'marshal') { bodyCol = '#dc2626'; shadeCol = '#991b1b'; }
+        else if (role === 'russian') { bodyCol = '#166534'; shadeCol = '#14532d'; }
 
         const tg = ctx.createLinearGradient(-torsoW, 0, torsoW, 0);
         tg.addColorStop(0, bodyCol); tg.addColorStop(0.65, bodyCol); tg.addColorStop(1, shadeCol);
@@ -403,10 +434,19 @@
         } else if (role === 'roman') {
           ctx.fillStyle = '#aeb4c2'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
           rrect(ctx, -torsoW * 0.75, -torsoH * 0.86, torsoW * 1.5, torsoH * 0.55, 8); ctx.fill(); ctx.stroke();
+        } else if (role === 'french' || role === 'russian') {
+          ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(-torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(torsoW * 0.6, -torsoH * 0.16);
+          ctx.moveTo(torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(-torsoW * 0.6, -torsoH * 0.16); ctx.stroke();
+        } else if (role === 'marshal') {
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5;
+          for (const k of [-0.78, -0.64, -0.5, -0.36]) { ctx.beginPath(); ctx.moveTo(-torsoW * 0.55, torsoH * k); ctx.lineTo(torsoW * 0.55, torsoH * k); ctx.stroke(); }
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 2.6;
+          for (const s2 of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s2 * torsoW * 0.72, -torsoH * 0.9, 11, 6, s2 * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
         }
 
         // Head
-        drawHead(ctx, { x: 0, y: headY - hipY, R: headR, role, face, dir, sweat });
+        drawHead(ctx, { x: 0, y: headY - hipY, R: headR, role, face, dir, sweat, breath });
 
         // Front Arm + Round Ink Fist + Optional Prop
         const shY = -torsoH * 0.72;
@@ -431,6 +471,26 @@
         } else if (prop === 'bow') {
           ctx.strokeStyle = '#78350f'; ctx.lineWidth = 4.5;
           ctx.beginPath(); ctx.arc(hx, hy, 22, -Math.PI * 0.45, Math.PI * 0.45, dir < 0); ctx.stroke();
+        } else if (prop === 'musket') {
+          // flintlock musket with a fixed bayonet
+          ctx.save(); ctx.translate(hx, hy); ctx.rotate(musketRot * dir); ctx.lineWidth = 2.8; ctx.strokeStyle = INK;
+          ctx.fillStyle = '#92400e';
+          ctx.beginPath(); ctx.moveTo(-dir * 34, -5); ctx.lineTo(dir * 60, -3); ctx.lineTo(dir * 60, 3); ctx.lineTo(-dir * 14, 4); ctx.lineTo(-dir * 36, 12); ctx.lineTo(-dir * 42, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-dir * 6, -6); ctx.lineTo(dir * 86, -6); ctx.stroke();
+          ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(dir * 82, -9); ctx.lineTo(dir * 118, -6); ctx.lineTo(dir * 82, -3); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        } else if (prop === 'bucket_up') {
+          // arm raised high, holding a laundry bucket
+          const ux = dir * 50, uy = shY - 24;
+          ctx.strokeStyle = INK; ctx.lineWidth = 6.8; ctx.beginPath(); ctx.moveTo(-dir * torsoW * 0.1, shY); ctx.lineTo(ux, uy); ctx.stroke();
+          ctx.save(); ctx.translate(ux, uy - 6); ctx.rotate(-0.15 * dir);
+          ctx.fillStyle = '#a16207'; ctx.strokeStyle = INK; ctx.lineWidth = 3.4;
+          ctx.beginPath(); ctx.moveTo(-20, -30); ctx.lineTo(20, -30); ctx.lineTo(15, 4); ctx.lineTo(-15, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#475569'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-18, -20); ctx.lineTo(18, -20); ctx.moveTo(-16, -6); ctx.lineTo(16, -6); ctx.stroke();
+          ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -30, 22, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+          ctx.fillStyle = '#93c5fd'; ctx.beginPath(); ctx.ellipse(0, -30, 19, 5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
         }
 
         ctx.restore();
@@ -709,7 +769,16 @@
       }
 
       // --- SCENE #17: siege_wall (8.0s - 12.5s) ---
-      function renderSiegeWall(ctx, lt) {
+      function renderSiegeWall(ctx, lt, p = {}) {
+        // params (all optional; without them the scene is the original drawing):
+        //   ally_look "french" = musketeers in shakos on the wall; enemy_look "russian"|"cossack"|"french" = musket attackers + cannons instead of the ram/catapult
+        //   weather "snow"; defenders_extra "bucket" = the feather-hat marshal on the wall holding a laundry bucket
+        const defRole = p.ally_look === 'french' ? 'french' : p.ally_look === 'russian' ? 'russian' : 'roman';
+        const atkRole = p.enemy_look === 'russian' || p.enemy_look === 'cossack' ? 'russian' : p.enemy_look === 'french' ? 'french' : 'rebel';
+        const guns = atkRole !== 'rebel', snow = p.weather === 'snow', bucket = p.defenders_extra === 'bucket';
+        const br = snow ? 0.45 + 0.45 * Math.sin(lt * 3.2) : 0;
+        const CAN = [{ x: 1250, ph: 0 }, { x: 1600, ph: 0.6 }], CP = 1.5, FLY = 0.5;
+        const cTau = CAN.map(c => { const r = lt - 0.2 - c.ph; let a = r % CP; if (a < 0) a += CP; return r < 0 ? 99 : a; });
         // Ram slam every 1.1s
         const ramCycle = (lt % 1.1) / 1.1;
         const ramHit = ramCycle > 0.72 && ramCycle < 0.92;
@@ -717,6 +786,10 @@
         if (ramHit) {
           const a = 15 * (1 - (ramCycle - 0.72) / 0.2);
           sx = Math.sin(lt * 95) * a; sy = Math.cos(lt * 80) * a;
+        }
+        if (guns) {   // shake on every cannonball hitting the wall (no ram)
+          const hit = Math.max(0, ...cTau.map(a => (a >= FLY && a < FLY + 0.25 ? 1 - (a - FLY) / 0.25 : 0)));
+          sx = Math.sin(lt * 95) * 16 * hit; sy = Math.cos(lt * 80) * 12 * hit;
         }
 
         ctx.save(); ctx.translate(sx, sy);
@@ -727,15 +800,20 @@
         sky.addColorStop(0.5, '#7c2d12');
         sky.addColorStop(1, '#ea580c');
         ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+        if (snow) {   // cold grey-blue winter sky
+          const ws = ctx.createLinearGradient(0, 0, 0, 760);
+          ws.addColorStop(0, '#1e293b'); ws.addColorStop(0.55, '#64748b'); ws.addColorStop(1, '#cbd5e1');
+          ctx.fillStyle = ws; ctx.fillRect(0, 0, W, H);
+        }
 
         // Rising smoke plumes & glowing embers
         for (let i = 0; i < 8; i++) {
           const cx = 360 + i * 210 + Math.sin(lt + i) * 24;
           const cy = 540 - ((lt * 45 + i * 80) % 480);
-          ctx.fillStyle = 'rgba(24, 18, 26, 0.36)';
+          ctx.fillStyle = snow ? 'rgba(226, 232, 240, 0.28)' : 'rgba(24, 18, 26, 0.36)';
           ctx.beginPath(); ctx.arc(cx, cy, 70 + (i % 3) * 28, 0, Math.PI * 2); ctx.fill();
         }
-        for (let i = 0; i < 24; i++) {
+        for (let i = 0; i < 24 && !snow; i++) {
           const ex = (hash01(i * 5.1) * W + lt * 60) % W;
           const ey = H - ((hash01(i * 9.3) * H + lt * 130) % H);
           ctx.fillStyle = '#fde047';
@@ -746,6 +824,14 @@
         ctx.fillStyle = '#59442e'; ctx.fillRect(0, 720, W, 360);
         ctx.strokeStyle = INK; ctx.lineWidth = 5;
         ctx.beginPath(); ctx.moveTo(0, 720); ctx.lineTo(W, 720); ctx.stroke();
+        if (snow) {   // snow-covered field with drifts and footprints
+          ctx.fillStyle = '#e2e8f0'; ctx.fillRect(0, 720, W, 360);
+          ctx.fillStyle = '#cbd5e1';
+          for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.ellipse(120 + i * 230, 760 + (i % 3) * 60, 140, 18, 0, 0, Math.PI * 2); ctx.fill(); }
+          ctx.fillStyle = 'rgba(100,116,139,0.35)';
+          for (let i = 0; i < 26; i++) { ctx.beginPath(); ctx.ellipse(700 + i * 45, 830 + (i % 2) * 14, 9, 5, 0, 0, Math.PI * 2); ctx.fill(); }
+          ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 720); ctx.lineTo(W, 720); ctx.stroke();
+        }
 
         // Left third: Towering Roman Stone Fortress Wall + Battlements + Gate
         ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
@@ -759,16 +845,32 @@
         rrect(ctx, 410, 520, 150, 290, 12); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#475569';
         [570, 650, 730].forEach(gy => { ctx.fillRect(412, gy, 146, 18); ctx.strokeRect(412, gy, 146, 18); });
+        if (snow) {   // snow caps on the battlements and along the wall top, icicles under the gate beam
+          ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+          for (let bx = 20; bx < 540; bx += 92) { rrect(ctx, bx - 4, 157, 64, 16, 8); ctx.fill(); ctx.stroke(); }
+          rrect(ctx, -6, 214, 568, 14, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#e0f2fe';
+          for (let k = 0; k < 7; k++) { ctx.beginPath(); ctx.moveTo(420 + k * 20, 520); ctx.lineTo(428 + k * 20, 548 + (k % 3) * 10); ctx.lineTo(436 + k * 20, 520); ctx.closePath(); ctx.fill(); }
+        }
 
         // 5 Roman Archers on ramparts firing downward
         for (let i = 0; i < 5; i++) {
-          drawPuppet(ctx, { x: 85 + i * 105, y: 222, scale: 1.05, dir: 1, role: 'roman', face: 'angry', prop: 'bow', phase: (lt + i * 0.2) % 1, mode: 'idle' });
+          if (bucket && i === 2) continue;
+          drawPuppet(ctx, { x: 85 + i * 105, y: 222, scale: 1.05, dir: 1, role: defRole, face: 'angry', prop: defRole === 'roman' ? 'bow' : 'musket', phase: (lt + i * 0.2) % 1, mode: 'idle', breath: br });
+          if (defRole !== 'roman') {   // muzzle flash + white powder smoke
+            const a = (lt * 0.9 + i * 0.23) % 1, mx = 85 + i * 105 + 118, my = 222 - 66;
+            if (a < 0.12) { ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(mx, my, 16 * (1 - a / 0.12) + 5, 0, Math.PI * 2); ctx.fill(); }
+            ctx.fillStyle = `rgba(241, 245, 249, ${(0.8 * (1 - a)).toFixed(3)})`;
+            for (const [dx, dy, r] of [[0, 0, 18], [22, -10, 15], [10, 12, 14]]) { ctx.beginPath(); ctx.arc(mx + dx + a * 50, my + dy - a * 30, r * (0.6 + a), 0, Math.PI * 2); ctx.fill(); }
+          }
         }
+        if (bucket) drawPuppet(ctx, { x: 290, y: 222, scale: 1.3, dir: 1, role: 'marshal', face: 'proud', prop: 'bucket_up', phase: lt % 1, mode: 'idle', breath: br });
         // Curved arrow volleys from ramparts
         for (let i = 0; i < 14; i++) {
           const u = ((lt * 1.1 + i * 0.17) % 1);
           const ax = lerp(420, 1280 + hash01(i * 4) * 350, u);
           const ay = lerp(210, 790, u) - Math.sin(u * Math.PI) * 140;
+          if (defRole !== 'roman') { ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ax, ay, 4.5, 0, Math.PI * 2); ctx.fill(); continue; }
           ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 3.5;
           ctx.beginPath(); ctx.moveTo(ax - 22, ay - 12); ctx.lineTo(ax, ay); ctx.stroke();
         }
@@ -794,17 +896,18 @@
             const climbP = (lt * 0.55) % 1;
             if (climbP < 0.65) {
               const u = climbP / 0.65;
-              drawPuppet(ctx, { x: lerp(lx + 130, lx + 15, u), y: lerp(770, 270, u), scale: 1.05, dir: -1, role: 'rebel', face: 'rage', phase: lt * 2, mode: 'hop' });
+              drawPuppet(ctx, { x: lerp(lx + 130, lx + 15, u), y: lerp(770, 270, u), scale: 1.05, dir: -1, role: atkRole, face: 'rage', phase: lt * 2, mode: 'hop', prop: atkRole === 'rebel' ? 'none' : 'musket', musketRot: -1.1, breath: br });
             } else {
               const bt = (climbP - 0.65) / 0.35;
-              drawPuppet(ctx, { x: lx + 15 + bt * 480, y: 270 - bt * 240 + 620 * bt * bt, scale: 1.05, dir: -1, role: 'rebel', face: 'ko', phase: bt * 3, mode: 'spin' });
+              drawPuppet(ctx, { x: lx + 15 + bt * 480, y: 270 - bt * 240 + 620 * bt * bt, scale: 1.05, dir: -1, role: atkRole, face: 'ko', phase: bt * 3, mode: 'spin' });
             }
           } else {
             const u = ((lt * 0.35 + 0.3) % 0.8);
-            drawPuppet(ctx, { x: lerp(lx + 130, lx + 15, u), y: lerp(770, 270, u), scale: 1.05, dir: -1, role: 'rebel', face: 'angry', phase: lt * 2, mode: 'hop' });
+            drawPuppet(ctx, { x: lerp(lx + 130, lx + 15, u), y: lerp(770, 270, u), scale: 1.05, dir: -1, role: atkRole, face: 'angry', phase: lt * 2, mode: 'hop', prop: atkRole === 'rebel' ? 'none' : 'musket', musketRot: -1.1, breath: br });
           }
         });
 
+        if (!guns) {
         // Roofed wooden wheeled battering ram slamming gate every 1.1s
         const ramOffset = ramCycle < 0.72 ? lerp(110, 0, smoothstep(0.45, 0.72, ramCycle)) : lerp(0, 110, (ramCycle - 0.72) / 0.28);
         const rx = 565 + ramOffset;
@@ -856,6 +959,43 @@
             ctx.fillStyle = 'rgba(254, 240, 138, 0.85)';
             ctx.beginPath(); ctx.arc(550, 310, 75, 0, Math.PI * 2); ctx.fill();
           }
+        }
+        } else {
+          // attackers' field guns pound the wall: flash, smoke, cannonball, stone chips flying off the wall
+          CAN.forEach((c, k) => {
+            const a = cTau[k], rec = a < 0.3 ? 1 - a / 0.3 : 0, gx = c.x + rec * 26, gy = 820;
+            drawPuppet(ctx, { x: c.x + 150, y: 830, scale: 1.25, dir: -1, role: atkRole, face: a < 0.3 ? 'rage' : 'angry', phase: lt + k, mode: 'idle', breath: br });
+            ctx.save(); ctx.translate(gx, gy); ctx.scale(-1.5, 1.5); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+            ctx.fillStyle = 'rgba(15,10,14,0.25)'; ctx.beginPath(); ctx.ellipse(0, 0, 70, 9, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = atkRole === 'french' ? '#7f1d1d' : '#14532d';
+            ctx.beginPath(); ctx.moveTo(-80, -6); ctx.lineTo(10, -40); ctx.lineTo(18, -26); ctx.lineTo(-74, 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.save(); ctx.translate(4, -46); ctx.rotate(-0.16);
+            const g = ctx.createLinearGradient(0, -14, 0, 14); g.addColorStop(0, '#fde68a'); g.addColorStop(0.5, '#d97706'); g.addColorStop(1, '#92400e');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-40, -16); ctx.lineTo(70, -10); ctx.lineTo(70, 10); ctx.lineTo(-40, 16); ctx.quadraticCurveTo(-54, 0, -40, -16); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#92400e'; rrect(ctx, 64, -13, 12, 26, 3); ctx.fill(); ctx.stroke();
+            ctx.restore();
+            ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(0, -30, 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.lineWidth = 3.5; for (let i = 0; i < 6; i++) { const an = i * Math.PI / 3; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(Math.cos(an) * 24, -30 + Math.sin(an) * 24); ctx.stroke(); }
+            ctx.restore();
+            const mx = c.x - 115, my = gy - 92;   // muzzle (gun faces left)
+            if (a < 0.12) { ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(mx - 10, my, 34 * (1 - a / 0.12) + 8, 0, Math.PI * 2); ctx.fill(); }
+            if (a < CP) { ctx.fillStyle = `rgba(241, 245, 249, ${(0.85 * (1 - a / CP)).toFixed(3)})`;
+              for (const [dx, dy, r] of [[0, 0, 40], [-40, -18, 32], [-20, 22, 30], [30, -30, 28]]) { ctx.beginPath(); ctx.arc(mx + dx - a * 70, my + dy - a * 90, r * (0.6 + a * 0.8), 0, Math.PI * 2); ctx.fill(); } }
+            const tx = 560, ty = 330 + k * 170;
+            if (a < FLY) { const u = a / FLY; ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(lerp(mx, tx, u), lerp(my, ty, u) - Math.sin(u * Math.PI) * 120, 12, 0, Math.PI * 2); ctx.fill(); }
+            else if (a < FLY + 0.7) { const u = (a - FLY) / 0.7;
+              ctx.fillStyle = `rgba(214, 211, 209, ${(0.9 * (1 - u)).toFixed(3)})`;
+              for (const [dx, dy, r] of [[0, 0, 46], [30, -30, 34], [-10, 30, 30]]) { ctx.beginPath(); ctx.arc(tx + dx + u * 40, ty + dy - u * 40, r * (0.5 + u), 0, Math.PI * 2); ctx.fill(); }
+              ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+              for (let j = 0; j < 6; j++) { const ang = -1.2 + j * 0.45, d = 30 + u * 220; ctx.save(); ctx.translate(tx + Math.cos(ang) * d, ty + Math.sin(ang) * d + u * u * 260); ctx.rotate(u * 6 + j);
+                ctx.fillRect(-10, -8, 20, 16); ctx.strokeRect(-10, -8, 20, 16); ctx.restore(); }
+              if (u < 0.3) { ctx.fillStyle = 'rgba(254, 240, 138, 0.8)'; ctx.beginPath(); ctx.arc(tx, ty, 60 * (1 - u / 0.3) + 10, 0, Math.PI * 2); ctx.fill(); } }
+          });
+        }
+        if (snow) {   // falling snow in front of everything
+          ctx.fillStyle = '#ffffff';
+          for (let i = 0; i < 90; i++) { const fx = (hash01(i * 3.7) * W + Math.sin(lt * 1.5 + i) * 30 - lt * 40 + W) % W, fy = (hash01(i * 8.1) * H + lt * (60 + hash01(i) * 70)) % 950;
+            ctx.beginPath(); ctx.arc(fx, fy, 2.5 + hash01(i * 1.3) * 3.5, 0, Math.PI * 2); ctx.fill(); }
         }
         ctx.restore();
       }
@@ -1247,11 +1387,11 @@ const DUR = Object.fromEntries(SCENES.map(s => [s.id, s.end - s.start]));
 let baked = false;
 export const IDS = Object.keys(FN);
 // texts: {"TEXT IN THE SCENE": "REPLACEMENT"} swaps any text the scene writes (drawing code untouched)
-export function renderScene(ctx, id, u, texts) {
+export function renderScene(ctx, id, u, texts, params = {}) {
   
   const map = texts && Object.keys(texts).length ? texts : null, sw = s => (map && Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s);
   const f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
   if (map) { ctx.fillText = function (s, ...a) { return f.call(this, sw(s), ...a); }; ctx.strokeText = function (s, ...a) { return st.call(this, sw(s), ...a); }; ctx.measureText = function (s) { return mt.call(this, sw(s)); }; }
-  try { FN[id](ctx, Math.min(0.999, Math.max(0, u)) * DUR[id]); }
+  try { FN[id](ctx, Math.min(0.999, Math.max(0, u)) * DUR[id], params || {}); }
   finally { if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
 }

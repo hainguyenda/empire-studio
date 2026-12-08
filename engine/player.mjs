@@ -13,6 +13,11 @@ import { isDialogue, speakerName } from '../core/speakers.mjs';
 // scene packs (GEMINI_PACKET.md): render(ctx, t, params, info) on 1920x1080, t = 0..dur seconds stretched over the beat;
 // params = the scene's defaults + the beat's params; params.texts swaps any text the scene writes
 // faction looks for battle scenes: beat params > chapter (chapters[].ally_look / enemy_look) > meta.ally_look / meta.enemy_look
+// the episode's era: meta.era, or "napoleonic" when the king wears the bicorne or the general's cast wears one
+export function eraOf(tl) {
+  const m = (tl && tl.meta) || {}, g = (tl && tl.cast && tl.cast.general) || {};
+  return m.era || (m.king_hat === 'bicorne' || g.hat === 'bicorne' || /napoleon/i.test(g.outfit || '') ? 'napoleonic' : null);
+}
 function looksOf(S) {
   const tl = S.tl || {}, ch = (tl.chapters || []).find(c => c.id === S.beat.chapter) || {}, m = tl.meta || {}, o = {};
   for (const k of ['ally_look', 'enemy_look']) { const v = ch[k] || m[k]; if (v) o[k] = v; }
@@ -67,6 +72,8 @@ function g14(id) {
     if (id === 'king_meme_closeup' && !p.face && ch?.face) p.face = ch.face;
     if (id === 'throne_hall') throneAuto(p, S.beat);
     if (id === 'empire_map') { for (const r of REG) { if (p.tags?.[r] && !p['tag_' + r]) p['tag_' + r] = p.tags[r]; const lb = S.tl.map?.regions?.[r]?.label; if (lb && !p['label_' + r]) p['label_' + r] = lb; }
+      // Napoleonic episodes: regions keep the episode map's colours, and a region the line does not tag shows no tag (older episodes keep the template look)
+      if (eraOf(S.tl) === 'napoleonic') for (const r of REG) { const c = S.tl.map?.regions?.[r]?.color; if (c && !p['col_' + r]) p['col_' + r] = c; if (p['tag_' + r] === undefined) p['tag_' + r] = ''; }
       if (p.show_arrows === undefined) p.show_arrows = Array.isArray(p.arrows) ? p.arrows.length > 0 : true; }
     render14(ctx, id, p, S.u * 4);
   };
@@ -141,7 +148,7 @@ export function createPlayer(canvas, opts = {}) {
     },
     beatAt(f) { const i = TL.beats.findIndex(b => f >= b.f0 && f < b.f1); return i < 0 ? TL.beats.length - 1 : i; },
     render(f, c2 = ctx, noSubs = false) {
-      globalThis.EMPIRE_KING_HAT = (TL.meta && TL.meta.king_hat) || null;
+      globalThis.EMPIRE_KING_HAT = (TL.meta && TL.meta.king_hat) || null; globalThis.EMPIRE_ERA = eraOf(TL);
       const bi = P.beatAt(f), beat = TL.beats[bi];
       const S = { f, beat, prev: TL.beats[bi - 1], next: TL.beats[bi + 1], tl: TL, d: f - beat.f0, len: beat.f1 - beat.f0, fps: TL.fps };
       S.u = clamp(S.d / S.len); S.img = c => IMG.get(keyOf(c.who, stateOf(c)));

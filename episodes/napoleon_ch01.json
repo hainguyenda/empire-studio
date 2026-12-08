@@ -1,0 +1,758 @@
+{
+ "meta": {
+  "episode_id": "napoleon_1812",
+  "title": "You Wake Up as Napoleon in 1812... and You Know How Russia Ends",
+  "title_vi": "Bạn tỉnh dậy làm Napoleon năm 1812... và bạn biết nước Nga kết thúc ra sao",
+  "era_year": 1812,
+  "empire_name": "France",
+  "era": "napoleonic",
+  "king_hat": "bicorne",
+  "ally_look": "french",
+  "enemy_look": "russian"
+ },
+ "initial_stats": {
+  "gold": 300,
+  "food": 24,
+  "army": 600000,
+  "morale": 90
+ },
+ "map": {
+  "regions": {
+   "home": {
+    "label": "FRANCE (YOU)",
+    "color": "#dc2626"
+   },
+   "north": {
+    "label": "RUSSIA",
+    "color": "#166534"
+   },
+   "west": {
+    "label": "BRITAIN",
+    "color": "#3d5a80"
+   },
+   "south": {
+    "label": "AUSTRIA",
+    "color": "#d9a441"
+   }
+  }
+ },
+ "cast": {
+  "king": {
+   "role": "king",
+   "name": "You (Napoleon)",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "outfit_alt": "officeShirt",
+   "hair": "sidePart",
+   "hat": "bicorne",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  },
+  "general": {
+   "role": "general",
+   "name": "Marshal Murat",
+   "office_analog": "Head of Sales",
+   "form": "chad",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "hair": "curlyCrop",
+   "hat": "bicorne",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  },
+  "chancellor": {
+   "role": "minister",
+   "name": "Quartermaster Daru",
+   "office_analog": "Head of Operations",
+   "form": "elder",
+   "size": "thin",
+   "outfit": "napoleonic",
+   "hair": "elderGrey",
+   "outfit_pal": {
+    "a": "#7a2434",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  },
+  "envoy": {
+   "role": "envoy",
+   "name": "The Tsar's Envoy",
+   "office_analog": "Client's lawyer",
+   "form": "noodle",
+   "size": "thin",
+   "outfit": "napoleonic",
+   "hair": "slickBack",
+   "hat": "bicorne",
+   "outfit_pal": {
+    "a": "#166534",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "index": 1,
+   "title": "The Project You Already Know Fails",
+   "title_vi": "Dự án bạn đã biết sẽ thất bại"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "siege_wall",
+   "text": "December, eighteen twelve. Thirty thousand Russians are charging through the snow at your walls, and they brought ladders.",
+   "text_vi": "Tháng Mười Hai năm 1812. Ba mươi nghìn quân Nga đang lao qua tuyết đánh vào tường thành của bạn, và họ mang theo thang.",
+   "params": {
+    "ally_look": "french",
+    "enemy_look": "russian",
+    "weather": "snow"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "ladders",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "siege_wall",
+   "text": "And the only man standing between them and you is a marshal in a feather hat, holding a laundry bucket.",
+   "text_vi": "Và người duy nhất đứng giữa họ với bạn là một ông thống chế đội mũ lông vũ, tay cầm cái xô giặt đồ.",
+   "params": {
+    "ally_look": "french",
+    "enemy_look": "russian",
+    "weather": "snow",
+    "defenders_extra": "bucket"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "bucket",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "To understand how we got here, we go back six months. Also, at some point, there will be rabbits.",
+   "text_vi": "Muốn hiểu vì sao ra nông nỗi này, phải quay lại sáu tháng trước. À, và đến một lúc nào đó, sẽ có thỏ.",
+   "params": {
+    "face": "troll",
+    "pop_text": "6 MONTHS EARLIER"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "rabbits",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "office_isekai",
+   "text": "Ten p.m. on a Friday, you're reading about a project that failed so badly they still teach it in business school.",
+   "text_vi": "Mười giờ tối thứ Sáu, bạn đang đọc về một dự án thất bại thảm đến mức trường kinh doanh vẫn còn đem ra dạy.",
+   "params": {
+    "phase": "desk",
+    "kpi_text": "PROJECT RUSSIA: -96%"
+   },
+   "characters": [
+    {
+     "who": "king@alt",
+     "face": "tired",
+     "pose": "sit_chair"
+    }
+   ],
+   "anchors": [],
+   "tone": "excited"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "office_isekai",
+   "text": "You turn the page, the room flashes white, and now you are the project.",
+   "text_vi": "Bạn lật trang, căn phòng lóe trắng, và giờ chính bạn là dự án đó.",
+   "params": {
+    "phase": "flash",
+    "kpi_text": "PROJECT RUSSIA: -96%",
+    "year_text": "YEAR 1812!"
+   },
+   "characters": [
+    {
+     "who": "king@alt",
+     "face": "terrified",
+     "pose": "flinch"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "flashes",
+      1
+     ],
+     "event": "flash"
+    },
+    {
+     "at": [
+      "project",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "niemen_river_crossing",
+   "text": "June twenty fourth, eighteen twelve. You sit on a white horse, watching six hundred thousand men cross a river into Russia.",
+   "text_vi": "Ngày 24/6/1812. Bạn ngồi trên lưng ngựa trắng, nhìn sáu trăm nghìn người vượt sông tiến vào nước Nga.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "six",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "coronation_ceremony",
+   "text": "Congratulations. You are Napoleon, Emperor of France, and you just launched the worst project in European history.",
+   "text_vi": "Chúc mừng. Bạn là Napoleon, Hoàng đế nước Pháp, vừa khởi động dự án tệ nhất lịch sử châu Âu.",
+   "params": {
+    "texts": {
+     "ALL HAIL THE NEW CEO! 👑": "ALL HAIL EMPEROR NAPOLEON!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "worst",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "newspaper_spin",
+   "text": "Your HR file says five foot two. Relax, those are French inches. In real ones you're about five seven. British cartoonists just hate you.",
+   "text_vi": "Hồ sơ nhân sự ghi bạn cao 1m58. Bình tĩnh, đó là đơn vị đo của Pháp. Đổi ra thì bạn cao khoảng 1m70, bình thường. Chỉ là họa sĩ biếm họa Anh ghét bạn thôi.",
+   "params": {
+    "texts": {
+     "THE ROME DAILY  ·  200 AD  ·  PRICE: 2 DENARII": "THE LONDON GAZETTE  ·  1812  ·  PRICE: 1 PENNY",
+     "EMPIRE GOES BROKE!": "NAPOLEON: ONLY 5 FT 2!",
+     "NEW CEO FORGOT TREASURY PASSWORD": "(FRENCH INCHES. REALLY ABOUT 5 FT 7)",
+     "Senators blame 'minor clerical error'.": "British cartoonists deny everything.",
+     "EMERGENCY AUDIT!": "FAKE NEWS!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "hate",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "council_office_split",
+   "text": "In office terms, the board approved it, the budget is spent, and the whole team is already on the bus.",
+   "text_vi": "Nói kiểu công sở: hội đồng đã duyệt, ngân sách đã chi, cả đội đã lên xe.",
+   "params": {
+    "left_title": "GRAND ARMY 1812",
+    "right_title": "PROJECT KICKOFF",
+    "left_label": "600,000 MEN MARCH EAST",
+    "right_label": "BUDGET ALREADY SPENT",
+    "stamp_text": "NO TURNING BACK!"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "bus",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "On paper it looks amazing: six hundred thousand men, three hundred gold, morale at ninety.",
+   "text_vi": "Trên giấy thì tuyệt vời: sáu trăm nghìn quân, ba trăm vàng, lòng quân chín mươi.",
+   "params": {
+    "focus": "army",
+    "caption": "600,000 MEN · MORALE 90"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "proud"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "six",
+      1
+     ],
+     "event": "tick",
+     "target": "army"
+    }
+   ],
+   "tone": "proud"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "But the wagons carry twenty four days of food, and Moscow is three months away.",
+   "text_vi": "Nhưng xe lương chỉ chở đủ 24 ngày, mà đường tới Moscow mất ba tháng.",
+   "params": {
+    "focus": "food",
+    "caption": "FOOD: 24 DAYS · MOSCOW: 90"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "nervous"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "twenty",
+      1
+     ],
+     "event": "tick",
+     "target": "food"
+    }
+   ],
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "iceberg_chart",
+   "text": "Everyone remembers the Russian winter. Almost nobody remembers what killed this army first: hunger, dirty water and lice.",
+   "text_vi": "Ai cũng nhớ mùa đông nước Nga. Gần như chẳng ai nhớ thứ giết đạo quân này trước tiên: đói, nước bẩn và chấy rận.",
+   "params": {
+    "texts": {
+     "OFFICIAL HISTORY (10%)": "WHAT EVERYONE REMEMBERS",
+     "\"Glorious Genius Roman Strategy\"": "\"The Russian Winter\"",
+     "• Paid 300 Gold in Secret Bribes": "• Snow, snow, more snow",
+     "THE REAL STORY (90%) 🧊": "WHAT KILLED THEM FIRST 🧊",
+     "• Unpaid Interns Built the Aqueduct": "• Hunger: empty wagons",
+     "• Deleted the Treasury Spreadsheet": "• Dirty water",
+     "• Pure Blind Luck & Pizza Fridays": "• Lice and typhus"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "lice",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "war_camp",
+   "text": "Then your cavalry marshal, Joachim Murat, rides up wearing more feathers than a parrot.",
+   "text_vi": "Rồi thống chế kỵ binh Joachim Murat phi ngựa tới, gắn lông vũ còn nhiều hơn con vẹt.",
+   "params": {
+    "left": "none",
+    "right": "general",
+    "right_face": "troll",
+    "enter": "right",
+    "mounted": "right"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "parrot",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "war_camp",
+   "text": "Twenty days, Sire! We beat the Russians and eat dinner in Moscow!",
+   "text_vi": "Hai mươi ngày thôi, Bệ hạ! Đánh bại quân Nga rồi ăn tối ở Moscow!",
+   "params": {
+    "left": "none",
+    "right": "general",
+    "right_face": "troll",
+    "mounted": "right",
+    "bubble": "Twenty days, Sire!",
+    "bubble_from": "right",
+    "king_face": "sus"
+   },
+   "characters": [],
+   "anchors": [],
+   "tone": "sarcastic",
+   "speaker": "general"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "checklist_clipboard",
+   "text": "You check Murat's KPI sheet. One goal: capture enemy flags. Nothing about horses. Nothing about coming back.",
+   "text_vi": "Bạn xem bảng KPI của Murat. Đúng một mục tiêu: cướp cờ địch. Không có gì về ngựa. Không có gì về việc quay về.",
+   "params": {
+    "texts": {
+     "EMPEROR ANNUAL GOALS · 200 AD": "MURAT · KPI 1812",
+     "1. Fix Imperial Cashflow": "1. Capture enemy flags",
+     "2. Defeat Gaul Rebellion": "2. Capture MORE flags",
+     "3. Exile Senator Cassius": "3. Look fabulous",
+     "4. Take ONE Peaceful Weekend Off": "4. Horses? Food? Not my job",
+     "FAIL! (NEW PERSIAN INVASION!) ❌": "NO PLAN TO COME BACK ❌"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "back",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "So he will charge anything with a flag on it. Including, probably, a laundry line.",
+   "text_vi": "Vậy là thứ gì có cờ hắn cũng lao vào. Kể cả, chắc là, một dây phơi đồ.",
+   "params": {
+    "face": "troll",
+    "pop_text": "KPI: FLAGS"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "laundry",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "war_room_sandtable",
+   "text": "New rule. Nobody marches faster than the food.",
+   "text_vi": "Luật mới. Không ai được đi nhanh hơn xe lương.",
+   "params": {
+    "texts": {
+     "OPERATION: BREAK MERGER": "NEW RULE",
+     "NORTH 20K": "DEPOT",
+     "SOUTH 30K": "DEPOT",
+     "YOU": "ARMY",
+     "DIVIDE & CONQUER!": "FOOD FIRST!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "food",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "deadpan",
+   "speaker": "you"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "war_room_sandtable",
+   "text": "Every hundred miles, the army stops, builds a food depot, and only then moves on.",
+   "text_vi": "Cứ mỗi trăm dặm, cả đạo quân dừng lại, xây kho lương, rồi mới đi tiếp.",
+   "params": {
+    "texts": {
+     "OPERATION: BREAK MERGER": "EVERY 100 MILES",
+     "NORTH 20K": "DEPOT 1",
+     "SOUTH 30K": "DEPOT 2",
+     "YOU": "ARMY",
+     "DIVIDE & CONQUER!": "STOP · BUILD · MOVE"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "depot",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "excited"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "war_camp",
+   "text": "A depot? Sire, we're an army, not a grocery store!",
+   "text_vi": "Kho lương ư? Bệ hạ, chúng ta là quân đội, đâu phải tiệm tạp hóa!",
+   "params": {
+    "left": "chancellor",
+    "left_face": "troll",
+    "right": "general",
+    "right_face": "rage",
+    "bubble": "A depot? We're an army!",
+    "bubble_from": "right",
+    "king_face": "deadInside"
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "grocery",
+      1
+     ],
+     "event": "punch"
+    }
+   ],
+   "tone": "sarcastic",
+   "speaker": "general"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "pie_chart_budget",
+   "text": "Only your quartermaster, Pierre Daru, nods. He's the one man in camp who actually did the math.",
+   "text_vi": "Chỉ quan hậu cần Pierre Daru gật đầu. Ông là người duy nhất trong trại thực sự đã làm phép tính.",
+   "params": {
+    "texts": {
+     "IMPERIAL ANNUAL BUDGET BREAKDOWN · 200 AD": "WHERE ARMIES DIE · DARU'S MATH",
+     "28% ARMY": "20% BATTLE",
+     "18% ROADS": "5% WINTER",
+     "6% BREAD": "5% OTHER",
+     "48% CASSIUS": "70% HUNGER & DISEASE",
+     "28% — Roman Legions": "20% — Battles",
+     "18% — Roads & Aqueducts": "05% — Winter",
+     "06% — Public Grain Dole": "05% — Other",
+     "48% — Cassius \"Admin Fees\"": "70% — Hunger & Disease",
+     "EMBEZZLEMENT DETECTED! 🚨": "FEED THEM FIRST!"
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "math",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "proud"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "pie_chart_budget",
+   "text": "Finally, Sire. Someone who reads my spreadsheets.",
+   "text_vi": "Cuối cùng cũng có người đọc bảng tính của thần, thưa Bệ hạ.",
+   "params": {
+    "texts": {
+     "IMPERIAL ANNUAL BUDGET BREAKDOWN · 200 AD": "WHERE ARMIES DIE · DARU'S MATH",
+     "28% ARMY": "20% BATTLE",
+     "18% ROADS": "5% WINTER",
+     "6% BREAD": "5% OTHER",
+     "48% CASSIUS": "70% HUNGER & DISEASE",
+     "28% — Roman Legions": "20% — Battles",
+     "18% — Roads & Aqueducts": "05% — Winter",
+     "06% — Public Grain Dole": "05% — Other",
+     "48% — Cassius \"Admin Fees\"": "70% — Hunger & Disease",
+     "EMBEZZLEMENT DETECTED! 🚨": "FINALLY, A READER!"
+    }
+   },
+   "characters": [],
+   "anchors": [],
+   "tone": "whisper",
+   "speaker": "chancellor"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "stats_dashboard",
+   "text": "The depots cost one hundred gold, so your war chest drops to two hundred.",
+   "text_vi": "Xây kho tốn một trăm vàng, ngân khố còn hai trăm.",
+   "params": {
+    "focus": "gold",
+    "caption": "DEPOTS: -100 GOLD"
+   },
+   "characters": [
+    {
+     "who": "king",
+     "face": "nervous"
+    }
+   ],
+   "anchors": [
+    {
+     "at": [
+      "hundred",
+      1
+     ],
+     "event": "tick",
+     "target": "gold"
+    }
+   ],
+   "tone": "panic",
+   "stats_delta": {
+    "gold": -100
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "empire_map",
+   "text": "But the Russians are reading a different playbook. They don't fight. They retreat.",
+   "text_vi": "Nhưng quân Nga dùng cuốn cẩm nang khác. Họ không đánh. Họ rút lui.",
+   "params": {
+    "show": [
+     "home",
+     "north",
+     "west",
+     "south"
+    ],
+    "focus": "north",
+    "zoom": 1.2,
+    "tags": {
+     "home": "GRAND ARMY",
+     "north": "RETREATING"
+    },
+    "arrows": [
+     {
+      "from": "home",
+      "to": "north",
+      "color": "#e63946",
+      "label": "WE ADVANCE"
+     }
+    ]
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "retreat",
+      1
+     ],
+     "event": "arrow"
+    }
+   ],
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "scorched_earth_village",
+   "text": "And as they go, they burn every farm, every barn and every bridge behind them.",
+   "text_vi": "Vừa rút, họ vừa đốt sạch mọi trang trại, mọi kho thóc, mọi cây cầu phía sau.",
+   "params": {},
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "burn",
+      1
+     ],
+     "event": "shake"
+    }
+   ],
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "command_tent",
+   "text": "Sire! There's nothing left out there! Not even a carrot!",
+   "text_vi": "Bệ hạ! Ngoài kia chẳng còn gì cả! Đến một củ cà rốt cũng không!",
+   "params": {
+    "light": "night",
+    "right": "soldier",
+    "right_face": "terrified",
+    "door": "right",
+    "left": "none",
+    "king_face": "terrified",
+    "bubble": "Not even a carrot!",
+    "bubble_from": "right"
+   },
+   "characters": [],
+   "anchors": [],
+   "tone": "panic",
+   "speaker": "soldier"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "record_scratch_freeze",
+   "text": "Your competitor just deleted the shared drive. Good thing you made a backup. Bad thing: you still have to catch them.",
+   "text_vi": "Đối thủ vừa xóa sạch ổ dữ liệu chung. May là bạn có bản sao lưu. Xui là bạn vẫn phải đuổi kịp họ.",
+   "params": {
+    "texts": {
+     "Yep, that's me!": "Yep, that's my army.",
+     "You're probably wondering how I got here...": "Backup: ON. Enemy: GONE."
+    }
+   },
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "backup",
+      1
+     ],
+     "event": "stamp"
+    }
+   ],
+   "tone": "deadpan"
+  }
+ ]
+}

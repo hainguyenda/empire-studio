@@ -597,11 +597,14 @@
           if (!crowned) {
             const cy = lerp(110, 448, smooth(0.2, 1.75, lt));
             ctx.save(); ctx.translate(W / 2, cy);
+            if (globalThis.EMPIRE_KING_HAT === 'bicorne' && globalThis.EMPIRE_DRAW_BICORNE) { ctx.translate(0, 70); globalThis.EMPIRE_DRAW_BICORNE(ctx, 69, 1); }   // the hat that lands is the one he will wear
+            else {
             ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
             ctx.beginPath();
             ctx.moveTo(-64, 32); ctx.lineTo(-74, -36); ctx.lineTo(-28, 0); ctx.lineTo(0, -48);
             ctx.lineTo(28, 0); ctx.lineTo(74, -36); ctx.lineTo(64, 32); ctx.closePath();
             ctx.fill(); ctx.stroke();
+            }
             ctx.restore();
           } else {
             // Golden Celebration Sparkles bursting around crowned Emperor!

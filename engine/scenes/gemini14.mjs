@@ -311,6 +311,8 @@
         else if (role === 'gaul') bodyCol = opts.viking ? '#92400e' : '#5e3ea6';
         else if (role === 'envoy') bodyCol = '#d97706';
         else if (role === 'citizen') bodyCol = tintColor || '#d97706';
+        else if (role === 'marshal' || role === 'french') bodyCol = '#dc2626';
+        else if (role === 'russian' || role === 'tsar_envoy') bodyCol = '#166534';
 
         ctx.fillStyle = bodyCol;
         ctx.strokeStyle = INK; ctx.lineWidth = 4.2;
@@ -343,6 +345,15 @@
         } else if (role === 'gaul') {
           ctx.strokeStyle = '#4a3a2c'; ctx.lineWidth = 8;
           ctx.beginPath(); ctx.moveTo(-torsoW * 0.6, -torsoH * 0.86); ctx.lineTo(torsoW * 0.6, -torsoH * 0.24); ctx.stroke();
+        } else if (role === 'french' || role === 'russian') {   // white crossbelts
+          ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(-torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(torsoW * 0.6, -torsoH * 0.16);
+          ctx.moveTo(torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(-torsoW * 0.6, -torsoH * 0.16); ctx.stroke();
+        } else if (role === 'marshal' || role === 'tsar_envoy') {
+          if (role === 'marshal') { ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5; for (const k of [-0.8, -0.66, -0.52, -0.38]) { ctx.beginPath(); ctx.moveTo(-torsoW * 0.55, torsoH * k); ctx.lineTo(torsoW * 0.55, torsoH * k); ctx.stroke(); } }
+          else { ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-torsoW * 0.6, -torsoH * 0.88); ctx.lineTo(torsoW * 0.65, -torsoH * 0.22); ctx.stroke(); }
+          ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 2.6;
+          for (const s2 of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s2 * torsoW * 0.72, -torsoH * 0.9, 11, 6, s2 * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
         }
 
         // Head
@@ -383,6 +394,28 @@
           ctx.fillStyle = '#4b5563';
           ctx.beginPath(); ctx.arc(0, -headR * 0.24, headR * 1.04, Math.PI * 1.04, Math.PI * 1.96); ctx.closePath();
           ctx.fill(); ctx.stroke();
+        } else if (role === 'french') {   // shako
+          ctx.lineWidth = 3.2; ctx.fillStyle = '#1f1720';
+          ctx.beginPath(); ctx.moveTo(-headR * 0.8, -headR * 0.52); ctx.lineTo(-headR * 0.92, -headR * 1.66); ctx.lineTo(headR * 0.92, -headR * 1.66); ctx.lineTo(headR * 0.8, -headR * 0.52); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#facc15'; ctx.fillRect(-headR * 0.9, -headR * 1.62, headR * 1.8, headR * 0.14);
+          ctx.beginPath(); ctx.moveTo(0, -headR * 1.34); ctx.lineTo(headR * 0.26, -headR * 1.05); ctx.lineTo(0, -headR * 0.76); ctx.lineTo(-headR * 0.26, -headR * 1.05); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(dir * headR * 0.3, -headR * 0.52, headR * 0.78, headR * 0.15, dir * 0.12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.ellipse(0, -headR * 1.92, headR * 0.2, headR * 0.34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (role === 'russian') {   // tall fur hat
+          ctx.lineWidth = 3.2; ctx.fillStyle = '#2b1d16';
+          ctx.beginPath(); ctx.moveTo(-headR * 0.92, -headR * 0.5); ctx.lineTo(-headR * 0.98, -headR * 1.5);
+          for (let i = 0; i < 6; i++) { const x0 = -headR * 0.98 + i * headR * 0.392; ctx.quadraticCurveTo(x0 + headR * 0.196, -headR * 1.78, x0 + headR * 0.392, -headR * 1.5); }
+          ctx.lineTo(headR * 0.92, -headR * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, -headR * 1.0, headR * 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (role === 'marshal' || role === 'tsar_envoy') {   // bicorne: Murat's with a big multicolour plume, the Tsar's envoy's with a white one
+          ctx.lineWidth = 3.2;
+          const plume = role === 'marshal' ? ['#f8fafc', '#dc2626', '#facc15', '#38bdf8', '#f8fafc'] : ['#f8fafc', '#f8fafc', '#e2e8f0'];
+          plume.forEach((c, i) => { ctx.fillStyle = c; ctx.save(); ctx.translate(-headR * 0.3 + i * headR * (role === 'marshal' ? 0.16 : 0.24), -headR * 1.35); ctx.rotate(-0.7 + i * (role === 'marshal' ? 0.34 : 0.5));
+            ctx.beginPath(); ctx.ellipse(0, -headR * 0.42, headR * 0.17, headR * (role === 'marshal' ? 0.56 : 0.4), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); });
+          ctx.fillStyle = '#111014';
+          ctx.beginPath(); ctx.moveTo(-headR * 1.5, -headR * 0.56); ctx.quadraticCurveTo(-headR * 0.7, -headR * 1.85, 0, -headR * 1.55); ctx.quadraticCurveTo(headR * 0.7, -headR * 1.85, headR * 1.5, -headR * 0.56); ctx.quadraticCurveTo(0, -headR * 0.9, -headR * 1.5, -headR * 0.56); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(-headR * 1.36, -headR * 0.64); ctx.quadraticCurveTo(-headR * 0.7, -headR * 1.72, 0, -headR * 1.45); ctx.quadraticCurveTo(headR * 0.7, -headR * 1.72, headR * 1.36, -headR * 0.64); ctx.stroke();
+          ctx.strokeStyle = INK;
         } else if (role === 'envoy') {
           ctx.fillStyle = '#2563eb'; ctx.lineWidth = 3.2;
           ctx.beginPath();
@@ -413,6 +446,19 @@
           ctx.save(); ctx.translate(handX, handY); ctx.rotate(mode === 'slash' ? (armAng + 0.5) * dir : -0.6 * dir);
           ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
           rrect(ctx, 0, -4.5, dir * 46, 9, 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        } else if (weapon === 'saber') {   // curved cavalry sabre
+          ctx.save(); ctx.translate(handX, handY); ctx.rotate(mode === 'slash' ? (armAng + 0.2) * dir : -0.9 * dir);
+          ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(0, -3); ctx.quadraticCurveTo(dir * 34, -10, dir * 64, -24); ctx.quadraticCurveTo(dir * 40, 2, 0, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#facc15'; rrect(ctx, dir > 0 ? -5 : -3, -9, 8, 18, 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        } else if (weapon === 'musket') {   // musket with fixed bayonet, shouldered when idle
+          ctx.save(); ctx.translate(handX, handY); ctx.rotate(mode === 'slash' ? 0.1 * dir : -1.15 * dir);
+          ctx.fillStyle = '#92400e'; ctx.strokeStyle = INK; ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.moveTo(-dir * 34, -5); ctx.lineTo(dir * 60, -3); ctx.lineTo(dir * 60, 3); ctx.lineTo(-dir * 14, 4); ctx.lineTo(-dir * 36, 12); ctx.lineTo(-dir * 42, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#64748b'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-dir * 6, -6); ctx.lineTo(dir * 86, -6); ctx.stroke();
+          ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(dir * 82, -9); ctx.lineTo(dir * 118, -6); ctx.lineTo(dir * 82, -3); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.restore();
         } else if (weapon === 'scroll') {
           ctx.save(); ctx.translate(handX, handY);
@@ -582,6 +628,12 @@
         citizen: { role: 'citizen', face: 'delight' }, queen: { role: 'citizen', cape: true, face: 'proud', tintColor: '#a21caf' },
         office: { role: 'office', face: 'tired' },
       };
+      // the episode's era (player sets globalThis.EMPIRE_ERA): in a Napoleonic episode the cast codes look Napoleonic
+      const NAPO_ROLES = {
+        general: { role: 'marshal', weapon: 'saber', face: 'rage' }, soldier: { role: 'french', weapon: 'musket', face: 'terrified' },
+        guard: { role: 'french', weapon: 'musket', face: 'scream' }, envoy: { role: 'tsar_envoy', weapon: 'scroll', face: 'troll' },
+      };
+      const castLook = who => (globalThis.EMPIRE_ERA === 'napoleonic' && NAPO_ROLES[who]) || THRONE_ROLES[who] || THRONE_ROLES.senator;
       function throneBubble(ctx, x, y, text, k) {
         if (!text || k <= 0) return;
         ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
@@ -663,7 +715,7 @@
         drawPuppet(ctx, { x: 960, y: 690, scale: 2.1, dir: 1, role: 'king', cape: true, face: p.king_face || 'sus', phase: (t * 0.6) % 1, mode: 'sit' });
         const side = (k, x0, dir, def) => {
           const who = p[k] === undefined ? def : p[k]; if (!who || who === 'none') return null;
-          const R = THRONE_ROLES[who] || THRONE_ROLES.senator, viaDoor = door === k;
+          const R = castLook(who), viaDoor = door === k;
           const ent = viaDoor ? smoothstep(KT + 0.1, KT + 1.1, t) : p.enter === k ? smoothstep(0, 1.4, t) : 1;
           if (viaDoor && t < KT + 0.08) return x0;   // still behind the door
           const x = viaDoor ? lerp(DX, x0, ent) : p.enter === k ? lerp(k === 'left' ? -200 : W + 200, x0, ent) : x0;
@@ -778,10 +830,10 @@
         const V_R_SE = [1085, 590], V_R_S = [895, 675], V_R_SW = [705, 610], V_R_W = [630, 495], V_SW_BOT = [545, 795];
 
         const regions = {
-          north: { pts: [[400, 82], [1415, 66], [1455, 290], V_R_NE, V_R_N, V_R_NW, V_NW_TOP], col: '#264878', castle: '#eee6d6', label: p.label_north || 'GERMANIA', tag: p.tag_north || 'RAIDS', cx: 945, cy: 205 },
-          west:  { pts: [[118, 305], V_NW_TOP, V_R_NW, V_R_W, V_R_SW, V_SW_BOT, [152, 742]], col: '#5e3ea6', castle: '#eee6d6', label: p.label_west || 'GAUL REBELS', tag: p.tag_west || 'COUP', cx: 385, cy: 515 },
-          south: { pts: [V_SW_BOT, V_R_SW, V_R_S, V_R_SE, [1355, 650], [1465, 868], [765, 912]], col: '#cf6c0e', castle: '#eee6d6', label: p.label_south || 'EGYPT GRAIN', tag: p.tag_south || 'BLOCKADE', cx: 1055, cy: 755 },
-          home:  { pts: [V_R_NW, V_R_N, V_R_NE, V_R_SE, V_R_S, V_R_SW, V_R_W], col: '#b83333', castle: '#f0c249', label: p.label_home || 'ROME (YOU)', tag: p.tag_home || 'BROKE', cx: 885, cy: 495 }
+          north: { pts: [[400, 82], [1415, 66], [1455, 290], V_R_NE, V_R_N, V_R_NW, V_NW_TOP], col: p.col_north || '#264878', castle: '#eee6d6', label: p.label_north || 'GERMANIA', tag: p.tag_north ?? 'RAIDS', cx: 945, cy: 205 },
+          west:  { pts: [[118, 305], V_NW_TOP, V_R_NW, V_R_W, V_R_SW, V_SW_BOT, [152, 742]], col: p.col_west || '#5e3ea6', castle: '#eee6d6', label: p.label_west || 'GAUL REBELS', tag: p.tag_west ?? 'COUP', cx: 385, cy: 515 },
+          south: { pts: [V_SW_BOT, V_R_SW, V_R_S, V_R_SE, [1355, 650], [1465, 868], [765, 912]], col: p.col_south || '#cf6c0e', castle: '#eee6d6', label: p.label_south || 'EGYPT GRAIN', tag: p.tag_south ?? 'BLOCKADE', cx: 1055, cy: 755 },
+          home:  { pts: [V_R_NW, V_R_N, V_R_NE, V_R_SE, V_R_S, V_R_SW, V_R_W], col: p.col_home || '#b83333', castle: '#f0c249', label: p.label_home || 'ROME (YOU)', tag: p.tag_home ?? 'BROKE', cx: 885, cy: 495 }
         };
 
         // Camera: slow push, toward p.focus region when given (zoom capped so all tags stay readable)
@@ -812,6 +864,7 @@
 
           // Subtle pulse scale on pill tag
           const pulse = 1 + Math.sin(t * 5 + r.cx * 0.01) * 0.03;
+          if (r.tag) {
           ctx.save();
           ctx.translate(r.cx, r.cy - 69);
           ctx.scale(pulse, pulse);
@@ -826,6 +879,7 @@
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText(r.tag, 0, 1);
           ctx.restore();
+          }
 
           // Middle castle icon
           drawCastle(r.cx, r.cy - 2, r.castle, id === 'home' ? 1.12 : 0.96);
@@ -1139,8 +1193,62 @@
         ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.arc(W / 2, 800, 44 + fl * 0.4, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(W / 2, 806, 22, 0, Math.PI * 2); ctx.fill();
 
-        drawPuppet(ctx, { x: 680, y: 880, scale: 2.15, dir: 1, role: 'king', cape: true, face: 'sus', phase: (t * 0.7) % 1, mode: 'idle' });
-        drawPuppet(ctx, { x: 1240, y: 880, scale: 2.15, dir: -1, role: 'roman', weapon: 'sword', shield: true, cape: true, face: 'proud', phase: (t * 0.7) % 1, mode: 'idle' });
+        // params like throne_hall (left/right cast codes, *_face, enter, mounted, bubble, bubble_from, king_face) or a Napoleonic episode -> cast layout
+        const WC_KEYS = ['left', 'right', 'left_face', 'right_face', 'enter', 'bubble', 'bubble_from', 'mounted', 'king_face'];
+        if (!WC_KEYS.some(k => p[k] !== undefined) && globalThis.EMPIRE_ERA !== 'napoleonic') {   // the original picture
+          drawPuppet(ctx, { x: 680, y: 880, scale: 2.15, dir: 1, role: 'king', cape: true, face: 'sus', phase: (t * 0.7) % 1, mode: 'idle' });
+          drawPuppet(ctx, { x: 1240, y: 880, scale: 2.15, dir: -1, role: 'roman', weapon: 'sword', shield: true, cape: true, face: 'proud', phase: (t * 0.7) % 1, mode: 'idle' });
+          return;
+        }
+        // around the campfire: the king just left of the fire, the right-hand guest across the fire, the left-hand guest behind the king
+        for (let i = 0; i < 3; i++) { const fx = W / 2 - 30 + i * 30, fh = 70 + Math.sin(t * 18 + i * 2) * 16;   // taller flames
+          ctx.fillStyle = i === 1 ? '#fde047' : '#f97316'; ctx.beginPath(); ctx.moveTo(fx - 18, 800); ctx.quadraticCurveTo(fx - 14, 800 - fh * 0.6, fx + Math.sin(t * 9 + i) * 6, 800 - fh); ctx.quadraticCurveTo(fx + 14, 800 - fh * 0.6, fx + 18, 800); ctx.closePath(); ctx.fill(); }
+        ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+        for (const r of [-0.3, 0.3]) { ctx.save(); ctx.translate(W / 2, 828); ctx.rotate(r); rrect(ctx, -70, -10, 140, 20, 8); ctx.fill(); ctx.stroke(); ctx.restore(); }
+        drawPuppet(ctx, { x: 700, y: 880, scale: 2.1, dir: 1, role: 'king', cape: true, face: p.king_face || 'sus', phase: (t * 0.7) % 1, mode: 'idle' });
+        const slot = (k, x0, dir, def) => {
+          const who = p[k] === undefined ? def : p[k]; if (!who || who === 'none') return null;
+          const R = castLook(who), ent = p.enter === k ? smoothstep(0, 1.5, t) : 1, onHorse = p.mounted === k;
+          const x = p.enter === k ? lerp(k === 'left' ? -260 : W + 260, x0, ent) : x0;
+          if (onHorse) {
+            const gait = ent < 1 ? 'gallop' : 'idle', ph = (t * (ent < 1 ? 2.4 : 0.5)) % 1;
+            const bob = gait === 'gallop' ? -Math.abs(Math.sin(ph * Math.PI * 2)) * 12 : 0;
+            drawPuppet(ctx, { x: x - dir * 8, y: 905 - 1.7 * 92 + 42 + bob, scale: 1.9, dir, ...R, face: p[k + '_face'] || R.face, phase: ph, mode: 'sit' });
+            drawSteed(ctx, x, 905, 1.7, dir, ph, gait);
+            if (ent < 1) for (let i = 0; i < 4; i++) { const a = (t * 3 + i * 0.25) % 1; ctx.fillStyle = `rgba(148,163,184,${(0.5 * (1 - a)).toFixed(3)})`; ctx.beginPath(); ctx.arc(x - dir * (120 + a * 140), 890 - a * 40, 20 + a * 26, 0, Math.PI * 2); ctx.fill(); }
+          } else drawPuppet(ctx, { x, y: 880, scale: 2.05, dir, ...R, face: p[k + '_face'] || R.face, phase: (t * (ent < 1 ? 1.6 : 0.8)) % 1, mode: ent < 1 ? 'march' : (p[k + '_mode'] || 'idle') });
+          return x;
+        };
+        const lx = slot('left', 330, 1, 'none'), rx = slot('right', 1300, -1, 'general');
+        if (p.bubble) {
+          const from = p.bubble_from || 'king', k = clamp((t - (p.enter ? 1.4 : 0.3)) / 0.25, 0, 1), pop = k < 1 ? k * (1 + 0.15 * Math.sin(k * Math.PI)) : 1;
+          if (from === 'king') throneBubble(ctx, 700, 420, p.bubble, pop);
+          else if (from === 'left' && lx !== null) throneBubble(ctx, Math.max(330, lx), 470, p.bubble, pop);
+          else if (from === 'right' && rx !== null) throneBubble(ctx, Math.min(1590, rx), 470, p.bubble, pop);
+        }
+      }
+
+      // side-view cartoon horse for mounted cast members (gait 'gallop' | 'idle')
+      function drawSteed(ctx, x, y, s, dir, phase, gait) {
+        ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s);
+        const cyc = phase * Math.PI * 2, k = gait === 'gallop' ? 1 : 0.06, bob = gait === 'gallop' ? -Math.abs(Math.sin(cyc)) * 8 : 0;
+        ctx.fillStyle = 'rgba(15,10,14,0.26)'; ctx.beginPath(); ctx.ellipse(0, 0, 78, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.translate(0, bob); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        const leg = (hx, a, c) => { ctx.strokeStyle = c; ctx.lineWidth = 11; const kx = hx + Math.sin(a) * 22, fx = hx + Math.sin(a) * 30;
+          ctx.beginPath(); ctx.moveTo(hx, -50); ctx.lineTo(kx, -26); ctx.lineTo(fx, -3 - bob); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(fx + 3, -3 - bob, 8, 5, 0, 0, Math.PI * 2); ctx.fill(); };
+        const sh = a => Math.sin(cyc + a) * 0.8 * k;
+        leg(-40, sh(Math.PI * 0.5), INK); leg(44, sh(Math.PI * 1.5), INK);
+        ctx.strokeStyle = '#3f230e'; ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(-60, -78); ctx.quadraticCurveTo(-92, -70 + Math.sin(cyc * 2) * 8, -100, -40); ctx.stroke();
+        ctx.fillStyle = '#92400e'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
+        rrect(ctx, -66, -96, 128, 52, 26); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(36, -88); ctx.lineTo(66, -134); ctx.lineTo(86, -122); ctx.lineTo(62, -62); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(84, -126, 22, 14, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#3f230e'; ctx.beginPath(); ctx.moveTo(40, -92); ctx.quadraticCurveTo(52, -128, 66, -142); ctx.lineTo(60, -118); ctx.quadraticCurveTo(50, -100, 44, -86); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(82, -131, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(83.5, -131, 2.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#dc2626'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5; rrect(ctx, -22, -98, 50, 34, 6); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.strokeRect(-18, -94, 42, 26);
+        leg(-30, sh(0), '#78350f'); leg(52, sh(Math.PI), '#78350f');
+        ctx.restore();
       }
 
       // 10. army_march

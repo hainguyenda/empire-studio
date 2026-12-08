@@ -638,6 +638,10 @@ function drawChar(ctx, opts = {}) {
     ctx.strokeStyle = '#78350f'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 8); ctx.lineTo(dir * 40, 0); ctx.stroke();
     drawFlame(ctx, dir * 44, 2, 0.28, phase * 3, 3.1);
     ctx.restore();
+  } else if (weapon === 'scroll') {
+    ctx.save(); ctx.translate(hx, hy);
+    ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = INK; ctx.lineWidth = 2.8; rRect(ctx, -10, -15, 20, 30, 4); ctx.fill(); ctx.stroke();
+    ctx.restore();
   } else if (weapon === 'brush') {
     ctx.save(); ctx.translate(hx, hy);
     ctx.fillStyle = '#b45309'; ctx.strokeStyle = INK; ctx.lineWidth = 3; rRect(ctx, -14, -6, 28, 12, 4); ctx.fill(); ctx.stroke();
@@ -1362,6 +1366,121 @@ function render_river_raft_summit(ctx, t, p) {
   drawStamp(ctx, p.stamp_text || 'DEAL!', 960, 150, popEase(clamp((t - 3.0) / 0.3, 0, 1)), '#16a34a', '#fef08a', -0.06);
 }
 
+
+// =========================================================================
+// #155 command_tent: field command tent at night (throne_hall params)
+// =========================================================================
+const TENT_FACE = { sus: 'deadInside', scream: 'panic', ko: 'terrified', cool: 'smug', nervous: 'terrified', crying: 'terrified', dizzy: 'deadInside',
+  starstruck: 'delight', proud: 'delight', smug: 'smug', troll: 'troll', rage: 'rage', angry: 'angry', terrified: 'terrified', deadInside: 'deadInside', delight: 'delight', money: 'money', panic: 'panic' };
+const tentFace = f => TENT_FACE[f] || 'delight';
+// cast code -> puppet; in a Napoleonic episode (globalThis.EMPIRE_ERA) the general is Murat, soldiers are French, the envoy is the Tsar's
+function tentCast(who) {
+  const napo = globalThis.EMPIRE_ERA === 'napoleonic';
+  const T = {
+    general: napo ? { role: 'marshal', weapon: 'saber', face: 'rage' } : { role: 'general', weapon: 'sword', face: 'rage' },
+    soldier: napo ? { role: 'french', weapon: 'musket', face: 'terrified' } : { role: 'byzantine', weapon: 'spear', face: 'terrified' },
+    guard: napo ? { role: 'french', weapon: 'musket', face: 'panic' } : { role: 'byzantine', weapon: 'spear', face: 'panic' },
+    envoy: napo ? { role: 'tsar', weapon: 'scroll', face: 'troll' } : { role: 'citizen', tunicCol: '#d97706', weapon: 'scroll', face: 'troll' },
+    chancellor: { role: 'citizen', tunicCol: '#f5ebe0', weapon: 'scroll', face: 'troll' }, senator: { role: 'citizen', tunicCol: '#f5ebe0', weapon: 'scroll', face: 'angry' },
+    viking: { role: 'viking', weapon: 'axe', face: 'angry' }, rebel: { role: 'russian', weapon: 'musket', face: 'rage' },
+    citizen: { role: 'citizen', tunicCol: '#d97706', face: 'delight' }, queen: { role: 'citizen', tunicCol: '#a21caf', face: 'delight', cape: true },
+  };
+  return T[who] || T.senator;
+}
+
+function render_command_tent(ctx, t, p) {
+  p = p || {};
+  const light = p.light || 'night', dark = light === 'night' || light === 'torch';
+  const door = p.door === 'left' || p.door === 'right' ? p.door : null, KT = 0.35, kick = door ? t - KT : -1;
+  ctx.save();
+  if (kick >= 0 && kick < 0.45) { const a = (1 - kick / 0.45) * 16; ctx.translate(Math.sin(kick * 90) * a, Math.cos(kick * 70) * a * 0.6); }
+  // canvas walls + peaked roof seen from inside
+  const cv = { night: ['#6b5a3e', '#3f3424'], torch: ['#8a5a2e', '#4a2f17'], sunset: ['#e9a46a', '#a1582a'], morning: ['#efe4c8', '#cdbb92'] }[light] || ['#6b5a3e', '#3f3424'];
+  const wg = ctx.createLinearGradient(0, 0, 0, 760); wg.addColorStop(0, cv[1]); wg.addColorStop(1, cv[0]);
+  ctx.fillStyle = wg; ctx.fillRect(-40, -40, W + 80, 840);
+  ctx.strokeStyle = 'rgba(42,26,31,0.28)'; ctx.lineWidth = 3;
+  for (let x = 120; x < W; x += 180) { ctx.beginPath(); ctx.moveTo(960 + (x - 960) * 0.35, 0); ctx.lineTo(x, 760); ctx.stroke(); }
+  // outside glimpses through the two entrance flaps
+  const outside = { night: '#0f172a', torch: '#1e1b4b', sunset: '#fb923c', morning: '#7dd3fc' }[light] || '#0f172a';
+  for (const side of ['left', 'right']) {
+    const ex = side === 'left' ? 150 : W - 150, sgn = side === 'left' ? 1 : -1;
+    ctx.fillStyle = outside; ctx.beginPath(); ctx.moveTo(ex - 110, 760); ctx.lineTo(ex, 330); ctx.lineTo(ex + 110, 760); ctx.closePath(); ctx.fill();
+    if (dark) { ctx.fillStyle = '#fef9c3'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(ex - 50 + hash01(i * 3 + ex) * 100, 470 + hash01(i * 7 + ex) * 200, 2.5, 0, TAU); ctx.fill(); } }
+    const open = door === side ? clamp(kick / 0.14, 0, 1) : 0;   // the flap is thrown open when someone bursts in
+    ctx.fillStyle = cv[0]; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    for (const f of [-1, 1]) { const sw = f * (1 - open * 0.92) + (open >= 1 ? Math.sin(kick * 24) * 0.08 * Math.exp(-kick * 4) * f : 0);
+      ctx.beginPath(); ctx.moveTo(ex, 330); ctx.lineTo(ex + f * 112, 760); ctx.lineTo(ex + f * 112 - sw * 110, 760); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    ctx.strokeStyle = '#78350f'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ex - sgn * 130, 760); ctx.lineTo(ex, 320); ctx.stroke();
+  }
+  // poles, ridge and ropes
+  ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  ctx.fillRect(948, 0, 24, 780); ctx.strokeRect(948, 0, 24, 780);
+  ctx.strokeStyle = 'rgba(42,26,31,0.5)'; ctx.lineWidth = 3; for (const x of [600, 1320]) { ctx.beginPath(); ctx.moveTo(960, 40); ctx.quadraticCurveTo(x, 120, x + (x - 960) * 0.6, 300); ctx.stroke(); }
+  // hanging lantern on the centre pole
+  { const sw = Math.sin(t * 1.6) * 0.06; ctx.save(); ctx.translate(960, 170); ctx.rotate(sw);
+    const lg = ctx.createRadialGradient(0, 90, 6, 0, 90, dark ? 320 : 160); lg.addColorStop(0, dark ? 'rgba(253,186,116,0.38)' : 'rgba(253,186,116,0.16)'); lg.addColorStop(1, 'rgba(253,186,116,0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(0, 90, dark ? 320 : 160, 0, TAU); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 50); ctx.stroke();
+    ctx.fillStyle = '#1f2937'; rRect(ctx, -26, 50, 52, 14, 4); ctx.fill(); ctx.stroke(); rRect(ctx, -26, 124, 52, 12, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde68a'; rRect(ctx, -20, 64, 40, 60, 6); ctx.fill(); ctx.stroke(); drawFlame(ctx, 0, 112, 0.14, t, 7);
+    ctx.restore(); }
+  // red flag with a gold cross on a stand, maps pinned to the canvas
+  ctx.strokeStyle = '#5c3317'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(1540, 760); ctx.lineTo(1540, 300); ctx.stroke();
+  const wv = Math.sin(t * 3) * 6; ctx.fillStyle = '#dc2626'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
+  ctx.beginPath(); ctx.moveTo(1540, 310); ctx.quadraticCurveTo(1600, 300 + wv, 1660, 316 + wv); ctx.lineTo(1660, 420 + wv); ctx.quadraticCurveTo(1600, 404 + wv, 1540, 414); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#facc15'; ctx.fillRect(1592, 330 + wv * 0.5, 14, 64); ctx.fillRect(1568, 354 + wv * 0.5, 62, 14);
+  ctx.save(); ctx.translate(600, 300); ctx.rotate(-0.04); ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = INK; ctx.lineWidth = 4; rRect(ctx, -110, -80, 220, 160, 6); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-90, 30); ctx.quadraticCurveTo(-20, -10, 60, 20); ctx.quadraticCurveTo(80, 30, 96, -10); ctx.stroke();
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-80, -40); ctx.lineTo(70, -20); ctx.stroke(); ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(78, -18); ctx.lineTo(60, -30); ctx.lineTo(60, -8); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // floor: wooden boards with a rug
+  ctx.fillStyle = dark ? '#57341b' : '#92400e'; ctx.fillRect(-40, 760, W + 80, 360);
+  ctx.strokeStyle = 'rgba(42,26,31,0.35)'; ctx.lineWidth = 3; for (const y of [820, 890]) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  ctx.fillStyle = '#991b1b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(960, 880, 560, 70, 0, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-40, 760); ctx.lineTo(W + 40, 760); ctx.stroke();
+  // the king behind the map table
+  const kface = tentFace(p.king_face || 'sus');
+  drawChar(ctx, { x: 960, y: 800, scale: 2.1, dir: 1, role: 'king', cape: true, face: kface, sweat: kface === 'terrified' || kface === 'panic', phase: t * 0.6, pose: 'idle' });
+  // map table with candles
+  ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  for (const lx of [720, 1200]) { ctx.fillRect(lx - 12, 740, 24, 140); ctx.strokeRect(lx - 12, 740, 24, 140); }
+  ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.moveTo(670, 700); ctx.lineTo(1250, 700); ctx.lineTo(1290, 760); ctx.lineTo(630, 760); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#a16207'; ctx.fillRect(630, 760, 660, 22); ctx.strokeRect(630, 760, 660, 22);
+  ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.moveTo(760, 708); ctx.lineTo(1160, 708); ctx.lineTo(1180, 752); ctx.lineTo(740, 752); ctx.closePath(); ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+  ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(800, 740); ctx.quadraticCurveTo(940, 712, 1080, 728); ctx.stroke();
+  ctx.strokeStyle = '#166534'; ctx.beginPath(); ctx.moveTo(1140, 716); ctx.lineTo(1060, 744); ctx.stroke();
+  for (const [cx2, k] of [[700, 0], [1220, 1]]) {
+    const g = ctx.createRadialGradient(cx2, 650, 4, cx2, 650, dark ? 260 : 140); g.addColorStop(0, dark ? 'rgba(253,186,116,0.42)' : 'rgba(253,186,116,0.2)'); g.addColorStop(1, 'rgba(253,186,116,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx2, 650, dark ? 260 : 140, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = INK; ctx.lineWidth = 3; rRect(ctx, cx2 - 9, 660, 18, 46, 4); ctx.fill(); ctx.stroke();
+    drawFlame(ctx, cx2, 662, 0.16, t, 2 + k * 3);
+  }
+  // the two cast members (default: chancellor left, general right) — enter walks in, door bursts in through the flap
+  const side = (k, x0, dir, def) => {
+    const who = p[k] === undefined ? def : p[k]; if (!who || who === 'none') return null;
+    const C = tentCast(who), viaDoor = door === k, DX = k === 'left' ? 150 : W - 150;
+    const ent = viaDoor ? smooth(KT + 0.1, KT + 1.0, t) : p.enter === k ? smooth(0, 1.4, t) : 1;
+    if (viaDoor && t < KT + 0.06) return x0;
+    const x = viaDoor ? lerp(DX, x0, ent) : p.enter === k ? lerp(k === 'left' ? -200 : W + 200, x0, ent) : x0;
+    const md = p[k + '_mode'], pose = ent < 1 ? 'run' : md === 'cheer' ? 'cheer' : md === 'slash' ? 'fight' : 'idle';
+    const face = tentFace(p[k + '_face'] || C.face);
+    drawChar(ctx, { x, y: 915, scale: 2.1, dir, role: C.role, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face, sweat: face === 'terrified' || face === 'panic', phase: t * (ent < 1 ? 1.8 : 0.8), pose });
+    return x;
+  };
+  const lx = side('left', 430, 1, 'chancellor'), rx = side('right', 1490, -1, 'general');
+  if (door && kick >= 0 && kick < 0.8) {   // SWOOSH!
+    const DX = door === 'left' ? 150 : W - 150;
+    drawBurst(ctx, door === 'left' ? DX + 190 : DX - 190, 420, p.door_text || 'SWOOSH!', popEase(clamp(kick / 0.12, 0, 1)) * (1 - Math.max(0, kick - 0.5) / 0.3), '#fde047', '#b91c1c');
+  }
+  if (p.bubble) {
+    const from = p.bubble_from || 'king', k = clamp((t - (p.enter || door ? 1.3 : 0.3)) / 0.25, 0, 1);
+    if (from === 'king') drawBubble(ctx, 960, 330, p.bubble, popEase(k), 'down', 560);
+    else if (from === 'left' && lx !== null) drawBubble(ctx, Math.max(330, lx), 470, p.bubble, popEase(k), 'down', 520);
+    else if (from === 'right' && rx !== null) drawBubble(ctx, Math.min(1590, rx), 470, p.bubble, popEase(k), 'down', 520);
+  }
+  ctx.restore();
+}
+
 export default {
   name: 'Napoleon 1812 (Claude)',
   scenes: [
@@ -1383,6 +1502,9 @@ export default {
     { id: 'cannon_battery_fire', name_vi: 'Dàn Đại Bác Khai Hỏa', dur: 4.5,
       doc: 'A row of red cannons fires in sequence with smoke and BOOM bursts, drummers pound, the screen shakes on every shot and Russians in the tree line flee; a fake meeting-invite card pops up. params banner_text, when_text, where_text, boom_text, stamp_text.',
       params: { banner_text: 'FAKE MEETING INVITE', when_text: 'WHEN: RIGHT NOW', where_text: 'WHERE: BEHIND YOU', boom_text: 'BOOM!', stamp_text: 'BOOM! BOOM!' }, render: render_cannon_battery_fire },
+    { id: 'command_tent', name_vi: 'Lều Chỉ Huy Dã Chiến', dur: 4.5,
+      doc: 'Field command tent at night (canvas walls, wooden poles, a map table with candles, a red flag): the king stands at the map table with two cast members; use it instead of throne_hall while the army is on campaign. Same params as throne_hall: light (night|torch|sunset|morning), king_face, left / right (general|chancellor|soldier|guard|envoy|senator|none), left_face / right_face, left_mode / right_mode (idle|cheer|slash), enter (left|right walks in), door (left|right bursts in through the tent flap, SWOOSH!; door_text replaces it), bubble, bubble_from (king|left|right).',
+      params: { light: 'night', king_face: 'sus' }, render: render_command_tent },
     { id: 'river_raft_summit', name_vi: 'Thượng Đỉnh Trên Bè', dur: 5,
       doc: 'Napoleon and the Tsar meet on a wooden raft with a striped pavilion in the middle of a river and shake hands; red troops cheer on the left bank, green troops on the right. params banner_text, stamp_text.',
       params: { banner_text: 'PEACE SUMMIT', stamp_text: 'DEAL!' }, render: render_river_raft_summit },

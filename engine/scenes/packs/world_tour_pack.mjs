@@ -947,7 +947,8 @@
         },
 
         // #110: tier_list_ranking (Classic S/A/B/C/F Tier List Dropping Portraits + Pre-baked Trophy Champion Marcus!)
-        110(ctx, lt) {
+        110(ctx, lt, P = {}, info = {}) {
+          if (['title', 'top_name', 'top_tier', 'bottom_name', 'bottom_tier'].some(k => P[k] !== undefined)) return tierParams(ctx, lt, P, info);
           ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, W, H);
 
           // Header Bar
@@ -1006,6 +1007,53 @@
       };
 
 
+// tier_list_ranking with params: title, top_name + top_tier (promoted to the top row, holds a trophy), bottom_name + bottom_tier (dropped to the bottom row; long tier text shrinks to fit)
+function tierParams(ctx, lt, P, info) {
+  const cast = info.cast || {}, up = v => String(v || '').toUpperCase();
+  const whoOf = name => { const n = up(name); if (!n) return null; if (/\bYOU\b|NAPOLEON|EMPEROR/.test(n)) return 'king';
+    for (const [k, c] of Object.entries(cast)) { const w = up(c.name).split(/[^A-Z]+/).filter(x => x.length > 2); if (w.some(x => n.includes(x))) return k; } return null; };
+  const fit = (txt, x, y, w, h, max) => { const words = up(txt).split(/\s+/); let fs = max, lines;
+    for (; fs > 12; fs -= 2) { ctx.font = `900 ${fs}px ${FONT}`; lines = []; let ln = ''; for (const wd of words) { const t2 = ln ? ln + ' ' + wd : wd; if (ctx.measureText(t2).width > w && ln) { lines.push(ln); ln = wd; } else ln = t2; } lines.push(ln);
+      if (lines.length * fs * 1.1 <= h && lines.every(l => ctx.measureText(l).width <= w)) break; }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, x, y + (i - (lines.length - 1) / 2) * fs * 1.1)); };
+  ctx.fillStyle = '#111827'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; rRect(ctx, 140, 26, W - 280, 76, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fef08a'; fit(P.title || 'TIER LIST', W / 2, 65, W - 340, 66, 38);
+  const rows = [['S', '#ef4444', 122], ['A', '#f97316', 282], ['B', '#eab308', 442], ['C', '#22c55e', 602], ['F', '#64748b', 762]];
+  rows.forEach(([k, col, y], i) => {
+    ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, 140, y, 155, 144, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1f2937'; rRect(ctx, 310, y, 1470, 144, 14); ctx.fill(); ctx.stroke();
+    const lab = i === 0 && P.top_tier ? P.top_tier : i === 4 && P.bottom_tier ? P.bottom_tier : k;
+    ctx.fillStyle = INK; fit(lab, 218, y + 72, 135, 128, 72);
+  });
+  const card = (name, x, y, s, face) => {
+    const who = whoOf(name);
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, -100, -66, 200, 132, 14); ctx.fill(); ctx.stroke();
+    ctx.save(); rRect(ctx, -100, -66, 200, 104, 14); ctx.clip();
+    if (who && who !== 'king' && globalThis.EMPIRE_ERA === 'napoleonic' && globalThis.EMPIRE_DRAW_CAST) globalThis.EMPIRE_DRAW_CAST(ctx, { x: 0, y: 120, scale: 0.95, dir: 1, who, face, phase: lt });
+    else drawHead(ctx, { x: 0, y: -8, R: 34, role: who === 'king' ? 'king' : who === 'general' ? 'roman' : 'senator', face, dir: 1 });
+    ctx.restore();
+    ctx.fillStyle = INK; ctx.font = `900 20px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(up(name), 0, 52);
+    ctx.restore();
+  };
+  if (P.top_name) {   // promoted: rises from the B row to the top row, then lifts a trophy
+    const u = clamp((lt - 0.4) / 1.1, 0, 1), e = 1 - Math.pow(1 - u, 3), y = 514 + (194 - 514) * e, x = 520;
+    card(P.top_name, x, y, 1, lt > 1.5 ? 'proud' : 'nervous');
+    if (lt > 1.5) { const k = popEase(clamp((lt - 1.5) / 0.3, 0, 1)); ctx.save(); ctx.translate(x + 150, 194); ctx.scale(k, k); ctx.rotate(Math.sin(lt * 6) * 0.08);
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(-36, -50); ctx.lineTo(36, -50); ctx.quadraticCurveTo(34, 6, 0, 10); ctx.quadraticCurveTo(-34, 6, -36, -50); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-40, -30, 14, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke(); ctx.beginPath(); ctx.arc(40, -30, 14, -Math.PI * 0.5, Math.PI * 0.5); ctx.stroke();
+      ctx.fillRect(-8, 10, 16, 22); ctx.strokeRect(-8, 10, 16, 22); rRect(ctx, -30, 32, 60, 16, 4); ctx.fill(); ctx.stroke(); ctx.restore();
+      for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2 + lt, r = 80 + Math.sin(lt * 5 + i) * 10; ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(x + 150 + Math.cos(a) * r, 180 + Math.sin(a) * r * 0.6, 5, 0, Math.PI * 2); ctx.fill(); } }
+  }
+  if (P.bottom_name) {   // demoted: drops from the A row to the bottom row with a thud
+    const u = clamp((lt - 2.0) / 0.7, 0, 1), y = 354 + (834 - 354) * u * u, x = 520 + (P.top_name ? 0 : 0), land = lt > 2.7;
+    ctx.save(); if (land && lt < 3.0) ctx.translate(Math.sin(lt * 90) * 8, 0);
+    card(P.bottom_name, P.top_name ? 820 : x, lt < 2.0 ? 354 : y, 1, land ? 'ko' : 'terrified'); ctx.restore();
+  }
+}
+
 let baked = false;
 const ready = () => { if (!baked) { initSprites(); baked = true; } };   // sprite sheets made on first use, never at import
 
@@ -1016,8 +1064,8 @@ export default {
       doc: 'Lightning splits the screen: ROME vs GAUL head-to-head stats in classic OverSimplified style!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[109](ctx, t); } },
     { id: 'tier_list_ranking', name_vi: 'Bảng Xếp Hạng Tier List', dur: 4.5,
-      doc: 'S-Tier General Marcus lifts the golden trophy while Senator Cassius drops straight to F-Tier!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[110](ctx, t); } },
+      doc: 'S-Tier General Marcus lifts the golden trophy while Senator Cassius drops straight to F-Tier! Optional params: title, top_name + top_tier (promoted to the top row, lifts a trophy), bottom_name + bottom_tier (dropped to the bottom row; long text like "NEEDS SUPERVISION" shrinks to fit). Names matching the cast are drawn in the episode look.',
+      params: {}, render: (ctx, t, p, info) => { ready(); RENDERERS[110](ctx, t, p || {}, info || {}); } },
     { id: 'desert_oasis_citadel', name_vi: 'Thành Ốc Đảo Sa Mạc', dur: 4.5,
       doc: 'Golden domes shimmer beside a turquoise oasis as desert sultans welcome your envoy!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[101](ctx, t); } },

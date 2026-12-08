@@ -148,6 +148,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-08** — tier_list_ranking thêm params title, top_name + top_tier (bay lên hàng đầu, cầm cúp), bottom_name + bottom_tier (rớt xuống hàng cuối; chữ dài tự thu nhỏ). Tên trùng cast thì vẽ theo kiểu của tập. Không truyền params thì như cũ.
 - **2026-12-08** — war_camp left+right "none" = trại trống giả: hàng chục đống lửa nhỏ khắp nền xa, lều trống, vua nhón chân đi ra khỏi khung hình; sign_text = biển gỗ cắm cạnh đống lửa (vd "OUT OF OFFICE"), không có thì không vẽ biển.
 - **2026-12-08** — imperial_email_inbox: nút button_text được bấm đúng lúc đọc từ neo (vd "reply"); tập Napoleon thì các thư khác và thanh bên đổi sang chữ 1812. siege_wall thêm defenders:"few" (trên tường chỉ còn 2 lính, khi địch đã chạy đi nơi khác).
 - **2026-12-08** — imperial_email_inbox thêm params inbox_title, subject (+from), button_text (con trỏ bấm, nút lóe), stamp_text. siege_wall thêm attacker:"ally" (phe mình áo đỏ leo thang + bắn đại bác, địch giữ tường). war_camp left+right "none" = vua một mình bên đống lửa, nhiều đống lửa nhỏ phía xa. Không truyền params thì như cũ.

@@ -198,7 +198,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - ocean_storm_voyage: Your flagship pitches wildly through towering ocean storm waves and blinding lightning! params {} (defaults; replace the texts for the episode).
 - new_land_flag_plant: You plant the SPQR flag claiming "uninhabited land"—locals stare: "Bro, we literally live here!" params {} (defaults; replace the texts for the episode).
 - vs_comparison_card: Lightning splits the screen: ROME vs GAUL head-to-head stats in classic OverSimplified style! params {} (defaults; replace the texts for the episode).
-- tier_list_ranking: S-Tier General Marcus lifts the golden trophy while Senator Cassius drops straight to F-Tier! params {} (defaults; replace the texts for the episode).
+- tier_list_ranking: S-Tier General Marcus lifts the golden trophy while Senator Cassius drops straight to F-Tier! Optional params: title, top_name + top_tier (promoted to the top row, lifts a trophy), bottom_name + bottom_tier (dropped to the bottom row; long text like "NEEDS SUPERVISION" shrinks to fit). Names matching the cast are drawn in the episode look. params {} (defaults; replace the texts for the episode).
 - desert_oasis_citadel: Golden domes shimmer beside a turquoise oasis as desert sultans welcome your envoy! params {} (defaults; replace the texts for the episode).
 - oriental_palace_court: Beneath curved crimson eaves and glowing red lanterns sits the Dragon Throne of the East! params {} (defaults; replace the texts for the episode).
 - steppe_nomad_yurts: White felt yurts dot the endless green steppe as nomad horse archers thunder past! params {} (defaults; replace the texts for the episode).
@@ -500,6 +500,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-08** — tier_list_ranking thêm params title, top_name + top_tier (bay lên hàng đầu, cầm cúp), bottom_name + bottom_tier (rớt xuống hàng cuối; chữ dài tự thu nhỏ). Tên trùng cast thì vẽ theo kiểu của tập. Không truyền params thì như cũ.
 - **2026-12-08** — war_camp left+right "none" = trại trống giả: hàng chục đống lửa nhỏ khắp nền xa, lều trống, vua nhón chân đi ra khỏi khung hình; sign_text = biển gỗ cắm cạnh đống lửa (vd "OUT OF OFFICE"), không có thì không vẽ biển.
 - **2026-12-08** — imperial_email_inbox: nút button_text được bấm đúng lúc đọc từ neo (vd "reply"); tập Napoleon thì các thư khác và thanh bên đổi sang chữ 1812. siege_wall thêm defenders:"few" (trên tường chỉ còn 2 lính, khi địch đã chạy đi nơi khác).
 - **2026-12-08** — imperial_email_inbox thêm params inbox_title, subject (+from), button_text (con trỏ bấm, nút lóe), stamp_text. siege_wall thêm attacker:"ally" (phe mình áo đỏ leo thang + bắn đại bác, địch giữ tường). war_camp left+right "none" = vua một mình bên đống lửa, nhiều đống lửa nhỏ phía xa. Không truyền params thì như cũ.

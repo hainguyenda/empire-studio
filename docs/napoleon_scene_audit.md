@@ -208,3 +208,30 @@ Mỗi cảnh: (a) chữ cứng có sẵn (dùng làm khóa cho `params.texts`, c
 **(b) Còn kiểu cũ:** Còn kiểu La Mã: lính đội mũ sắt xám kiểu La Mã, vua cũng đội mũ sắt (không phải bicorne). Cảnh này không nhận ally_look. Tạm thời tránh dùng trong tập Napoleon, hoặc báo mình sửa.
 
 **(c) Tham số:** banner_text, loot_text, stamp_text (+ texts).
+
+## checklist_clipboard
+
+**(a) Chữ cứng:**
+
+- `EMPEROR ANNUAL GOALS · 200 AD`
+- `1. Fix Imperial Cashflow`
+- `2. Defeat Gaul Rebellion`
+- `3. Exile Senator Cassius`
+- `4. Take ONE Peaceful Weekend Off`
+- `FAIL! (NEW PERSIAN INVASION!) ❌`
+
+**(b) Còn kiểu cũ:** chỉ là chữ La Mã (200 AD, Gaul, Cassius, Persian). Hình: vua bicorne cạnh bảng kẹp gỗ, không có chi tiết La Mã. Khi có `items` thì 4 dòng cũ và dấu FAIL không hiện.
+
+**(c) Tham số:** title, items `[{text, mark:"check"|"cross"}]` (tối đa 5 dòng, đánh dấu lần lượt; "cross" = X đỏ và gạch ngang dòng), stamp_text (dấu xanh ở cuối; bỏ trống thì không có dấu). Ví dụ chương 1 câu 14:
+
+```json
+"params": {
+  "title": "MURAT · KPI 1812",
+  "items": [
+    { "text": "CAPTURE ENEMY FLAGS", "mark": "check" },
+    { "text": "BRING HORSES BACK", "mark": "cross" },
+    { "text": "COME BACK ALIVE", "mark": "cross" }
+  ],
+  "stamp_text": "KPI: FLAGS ONLY"
+}
+```

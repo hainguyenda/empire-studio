@@ -1345,7 +1345,7 @@ function render_battle_clash(ctx, t, p) {
   ctx.save();
   ctx.translate(1690, 200);
   ctx.scale(popK, popK);
-  ctx.fillStyle = isAfter ? '#4c1d95' : '#450a0a';
+  ctx.fillStyle = isAfter ? '#991b1b' : '#450a0a';   // the player's side is red: never purple
   ctx.strokeStyle = '#facc15'; ctx.lineWidth = 12;
   ctx.beginPath(); ctx.arc(0, 0, 132, 0, TAU); ctx.fill(); ctx.stroke();
   ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke();

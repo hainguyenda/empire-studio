@@ -676,7 +676,8 @@
         },
 
         // #115: iceberg_chart (Ocean Cross-Section: Sunny 10% Tip Above vs Massive 90% Deep Secrets + Swimming Shark!)
-        115(ctx, lt) {
+        115(ctx, lt, P = {}) {
+          // optional params: above_label, above_items (lines in the top box), below_label (the stamp), below_items (lines under water, one after another)
           // Bright Sunny Sky Above Waterline (y: 0..335)
           const sky = ctx.createLinearGradient(0, 0, 0, 335);
           sky.addColorStop(0, '#0284c7'); sky.addColorStop(1, '#bae6fd');
@@ -720,12 +721,14 @@
           const pTop = popEase(clamp((lt - 0.25) / 0.32, 0, 1));
           ctx.save(); ctx.translate(360, 195); ctx.scale(pTop, pTop);
           ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 6; rRect(ctx, -280, -85, 560, 170, 18); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#0369a1'; ctx.font = `900 32px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('OFFICIAL HISTORY (10%)', 0, -24);
-          ctx.fillStyle = INK; ctx.font = `700 26px ${FONT}`; ctx.fillText('"Glorious Genius Roman Strategy"', 0, 32);
+          ctx.fillStyle = '#0369a1'; ctx.font = `900 32px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(P.above_label || 'OFFICIAL HISTORY (10%)', 0, -24, 520);
+          ctx.fillStyle = INK; ctx.font = `700 26px ${FONT}`;
+          const ab = Array.isArray(P.above_items) && P.above_items.length ? P.above_items.slice(0, 2).map(String) : ['"Glorious Genius Roman Strategy"'];
+          ab.forEach((l, i) => ctx.fillText(l, 0, (ab.length > 1 ? 18 : 32) + i * 34, 520));
           ctx.restore();
 
           // Below-Water Labels (90% Real Office Secrets revealing sequentially!)
-          const secrets = [
+          const secrets = Array.isArray(P.below_items) && P.below_items.length ? P.below_items.slice(0, 4).map((x, i) => ['• ' + String(x).replace(/^•\s*/, ''), 0.9 + i * 0.6, 445 + i * 100]) : [
             ['• Paid 300 Gold in Secret Bribes', 0.9, 445],
             ['• Unpaid Interns Built the Aqueduct', 1.5, 545],
             ['• Deleted the Treasury Spreadsheet', 2.1, 645],
@@ -742,11 +745,13 @@
             ctx.restore();
           });
 
-          drawStamp(ctx, 'THE REAL STORY (90%) 🧊', 1550, 445, popEase(clamp((lt - 1.0) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
+          drawStamp(ctx, P.below_label || 'THE REAL STORY (90%) 🧊', 1550, 445, popEase(clamp((lt - 1.0) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
         },
 
         // #116: checklist_clipboard (Wooden Clipboard Ticking 3 Green Checkboxes -> Giant Red FAIL on Weekend Off!)
-        116(ctx, lt) {
+        116(ctx, lt, P = {}) {
+          // optional params: title, items [{text, mark: "check"|"cross"}] (marked one after another; cross = red X + strike-through), stamp_text
+          const custom = Array.isArray(P.items) && P.items.length;
           ctx.fillStyle = '#1e2436'; ctx.fillRect(0, 0, W, H);
 
           // Giant Wooden Clipboard centered
@@ -760,21 +765,24 @@
           ctx.fillStyle = '#1e2436'; ctx.beginPath(); ctx.arc(W / 2, 72, 22, 0, Math.PI * 2); ctx.fill();
 
           ctx.fillStyle = '#1e3a8a'; ctx.font = `900 44px ${FONT}`; ctx.textAlign = 'center';
-          ctx.fillText('EMPEROR ANNUAL GOALS · 200 AD', W / 2, 208);
+          ctx.fillText(P.title || 'EMPEROR ANNUAL GOALS · 200 AD', W / 2, 208, 960);
 
-          const tasks = [
+          const tasks = custom ? P.items.slice(0, 5).map((it, i, a) => ({ txt: String(it.text || it), t0: 0.45 + i * (2.4 / a.length), pass: it.mark !== 'cross', strike: it.mark === 'cross' })) : [
             { txt: '1. Fix Imperial Cashflow',       t0: 0.45, pass: true },
             { txt: '2. Defeat Gaul Rebellion',       t0: 1.15, pass: true },
             { txt: '3. Exile Senator Cassius',       t0: 1.85, pass: true },
             { txt: '4. Take ONE Peaceful Weekend Off', t0: 2.65, pass: false }
           ];
+          const gap = tasks.length > 4 ? 118 : 145;
           tasks.forEach((tk, i) => {
-            const ry = 315 + i * 145;
+            const ry = 315 + i * gap;
             // Checkbox square
             ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
             rRect(ctx, 520, ry - 36, 72, 72, 12); ctx.fill(); ctx.stroke();
             ctx.fillStyle = INK; ctx.font = `900 38px ${FONT}`; ctx.textAlign = 'left';
-            ctx.fillText(tk.txt, 625, ry + 14);
+            ctx.fillText(tk.txt, 625, ry + 14, 800);
+            if (tk.strike && lt >= tk.t0 + 0.15) { const w = Math.min(800, ctx.measureText(tk.txt).width), k = clamp((lt - tk.t0 - 0.15) / 0.3, 0, 1);
+              ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(620, ry + 2); ctx.lineTo(620 + (w + 10) * k, ry + 2); ctx.stroke(); }
 
             const p = popEase(clamp((lt - tk.t0) / 0.28, 0, 1));
             if (p > 0.01) {
@@ -791,6 +799,11 @@
           });
 
           // Emperor peeking nervously on left side
+          if (custom) {
+            drawChar(ctx, { x: 220, y: 845, scale: 2.15, dir: 1, role: 'king', cape: true, face: 'proud', phase: lt });
+            if (P.stamp_text && lt >= 3.1) drawStamp(ctx, String(P.stamp_text), W / 2 + 120, 790, popEase(clamp((lt - 3.1) / 0.26, 0, 1)), '#15803d', '#fef08a', -0.06);
+            return;
+          }
           drawChar(ctx, { x: 220, y: 845, scale: 2.15, dir: 1, role: 'king', cape: true, face: lt >= 2.65 ? 'deadInside' : 'proud', sweat: lt >= 2.65, phase: lt });
 
           if (lt >= 2.75) {
@@ -954,8 +967,13 @@
           const cp = frozen ? 1 : smooth(0, freezeT, lt);
           const animF = frozen ? 4 : lt * 16;
           [0, 1, 2].forEach(i => {
+            if (globalThis.EMPIRE_ERA === 'napoleonic' && globalThis.EMPIRE_DRAW_SOLDIER) {   // Napoleonic episode: Russian musketeers instead of the horned rebels
+              globalThis.EMPIRE_DRAW_SOLDIER(ctx, { x: lerp(120, 440, cp) + i * 115, y: 880 + (i % 2) * 45, scale: 1.6, dir: 1, role: 'russian', face: 'rage', phase: animF / 8 + i, pose: frozen ? 'idle' : 'run' });
+              globalThis.EMPIRE_DRAW_SOLDIER(ctx, { x: lerp(1800, 1480, cp) - i * 115, y: 880 + (i % 2) * 45, scale: 1.6, dir: -1, role: 'russian', face: 'rage', phase: animF / 8 + i + 0.5, pose: frozen ? 'idle' : 'run' });
+            } else {
             stamp(ctx, 'rebel_surround', animF + i * 2, lerp(120, 440, cp) + i * 115, 810 + (i % 2) * 45, 1.55, false);
             stamp(ctx, 'rebel_surround', animF + i * 2 + 1, lerp(1800, 1480, cp) - i * 115, 810 + (i % 2) * 45, 1.55, true);
+            }
           });
 
           // Awkward Sweating Emperor completely surrounded dead center!
@@ -1020,10 +1038,10 @@ export default {
       doc: 'One tiny +5% tax domino triggers a chain reaction smashing the entire Rome HQ tower!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[114](ctx, t); } },
     { id: 'iceberg_chart', name_vi: 'Biểu Đồ Tảng Băng Trôi', dur: 4.5,
-      doc: 'Above water: Official Glory (10%). Below water: Pure Office Chaos & Bribes (90%)!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[115](ctx, t); } },
+      doc: 'Above water: Official Glory (10%). Below water: Pure Office Chaos & Bribes (90%)! Optional params: above_label, above_items (1-2 lines), below_label (the stamp), below_items (up to 4 lines, shown one after another).',
+      params: {}, render: (ctx, t, p) => { ready(); RENDERERS[115](ctx, t, p || {}); } },
     { id: 'checklist_clipboard', name_vi: 'Bảng Checklist Mục Tiêu', dur: 4.5,
-      doc: 'Three green checkmarks—then a giant red FAIL on finally taking a peaceful weekend off!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[116](ctx, t); } }
+      doc: 'Three green checkmarks—then a giant red FAIL on finally taking a peaceful weekend off! Optional params: title, items [{text, mark:"check"|"cross"}] (ticked one by one; cross = red X and the line struck through), stamp_text.',
+      params: {}, render: (ctx, t, p) => { ready(); RENDERERS[116](ctx, t, p || {}); } }
   ],
 };

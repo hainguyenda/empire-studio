@@ -570,7 +570,7 @@
         62(ctx, lt) {
           const crowned = lt >= 1.75;
           const bg = ctx.createRadialGradient(W / 2, 280, 120, W / 2, 540, 1200);
-          bg.addColorStop(0, '#4c1d95'); bg.addColorStop(1, '#0f0720');
+          if (globalThis.EMPIRE_ERA === 'napoleonic') { bg.addColorStop(0, '#991b1b'); bg.addColorStop(1, '#1c0a0a'); } else { bg.addColorStop(0, '#4c1d95'); bg.addColorStop(1, '#0f0720'); }   // Napoleonic: red hall, not purple
           ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
           // Volumetric Heavenly Golden Spotlight Beam pouring down center!

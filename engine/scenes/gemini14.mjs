@@ -209,6 +209,13 @@
         ctx.restore();
       }
 
+
+      // round office glasses (cast accessory "glasses"), over the eyes
+      function drawGlasses(ctx, R, dir) {
+        ctx.save(); ctx.translate(dir * R * 0.06, R * 0.02); ctx.strokeStyle = '#2a1a1f'; ctx.lineWidth = Math.max(2.6, R * 0.09); ctx.fillStyle = 'rgba(186,230,253,0.35)';
+        for (const sx of [-0.36, 0.36]) { ctx.beginPath(); ctx.arc(sx * R, -R * 0.06, R * 0.27, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+        ctx.beginPath(); ctx.moveTo(-R * 0.09, -R * 0.08); ctx.lineTo(R * 0.09, -R * 0.08); ctx.stroke(); ctx.restore();
+      }
       function drawPuppet(ctx, opts) {
         const {
           x = 0, y = 0, scale = 1, dir = 1,
@@ -311,7 +318,7 @@
         else if (role === 'gaul') bodyCol = opts.viking ? '#92400e' : '#5e3ea6';
         else if (role === 'envoy') bodyCol = '#d97706';
         else if (role === 'citizen') bodyCol = tintColor || '#d97706';
-        else if (role === 'marshal' || role === 'french') bodyCol = '#dc2626';
+        else if (role === 'marshal' || role === 'french' || role === 'davout') bodyCol = '#dc2626';
         else if (role === 'russian' || role === 'tsar_envoy') bodyCol = '#166534';
 
         ctx.fillStyle = bodyCol;
@@ -349,8 +356,8 @@
           ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 6;
           ctx.beginPath(); ctx.moveTo(-torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(torsoW * 0.6, -torsoH * 0.16);
           ctx.moveTo(torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(-torsoW * 0.6, -torsoH * 0.16); ctx.stroke();
-        } else if (role === 'marshal' || role === 'tsar_envoy') {
-          if (role === 'marshal') { ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5; for (const k of [-0.8, -0.66, -0.52, -0.38]) { ctx.beginPath(); ctx.moveTo(-torsoW * 0.55, torsoH * k); ctx.lineTo(torsoW * 0.55, torsoH * k); ctx.stroke(); } }
+        } else if (role === 'marshal' || role === 'tsar_envoy' || role === 'davout') {
+          if (role === 'davout') { /* plain red coat */ } else if (role === 'marshal') { ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5; for (const k of [-0.8, -0.66, -0.52, -0.38]) { ctx.beginPath(); ctx.moveTo(-torsoW * 0.55, torsoH * k); ctx.lineTo(torsoW * 0.55, torsoH * k); ctx.stroke(); } }
           else { ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-torsoW * 0.6, -torsoH * 0.88); ctx.lineTo(torsoW * 0.65, -torsoH * 0.22); ctx.stroke(); }
           ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 2.6;
           for (const s2 of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s2 * torsoW * 0.72, -torsoH * 0.9, 11, 6, s2 * 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
@@ -363,6 +370,7 @@
         ctx.strokeStyle = INK; ctx.lineWidth = 4.4;
         ctx.beginPath(); ctx.ellipse(0, 0, headR * 1.04, headR * 0.97, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
         drawMemeFace(ctx, face, 0, 2, headR, dir);
+        if (opts.glasses) drawGlasses(ctx, headR, dir);
 
         // Headgear
         if (role === 'king') { if (globalThis.EMPIRE_KING_HAT === 'bicorne' && globalThis.EMPIRE_DRAW_BICORNE) globalThis.EMPIRE_DRAW_BICORNE(ctx, headR, typeof dir !== 'undefined' ? dir : 1); else {
@@ -407,9 +415,9 @@
           for (let i = 0; i < 6; i++) { const x0 = -headR * 0.98 + i * headR * 0.392; ctx.quadraticCurveTo(x0 + headR * 0.196, -headR * 1.78, x0 + headR * 0.392, -headR * 1.5); }
           ctx.lineTo(headR * 0.92, -headR * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(0, -headR * 1.0, headR * 0.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        } else if (role === 'marshal' || role === 'tsar_envoy') {   // bicorne: Murat's with a big multicolour plume, the Tsar's envoy's with a white one
+        } else if (role === 'marshal' || role === 'tsar_envoy' || role === 'davout') {   // bicorne: Murat's with a big multicolour plume, the Tsar's envoy's with a white one
           ctx.lineWidth = 3.2;
-          const plume = role === 'marshal' ? ['#f8fafc', '#dc2626', '#facc15', '#38bdf8', '#f8fafc'] : ['#f8fafc', '#f8fafc', '#e2e8f0'];
+          const plume = role === 'davout' ? [] : role === 'marshal' ? ['#f8fafc', '#dc2626', '#facc15', '#38bdf8', '#f8fafc'] : ['#f8fafc', '#f8fafc', '#e2e8f0'];
           plume.forEach((c, i) => { ctx.fillStyle = c; ctx.save(); ctx.translate(-headR * 0.3 + i * headR * (role === 'marshal' ? 0.16 : 0.24), -headR * 1.35); ctx.rotate(-0.7 + i * (role === 'marshal' ? 0.34 : 0.5));
             ctx.beginPath(); ctx.ellipse(0, -headR * 0.42, headR * 0.17, headR * (role === 'marshal' ? 0.56 : 0.4), 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore(); });
           ctx.fillStyle = '#111014';
@@ -634,7 +642,11 @@
         general: { role: 'marshal', weapon: 'saber', face: 'rage' }, soldier: { role: 'french', weapon: 'musket', face: 'terrified' },
         guard: { role: 'french', weapon: 'musket', face: 'scream' }, envoy: { role: 'tsar_envoy', weapon: 'scroll', face: 'troll' },
       };
-      const castLook = who => (globalThis.EMPIRE_ERA === 'napoleonic' && NAPO_ROLES[who]) || THRONE_ROLES[who] || THRONE_ROLES.senator;
+      // any other key of the episode's cast (e.g. "davout"): looked up by its cast role; a second general is a plain marshal (no plume), glasses if accessory "glasses"
+      const castFromEpisode = who => { const c = (globalThis.EMPIRE_CAST || {})[who]; if (!c) return null; const napo = globalThis.EMPIRE_ERA === 'napoleonic', g = c.accessory === 'glasses';
+        const r = c.role === 'general' ? (napo ? { role: 'davout', weapon: 'saber', face: 'proud' } : THRONE_ROLES.general) : c.role === 'minister' ? THRONE_ROLES.chancellor : c.role === 'soldier' ? (napo ? NAPO_ROLES.soldier : THRONE_ROLES.soldier) : c.role === 'envoy' ? (napo ? NAPO_ROLES.envoy : THRONE_ROLES.envoy) : THRONE_ROLES.citizen;
+        return g ? { ...r, glasses: true } : r; };
+      const castLook = who => (globalThis.EMPIRE_ERA === 'napoleonic' && NAPO_ROLES[who]) || THRONE_ROLES[who] || castFromEpisode(who) || THRONE_ROLES.senator;
       function throneBubble(ctx, x, y, text, k) {
         if (!text || k <= 0) return;
         ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
@@ -1401,7 +1413,58 @@
         return arr;
       })();
 
+      // battle_topdown on open ground: params terrain "field" (or title / flank / ally_look / enemy_look, or a Napoleonic episode) -> grass, small hills,
+      // a wood on the left, no river / bridge / fire barges; flank:true = a third red column comes out of the wood and swings behind the enemy line
+      function renderBattleTopdownField(ctx, p, t) {
+        const napo = globalThis.EMPIRE_ERA === 'napoleonic', eLook = p.enemy_look || (napo ? 'russian' : '');
+        const RED = '#dc2626', EN = eLook === 'russian' || eLook === 'cossack' ? '#166534' : eLook ? '#1e3a8a' : '#166534';
+        const meet = smoothstep(0.2, 1.7, t), flankU = p.flank ? smoothstep(0.8, 3.0, t) : 0, panic = p.flank ? smoothstep(2.9, 3.4, t) : 0;
+        let sx = 0, sy = 0; if (t > 1.7 && t < 2.2) { const a = 9 * (1 - (t - 1.7) / 0.5); sx = Math.sin(t * 90) * a; sy = Math.cos(t * 77) * a; }
+        ctx.save(); ctx.translate(sx, sy);
+        const g = ctx.createRadialGradient(W / 2, H / 2, 120, W / 2, H / 2, 1200); g.addColorStop(0, '#86a35f'); g.addColorStop(1, '#5d7344');
+        ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+        // small hills (contour rings) + a dirt track
+        [[1500, 330, 230, 120], [1420, 800, 260, 130], [560, 820, 210, 110], [980, 230, 180, 90]].forEach(([x, y, rx, ry]) => {
+          for (let k = 0; k < 3; k++) { ctx.strokeStyle = `rgba(42,54,30,${0.28 - k * 0.07})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y, rx - k * 55, ry - k * 30, 0.12, 0, Math.PI * 2); ctx.stroke(); } });
+        ctx.strokeStyle = 'rgba(166,133,92,0.55)'; ctx.lineWidth = 34; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-20, 960); ctx.quadraticCurveTo(900, 520, W + 20, 640); ctx.stroke();
+        // the wood on the left edge
+        for (let i = 0; i < 46; i++) { const x = 20 + hash01(i * 3.7) * 300, y = 120 + hash01(i * 8.1) * 420, r = 26 + hash01(i * 1.3) * 18;
+          ctx.fillStyle = i % 3 ? '#2f5d2a' : '#3b6e31'; ctx.strokeStyle = 'rgba(20,30,15,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+        // unit blocks (top view: dot = one company, white stroke = facing)
+        const block = (cx, cy, cols, rows, col, face, jit) => { for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+          const h = hash01(i * 7.1 + j * 3.3 + cx), ux = cx + (i - cols / 2) * 22 + (jit ? Math.sin(t * 9 + h * 20) * jit : 0), uy = cy + (j - rows / 2) * 22 + (jit ? Math.cos(t * 8 + h * 17) * jit : 0);
+          const f = jit ? face + Math.sin(t * 6 + h * 30) * 2 : face;
+          ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(ux + Math.cos(f) * 15, uy + Math.sin(f) * 15); ctx.stroke();
+          ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(ux, uy, 7.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } };
+        const ax = lerp(560, 820, meet), ex = lerp(1360, 1080, meet);
+        [[360, 8, 6], [600, 8, 6], [840, 8, 6]].forEach(([y, c, r]) => block(ax, y + 40, c, r, RED, 0, 0));
+        [[360, 8, 6], [600, 8, 6], [840, 8, 6]].forEach(([y, c, r], k) => block(ex + (k === 1 ? 0 : 30), y + 40, c, r, EN, panic > 0.5 ? 0 : Math.PI, panic * 5));
+        // clash smoke along the front
+        if (t > 1.5) for (let i = 0; i < 10; i++) { const y = 280 + i * 70, a = (t * 0.8 + i * 0.13) % 1; ctx.fillStyle = `rgba(241,245,249,${(0.55 * (1 - a)).toFixed(3)})`; ctx.beginPath(); ctx.arc((ax + ex) / 2 + Math.sin(i) * 20, y - a * 30, 22 + a * 40, 0, Math.PI * 2); ctx.fill(); }
+        if (p.flank) {   // out of the wood, around the top, behind the enemy line
+          const P0 = [250, 330], P1 = [900, -60], P2 = [1640, 420], bez = u => [(1 - u) * (1 - u) * P0[0] + 2 * (1 - u) * u * P1[0] + u * u * P2[0], (1 - u) * (1 - u) * P0[1] + 2 * (1 - u) * u * P1[1] + u * u * P2[1]];
+          ctx.save(); ctx.strokeStyle = '#fde047'; ctx.lineWidth = 9; ctx.setLineDash([22, 14]); ctx.lineDashOffset = -t * 80; ctx.beginPath(); ctx.moveTo(...P0);
+          for (let u = 0; u <= Math.min(1, flankU + 0.12); u += 0.02) ctx.lineTo(...bez(u)); ctx.stroke(); ctx.setLineDash([]);
+          if (flankU > 0.85) { const [hx, hy] = bez(1), [qx, qy] = bez(0.95), an = Math.atan2(hy - qy, hx - qx); ctx.fillStyle = '#fde047'; ctx.translate(hx, hy); ctx.rotate(an); ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(-14, -20); ctx.lineTo(-14, 20); ctx.closePath(); ctx.fill(); }
+          ctx.restore();
+          if (flankU > 0) { const [fx, fy] = bez(flankU), [qx, qy] = bez(Math.max(0, flankU - 0.03)); block(fx, fy, 5, 4, RED, Math.atan2(fy - qy, fx - qx), 0); }
+          if (panic > 0) for (let i = 0; i < 6; i++) { const x = ex + 60 + i * 30, y = 300 + i * 120; ctx.fillStyle = '#fde047'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.font = `900 ${Math.round(40 * panic)}px ${FONT_UI}`; ctx.textAlign = 'center'; ctx.strokeText('!', x, y); ctx.fillText('!', x, y); }
+        }
+        ctx.restore();
+        // HUD
+        const aN = Math.round(lerp(+p.ally_count || 4200, (+p.ally_count || 4200) * 0.94, smoothstep(0, 4, t))), eN = Math.round(lerp(+p.enemy_count || 6000, (+p.enemy_count || 6000) * (p.flank ? 0.7 : 0.88), smoothstep(0, 4, t)));
+        ctx.fillStyle = 'rgba(15, 17, 23, 0.9)'; ctx.strokeStyle = '#f0c249'; ctx.lineWidth = 4; rrect(ctx, 410, 24, 1100, 108, 18); ctx.fill(); ctx.stroke();
+        ctx.font = `900 24px ${FONT_UI}`; ctx.textAlign = 'left'; ctx.fillStyle = '#fca5a5'; ctx.fillText(`${p.ally_name || 'ALLY'}: ${aN.toLocaleString('en-US')}`, 444, 58);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#86efac'; ctx.fillText(`${p.enemy_name || 'ENEMY'}: ${eN.toLocaleString('en-US')}`, 1476, 58);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#fde047'; ctx.fillText(p.title || 'THE BATTLE', W / 2, 56);
+        ctx.fillStyle = EN; rrect(ctx, 444, 78, 1032, 28, 10); ctx.fill(); ctx.fillStyle = RED; rrect(ctx, 444, 78, 1032 * aN / (aN + eN), 28, 10); ctx.fill();
+        const late = p.flank ? t > 2.9 : t > 2.6;
+        drawCornerPortrait(ctx, late ? (EN === '#166534' ? 'russian' : 'roman') : 'king', late ? 'terrified' : 'troll', late ? (p.enemy_cry || 'ENEMY: RUN!') : (p.ally_cry || 'YOU: ATTACK!'), t);
+        if (p.stamp_text && t > 3.2) drawStampBanner(ctx, p.stamp_text, W / 2, 220, easeOutBack(clamp((t - 3.2) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.06);
+      }
+
       function renderBattleTopdown(ctx, p, t) {
+        if (p.terrain === 'field' || p.flank || p.title || p.ally_look || p.enemy_look || globalThis.EMPIRE_ERA === 'napoleonic') return renderBattleTopdownField(ctx, p, t);
         const bargeT = 1.1, boomT = 2.0;
         const isRout = p.phase === 'rout' || t >= boomT;
         let sx = 0, sy = 0;

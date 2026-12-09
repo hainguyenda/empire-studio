@@ -300,6 +300,9 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
   ctx.beginPath(); ctx.ellipse(0, 0, R * 1.04, R * 0.96, 0, 0, TAU); ctx.stroke();
 
   drawFace(ctx, face, R, dir, sweat);
+  if (globalThis.__NP_GLASSES) { ctx.save(); ctx.translate(dir * R * 0.1, 0); ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2.6, R * 0.09); ctx.fillStyle = 'rgba(186,230,253,0.35)';
+    for (const sx of [-0.28, 0.24]) { ctx.beginPath(); ctx.arc(sx * R, -R * 0.06, R * 0.24, 0, TAU); ctx.fill(); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(-R * 0.05, -R * 0.08); ctx.lineTo(R * 0.01, -R * 0.08); ctx.stroke(); ctx.restore(); }
 
   ctx.lineWidth = Math.max(3.2, R * 0.095);
   ctx.lineJoin = 'round';
@@ -365,7 +368,7 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
     drawFurHat(ctx, R * 0.86, '#3f2a1d', false);
     ctx.fillStyle = '#dc2626';
     ctx.beginPath(); ctx.ellipse(0, -R * 1.32, R * 0.62, R * 0.2, 0, 0, TAU); ctx.fill(); ctx.stroke();
-  } else if (role === 'napoleon' || role === 'tsar' || role === 'marshal') {
+  } else if (role === 'napoleon' || role === 'tsar' || role === 'marshal' || role === 'davout') {
     drawBicorne(ctx, R, role);
   }
   ctx.restore();
@@ -528,7 +531,7 @@ function drawChar(ctx, opts = {}) {
   else if (role === 'viking') { col = tunicCol || '#92400e'; shade = '#78350f'; }
   else if (role === 'crusader') { col = '#f8fafc'; shade = '#cbd5e1'; }
   else if (role === 'venetian') { col = tunicCol || '#7e22ce'; shade = '#581c87'; }
-  else if (role === 'french' || role === 'napoleon' || role === 'marshal') { col = tunicCol || '#dc2626'; shade = '#7f1d1d'; }
+  else if (role === 'french' || role === 'napoleon' || role === 'marshal' || role === 'davout') { col = tunicCol || '#dc2626'; shade = '#7f1d1d'; }
   else if (role === 'russian' || role === 'tsar') { col = tunicCol || '#166534'; shade = '#14532d'; }
   else if (role === 'cossack') { col = tunicCol || '#14532d'; shade = '#052e16'; }
 
@@ -568,7 +571,7 @@ function drawChar(ctx, opts = {}) {
     ctx.fillRect(-torsoW * 0.84, -torsoH * 0.36, torsoW * 1.68, 9);
     ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 3;
     for (const k of [-0.5, 0.5]) { ctx.beginPath(); ctx.moveTo(torsoW * k, -torsoH * 0.88); ctx.lineTo(torsoW * k, -torsoH * 0.6); ctx.stroke(); }
-  } else if (role === 'napoleon' || role === 'tsar' || role === 'marshal') {
+  } else if (role === 'napoleon' || role === 'tsar' || role === 'marshal' || role === 'davout') {
     if (role === 'napoleon') { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = INK; ctx.lineWidth = 3; rRect(ctx, -9, -torsoH * 0.88, 18, torsoH * 0.62, 4); ctx.fill(); ctx.stroke(); }
     if (role === 'tsar') { ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-torsoW * 0.6, -torsoH * 0.88); ctx.lineTo(torsoW * 0.65, -torsoH * 0.2); ctx.stroke(); }
     if (role === 'marshal') { ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3.5; for (const k of [-0.78, -0.64, -0.5, -0.36]) { ctx.beginPath(); ctx.moveTo(-torsoW * 0.55, torsoH * k); ctx.lineTo(torsoW * 0.55, torsoH * k); ctx.stroke(); } }
@@ -582,7 +585,9 @@ function drawChar(ctx, opts = {}) {
     ctx.fillRect(-6, -torsoH * 0.36, 12, 14);
   }
 
+  globalThis.__NP_GLASSES = !!opts.glasses;
   drawHead(ctx, { x: 0, y: headY - hipY, R: headR, role, face, dir, sweat, beard });
+  globalThis.__NP_GLASSES = false;
 
   // Front Arm + Weapon
   const lsY = -torsoH * 0.72;
@@ -1385,6 +1390,10 @@ function tentCast(who) {
     viking: { role: 'viking', weapon: 'axe', face: 'angry' }, rebel: { role: 'russian', weapon: 'musket', face: 'rage' },
     citizen: { role: 'citizen', tunicCol: '#d97706', face: 'delight' }, queen: { role: 'citizen', tunicCol: '#a21caf', face: 'delight', cape: true },
   };
+  if (T[who] && (napo || !(globalThis.EMPIRE_CAST || {})[who] || ['general', 'soldier', 'guard', 'envoy', 'chancellor'].includes(who))) return T[who];
+  const c = (globalThis.EMPIRE_CAST || {})[who];   // any other cast key (e.g. "davout"), by its cast role
+  if (c) { const r = c.role === 'general' ? (napo ? { role: 'davout', weapon: 'saber', face: 'delight' } : T.general) : c.role === 'minister' ? T.chancellor : c.role === 'soldier' ? T.soldier : c.role === 'envoy' ? T.envoy : T.citizen;
+    return c.accessory === 'glasses' ? { ...r, glasses: true } : r; }
   return T[who] || T.senator;
 }
 
@@ -1413,7 +1422,8 @@ function tentSteed(ctx, x, y, s, dir, phase, gait) {
 }
 
 // other packs draw a cast member in the episode's era look through this (e.g. war_room_sandtable's general)
-globalThis.EMPIRE_DRAW_CAST = (ctx, o) => { const C = tentCast(o.who); drawChar(ctx, { x: o.x, y: o.y, scale: o.scale, dir: o.dir, role: C.role, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face: tentFace(o.face || C.face), phase: o.phase || 0, pose: 'idle' }); };
+globalThis.EMPIRE_DRAW_SOLDIER = (ctx, o) => drawChar(ctx, { weapon: 'musket', ...o });
+globalThis.EMPIRE_DRAW_CAST = (ctx, o) => { const C = tentCast(o.who); drawChar(ctx, { x: o.x, y: o.y, scale: o.scale, dir: o.dir, role: C.role, glasses: !!C.glasses, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face: tentFace(o.face || C.face), phase: o.phase || 0, pose: 'idle' }); };
 
 function render_command_tent(ctx, t, p) {
   p = p || {};
@@ -1494,13 +1504,13 @@ function render_command_tent(ctx, t, p) {
     if (p.mounted === k) {   // on horseback: gallops in (door: bursts through the flap and the horse rears up)
       const rear = viaDoor ? Math.sin(Math.PI * clamp((t - KT - 0.2) / 1.1, 0, 1)) : 0, hy = 915, rx0 = x - dir * 70;
       ctx.save(); ctx.translate(rx0, hy); ctx.rotate(-dir * 0.42 * rear); ctx.translate(-rx0, -hy);
-      drawChar(ctx, { x: x - dir * 6, y: hy - 112, scale: 2.0, dir, role: C.role, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face, sweat: face === 'terrified' || face === 'panic', phase: t * 0.8, pose: md === 'cheer' ? 'cheer' : 'idle' });
+      drawChar(ctx, { x: x - dir * 6, y: hy - 112, scale: 2.0, dir, role: C.role, glasses: !!C.glasses, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face, sweat: face === 'terrified' || face === 'panic', phase: t * 0.8, pose: md === 'cheer' ? 'cheer' : 'idle' });
       tentSteed(ctx, x, hy, 1.75, dir, t * (ent < 1 ? 2.2 : 0.4), ent < 1 || rear > 0.05 ? 'gallop' : 'stand');
       ctx.restore();
       if (ent < 1) { ctx.fillStyle = 'rgba(200,180,150,.35)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(x - dir * (90 + i * 45), hy - 12 - i * 6, 26 + i * 8, 0, Math.PI * 2); ctx.fill(); } }
       return x;
     }
-    drawChar(ctx, { x, y: 915, scale: 2.1, dir, role: C.role, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face, sweat: face === 'terrified' || face === 'panic', phase: t * (ent < 1 ? 1.8 : 0.8), pose });
+    drawChar(ctx, { x, y: 915, scale: 2.1, dir, role: C.role, glasses: !!C.glasses, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face, sweat: face === 'terrified' || face === 'panic', phase: t * (ent < 1 ? 1.8 : 0.8), pose });
     return x;
   };
   const lx = side('left', 430, 1, 'chancellor'), rx = side('right', 1490, -1, 'general');
@@ -1515,6 +1525,173 @@ function render_command_tent(ctx, t, p) {
     else if (from === 'right' && rx !== null) drawBubble(ctx, Math.min(1590, rx), p.mounted === 'right' ? 330 : 470, p.bubble, popEase(k), 'down', 520);
   }
   ctx.restore();
+}
+
+// =========================================================================
+// #156 encircled_marshal · #157 fortified_hill_battle · #158 moscow_burning
+// =========================================================================
+const LOOK_ROLE = l => (l === 'cossack' ? 'cossack' : l === 'french' ? 'french' : 'russian');
+function pine(ctx, x, y, s, col = '#1f3d22') {
+  ctx.fillStyle = '#3f2a1d'; ctx.fillRect(x - 6 * s, y - 30 * s, 12 * s, 30 * s);
+  ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  for (let k = 0; k < 3; k++) { const w = (70 - k * 16) * s, top = y - (70 + k * 48) * s, bot = y - (20 + k * 46) * s;
+    ctx.beginPath(); ctx.moveTo(x - w, bot); ctx.lineTo(x, top); ctx.lineTo(x + w, bot); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+}
+function boot(ctx, x, y, s, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = '#1c1917'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(-14, -46); ctx.lineTo(14, -46); ctx.lineTo(14, 6); ctx.lineTo(40, 8); ctx.quadraticCurveTo(46, 22, 36, 24); ctx.lineTo(-14, 24); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#78350f'; ctx.fillRect(-16, -52, 32, 12); ctx.strokeRect(-16, -52, 32, 12); ctx.restore();
+}
+function forestClearing(ctx, t) {
+  sky(ctx, [[0, '#334155'], [0.6, '#64748b'], [1, '#94a3b8']], 700);
+  for (let i = 0; i < 16; i++) pine(ctx, -40 + i * 130 + (i % 2) * 40, 560 + (i % 3) * 14, 1.25, '#284a2b');
+  ctx.fillStyle = '#5b4632'; ctx.beginPath(); ctx.moveTo(-40, 600); ctx.quadraticCurveTo(W / 2, 540, W + 40, 600); ctx.lineTo(W + 40, H + 40); ctx.lineTo(-40, H + 40); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#4a3726'; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.ellipse(120 + i * 220, 700 + (i % 3) * 90, 90, 18, 0, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = 'rgba(120,140,170,0.45)'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(300 + i * 360, 860 + (i % 2) * 40, 70, 12, 0, 0, TAU); ctx.fill(); }
+  for (let i = 0; i < 5; i++) { const a = (t * 0.12 + i * 0.2) % 1; drawSmoke(ctx, (i * 420 + t * 30) % (W + 200) - 100, 420 - a * 80, 60 + a * 40, 0.28 * (1 - a), '203,213,225'); }
+}
+
+function render_encircled_marshal(ctx, t, p) {
+  p = p || {};
+  const C = tentCast(p.who || 'general'), eRole = LOOK_ROLE(p.enemy_look || 'russian'), cx = 960, gy = 820, N = 12;
+  const breakout = p.phase === 'breakout';
+  const ride = breakout ? smooth(0.3, 2.3, t) : 0, rx = lerp(820, 1620, ride);
+  const shake = breakout && t > 0.3 && t < 2.4 ? 7 : 0;
+  ctx.save(); ctx.translate(Math.sin(t * 90) * shake, Math.cos(t * 77) * shake * 0.6);
+  forestClearing(ctx, t);
+  // the ring of enemy bayonets (tightening while trapped)
+  const R0 = breakout ? 470 : lerp(640, 430, smooth(0, 3.2, t));
+  const ring = [];
+  for (let i = 0; i < N; i++) { const a = (i / N) * TAU + 0.13, x = cx + Math.cos(a) * R0, y = gy - 20 + Math.sin(a) * R0 * 0.3; ring.push({ x, y, a, i }); }
+  const soldier = s => {
+    let x = s.x, y = s.y, rot = 0, face = breakout ? 'terrified' : 'angry';
+    if (breakout && Math.abs(s.y - gy) < 140 && s.x > 820 && rx > s.x - 90) {   // knocked flying as the horse passes
+      const u = clamp((rx - (s.x - 90)) / 420, 0, 1); x += u * 260; y -= Math.sin(u * Math.PI) * 260 - u * 60; rot = u * 7 * (s.i % 2 ? 1 : -1); face = 'terrified';
+    }
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    drawChar(ctx, { x: 0, y: 0, scale: 1.35, dir: s.x < cx ? 1 : -1, role: eRole, weapon: 'musket', face, sweat: breakout, pose: breakout ? 'idle' : 'aim', phase: t + s.i * 0.3 });
+    ctx.restore();
+  };
+  ring.filter(s => Math.sin(s.a) < 0).sort((a, b) => a.y - b.y).forEach(soldier);
+  if (!breakout) {   // the one in the middle: forced grin, sweating, drooping plume
+    drawChar(ctx, { x: cx, y: gy, scale: 2.1, dir: 1, role: C.role, glasses: !!C.glasses, weapon: C.weapon || 'none', face: 'delight', sweat: true, pose: 'idle', phase: t * 0.6 });
+    if (C.role === 'marshal') { ctx.save(); ctx.translate(cx + 30, gy - 300); ctx.rotate(1.2 + Math.sin(t * 2) * 0.05); ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(0, 26, 9, 34, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  } else {
+    // mud flying off the hooves
+    for (let i = 0; i < 14; i++) { const a = (t * 2.2 + i * 0.13) % 1; if (ride >= 1 && a > 0.4) continue; ctx.fillStyle = '#3f2a1d'; ctx.beginPath(); ctx.arc(rx - 120 - a * 260, gy - 30 - Math.sin(a * Math.PI) * 120 + i % 3 * 8, 7 + (i % 4) * 2, 0, TAU); ctx.fill(); }
+    drawRider(ctx, { x: rx, y: gy + 20, scale: 1.55, dir: 1, phase: t * 2.4, gait: ride < 1 ? 'gallop' : 'idle', rider: { role: C.role, glasses: !!C.glasses, weapon: C.weapon || 'saber', face: 'rage' } });
+    // one boot spinning through the air
+    const bu = clamp((t - 0.9) / 1.8, 0, 1); if (bu > 0 && bu < 1) boot(ctx, lerp(rx - 60, 520, bu), gy - 160 - Math.sin(bu * Math.PI) * 420, 1.3, bu * 12);
+    else if (bu >= 1) boot(ctx, 520, gy - 30, 1.3, 1.6);
+  }
+  ring.filter(s => Math.sin(s.a) >= 0).sort((a, b) => a.y - b.y).forEach(soldier);
+  ctx.restore();
+  if (!breakout) drawBubble(ctx, cx + 40, 380, p.bubble, popEase(clamp((t - 0.6) / 0.3, 0, 1)), 'down', 560);
+  drawStamp(ctx, p.stamp_text, W / 2, 170, popEase(clamp((t - (breakout ? 2.4 : 2.3)) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
+}
+
+// side view: the enemy's hill fort on the right, your army on the plain on the left
+const hillY = x => (x < 860 ? 860 : 860 - 420 * smooth(860, 1500, x));
+function render_fortified_hill_battle(ctx, t, p) {
+  p = p || {};
+  const phase = p.phase || 'dug_in', aRole = p.ally_look === 'russian' ? 'russian' : 'french', eRole = LOOK_ROLE(p.enemy_look || 'russian');
+  const PER = 0.8, shots = [];
+  if (phase === 'barrage') for (let k = 0; k < 6; k++) { const r = t - 0.25 - k * 0.4; let a = r % (PER * 1.5); if (a < 0) a += PER * 1.5; shots.push(r < 0 ? 99 : a); }
+  const kick = Math.max(0, ...shots.map(a => (a < 0.25 ? Math.exp(-a * 14) : 0)));
+  const zoom = phase === 'dug_in' ? 1 + 0.07 * smooth(0, 4.5, t) : 1;
+  ctx.save(); ctx.translate(W / 2 + Math.sin(t * 95) * 12 * kick, H / 2 + Math.cos(t * 81) * 8 * kick); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2);
+  sky(ctx, phase === 'dug_in' ? [[0, '#64748b'], [0.6, '#cbd5e1'], [1, '#fef3c7']] : [[0, '#3f3f46'], [0.6, '#a8a29e'], [1, '#e7e5e4']], 900);
+  // the hill
+  ctx.fillStyle = '#65a30d'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(-40, 860); for (let x = -40; x <= W + 40; x += 20) ctx.lineTo(x, hillY(x)); ctx.lineTo(W + 40, H + 40); ctx.lineTo(-40, H + 40); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#4d7c0f'; ctx.fillRect(-40, 860, 940, 220);
+  // trenches across the slope
+  [1000, 1180].forEach(x => { ctx.fillStyle = '#3f2a1d'; ctx.beginPath(); ctx.ellipse(x, hillY(x) + 14, 70, 12, -0.5, 0, TAU); ctx.fill(); });
+  // enemy gun line + soldiers behind the earth redoubt
+  const guns = [1420, 1570, 1720];
+  guns.forEach((x, k) => { const a = shots[k * 2 + 1] ?? 99; drawCannon(ctx, { x, y: 448, scale: 1.0, dir: -1, recoil: a < 0.3 ? 1 - a / 0.3 : 0, team: 'green' }); });
+  for (let i = 0; i < 8; i++) drawChar(ctx, { x: 1360 + i * 64, y: 430, scale: 0.9, dir: -1, role: eRole, weapon: 'musket', face: phase === 'assault' ? 'rage' : 'angry', pose: 'aim', phase: t + i * 0.3, shadow: false });
+  ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(1320, 470); ctx.lineTo(1360, 405); ctx.lineTo(W + 20, 405); ctx.lineTo(W + 20, 470); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#92400e'; for (let x = 1370; x < W; x += 46) { ctx.fillRect(x, 392, 30, 18); ctx.strokeRect(x, 392, 30, 18); }
+  drawEagleFlag(ctx, 1840, 330, t, { scale: 0.9, dir: -1, col: '#166534', emblem: 'saltire' });
+  // your guns on the plain (they fire in the barrage)
+  const myGuns = [260, 520, 780];
+  myGuns.forEach((x, k) => { const a = shots[k * 2] ?? 99; drawCannon(ctx, { x, y: 900, scale: 1.25, dir: 1, recoil: a < 0.3 ? 1 - a / 0.3 : 0 });
+    if (phase !== 'assault') drawChar(ctx, { x: x - 120, y: 905, scale: 1.2, dir: 1, role: aRole, weapon: 'torch', face: 'angry', pose: 'idle', phase: t + k }); });
+  if (phase === 'barrage') shots.forEach((a, k) => {   // muzzle smoke + balls in flight + impacts
+    const mine = k % 2 === 0, gx = mine ? myGuns[k / 2] + 110 : guns[(k - 1) / 2] - 90, gy2 = mine ? 830 : 400;
+    if (a < 1.1) drawSmoke(ctx, gx + (mine ? 1 : -1) * a * 120, gy2 - a * 90, 34 + a * 60, 0.85 * (1 - a / 1.1));
+    if (a < 0.14) drawBurst(ctx, gx, gy2 - 20, 'BOOM!', popEase(clamp(a / 0.08, 0, 1)) * 0.7, '#fde047', '#dc2626');
+    if (a < 0.6) { const u = a / 0.6, tx = mine ? 1500 + (k % 3) * 80 : 300 + (k % 3) * 160, ty = mine ? 420 : 880; ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(lerp(gx, tx, u), lerp(gy2, ty, u) - Math.sin(u * Math.PI) * 220, 10, 0, TAU); ctx.fill(); }
+    else if (a < 1.2) { const u = (a - 0.6) / 0.6; drawSmoke(ctx, mine ? 1500 + (k % 3) * 80 : 300 + (k % 3) * 160, (mine ? 420 : 880) - u * 50, 20 + u * 60, 0.8 * (1 - u), '120,105,90'); }
+  });
+  // infantry: waiting on the plain, or climbing the slope (assault) while shells tear gaps in the lines
+  const blasts = [0.6, 1.2, 1.8, 2.4, 3.0].map((b, i) => ({ t: b, x: 980 + (i % 3) * 120 + i * 30 }));
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 9; i++) {
+    let x, y, pose = 'idle';
+    if (phase === 'assault') { x = 300 + i * 120 + row * 70 + smooth(0, 4.5, t) * 520; y = hillY(x) + 10 + row * 34; pose = 'march'; if (x > 1340) continue; }
+    else { x = 120 + i * 70 + row * 26; y = 960 + row * 30; if (phase === 'barrage') pose = 'idle'; }
+    if (phase === 'assault' && blasts.some(b => t > b.t && Math.abs(x - b.x) < 60 + row * 10)) continue;   // the gap the shell made
+    drawChar(ctx, { x, y, scale: phase === 'assault' ? 1.0 : 0.95, dir: 1, role: aRole, weapon: 'musket', face: phase === 'assault' ? 'rage' : 'angry', pose, phase: t * 1.4 + i * 0.2 + row });
+  }
+  if (phase === 'assault') blasts.forEach(b => { const a = t - b.t; if (a < 0 || a > 1.2) return; const y = hillY(b.x) - 30;
+    if (a < 0.18) drawBurst(ctx, b.x, y, 'BOOM!', popEase(clamp(a / 0.1, 0, 1)) * 0.8, '#fde047', '#dc2626'); drawSmoke(ctx, b.x, y - a * 60, 30 + a * 70, 0.8 * (1 - a / 1.2), '87,83,78'); });
+  ctx.restore();
+  // banner + counter
+  if (p.banner_text) { ctx.fillStyle = 'rgba(17,24,39,0.88)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; rRect(ctx, 520, 26, 880, 78, 16); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fef08a'; ctx.font = `900 40px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.banner_text), W / 2, 66, 840); }
+  const to = +p.counter_to || (phase === 'assault' ? 70000 : phase === 'barrage' ? 1000 : 400), u = phase === 'dug_in' ? smooth(0.3, 3.6, t) : smooth(0.2, 3.6, t);
+  counterPanel(ctx, 70, 140, String(p.counter_label || (phase === 'assault' ? 'FELL IN ONE DAY' : 'CANNONS')).toUpperCase(), Math.round(to * u).toLocaleString('en-US'), u, '');
+  drawStamp(ctx, p.stamp_text, W / 2 - 80, 250, popEase(clamp((t - 3.2) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
+}
+
+function onionChurch(ctx, x, y, s, col) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.fillStyle = '#f5f5f4'; ctx.fillRect(-60, -160, 120, 160); ctx.strokeRect(-60, -160, 120, 160);
+  ctx.fillRect(-26, -230, 52, 70); ctx.strokeRect(-26, -230, 52, 70);
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-34, -230); ctx.bezierCurveTo(-44, -280, -6, -290, 0, -320); ctx.bezierCurveTo(6, -290, 44, -280, 34, -230); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -320); ctx.lineTo(0, -352); ctx.moveTo(-12, -338); ctx.lineTo(12, -338); ctx.stroke();
+  ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(0, -60, 22, Math.PI, 0); ctx.lineTo(22, 0); ctx.lineTo(-22, 0); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function render_moscow_burning(ctx, t, p) {
+  p = p || {};
+  const phase = p.phase || 'both', fire = phase === 'burning' ? smooth(0.2, 1.4, t) : phase === 'both' ? smooth(2.0, 3.0, t) : 0, t0 = phase === 'burning' ? 0.2 : 2.0;
+  sky(ctx, [[0, '#475569'], [1, '#cbd5e1']], 880);
+  if (fire > 0) { ctx.globalAlpha = fire; sky(ctx, [[0, '#1c1917'], [0.5, '#9a3412'], [1, '#f97316']], 880); ctx.globalAlpha = 1; }
+  // skyline: onion domes, then the red Kremlin wall with towers
+  const bl = [[160, 560, 1.0, '#16a34a'], [420, 540, 1.15, '#2563eb'], [700, 560, 0.9, '#dc2626'], [1240, 545, 1.1, '#facc15'], [1520, 560, 1.0, '#16a34a'], [1780, 550, 0.95, '#2563eb']];
+  bl.forEach(([x, y, s, c]) => onionChurch(ctx, x, y, s, c));
+  ctx.fillStyle = '#b91c1c'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillRect(-20, 560, W + 40, 120); ctx.strokeRect(-20, 560, W + 40, 120);
+  for (let x = 0; x < W; x += 60) { ctx.fillRect(x, 536, 34, 26); ctx.strokeRect(x, 536, 34, 26); }
+  [240, 980, 1680].forEach(x => { ctx.fillStyle = '#991b1b'; ctx.fillRect(x - 50, 470, 100, 210); ctx.strokeRect(x - 50, 470, 100, 210); ctx.fillStyle = '#166534'; ctx.beginPath(); ctx.moveTo(x - 56, 470); ctx.lineTo(x, 380); ctx.lineTo(x + 56, 470); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+  // houses along the empty square
+  const houses = [80, 330, 1560, 1810];
+  houses.forEach((x, i) => { ctx.fillStyle = '#d6d3d1'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillRect(x - 110, 640, 220, 200); ctx.strokeRect(x - 110, 640, 220, 200);
+    ctx.fillStyle = '#57534e'; ctx.beginPath(); ctx.moveTo(x - 130, 642); ctx.lineTo(x, 560); ctx.lineTo(x + 130, 642); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1e293b'; ctx.fillRect(x - 70, 700, 50, 50); ctx.fillRect(x + 20, 700, 50, 50); });
+  // cobbled square
+  ctx.fillStyle = '#a8a29e'; ctx.fillRect(-20, 840, W + 40, 260); ctx.strokeStyle = 'rgba(68,64,60,0.35)'; ctx.lineWidth = 3;
+  for (let y = 860; y < H; y += 34) for (let x = (y / 34 % 2) * 30; x < W; x += 60) { ctx.strokeRect(x, y, 56, 30); }
+  // fire spreads roof to roof
+  if (fire > 0) {
+    const roofs = [[160, 420], [420, 380], [700, 430], [1240, 400], [1520, 420], [1780, 420], [80, 570], [330, 570], [1560, 570], [1810, 570], [240, 390], [980, 390], [1680, 390]];
+    roofs.forEach(([x, y], i) => { const k = clamp((t - t0 - i * 0.16) / 0.5, 0, 1); if (k <= 0) return;
+      drawSmoke(ctx, x + Math.sin(t + i) * 20, y - 140 - ((t * 40 + i * 30) % 160), 60 + k * 40, 0.55 * k, '28,25,23');
+      drawFlame(ctx, x - 30, y + 10, 0.55 * k, t, i * 2); drawFlame(ctx, x + 30, y + 14, 0.45 * k, t, i * 3 + 1); });
+  } else {   // wind blowing papers across the empty square
+    for (let i = 0; i < 7; i++) { const u = (t * 0.25 + i * 0.14) % 1, x = -60 + u * (W + 120), y = 900 + Math.sin(u * 9 + i) * 40 - i * 6;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(u * 10 + i); ctx.fillStyle = '#fafaf9'; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.fillRect(-16, -12, 32, 24); ctx.strokeRect(-16, -12, 32, 24); ctx.restore(); }
+  }
+  // the emperor alone in the middle, next to a wooden sign
+  if (p.sign_text) { const sx = 1180, sy = 930; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillStyle = '#78350f'; ctx.fillRect(sx - 9, sy - 200, 18, 200); ctx.strokeRect(sx - 9, sy - 200, 18, 200);
+    ctx.font = `900 36px ${FONT}`; const tw = Math.max(260, ctx.measureText(String(p.sign_text)).width + 60);
+    ctx.save(); ctx.translate(sx, sy - 220); ctx.rotate(0.04); ctx.fillStyle = '#a16207'; rRect(ctx, -tw / 2, -50, tw, 92, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.sign_text), 0, -4); ctx.restore(); }
+  drawChar(ctx, { x: 900, y: 935, scale: 2.2, dir: 1, role: 'king', cape: true, face: fire > 0.3 ? 'terrified' : 'deadInside', sweat: fire > 0.3, pose: 'idle', phase: t * 0.6 });
+  drawStamp(ctx, p.stamp_text, W / 2, 180, popEase(clamp((t - (phase === 'empty' ? 2.6 : 3.3)) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
 }
 
 export default {
@@ -1544,5 +1721,14 @@ export default {
     { id: 'river_raft_summit', name_vi: 'Thượng Đỉnh Trên Bè', dur: 5,
       doc: 'Napoleon and the Tsar meet on a wooden raft with a striped pavilion in the middle of a river and shake hands; red troops cheer on the left bank, green troops on the right. params banner_text, stamp_text.',
       params: { banner_text: 'PEACE SUMMIT', stamp_text: 'DEAL!' }, render: render_river_raft_summit },
+    { id: 'encircled_marshal', name_vi: 'Thống Chế Bị Vây (#156)', dur: 4.5,
+      doc: 'A muddy clearing in a smoky pine forest: one cast member (who, default "general" = Murat) in the middle. phase "trapped": a ring of 12 enemy soldiers (enemy_look) points bayonets at him and closes in, he grins nervously, bubble; phase "breakout": he gallops through the ring on a horse, soldiers fly, mud splashes, one boot spins through the air, the screen shakes. params who, enemy_look, phase, bubble, stamp_text.',
+      params: { who: 'general', enemy_look: 'russian', phase: 'trapped', bubble: 'I MEANT TO DO THAT!', stamp_text: 'SURROUNDED!' }, render: render_encircled_marshal },
+    { id: 'fortified_hill_battle', name_vi: 'Đồi Pháo Đài (#157)', dur: 4.5,
+      doc: 'Side view: the enemy (enemy_look) dug in on a hill on the right (earth redoubt, trenches, a row of cannons), your army (ally_look) on the plain on the left. phase "dug_in": quiet, slow push-in, a counter climbs to counter_to; "barrage": both sides fire in turns, smoke, the screen shakes on every volley; "assault": red lines climb the slope while shells tear gaps in them, the counter counts the fallen. params phase, ally_look, enemy_look, banner_text (strip at the top), counter_label, counter_to, stamp_text.',
+      params: { phase: 'dug_in', ally_look: 'french', enemy_look: 'russian', banner_text: 'BORODINO · 1812', counter_label: 'CANNONS', counter_to: 400 }, render: render_fortified_hill_battle },
+    { id: 'moscow_burning', name_vi: 'Moscow Bốc Cháy (#158)', dur: 4.5,
+      doc: 'An empty Moscow square (onion domes, the red Kremlin wall, nobody around), the emperor alone in the middle next to a wooden sign (sign_text). phase "empty" (quiet, wind blows papers), "burning" (fire jumps from roof to roof, black smoke), "both" = empty, then burning. params phase, sign_text, stamp_text.',
+      params: { phase: 'both', sign_text: 'MOSCOW: POP. 0', stamp_text: 'CLIENT MOVED OUT.' }, render: render_moscow_burning },
   ],
 };

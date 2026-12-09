@@ -150,7 +150,7 @@ export function createPlayer(canvas, opts = {}) {
     },
     beatAt(f) { const i = TL.beats.findIndex(b => f >= b.f0 && f < b.f1); return i < 0 ? TL.beats.length - 1 : i; },
     render(f, c2 = ctx, noSubs = false) {
-      globalThis.EMPIRE_KING_HAT = (TL.meta && TL.meta.king_hat) || null; globalThis.EMPIRE_ERA = eraOf(TL);
+      globalThis.EMPIRE_KING_HAT = (TL.meta && TL.meta.king_hat) || null; globalThis.EMPIRE_ERA = eraOf(TL); globalThis.EMPIRE_CAST = TL.cast || {};
       const bi = P.beatAt(f), beat = TL.beats[bi];
       const S = { f, beat, prev: TL.beats[bi - 1], next: TL.beats[bi + 1], tl: TL, d: f - beat.f0, len: beat.f1 - beat.f0, fps: TL.fps };
       S.u = clamp(S.d / S.len); S.img = c => IMG.get(keyOf(c.who, stateOf(c)));

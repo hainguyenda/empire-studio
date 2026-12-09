@@ -1092,6 +1092,9 @@ function render_bridge_chokepoint(ctx, t, p) {
   const allyLook = getLook(cfg.ally_look, 'roman');
   const enemyLook = getLook(cfg.enemy_look, 'gaul');
   const deckY = 700;
+  // musket armies on both sides (e.g. french vs russian): no shields, volleys with muzzle flash and smoke, BANG! instead of BONK!
+  const GUNS = ['french', 'russian', 'cossack'], gunfight = GUNS.includes(cfg.ally_look) && GUNS.includes(cfg.enemy_look);
+  if (gunfight && !(p && p.clash_word)) cfg.clash_word = 'BANG!';
 
   const hits = [0.7, 1.8, 2.9, 4.0];
   let shake = 0, activeHit = -1, hitDt = 9;
@@ -1157,7 +1160,7 @@ function render_bridge_chokepoint(ctx, t, p) {
         x: ax, y: ay, scale: 1.72 - k * 0.12, dir: 1,
         lookName: cfg.ally_look, fallback: 'roman',
         face: 'angry', pose: 'guard', phase: lt * 1.4 + r * 0.3,
-        hasShield: true, cape: r === 0
+        hasShield: !gunfight, cape: r === 0 && !gunfight
       });
     }
   }
@@ -1206,6 +1209,14 @@ function render_bridge_chokepoint(ctx, t, p) {
         }
       }
     }
+  });
+
+  if (gunfight) hits.forEach((hT, idx) => {   // the front ranks fire a volley just before each hit
+    const dt = lt - hT + 0.25; if (dt < 0 || dt > 1.2) return;
+    for (let r = 0; r < 3; r++) { const mx = 860 - r * 145, my = deckY - 120 - (idx % 2) * 18;
+      if (dt < 0.14) { ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(mx, my, 20 * (1 - dt / 0.14) + 6, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = `rgba(241,245,249,${(0.75 * (1 - dt / 1.2)).toFixed(3)})`;
+      for (const [dx, dy, rr] of [[0, 0, 22], [26, -12, 18], [12, 14, 16]]) { ctx.beginPath(); ctx.arc(mx + dx + dt * 60, my + dy - dt * 40, rr * (0.6 + dt), 0, TAU); ctx.fill(); } }
   });
 
   // Comic BONK! burst & sparks on active hit
@@ -1513,7 +1524,7 @@ export default {
       id: 'bridge_chokepoint',
       name_vi: 'Tử Thủ Cầu Đá (Nút Cổ Chai)',
       dur: 5,
-      doc: 'Narrow arched stone bridge over a canyon river where an ally shield wall holds back a jammed enemy column with BONK impacts and enemies knocked into the river; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, clash_word, stamp_text.',
+      doc: 'Narrow arched stone bridge over a canyon river where an ally shield wall holds back a jammed enemy column with BONK impacts and enemies knocked into the river; params: ally_look (roman|byzantine|viking|french), enemy_look (gaul|seljuk|mongol|crusader|bulgar|russian|cossack) — any look works on either side, e.g. ally_look russian + enemy_look french when the French walk into the trap, ally_label, enemy_label, clash_word, stamp_text. With musket looks on both sides (french vs russian) there are no shields: volleys with muzzle flashes and smoke, BANG! by default.',
       params: Object.assign({}, BRIDGE_DEFAULTS),
       render: render_bridge_chokepoint,
     },

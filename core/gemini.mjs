@@ -167,6 +167,11 @@ export function mergePasted(text, current, assets, target = '', title = '') {
   if (!beats || !beats.length) throw new Error('Không thấy câu nào ("beats") trong JSON.');
   if (!current) throw new Error('Chưa có tập nào để thêm chương vào.');
   const ep = JSON.parse(JSON.stringify(current)), known = id => ep.chapters.some(c => c.id === id);
+  // a pasted file that also carries meta / cast / map / initial_stats updates them (e.g. meta.king_hat "bicorne", a new cast member), the other chapters stay
+  if (raw.meta) ep.meta = { ...ep.meta, ...raw.meta };
+  if (raw.cast) ep.cast = { ...ep.cast, ...raw.cast };
+  if (raw.map) ep.map = raw.map;
+  if (raw.initial_stats) ep.initial_stats = raw.initial_stats;
   const ch = target === NEW_CHAPTER ? nextChapterId(ep.chapters) : target || raw.chapter || beats[0]?.chapter || nextChapterId(ep.chapters);
   if (target && target !== NEW_CHAPTER && !known(ch)) throw new Error(`Không có chương ${ch} trong tập này.`);
   const rawCh = raw.chapters && raw.chapters.find(c => c.id === (beats[0]?.chapter || raw.chapter));

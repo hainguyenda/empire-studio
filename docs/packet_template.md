@@ -148,6 +148,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-09** — snowball_fight: bỏ chữ mặc định "WINTER DRILL" / "DRILL!" (câu không ghi banner_text / stamp_text thì không hiện).
 - **2026-12-09** — Cảnh mới #159 snowball_fight (drill: hai hàng lính Pháp ném tuyết, sĩ quan cầm bảng, who cau có; cooks_win: đầu bếp mũ cao/đội nồi + xe cút kít vùi who, mũ bicorne rơi vào tuyết, bảng điểm stamp_text). domino_chain_effect thêm chain / phase setup|chain / title / stamp_text (đường tuyết, quân đầu là ngựa, quân cuối là khối quân đỏ, không vẽ tháp Rome HQ). blacksmith_forge thêm item "horseshoe" + sign_text, counter_label, counter_to, stamp_text. construction_wonder: tập Napoleon vẽ công binh Pháp áo đỏ thay thợ áo xanh.
 - **2026-12-09** — App nhận ra tập Napoleon cả khi meta/cast trong app còn của tập cũ: tên tập có "Napoleon" hoặc era_year 1789–1815 → vua đội bicorne, tướng là Murat, nền đỏ ở mọi cảnh. meta.era "classic" vẫn giữ kiểu cũ.
 - **2026-12-09** — Tướng cũ (mũ sắt, kiếm thẳng) vẫn còn: tập không phải Napoleon tự dùng; trong tập Napoleon gọi bằng mã "knight" ở left/right (throne_hall, war_camp, command_tent); hoặc đặt meta.era "classic" để cả tập dùng kiểu cũ.

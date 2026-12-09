@@ -1897,6 +1897,6 @@ export default {
       params: { phase: 'both', sign_text: 'MOSCOW: POP. 0', stamp_text: 'CLIENT MOVED OUT.' }, render: render_moscow_burning },
     { id: 'snowball_fight', name_vi: 'Đánh Trận Tuyết (#159)', dur: 4.5,
       doc: 'A snowy field under a grey sky. phase "drill": two lines of red French soldiers lob snowballs at each other, an officer with a whistle and a roll-call board, the cast member (who, default "general" = Murat) frowns in the middle holding a snowball, stamp_text; phase "cooks_win": a line of cooks (white coats, tall hats, pots on heads) and a wheelbarrow of snow bury who, his plumed bicorne is knocked off into the snow, a scoreboard shows stamp_text, bubble. params phase, who, banner_text, bubble, stamp_text.',
-      params: { phase: 'drill', who: 'general', banner_text: 'WINTER DRILL', stamp_text: 'DRILL!' }, render: render_snowball_fight },
+      params: { phase: 'drill', who: 'general' }, render: render_snowball_fight },
   ],
 };

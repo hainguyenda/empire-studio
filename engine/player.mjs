@@ -169,6 +169,11 @@ export function createPlayer(canvas, opts = {}) {
         P.render(beat.f0 - 1, xc, true); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;
       } else if (S.d < 3) { c2.fillStyle = `rgba(0,0,0,${0.2 * (1 - S.d / 3)})`; c2.fillRect(0, 0, W, H); }
       if (!noSubs) chapterStrip(c2, S);
+      // params.pre_black: the screen stays black until the line's first word, then the picture comes in with a white flash
+      const pb = +(beat.params && beat.params.pre_black) || 0;
+      if (pb > 0) { const fw = beat.words && beat.words.length ? beat.words[0].f0 : Math.round(beat.t0 * TL.fps), dd = S.f - fw;
+        if (dd < 0) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.fillStyle = '#000'; c2.fillRect(0, 0, W, H); return; }
+        if (dd < 10) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = `rgba(255,255,255,${(1 - dd / 10).toFixed(3)})`; c2.fillRect(0, 0, W, H); } }
       if (P.subtitles && !noSubs) subtitles(c2, S);
     },
   };

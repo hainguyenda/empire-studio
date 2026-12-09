@@ -7,10 +7,10 @@ import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
 import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, deleteChapter, moveChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
 import { TONES, voiceSig } from './core/prosody.mjs';
 import { SPEAKERS, speakerVoice } from './core/speakers.mjs';
-import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR } from './core/voice.mjs';
+import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR, TONE_SPEED } from './core/voice.mjs';
 import { VOICES as KOKORO_VOICES, toWav } from './core/tts.mjs';
 import { exportVideo } from './core/exporter.mjs';
-import { createPlayer, sceneTexts } from './engine/player.mjs';
+import { createPlayer, sceneTexts, eraOf } from './engine/player.mjs';
 
 const $ = id => document.getElementById(id), LS = localStorage, BASE_TITLE0 = document.title;
 const SCENE_VI = { office_isekai: 'Văn phòng (mở đầu)', throne_hall: 'Điện chầu', empire_map: 'Bản đồ', stats_dashboard: 'Bảng chỉ số', king_meme_closeup: 'Cận mặt vua', council_office_split: 'So sánh công sở', army_march: 'Hành quân', battle_clash: 'Giáp chiến', battle_topdown: 'Trận từ trên cao', village_market: 'Phố chợ', war_camp: 'Doanh trại đêm', diplomacy_envoy: 'Ngoại giao / tối hậu thư', crisis_decree: 'Chọn quyết sách A/B/C', time_transition: 'Chuyển cảnh thời gian',
@@ -26,26 +26,39 @@ const saveCfg = () => LS.setItem('empire_voice_cfg', JSON.stringify(S));
 
 // ---------------- timeline ----------------
 function timeline() {
-  if (!TL) { const words = FULL ? FULL.words : layout(EP.beats, BUFS).words; TL = bake(EP, { words }); }
+  if (!TL) { const words = FULL ? FULL.words : layout(EP.beats, BUFS, { v2: V2() }).words; TL = bake(EP, { words }); }
   return TL;
 }
 function changed({ voice = false } = {}) { TL = null; if (voice) { trackDirty = true; } refresh(); }
 let RAW = null, MIXKEY = '', MUSIC = null;
+// sound v2 (per-line sfx, tone pacing, character voice colour, chapter music): on for Napoleonic episodes or meta.sound "v2"; meta.sound "classic" turns it off
+const V2 = () => !!EP && EP.meta.sound !== 'classic' && (EP.meta.sound === 'v2' || eraOf({ meta: EP.meta, cast: EP.cast }) === 'napoleonic');
+// assets/sfx/<name>.mp3 and assets/music/<name>.mp3, decoded once; a missing file is skipped silently
+const AUD = {};
+function audioAsset(dir, name) { const k = dir + '/' + name; if (!(k in AUD)) AUD[k] = fetch(`assets/${dir}/${encodeURIComponent(name)}.mp3`).then(r => (r.ok ? r.arrayBuffer() : null))
+  .then(b => (b ? new OfflineAudioContext(1, 1, SR).decodeAudioData(b) : null)).catch(() => null); return AUD[k]; }
 // voice -> final mix (compression, SFX on the picture hits, ducked music, -14 LUFS), cached until something changes
 async function finish(raw) {
   const tl = timeline(), fps = tl.fps, music = S.musicOn && MUSIC ? MUSIC : null;
-  const key = [S.sfx !== false, !!music, S.musicDb, tl.frames, tl.beats.map(b => b.f0 + b.chapter + b.events.map(e => e.f + e.event).join()).join('|')].join('#');
+  const v2 = V2(), key = [v2, S.sfx !== false, !!music, S.musicDb, tl.frames, tl.beats.map(b => b.f0 + b.chapter + (b.params && b.params.sfx || '') + b.events.map(e => e.f + e.event).join()).join('|'), (EP.chapters || []).map(c => c.music || '').join()].join('#');
   if (TRACK && TRACK._raw === raw && MIXKEY === key) return TRACK;
   const events = tl.beats.flatMap(b => b.events.filter(e => !e.missing && e.f != null).map(e => ({ t: e.f / fps, type: e.event })));
   const cuts = tl.beats.filter((b, i) => i && b.chapter !== tl.beats[i - 1].chapter).map(b => b.f0 / fps);
   const speech = tl.beats.filter(b => b.words && b.words.length).map(b => [b.words[0].f0 / fps, b.words[b.words.length - 1].f1 / fps]);
-  TRACK = await finalMix(raw, { events, cuts, speech, music, sfx: S.sfx !== false, musicDb: -(S.musicDb || 12) }); TRACK._raw = raw; MIXKEY = key;
+  let beds = [], musics = [];
+  if (v2) {   // per-line sfx from the line's first frame (its black screen) to the next line; chapter music over each chapter
+    beds = await Promise.all(tl.beats.map(async (b, i) => (b.params && b.params.sfx ? { buf: await audioAsset('sfx', b.params.sfx), t: b.f0 / fps, end: (tl.beats[i + 1] ? tl.beats[i + 1].f0 : tl.frames) / fps } : null)));
+    beds = beds.filter(Boolean);
+    musics = (await Promise.all((EP.chapters || []).filter(c => c.music).map(async c => { const bs = tl.beats.filter(b => b.chapter === c.id); if (!bs.length) return null;
+      const last = tl.beats.indexOf(bs[bs.length - 1]); return { buf: await audioAsset('music', c.music), t: bs[0].f0 / fps, end: (tl.beats[last + 1] ? tl.beats[last + 1].f0 : tl.frames) / fps }; }))).filter(Boolean);
+  }
+  TRACK = await finalMix(raw, { events, cuts, speech, music, sfx: S.sfx !== false, musicDb: -(S.musicDb || 12), v2, beds, musics }); TRACK._raw = raw; MIXKEY = key;
   return TRACK;
 }
 async function track() {
   if (FULL) return finish(FULL.buffer);
   if (!Object.keys(BUFS).length) return null;
-  if (trackDirty || !RAW) { RAW = await mixTrack(EP.beats, BUFS, layout(EP.beats, BUFS)); trackDirty = false; }
+  if (trackDirty || !RAW) { RAW = await mixTrack(EP.beats, BUFS, layout(EP.beats, BUFS, { v2: V2() }), { v2: V2() }); trackDirty = false; }
   return finish(RAW);
 }
 let refreshT = 0;
@@ -230,12 +243,13 @@ function renderSpeakerVoices() {
 const expressiveOn = () => S.engine !== 'file' && S.expressive !== false;
 const dialogEdge = () => S.engine === 'kokoro' && S.dialogEdge !== false;
 // cache key: text + tone + delivery mode (+ 'k' when Kokoro reads it), so switching engine or mode re-reads the line
-const sigOf = b => voiceSig(b, expressiveOn()) + (engineOf(b) === 'kokoro' ? '|k' : '');
+const sigOf = b => voiceSig(b, expressiveOn()) + (engineOf(b) === 'kokoro' ? '|k' + (V2() && !b.speaker ? '|v2' + (b.tone || '') : '') : '');
 // which engine reads this line: Kokoro narrator + Edge characters when "dialogEdge" is on
 const engineOf = b => S.engine === 'kokoro' && !(dialogEdge() && speakerVoice(EP, b, 'edge')) ? 'kokoro' : 'edge';
 async function synth(b) {
   const opt = { tone: b.tone || 'auto', expressive: S.expressive !== false };
-  if (engineOf(b) === 'kokoro') return kokoroVoice(b.text, speakerVoice(EP, b, 'kokoro') || S.kokoroVoice, S.speed, vmsg, opt);
+  if (engineOf(b) === 'kokoro') { const narr = !b.speaker || b.speaker === 'narrator', pace = V2() && narr;   // v2: the narrator's speed follows the tone, sentence pauses
+    return kokoroVoice(b.text, speakerVoice(EP, b, 'kokoro') || S.kokoroVoice, S.speed * (pace ? TONE_SPEED[b.tone] || 1 : 1), vmsg, { ...opt, paced: pace }); }
   return edgeVoice(b.text, speakerVoice(EP, b, 'edge') || S.edgeVoice, S.speed, opt);
 }
 async function genBeat(b, force = false) {

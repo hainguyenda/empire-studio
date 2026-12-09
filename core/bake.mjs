@@ -22,6 +22,7 @@ export function bake(ep, { words = null, chapter = null } = {}) {
         x.s = r.start; x.e = r.end; t = r.end; }
       t0 = ws[0].s; t1 = ws[ws.length - 1].e;
     } else {
+      t += +(b.params && b.params.pre_black) || 0;   // black screen before the line
       t0 = t; for (const x of ws) { const len = Math.max(0.18, (x.w.length + 2) / (WPS * 8.4)); x.s = t; x.e = t + len; t += len; if (/[.,?!:]$/.test(x.w)) t += /[,:]$/.test(x.w) ? 0.12 : 0.22; }
       t1 = t; t += PAUSE;
     }
@@ -30,7 +31,7 @@ export function bake(ep, { words = null, chapter = null } = {}) {
       return { ...a, f: Math.max(0, Math.round((hit ? hit.s : t0) * fps) - LEAD), missing: !hit }; });
     out.push({ ...b, before, after: { ...stats }, t0, t1, words: ws.map(x => ({ w: x.w, f0: Math.round(x.s * fps), f1: Math.round(x.e * fps) })), events });
   }
-  out.forEach((b, i) => { b.f0 = i === 0 ? 0 : Math.round(b.t0 * fps) - 2; });
+  out.forEach((b, i) => { b.f0 = i === 0 ? 0 : Math.round((b.t0 - (+(b.params && b.params.pre_black) || 0)) * fps) - 2; });   // a pre_black line starts with its black screen
   const end = out.length ? Math.round((out[out.length - 1].t1 + 0.9) * fps) : fps;
   out.forEach((b, i) => { b.f1 = i + 1 < out.length ? out[i + 1].f0 : end; });
   return { meta: ep.meta, fps, frames: end, chapter, chapter_list: (ep.chapters || []).map((c, i) => ({ id: c.id, n: c.index || i + 1, title: c.title || '' })), card_mode: chapterCardMode(ep), timing: words ? 'audio' : 'estimate', cast: ep.cast, map: ep.map, beats: out };

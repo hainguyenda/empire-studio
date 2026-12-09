@@ -1,6 +1,10 @@
 // Voice for every beat: Edge (server, instant) or Kokoro (in the browser). Kept per beat in IndexedDB, mixed into one track.
 import { WPS } from './bake.mjs';
 export const SR = 48000, LEAD = 0.4, PAUSE = 0.3;   // tight narration: the reference films keep word gaps short
+// sound v2 (napoleon_1812): narration speed by tone (times the panel speed), pause after the line, loudness by tone
+export const TONE_SPEED = { excited: 1.08, panic: 1.12, dramatic: 0.92, whisper: 0.88, deadpan: 0.95, sarcastic: 1.0, proud: 1.0 };
+export const tonePause = b => (b.tone === 'deadpan' || b.tone === 'sarcastic' ? PAUSE + 0.45 : b.tone === 'excited' || b.tone === 'panic' ? 0.1 : PAUSE);
+export const TONE_GAIN = { whisper: 0.8, dramatic: 1.1 };
 export const EDGE_VOICES = [
   ['en-US-ChristopherNeural', 'Christopher – nam, trầm, kể chuyện ★'], ['en-US-AndrewMultilingualNeural', 'Andrew – nam, ấm'], ['en-US-BrianMultilingualNeural', 'Brian – nam, trẻ trung'],
   ['en-US-GuyNeural', 'Guy – nam, phát thanh'], ['en-US-EricNeural', 'Eric – nam'], ['en-US-RogerNeural', 'Roger – nam, lớn tuổi'], ['en-US-SteffanNeural', 'Steffan – nam'],
@@ -15,8 +19,16 @@ export async function edgeVoice(text, voice, rate, { tone = 'auto', expressive =
   if (!r.ok) { const j = await r.json().catch(() => ({ error: r.statusText })); throw new Error(j.error || 'Lỗi ' + r.status); }
   return await r.arrayBuffer();
 }
-export async function kokoroVoice(text, voice, rate, onLoad, { tone = 'auto', expressive = false } = {}) {
+export async function kokoroVoice(text, voice, rate, onLoad, { tone = 'auto', expressive = false, paced = false } = {}) {
   const { loadTTS, speak, toWav } = await import('./tts.mjs'); await loadTTS(onLoad);
+  if (paced) {   // sound v2: sentence by sentence, 0.25 s after ".", 0.35 s after "?", 0.2 s after "!"
+    const sents = text.match(/[^.?!]+[.?!]+["')]*|[^.?!]+$/g) || [text], parts = []; let sr = 24000;
+    for (const st of sents.map(x => x.trim()).filter(Boolean)) { const a = await speak(st, { voice, speed: rate }); sr = a.sr; let x = a.x, s0 = 0, e = x.length - 1;
+      while (s0 < x.length && Math.abs(x[s0]) < 0.01) s0++; while (e > s0 && Math.abs(x[e]) < 0.01) e--;
+      parts.push([x.subarray(Math.max(0, s0 - Math.round(sr * .02)), Math.min(x.length, e + Math.round(sr * .05))), /\?["')]*$/.test(st) ? 0.35 : /!["')]*$/.test(st) ? 0.2 : 0.25]); }
+    const n = parts.reduce((m, [y, g], i) => m + y.length + (i < parts.length - 1 ? Math.round(g * sr) : 0), 0), out = new Float32Array(n); let o = 0;
+    parts.forEach(([y, g]) => { out.set(y, o); o += y.length + Math.round(g * sr); }); return await toWav(out, sr).arrayBuffer();
+  }
   if (!expressive) { const a = await speak(text, { voice, speed: rate }); return await toWav(a.x, a.sr).arrayBuffer(); }
   // expressive Kokoro ("nhấn nhá"): the same phrase plan as Edge (core/prosody.mjs). Kokoro only takes a speed, so pitch is made
   // by resampling: speak at speed/p, then play p times faster -> same length, pitch moved by p. Volume is a gain, pauses are silence.
@@ -59,21 +71,33 @@ export function estDur(text) {
 }
 
 // ---- layout: where each line starts, and word timings for bake() ----
-export function layout(beats, bufs) {
+// opt.v2: pause after a line by tone; params.pre_black (seconds of black screen + its sfx) always pushes the line later
+export function layout(beats, bufs, opt = {}) {
   let t = LEAD; const starts = [], words = [];
   beats.forEach((b, i) => {
+    t += +(b.params && b.params.pre_black) || 0;
     const dur = bufs[b.id] ? bufs[b.id].duration : estDur(b.text); starts.push(t);
     const ws = b.text.split(/\s+/).filter(Boolean), wt = ws.map(w => w.length + 2 + (/[,;:]$/.test(w) ? 3 : /[.?!]$/.test(w) ? 4 : 0)), sw = wt.reduce((p, q) => p + q, 0) || 1;
     let s = t; ws.forEach((w, k) => { const d = dur * wt[k] / sw; words.push({ word: w, start: +s.toFixed(3), end: +(s + d * .9).toFixed(3) }); s += d; });
-    t += dur + PAUSE;
+    t += dur + (opt.v2 ? tonePause(b) : PAUSE);
   });
   return { starts, words, total: t + 0.5 };
 }
 
 // ---- one mixed track (mono, 48 kHz) from the per-beat buffers ----
-export async function mixTrack(beats, bufs, lay) {
+// opt.v2: whisper -20 %, dramatic +10 %; characters sound different: soldier = far-away radio, general = a bigger, echoing voice
+export async function mixTrack(beats, bufs, lay, opt = {}) {
   const len = Math.ceil(lay.total * SR), oc = new OfflineAudioContext(1, len, SR);
-  beats.forEach((b, i) => { const buf = bufs[b.id]; if (!buf) return; const n = oc.createBufferSource(); n.buffer = buf; n.connect(oc.destination); n.start(lay.starts[i]); });
+  beats.forEach((b, i) => { const buf = bufs[b.id]; if (!buf) return; const n = oc.createBufferSource(); n.buffer = buf;
+    if (!opt.v2) { n.connect(oc.destination); n.start(lay.starts[i]); return; }
+    const g = oc.createGain(); g.gain.value = (!b.speaker || b.speaker === 'narrator') ? (TONE_GAIN[b.tone] || 1) : 1; n.connect(g);
+    if (b.speaker === 'soldier') { const hp = oc.createBiquadFilter(), lp = oc.createBiquadFilter(), ws = oc.createWaveShaper(), cv = new Float32Array(256);
+      hp.type = 'highpass'; hp.frequency.value = 450; lp.type = 'lowpass'; lp.frequency.value = 2800; for (let k = 0; k < 256; k++) { const xx = k / 128 - 1; cv[k] = Math.tanh(xx * 2.2) * 0.9; } ws.curve = cv;
+      g.connect(hp); hp.connect(lp); lp.connect(ws); ws.connect(oc.destination); }
+    else if (b.speaker === 'general') { const d = oc.createDelay(1), fb = oc.createGain(), wet = oc.createGain(); d.delayTime.value = 0.075; fb.gain.value = 0.35; wet.gain.value = 0.4;
+      g.connect(oc.destination); g.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(oc.destination); }
+    else g.connect(oc.destination);
+    n.start(lay.starts[i]); });
   return oc.startRendering();
 }
 

@@ -38,7 +38,11 @@ export const SFX = {
   shake: (oc, out, t) => { thump(oc, out, t, 1.0, 90, 32, 0.55); burst(oc, out, t, 0.6, 0.5, 'lowpass', 420); },
   stamp: (oc, out, t) => { thump(oc, out, t, 1.0, 120, 40, 0.14); burst(oc, out, t, 0.55, 0.05, 'bandpass', 1800, 2); },
   whoosh: (oc, out, t) => whoosh(oc, out, t, 0.35),
+  // sound v2 (napoleon_1812 on): flash = a quick "whoosh", tick = a money-counter rattle
+  flash: (oc, out, t) => whoosh(oc, out, t, 0.45, 0.22),
+  tick: (oc, out, t) => { for (let k = 0; k < 6; k++) burst(oc, out, t + k * 0.055, 0.5, 0.018, 'bandpass', 3200 + (k % 2) * 900, 6); },
 };
+const OLD_SFX = ['punch', 'shake', 'stamp', 'whoosh'];
 
 // render each SFX once into a short buffer, then mix by plain sample math (a 15-minute Web Audio graph with
 // hundreds of nodes renders slowly; arrays are fast)
@@ -51,7 +55,9 @@ async function sfxSample(type, sr) {
 
 // voice: AudioBuffer (mono); events: [{ t, type }] in seconds; cuts: [seconds] where a chapter starts;
 // music: AudioBuffer | null; speech: [[start, end]] seconds where the voice is talking
-export async function finalMix(voice, { events = [], cuts = [], speech = [], music = null, sfx = true, musicDb = -12 } = {}) {
+// v2 extras: beds = [{ buf, t, end }] per-line sound effects (params.sfx), played from t, 60 % ducked to 30 % under the voice,
+// 0.5 s fade out at end; musics = [{ buf, t, end }] chapter music, looped in its window, 1.5 s crossfades
+export async function finalMix(voice, { events = [], cuts = [], speech = [], music = null, sfx = true, musicDb = -12, v2 = false, beds = [], musics = [] } = {}) {
   const sr = voice.sampleRate, len = voice.length, v = voice.getChannelData(0);
   const out = new AudioBuffer({ length: len, numberOfChannels: 1, sampleRate: sr }), x = out.getChannelData(0);
   // 1. voice through a compressor (threshold -24 dB, ratio 4, attack 5 ms, release 120 ms)
@@ -61,11 +67,28 @@ export async function finalMix(voice, { events = [], cuts = [], speech = [], mus
   const vl = loudness(x, sr);
   // 2. SFX about 6 dB under the voice
   if (sfx) {
-    const hits = events.filter(h => SFX[h.type]).concat(cuts.map(t => ({ t: Math.max(0, t - 0.18), type: 'whoosh' })));
-    const g = Math.pow(10, (vl - 6 - (-12)) / 20) * 0.5;               // samples peak near -6 dBFS (~ -12 LUFS-ish)
+    const hits = events.filter(h => SFX[h.type] && (v2 || OLD_SFX.includes(h.type))).concat(cuts.map(t => ({ t: Math.max(0, t - 0.18), type: 'whoosh' })));
+    const g = Math.pow(10, (vl - (v2 ? 11 : 6) - (-12)) / 20) * 0.5;     // samples peak near -6 dBFS (~ -12 LUFS-ish); v2: quieter (about 30 %), never over the voice
     for (const h of hits) { const smp = await sfxSample(h.type, sr), o = Math.round(h.t * sr);
       for (let j = 0; j < smp.length && o + j < len; j++) if (o + j >= 0) x[o + j] += smp[j] * g; }
   }
+  // talking mask (10 ms cells) for the ducking below
+  const talk = new Uint8Array(Math.ceil(len / sr * 100) + 1);
+  for (const [a, b] of speech) for (let c = Math.max(0, Math.floor((a - 0.15) * 100)); c < Math.min(talk.length, Math.ceil((b + 0.1) * 100)); c++) talk[c] = 1;
+  const duckMix = (src, srcSr, t0, t1, loud, quiet, fadeIn, fadeOut, loop) => {   // add src (looped or once) from t0 to t1, gain loud / quiet while talking
+    const m = src.getChannelData(0), mn = m.length, step = srcSr / sr, a = Math.max(0, Math.round(t0 * sr)), b = Math.min(len, Math.round(t1 * sr));
+    const kd = 1 - Math.exp(-1 / (0.05 * sr)), ku = 1 - Math.exp(-1 / (0.25 * sr)); let gn = loud;
+    for (let i = a; i < b; i++) { const k = Math.floor((i - a) * step); if (!loop && k >= mn) break;
+      const want = talk[Math.floor(i / sr * 100)] ? quiet : loud; gn += (want - gn) * (want < gn ? kd : ku);
+      const fi = fadeIn > 0 ? Math.min(1, (i - a) / (fadeIn * sr)) : 1, fo = fadeOut > 0 ? Math.min(1, (b - i) / (fadeOut * sr)) : 1;
+      x[i] += m[k % mn] * gn * fi * fo; } };
+  // 2b. per-line sound effects (warcry, charge...): 60 % of the voice level, 30 % while the voice talks, 0.5 s fade out at the next line
+  for (const bd of beds) { if (!bd.buf) continue; const bl = loudness(bd.buf.getChannelData(0), bd.buf.sampleRate), k = Math.pow(10, (vl - bl) / 20);
+    duckMix(bd.buf, bd.buf.sampleRate, bd.t, bd.end, k * 0.6, k * 0.3, 0.02, 0.5, false); }
+  // 3b. chapter music (chapters[].music): looped in each chapter, 12-15 % (about -17 dB under the voice), ducked while talking, 1.5 s crossfades
+  for (const mu of musics) { if (!mu.buf) continue; const ml = loudness(mu.buf.getChannelData(0), mu.buf.sampleRate), k = Math.pow(10, (vl - ml) / 20);
+    duckMix(mu.buf, mu.buf.sampleRate, Math.max(0, mu.t - 0.75), mu.end + 0.75, k * 0.15, k * 0.1, 1.5, 1.5, true); }
+  if (musics.some(m => m.buf)) music = null;   // chapter music replaces the single music bed
   // 3. music bed, looped, ducked under speech (-musicDb vs voice while talking, +4 dB in gaps), fades out at the end
   if (music) {
     const m = music.getChannelData(0), mn = m.length, ml = loudness(m, music.sampleRate), base = Math.pow(10, (vl + musicDb - ml) / 20), gap = base * Math.pow(10, 4 / 20);

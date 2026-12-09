@@ -148,6 +148,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-09** — App nhận ra tập Napoleon cả khi meta/cast trong app còn của tập cũ: tên tập có "Napoleon" hoặc era_year 1789–1815 → vua đội bicorne, tướng là Murat, nền đỏ ở mọi cảnh. meta.era "classic" vẫn giữ kiểu cũ.
 - **2026-12-09** — Tướng cũ (mũ sắt, kiếm thẳng) vẫn còn: tập không phải Napoleon tự dùng; trong tập Napoleon gọi bằng mã "knight" ở left/right (throne_hall, war_camp, command_tent); hoặc đặt meta.era "classic" để cả tập dùng kiểu cũ.
 - **2026-12-09** — Dán JSON vào một chương có sẵn: nếu file có meta / cast / map / initial_stats thì app cập nhật luôn (trước đây bỏ qua, nên tập mất king_hat "bicorne": vua đội vương miện, Murat thành hiệp sĩ mũ sắt). App cũng nhận ra tập Napoleon khi cast.king đội bicorne.
 - **2026-12-09** — battle_clash: khung vua ở góc luôn nền đỏ (trước đây đổi sang tím khi hiện king_after), mọi tập. Thêm chữ cứng + ví dụ items của checklist_clipboard vào docs/napoleon_scene_audit.md.

@@ -16,7 +16,7 @@ import { isDialogue, speakerName } from '../core/speakers.mjs';
 // the episode's era: meta.era, or "napoleonic" when the king wears the bicorne or the general's cast wears one
 export function eraOf(tl) {
   const m = (tl && tl.meta) || {}, g = (tl && tl.cast && tl.cast.general) || {}, k = (tl && tl.cast && tl.cast.king) || {};
-  return m.era || (m.king_hat === 'bicorne' || k.hat === 'bicorne' || g.hat === 'bicorne' || /napoleon/i.test((g.outfit || '') + ' ' + (k.outfit || '') + ' ' + (m.episode_id || '')) ? 'napoleonic' : null);
+  return m.era || (m.king_hat === 'bicorne' || k.hat === 'bicorne' || g.hat === 'bicorne' || /napoleon/i.test([g.outfit, k.outfit, m.episode_id, m.title, k.name].join(' ')) || (+m.era_year >= 1789 && +m.era_year <= 1815) ? 'napoleonic' : null);
 }
 function looksOf(S) {
   const tl = S.tl || {}, ch = (tl.chapters || []).find(c => c.id === S.beat.chapter) || {}, m = tl.meta || {}, o = {};
@@ -137,7 +137,7 @@ export function createPlayer(canvas, opts = {}) {
     get timeline() { return TL; },
     subtitles: opts.subtitles ?? true,
     async load(tl, onProgress) {
-      TL = tl; globalThis.EMPIRE_KING_HAT = (tl.meta && tl.meta.king_hat) || (tl.cast && tl.cast.king && tl.cast.king.hat === 'bicorne' ? 'bicorne' : null);
+      TL = tl; globalThis.EMPIRE_KING_HAT = (tl.meta && tl.meta.king_hat) || (tl.cast && tl.cast.king && tl.cast.king.hat === 'bicorne' ? 'bicorne' : null) || (eraOf(tl) === 'napoleonic' ? 'bicorne' : null);
       // meta.king_hat = "bicorne": the king's own puppet wears Napoleon's hat too (episodes without it keep the crown)
       const cast = globalThis.EMPIRE_KING_HAT && tl.cast && tl.cast.king ? { ...tl.cast, king: { ...tl.cast.king, hat: globalThis.EMPIRE_KING_HAT, gear: null } } : tl.cast;
       makeCast(cast); const jobs = []; let done = 0;
@@ -150,7 +150,7 @@ export function createPlayer(canvas, opts = {}) {
     },
     beatAt(f) { const i = TL.beats.findIndex(b => f >= b.f0 && f < b.f1); return i < 0 ? TL.beats.length - 1 : i; },
     render(f, c2 = ctx, noSubs = false) {
-      globalThis.EMPIRE_KING_HAT = (TL.meta && TL.meta.king_hat) || (TL.cast && TL.cast.king && TL.cast.king.hat === 'bicorne' ? 'bicorne' : null); globalThis.EMPIRE_ERA = eraOf(TL); globalThis.EMPIRE_CAST = TL.cast || {};
+      globalThis.EMPIRE_ERA = eraOf(TL); globalThis.EMPIRE_KING_HAT = (TL.meta && TL.meta.king_hat) || (TL.cast && TL.cast.king && TL.cast.king.hat === 'bicorne' ? 'bicorne' : null) || (globalThis.EMPIRE_ERA === 'napoleonic' && TL.meta?.era !== 'classic' ? 'bicorne' : null); globalThis.EMPIRE_ERA = eraOf(TL); globalThis.EMPIRE_CAST = TL.cast || {};
       const bi = P.beatAt(f), beat = TL.beats[bi];
       const S = { f, beat, prev: TL.beats[bi - 1], next: TL.beats[bi + 1], tl: TL, d: f - beat.f0, len: beat.f1 - beat.f0, fps: TL.fps };
       S.u = clamp(S.d / S.len); S.img = c => IMG.get(keyOf(c.who, stateOf(c)));

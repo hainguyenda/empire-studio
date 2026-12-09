@@ -770,6 +770,8 @@
 
       // --- SCENE #17: siege_wall (8.0s - 12.5s) ---
       function renderSiegeWall(ctx, lt, p = {}) {
+        // cold-open phases (napoleon_pack): warcry | charge | ladders; no phase = the original scene
+        if ((p.phase === 'warcry' || p.phase === 'charge' || p.phase === 'ladders') && globalThis.EMPIRE_SIEGE_PHASE) return globalThis.EMPIRE_SIEGE_PHASE(ctx, lt, p, 4.5);
         // params (all optional; without them the scene is the original drawing):
         //   ally_look "french" = musketeers in shakos on the wall; enemy_look "russian"|"cossack"|"french" = musket attackers + cannons instead of the ram/catapult
         //   weather "snow"; defenders_extra "bucket" = the feather-hat marshal on the wall holding a laundry bucket
@@ -860,7 +862,7 @@
         // 5 Roman Archers on ramparts firing downward
         for (let i = 0; i < 5; i++) {
           if (bucket && i === 2) continue;
-          if (p.defenders === 'few' && i !== 0 && i !== 4) continue;   // the wall is almost empty (the defenders ran elsewhere)
+          if (p.defenders === 'few' && (bucket || (i !== 0 && i !== 4))) continue;   // few + bucket = only the marshal is left on the wall   // the wall is almost empty (the defenders ran elsewhere)
           drawPuppet(ctx, { x: 85 + i * 105, y: 222, scale: 1.05, dir: 1, role: defRole, face: 'angry', prop: defRole === 'roman' ? 'bow' : 'musket', phase: (lt + i * 0.2) % 1, mode: 'idle', breath: br });
           if (defRole !== 'roman') {   // muzzle flash + white powder smoke
             const a = (lt * 0.9 + i * 0.23) % 1, mx = 85 + i * 105 + 118, my = 222 - 66;
@@ -869,7 +871,8 @@
             for (const [dx, dy, r] of [[0, 0, 18], [22, -10, 15], [10, 12, 14]]) { ctx.beginPath(); ctx.arc(mx + dx + a * 50, my + dy - a * 30, r * (0.6 + a), 0, Math.PI * 2); ctx.fill(); }
           }
         }
-        if (bucket) drawPuppet(ctx, { x: 290, y: 222, scale: 1.3, dir: 1, role: 'marshal', face: 'proud', prop: 'bucket_up', phase: lt % 1, mode: 'idle', breath: br });
+        const alone = bucket && p.defenders === 'few';
+        if (bucket) drawPuppet(ctx, { x: 290, y: 222, scale: 1.3, dir: 1, role: 'marshal', face: alone ? 'delight' : 'proud', sweat: alone, prop: 'bucket_up', phase: lt % 1, mode: 'idle', breath: br });
         // Curved arrow volleys from ramparts
         for (let i = 0; i < 14; i++) {
           const u = ((lt * 1.1 + i * 0.17) % 1);
@@ -1003,6 +1006,7 @@
             ctx.beginPath(); ctx.arc(fx, fy, 2.5 + hash01(i * 1.3) * 3.5, 0, Math.PI * 2); ctx.fill(); }
         }
         ctx.restore();
+        if (p.bubble && bucket && globalThis.EMPIRE_DRAW_BUBBLE) globalThis.EMPIRE_DRAW_BUBBLE(ctx, 470, 120, String(p.bubble), Math.min(1, Math.max(0, (lt - 0.5) / 0.3)), "down", 480);   // the marshal on the wall talks
       }
 
       // --- SCENE #18: sea_fleet (12.5s - 17.0s) ---

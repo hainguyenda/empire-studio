@@ -1964,6 +1964,90 @@ function render_russia_borodino(ctx, t, p) {
 }
 function render_russia_1812_map(ctx, t, p) { p = p || {}; return p.view === 'borodino' ? render_russia_borodino(ctx, t, p) : render_russia_campaign(ctx, t, p); }
 
+// =========================================================================
+// siege_wall cold-open phases (napoleon_1812): "warcry" | "charge" | "ladders"  (called from oversimplified7 siege_wall)
+// =========================================================================
+function blizzard(ctx, t, n = 140, a = 0.85) {
+  ctx.strokeStyle = `rgba(255,255,255,${a})`; ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const x = (hash01(i * 3.1) * (W + 400) - t * 380 * (0.6 + hash01(i) * 0.8)) % (W + 400), xx = x < -200 ? x + W + 400 : x, y = (hash01(i * 7.7) * H + t * 260 * (0.7 + hash01(i * 2) * 0.6)) % H;
+    ctx.lineWidth = 2 + (i % 3) * 1.5; ctx.beginPath(); ctx.moveTo(xx, y); ctx.lineTo(xx - 18, y + 10); ctx.stroke(); }
+}
+function render_siege_warcry(ctx, t, p, dur) {
+  const eRole = LOOK_ROLE(p.enemy_look || 'russian'), ft = p._flash_u != null ? p._flash_u * dur : 2.2, sh = t > ft && t < ft + 0.7 ? (1 - (t - ft) / 0.7) * 20 : 0;
+  ctx.save(); ctx.translate(Math.sin(t * 95) * sh, Math.cos(t * 80) * sh * 0.6);
+  sky(ctx, [[0, '#334155'], [0.6, '#64748b'], [1, '#cbd5e1']], 1100);
+  // ghost lines of soldiers in the storm
+  ctx.globalAlpha = 0.3; for (let r = 0; r < 2; r++) for (let i = 0; i < 16; i++) drawChar(ctx, { x: 40 + i * 125 + r * 60, y: 690 + r * 50, scale: 0.75 + r * 0.15, dir: 1, role: eRole, weapon: 'musket', face: 'rage', pose: 'idle', phase: t + i * 0.3, shadow: false });
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-20, 820, W + 40, 300);
+  blizzard(ctx, t, 90, 0.5);
+  // the officer on his horse, sword raised, mouth wide open
+  const rear = Math.sin(t * 2.2) * 0.04;
+  ctx.save(); ctx.translate(1060, 1130); ctx.rotate(-rear); ctx.translate(-1060, -1130);
+  drawRider(ctx, { x: 1060, y: 1130, scale: 4.0, dir: -1, phase: t * 0.4, gait: 'idle', horseCol: '#3f2a1d', mane: '#111827', cloth: '#166534',
+    rider: { role: eRole, weapon: 'saber', face: 'rage', pose: 'cheer' } });   // Russian fur hat (the bicorne carries a French cockade)
+  ctx.restore();
+  blizzard(ctx, t + 3, 70, 0.9);
+  ctx.restore();
+  // the huge shout
+  if (p.bubble) { const k = popEase(clamp((t - 0.3) / 0.3, 0, 1)); if (k > 0.01) { ctx.save(); ctx.translate(W / 2 - 120 + Math.sin(t * 60) * 7, 260 + Math.cos(t * 50) * 6); ctx.scale(k, k); ctx.rotate(-0.06);
+    ctx.font = `900 190px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 26; ctx.strokeText(String(p.bubble), 0, 0, 1500);
+    ctx.fillStyle = '#f8fafc'; ctx.fillText(String(p.bubble), 0, 0, 1500); ctx.restore(); } }
+  if (t > ft && t < ft + 0.45) { ctx.fillStyle = `rgba(255,255,255,${(1 - (t - ft) / 0.45).toFixed(3)})`; ctx.fillRect(0, 0, W, H); }
+  drawStamp(ctx, p.stamp_text, W / 2, 900, popEase(clamp((t - 3.2) / 0.3, 0, 1)), '#166534', '#ffffff', -0.05);
+}
+function render_siege_charge(ctx, t, p, dur) {
+  const eRole = LOOK_ROLE(p.enemy_look || 'russian'), z = 1.14 - 0.14 * smooth(0, dur, t);
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+  sky(ctx, [[0, '#475569'], [1, '#cbd5e1']], 420);
+  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-200, 380, W + 400, 900);
+  // the black mass on the horizon
+  ctx.fillStyle = '#1f2a24'; for (let i = 0; i < 260; i++) { const x = -150 + hash01(i * 2.3) * (W + 300), y = 392 + hash01(i * 5.1) * 26; ctx.beginPath(); ctx.arc(x, y, 3 + hash01(i) * 2, 0, TAU); ctx.fill(); }
+  // waves pouring towards the wall: far = small, near = big
+  for (let w = 0; w < 5; w++) { const d = clamp(((t * 0.18 + w * 0.2) % 1), 0, 1), y = lerp(430, 760, d * d), s = lerp(0.22, 0.85, d * d), n = Math.round(lerp(26, 11, d));
+    for (let i = 0; i < n; i++) { const x = -120 + (i + (w % 2) * 0.5) * ((W + 240) / n) + Math.sin(w * 3 + i) * 14;
+      drawChar(ctx, { x, y: y + (i % 2) * 8 * s, scale: s, dir: 1, role: eRole, weapon: 'musket', face: 'rage', pose: 'run', phase: (t * 1.6 + i * 0.27) % 1, shadow: false }); }
+    if (w % 2 === 0) drawEagleFlag(ctx, 200 + w * 360, y - 40 * s, t, { scale: s * 1.2, dir: 1, col: '#166534', emblem: 'saltire' });
+    for (let k = 0; k < 3; k++) drawSmoke(ctx, 300 + k * 600 + w * 40, y - 30 * s, 18 + 40 * s, 0.35, '241,245,249'); }
+  ctx.restore();
+  // the top of your wall in the foreground
+  ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillRect(-20, 860, W + 40, 240); ctx.strokeRect(-20, 860, W + 40, 240);
+  for (let x = 0; x < W; x += 160) { ctx.fillRect(x, 790, 100, 80); ctx.strokeRect(x, 790, 100, 80); ctx.fillStyle = '#f8fafc'; ctx.fillRect(x - 4, 782, 108, 14); ctx.fillStyle = '#a8a29e'; }
+  blizzard(ctx, t, 110, 0.7);
+  const to = +p.counter_to || 30000, u = smooth(0.2, 3.6, t);
+  counterPanel(ctx, 70, 120, String(p.counter_label || 'RUSSIANS').toUpperCase(), Math.round(to * u).toLocaleString('en-US'), u, '');
+  drawStamp(ctx, p.stamp_text, W / 2 + 300, 220, popEase(clamp((t - 3.2) / 0.3, 0, 1)), '#166534', '#ffffff', -0.05);
+}
+function render_siege_ladders(ctx, t, p, dur) {
+  const eRole = LOOK_ROLE(p.enemy_look || 'russian'), N = 7, hits = [];
+  for (let i = 0; i < N; i++) hits.push(0.3 + i * 0.42);
+  let sh = 0; hits.forEach(h => { const a = t - h - 0.3; if (a >= 0 && a < 0.2) sh = Math.max(sh, (1 - a / 0.2) * 9); });
+  ctx.save(); ctx.translate(Math.sin(t * 95) * sh, Math.cos(t * 80) * sh * 0.6);
+  sky(ctx, [[0, '#475569'], [1, '#cbd5e1']], 1100);
+  // the wall face (left two thirds), snow at its foot
+  ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillRect(-20, 120, 1500, 900); ctx.strokeRect(-20, 120, 1500, 900);
+  ctx.strokeStyle = 'rgba(42,26,31,0.35)'; ctx.lineWidth = 3; for (let y = 150; y < 900; y += 60) for (let x = (y / 60 % 2) * 70; x < 1480; x += 140) ctx.strokeRect(x, y, 140, 60);
+  ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; for (let x = 0; x < 1480; x += 150) { ctx.fillRect(x, 60, 90, 62); ctx.strokeRect(x, 60, 90, 62); }
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(-20, 112, 1500, 14);
+  ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.moveTo(-20, 880); ctx.quadraticCurveTo(900, 840, W + 20, 870); ctx.lineTo(W + 20, H + 20); ctx.lineTo(-20, H + 20); ctx.closePath(); ctx.fill();
+  // ladders swing up one by one and slam into the top of the wall
+  hits.forEach((h, i) => { const k = smooth(h, h + 0.3, t); if (k <= 0) return; const bx = 120 + i * 190, by = 900, len = 820, ang = lerp(-1.25, -0.08, k);
+    ctx.save(); ctx.translate(bx + 120, by); ctx.rotate(ang); ctx.strokeStyle = '#78350f'; ctx.lineWidth = 9;
+    ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(-22, -len); ctx.moveTo(22, 0); ctx.lineTo(22, -len); ctx.stroke(); ctx.lineWidth = 5;
+    for (let r = 1; r < 12; r++) { ctx.beginPath(); ctx.moveTo(-22, -r * len / 12); ctx.lineTo(22, -r * len / 12); ctx.stroke(); } ctx.restore();
+    const a = t - h - 0.3; if (a >= 0 && a < 0.35) drawBurst(ctx, bx + 60, 150, p.hit_text || 'THOK!', popEase(clamp(a / 0.1, 0, 1)) * 0.6, '#fde047', '#dc2626');
+    // soldiers start climbing once the ladder is up
+    const c = clamp((t - h - 0.5) / 2.4, 0, 1); if (c > 0) { for (let m = 0; m < 2; m++) { const cc = clamp(c - m * 0.25, 0, 1); if (cc <= 0) continue;
+      drawChar(ctx, { x: bx + 112 - Math.sin(0.08) * 0, y: lerp(900, 380, cc), scale: 1.05, dir: -1, role: eRole, weapon: 'musket', face: 'rage', pose: 'hop', phase: t * 2 + m, shadow: false }); } } });
+  // more soldiers crowding the foot of the wall
+  for (let i = 0; i < 9; i++) drawChar(ctx, { x: 1540 + (i % 3) * 120, y: 930 + Math.floor(i / 3) * 30, scale: 1.1, dir: -1, role: eRole, weapon: 'musket', face: 'rage', pose: 'run', phase: t * 1.5 + i * 0.3 });
+  blizzard(ctx, t, 110, 0.75);
+  ctx.restore();
+  drawStamp(ctx, p.stamp_text, W / 2, 230, popEase(clamp((t - 3.4) / 0.3, 0, 1)), '#166534', '#ffffff', -0.05);
+}
+globalThis.EMPIRE_SIEGE_PHASE = (ctx, t, p, dur) => p.phase === 'warcry' ? render_siege_warcry(ctx, t, p, dur) : p.phase === 'charge' ? render_siege_charge(ctx, t, p, dur) : render_siege_ladders(ctx, t, p, dur);
+globalThis.EMPIRE_DRAW_BUBBLE = (ctx, x, y, text, pop, tail, maxW) => drawBubble(ctx, x, y, text, pop, tail, maxW);
+
 export default {
   name: 'Napoleon 1812 (Claude)',
   scenes: [

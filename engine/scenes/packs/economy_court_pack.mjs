@@ -705,7 +705,8 @@
           ctx.fillStyle = done ? '#22c55e' : '#38bdf8'; rRect(ctx, 548, 98, 824 * (pct / 100), 24, 12); ctx.fill();
 
           // Cheering builders on ground
-          [340, 720, 1140].forEach((bx, i) => stamp(ctx, 'farmer_cheer', lt * 10 + i * 2, bx, 855, 1.38, i === 2));
+          if (globalThis.EMPIRE_ERA === 'napoleonic' && globalThis.EMPIRE_DRAW_SOLDIER) [340, 720, 1140].forEach((bx, i) => globalThis.EMPIRE_DRAW_SOLDIER(ctx, { x: bx, y: 900, scale: 1.45, dir: i === 2 ? -1 : 1, role: 'french', weapon: 'none', face: 'delight', pose: 'cheer', phase: lt + i * 0.3 }));   // Napoleonic: red sappers, not green builders
+          else [340, 720, 1140].forEach((bx, i) => stamp(ctx, 'farmer_cheer', lt * 10 + i * 2, bx, 855, 1.38, i === 2));
 
           if (done) drawStamp(ctx, 'WONDER COMPLETE! ★ 100%', W / 2, 345, popEase(clamp((lt - 3.4) / 0.28, 0, 1)), '#15803d', '#fef08a', -0.04);
         },
@@ -1016,8 +1017,8 @@ export default {
       doc: 'Hidden cleanly behind a marble pillar, your giant ear catches Cassius plotting a coup!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[60](ctx, t); } },
     { id: 'blacksmith_forge', name_vi: 'Lò Rèn Vũ Khí Đế Chế', dur: 4.5,
-      doc: 'Glowing sparks fly as your imperial smithies mass-produce shields and swords!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[51](ctx, t); } },
+      doc: 'Glowing sparks fly as your imperial smithies mass-produce shields and swords! Optional item "horseshoe": the smith hammers spiked winter horseshoes that pile up, a patient horse waits, no shields/swords; with sign_text, counter_label, counter_to, stamp_text.',
+      params: {}, render: (ctx, t, p) => { if (p && p.item === 'horseshoe' && globalThis.EMPIRE_HORSESHOE_FORGE) return globalThis.EMPIRE_HORSESHOE_FORGE(ctx, t, p); ready(); RENDERERS[51](ctx, t); } },
     { id: 'farm_harvest', name_vi: 'Nông Trại & Kênh Thủy Lợi', dur: 4.5,
       doc: 'Opening your new irrigation canal turns cracked dust into endless golden wheat!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[52](ctx, t); } },

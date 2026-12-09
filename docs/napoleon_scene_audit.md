@@ -235,3 +235,46 @@ Mỗi cảnh: (a) chữ cứng có sẵn (dùng làm khóa cho `params.texts`, c
   "stamp_text": "KPI: FLAGS ONLY"
 }
 ```
+
+## construction_wonder (structure "fortress_walls")
+
+**(a) Chữ cứng:**
+
+- `GREAT ROMAN AQUEDUCT` (chỉ khi không có structure; với fortress_walls thanh tiến độ ghi `FORTRESS WALLS`)
+- `WONDER COMPLETE! ★ 100%`
+
+**(b) Còn kiểu cũ:** ĐÃ SỬA: 3 người thợ áo xanh lá đội mũ vàng (trùng màu quân Nga) → tập Napoleon vẽ công binh Pháp áo đỏ reo hò. Tường đá xám 3 tháp, cờ đỏ chữ thập vàng khi đạt 100%: ổn. Dấu "WONDER COMPLETE!" nên thay bằng texts.
+
+**(c) Tham số:** structure ("aqueduct" | "fortress_walls"), texts.
+
+## time_transition
+
+**(a) Chữ cứng:**
+
+- `CHAPTER 2 · NEW FISCAL QUARTER` (= subtitle mặc định)
+- `YEAR … AD` (số năm chạy từ year_from tới year_to)
+
+**(b) Còn kiểu cũ:** đuôi "AD" luôn hiện ("YEAR 1812 AD"). year_from = year_to (vd 1812 → 1812) chạy bình thường: đồng hồ cát đứng yên, số năm không đếm, không lỗi.
+
+**(c) Tham số:** year_from, year_to, subtitle.
+
+## lice_laundry_camp
+
+**(a) Chữ cứng:**
+
+- `LAUNDRY DAY` (= sign_text mặc định)
+- `LICE: EVICTED!` (= stamp_text mặc định)
+
+**(b) Còn kiểu cũ:** không có. Lính Pháp áo đỏ shako giặt đồ, lều trắng, đống rơm đốt chấy.
+
+**(c) Tham số:** sign_text, stamp_text.
+
+## cavalry_charge (ally_look "cossack", enemy_look "french")
+
+**(a) Chữ cứng:**
+
+- `CAVALRY CHARGE!! 🐎` (thay được bằng texts, vd `{"CAVALRY CHARGE!! 🐎": "HURRAH!"}`)
+
+**(b) Còn kiểu cũ:** không có. Kỵ binh Cossack áo xanh lục đuổi theo một lính Pháp áo đỏ đang chạy, stamp_text hiện ở giữa. Lưu ý: ở cảnh này "ally" là phe đang xung phong (Cossack), nên muốn quân Nga đuổi quân Pháp thì đặt ally_look "cossack" + enemy_look "french" như trên.
+
+**(c) Tham số:** ally_look, enemy_look, stamp_text, texts.

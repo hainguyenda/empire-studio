@@ -368,7 +368,7 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
     drawFurHat(ctx, R * 0.86, '#3f2a1d', false);
     ctx.fillStyle = '#dc2626';
     ctx.beginPath(); ctx.ellipse(0, -R * 1.32, R * 0.62, R * 0.2, 0, 0, TAU); ctx.fill(); ctx.stroke();
-  } else if (role === 'napoleon' || role === 'tsar' || role === 'marshal' || role === 'davout') {
+  } else if ((role === 'napoleon' || role === 'tsar' || role === 'marshal' || role === 'davout') && !globalThis.__NP_NOHAT) {
     drawBicorne(ctx, R, role);
   }
   ctx.restore();
@@ -1695,6 +1695,170 @@ function render_moscow_burning(ctx, t, p) {
   drawStamp(ctx, p.stamp_text, W / 2, 180, popEase(clamp((t - (phase === 'empty' ? 2.6 : 3.3)) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
 }
 
+// =========================================================================
+// #159 snowball_fight · domino chain (domino_chain_effect params) · horseshoe forge (blacksmith_forge item "horseshoe")
+// =========================================================================
+function snowField(ctx, t) {
+  sky(ctx, [[0, '#64748b'], [0.7, '#cbd5e1'], [1, '#e2e8f0']], 900);
+  for (let i = 0; i < 18; i++) pine(ctx, -30 + i * 118 + (i % 2) * 30, 600 + (i % 3) * 10, 0.9, '#3f5f45');
+  ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(-40, 610); ctx.quadraticCurveTo(W / 2, 560, W + 40, 610); ctx.lineTo(W + 40, H + 40); ctx.lineTo(-40, H + 40); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#e2e8f0'; for (let i = 0; i < 10; i++) { ctx.beginPath(); ctx.ellipse(100 + i * 200, 700 + (i % 3) * 80, 120, 16, 0, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = 'rgba(255,255,255,0.85)'; for (let i = 0; i < 40; i++) { const x = (hash01(i * 3.1) * W + t * 30) % W, y = (hash01(i * 7.7) * 900 + t * 60) % 900; ctx.beginPath(); ctx.arc(x, y, 3 + (i % 3), 0, TAU); ctx.fill(); }
+}
+function snowball(ctx, x, y, r = 12) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke(); }
+function bannerStrip(ctx, text) {
+  if (!text) return; ctx.save(); ctx.fillStyle = 'rgba(17,24,39,0.88)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; rRect(ctx, 420, 26, 1080, 78, 16); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fef08a'; ctx.font = `900 38px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(text), W / 2, 66, 1040); ctx.restore();
+}
+function render_snowball_fight(ctx, t, p) {
+  p = p || {};
+  const C = tentCast(p.who || 'general'), cooks = p.phase === 'cooks_win';
+  snowField(ctx, t);
+  if (!cooks) {
+    // two lines of French soldiers lobbing snowballs at each other
+    const L = [180, 300, 420, 540], R = [1380, 1500, 1620, 1740];
+    L.forEach((x, i) => drawChar(ctx, { x, y: 880 - (i % 2) * 40, scale: 1.25, dir: 1, role: 'french', face: 'rage', pose: 'throw', phase: (t * 0.9 + i * 0.27) % 1, shadow: true }));
+    R.forEach((x, i) => drawChar(ctx, { x, y: 880 - (i % 2) * 40, scale: 1.25, dir: -1, role: 'french', face: 'delight', pose: 'throw', phase: (t * 0.9 + i * 0.27 + 0.5) % 1 }));
+    for (let i = 0; i < 8; i++) { const u = (t * 0.9 + i * 0.13) % 1, fromL = i % 2 === 0, x0 = fromL ? L[i % 4] + 30 : R[i % 4] - 30, x1 = fromL ? R[(i + 1) % 4] : L[(i + 2) % 4];
+      snowball(ctx, lerp(x0, x1, u), 740 - Math.sin(u * Math.PI) * 300, 11); }
+    // the officer with a whistle and a roll-call board
+    drawChar(ctx, { x: 760, y: 900, scale: 1.5, dir: 1, role: 'french', face: 'angry', pose: 'idle', phase: t });
+    ctx.save(); ctx.translate(810, 770); ctx.rotate(-0.1); ctx.fillStyle = '#92400e'; ctx.strokeStyle = INK; ctx.lineWidth = 4; rRect(ctx, -34, -46, 68, 92, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fffbeb'; ctx.fillRect(-26, -34, 52, 72); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; for (let k = 0; k < 5; k++) { ctx.beginPath(); ctx.moveTo(-20, -22 + k * 13); ctx.lineTo(20, -22 + k * 13); ctx.stroke(); } ctx.restore();
+    if (Math.sin(t * 9) > 0.3) { ctx.strokeStyle = INK; ctx.lineWidth = 4; for (const a of [-0.5, 0, 0.5]) { ctx.beginPath(); ctx.moveTo(790 + Math.cos(a) * 40, 735 + Math.sin(a) * 40); ctx.lineTo(790 + Math.cos(a) * 62, 735 + Math.sin(a) * 62); ctx.stroke(); } }
+    // who stands in the middle, frowning, a snowball in his hand
+    drawChar(ctx, { x: 1060, y: 905, scale: 1.9, dir: -1, role: C.role, glasses: !!C.glasses, weapon: 'none', face: 'angry', pose: 'idle', phase: t * 0.6 });
+    snowball(ctx, 1010, 800, 16);
+    drawBubble(ctx, 1060, 560, p.bubble, popEase(clamp((t - 0.8) / 0.3, 0, 1)), 'down', 520);
+    bannerStrip(ctx, p.banner_text);
+    drawStamp(ctx, p.stamp_text, W / 2, 200, popEase(clamp((t - 2.6) / 0.3, 0, 1)), '#1d4ed8', '#ffffff', -0.05);
+    return;
+  }
+  // cooks_win: a line of cooks (white coats, tall hats, pots on heads) with a wheelbarrow of snow bury the marshal
+  const WX = 1380, WY = 905;
+  for (let i = 0; i < 5; i++) { const x = 160 + i * 150, y = 900 - (i % 2) * 30, pot = i % 2 === 1;
+    drawChar(ctx, { x, y, scale: 1.3, dir: 1, role: 'citizen', tunicCol: '#f8fafc', face: 'troll', pose: 'throw', phase: (t * 1.1 + i * 0.21) % 1 });
+    const hy = y - 101 * 1.3 - 27 * 1.3 * 0.7; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    if (pot) { ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(x, hy + 6, 40, 14, 0, Math.PI, 0); ctx.lineTo(x + 36, hy - 26); ctx.lineTo(x - 36, hy - 26); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillRect(x - 52, hy - 18, 14, 6); ctx.fillRect(x + 38, hy - 18, 14, 6); }
+    else { ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 22, hy - 58, 44, 50); ctx.strokeRect(x - 22, hy - 58, 44, 50); ctx.beginPath(); ctx.arc(x - 14, hy - 60, 16, 0, TAU); ctx.arc(x + 14, hy - 60, 16, 0, TAU); ctx.arc(x, hy - 72, 18, 0, TAU); ctx.fill(); ctx.stroke(); } }
+  // wheelbarrow heaped with snow
+  ctx.save(); ctx.translate(920, 900); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillStyle = '#78350f';
+  ctx.beginPath(); ctx.moveTo(-90, -70); ctx.lineTo(70, -70); ctx.lineTo(40, -10); ctx.lineTo(-70, -10); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-90, -60); ctx.lineTo(-160, -30); ctx.stroke(); ctx.fillStyle = '#44403c'; ctx.beginPath(); ctx.arc(40, 0, 24, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffffff'; for (const [dx, dy, r] of [[-50, -80, 30], [-10, -92, 34], [30, -80, 28]]) { ctx.beginPath(); ctx.arc(dx, dy, r, 0, TAU); ctx.fill(); ctx.stroke(); } ctx.restore();
+  // the barrage
+  for (let i = 0; i < 12; i++) { const u = (t * 1.3 + i * 0.083) % 1, x0 = 200 + (i % 5) * 150; snowball(ctx, lerp(x0, WX + Math.sin(i) * 40, u), 740 - Math.sin(u * Math.PI) * 260 + u * 40, 12); }
+  // the marshal, hat knocked off, getting buried
+  const hatOff = t > 1.2;
+  globalThis.__NP_NOHAT = hatOff;
+  drawChar(ctx, { x: WX, y: WY, scale: 1.9, dir: -1, role: C.role, glasses: !!C.glasses, weapon: 'none', face: hatOff ? 'terrified' : 'angry', sweat: true, pose: 'idle', phase: t });
+  globalThis.__NP_NOHAT = false;
+  const bury = smooth(1.0, 4.0, t); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.ellipse(WX, WY, 120, 30 + bury * 120, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
+  for (let k = 0; k < 6; k++) if (bury > k / 6) { ctx.beginPath(); ctx.arc(WX - 40 + (k % 3) * 40, WY - 150 + Math.floor(k / 3) * 60 + 30, 16, 0, TAU); ctx.fill(); ctx.stroke(); }
+  if (hatOff) {   // the plumed bicorne flies off and lands half buried in the snow
+    const u = clamp((t - 1.2) / 0.7, 0, 1), hx = lerp(WX, WX + 300, u), hy = lerp(WY - 230, WY - 20, u) - Math.sin(u * Math.PI) * 160;
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(u * 5 + (u >= 1 ? 0.3 : 0)); ctx.strokeStyle = INK; ctx.lineWidth = 3; drawBicorne(ctx, 34, C.role === 'marshal' ? 'marshal' : 'napoleon'); ctx.restore();
+    if (u >= 1) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(WX + 300, WY - 4, 80, 22 + smooth(1.9, 3.5, t) * 26, 0, Math.PI, 0); ctx.fill(); ctx.stroke(); }
+  }
+  drawBubble(ctx, WX - 40, 560, p.bubble, popEase(clamp((t - 1.6) / 0.3, 0, 1)), 'down', 520);
+  bannerStrip(ctx, p.banner_text);
+  // scoreboard
+  const sp = popEase(clamp((t - 2.3) / 0.35, 0, 1));
+  if (sp > 0.01 && p.stamp_text) { ctx.save(); ctx.translate(W / 2 + 60, 250); ctx.scale(sp, sp); ctx.rotate(-0.03);
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 7; rRect(ctx, -330, -80, 660, 160, 18); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fef08a'; ctx.font = `900 50px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.stamp_text), 0, 4, 600); ctx.restore(); }
+}
+
+// domino_chain_effect with params.chain: a row of dominoes on a snowy road (first = horse, last = a red army block)
+function chainIcon(ctx, lab, i, n, t) {
+  const L = String(lab).toUpperCase();
+  if (i === 0 || /HORSE/.test(L)) { drawHorse(ctx, { x: 0, y: 30, scale: 0.42, dir: 1, phase: t, gait: 'idle' }); return; }
+  if (i === n - 1 || /ARMY|TROOP|SOLDIER/.test(L)) { for (let k = 0; k < 3; k++) drawChar(ctx, { x: -36 + k * 36, y: 34, scale: 0.42, dir: 1, role: 'french', weapon: 'musket', face: 'angry', pose: 'idle', phase: t + k, shadow: false }); return; }
+  if (/WAGON|CART/.test(L)) { drawWagon(ctx, { x: 0, y: 30, scale: 0.36, dir: 1, phase: 0, cargo: 'bread', horse: false, moving: false }); return; }
+  if (/FOOD|BREAD|SUPPL/.test(L)) { ctx.fillStyle = '#d97706'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 4, 40, 22, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#fde68a'; for (const dx of [-16, 0, 16]) { ctx.beginPath(); ctx.moveTo(dx - 6, -6); ctx.lineTo(dx + 6, 10); ctx.stroke(); } return; }
+  ctx.fillStyle = '#dc2626'; ctx.font = `900 54px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', 0, 6);
+}
+function render_domino_chain(ctx, t, p) {
+  const chain = p.chain.slice(0, 5).map(String), n = chain.length, phase = p.phase === 'setup' ? 'setup' : 'chain';
+  const T0 = i => 0.4 + i * 0.6, fall = i => (phase === 'chain' ? smooth(T0(i), T0(i) + 0.45, t) : 0);
+  let shake = 0; if (phase === 'chain') for (let i = 0; i < n; i++) { const a = t - T0(i) - 0.45; if (a >= 0 && a < 0.3) shake = Math.max(shake, (1 - a / 0.3) * 12); }
+  const z = phase === 'setup' ? 1 + 0.06 * smooth(0, 4.5, t) : 1;
+  ctx.save(); ctx.translate(W / 2 + Math.sin(t * 90) * shake, H / 2 + Math.cos(t * 77) * shake * 0.6); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+  sky(ctx, [[0, '#475569'], [0.7, '#94a3b8'], [1, '#cbd5e1']], 820);
+  for (let i = 0; i < 18; i++) pine(ctx, -30 + i * 118, 640 + (i % 3) * 8, 0.8, '#3f5f45');
+  ctx.fillStyle = '#f1f5f9'; ctx.fillRect(-40, 650, W + 80, 500);
+  ctx.fillStyle = '#cbd5e1'; ctx.fillRect(-40, 790, W + 80, 70);   // the snowy road
+  ctx.strokeStyle = 'rgba(100,116,139,0.5)'; ctx.lineWidth = 4; ctx.setLineDash([30, 24]); ctx.beginPath(); ctx.moveTo(-40, 826); ctx.lineTo(W + 40, 826); ctx.stroke(); ctx.setLineDash([]);
+  const x0 = 300, x1 = 1380, gap = n > 1 ? (x1 - x0) / (n - 1) : 0, base = 830, w = 170;
+  for (let i = n - 1; i >= 0; i--) {
+    const h = 300 + i * 22, x = x0 + i * gap, f = fall(i), wob = phase === 'setup' && i === 0 ? Math.sin(t * 10) * 0.04 : 0;
+    ctx.save(); ctx.translate(x + w / 2, base); ctx.rotate(f * 1.22 + wob); ctx.translate(-w / 2, 0);
+    ctx.fillStyle = 'rgba(15,10,14,0.2)'; rRect(ctx, 8, -h + 8, w, h, 16); ctx.fill();
+    ctx.fillStyle = i === n - 1 ? '#fee2e2' : '#fffbeb'; ctx.strokeStyle = INK; ctx.lineWidth = 6; rRect(ctx, 0, -h, w, h, 16); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = i === n - 1 ? '#dc2626' : '#1e293b'; rRect(ctx, 0, -h, w, 40, 16); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.font = `900 24px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), w / 2, -h + 21);
+    ctx.save(); ctx.translate(w / 2, -h * 0.62); chainIcon(ctx, chain[i], i, n, t); ctx.restore();
+    ctx.fillStyle = INK; ctx.font = `900 ${chain[i].length > 11 ? 20 : 24}px ${FONT}`; ctx.textAlign = 'center';
+    const words = chain[i].split(' '), mid = Math.ceil(words.length / 2), lines = words.length > 1 ? [words.slice(0, mid).join(' '), words.slice(mid).join(' ')] : [chain[i]];
+    lines.forEach((l, k) => ctx.fillText(l, w / 2, -h * 0.28 + k * 28, w - 16));
+    ctx.restore();
+    // the label pops up when this domino lands
+    if (phase === 'chain') { const k = popEase(clamp((t - T0(i) - 0.4) / 0.25, 0, 1)); if (k > 0.01) drawTag(ctx, chain[i], x + w * 0.9, 470 - (i % 2) * 70, i === n - 1 ? '#dc2626' : '#1e293b', '#fef08a', Math.round(30 * k)); }
+  }
+  ctx.restore();
+  bannerStrip(ctx, p.title);
+  if (phase === 'chain') drawStamp(ctx, p.stamp_text, W / 2, 230, popEase(clamp((t - T0(n - 1) - 0.55) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
+}
+
+// blacksmith_forge with item "horseshoe": the smith hammers spiked horseshoes, the pile grows, a patient horse waits
+function horseshoe(ctx, x, y, s, rot, hot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.lineCap = 'round';
+  ctx.strokeStyle = INK; ctx.lineWidth = 22; ctx.beginPath(); ctx.arc(0, 0, 34, Math.PI * 0.15, Math.PI * 0.85, true); ctx.stroke();
+  ctx.strokeStyle = hot ? '#f97316' : '#64748b'; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(0, 0, 34, Math.PI * 0.15, Math.PI * 0.85, true); ctx.stroke();
+  ctx.fillStyle = hot ? '#fde047' : '#e2e8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;   // ice spikes (calks)
+  for (const a of [0.2, 0.8]) { const px = Math.cos(Math.PI * a) * 34, py = Math.sin(Math.PI * a) * 34; ctx.beginPath(); ctx.moveTo(px - 7, py + 4); ctx.lineTo(px, py + 18); ctx.lineTo(px + 7, py + 4); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+}
+function render_horseshoe_forge(ctx, t, p) {
+  const hitP = 0.55, a = t % hitP, hit = a < 0.08;
+  ctx.save(); if (hit) ctx.translate(Math.sin(t * 90) * 4, 0);
+  ctx.fillStyle = '#1c120e'; ctx.fillRect(-20, -20, W + 40, 740); ctx.fillStyle = '#3f3632'; ctx.fillRect(-20, 710, W + 40, 400);
+  ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 710); ctx.lineTo(W, 710); ctx.stroke();
+  // wooden beams + snowy window
+  ctx.fillStyle = '#3f2a1d'; for (const x of [40, 1880]) ctx.fillRect(x - 20, 0, 40, 710);
+  ctx.fillStyle = '#cbd5e1'; rRect(ctx, 1240, 140, 260, 180, 10); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke(); ctx.beginPath(); ctx.moveTo(1370, 140); ctx.lineTo(1370, 320); ctx.moveTo(1240, 230); ctx.lineTo(1500, 230); ctx.stroke();
+  ctx.fillStyle = '#ffffff'; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.arc(1250 + (i * 37 + t * 40) % 240, 150 + (i * 53 + t * 70) % 160, 4, 0, TAU); ctx.fill(); }
+  // furnace
+  ctx.fillStyle = '#57534e'; ctx.strokeStyle = INK; ctx.lineWidth = 8; rRect(ctx, 90, 230, 380, 500, 22); ctx.fill(); ctx.stroke();
+  const fl = Math.sin(t * 22) * 14; ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(280, 640, 130 + fl * 0.4, Math.PI, 0); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(280, 640, 92 - fl * 0.3, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(280, 640, 54, Math.PI, 0); ctx.closePath(); ctx.fill();
+  const g = ctx.createRadialGradient(280, 600, 20, 280, 600, 520); g.addColorStop(0, 'rgba(251,146,60,0.32)'); g.addColorStop(1, 'rgba(251,146,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 1080);
+  // wooden sign
+  if (p.sign_text) { ctx.save(); ctx.translate(800, 150); ctx.rotate(-0.03); ctx.font = `900 34px ${FONT}`; const tw = Math.max(320, ctx.measureText(String(p.sign_text)).width + 60);
+    ctx.fillStyle = '#a16207'; ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, -tw / 2, -44, tw, 88, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.sign_text), 0, 2); ctx.restore(); }
+  // anvil + smith + hammer
+  ctx.fillStyle = '#334155'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(640, 760); ctx.lineTo(880, 760); ctx.lineTo(920, 730); ctx.lineTo(600, 730); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillRect(700, 760, 120, 110); ctx.strokeRect(700, 760, 120, 110); ctx.fillRect(660, 870, 200, 26); ctx.strokeRect(660, 870, 200, 26);
+  horseshoe(ctx, 760, 712, 0.9, 0, true);
+  drawChar(ctx, { x: 560, y: 920, scale: 2.0, dir: 1, role: 'citizen', tunicCol: '#78350f', face: 'angry', sweat: true, pose: 'idle', phase: t });
+  const sw = a < 0.12 ? 0 : clamp((a - 0.12) / (hitP - 0.12), 0, 1), ang = -0.2 - Math.sin(sw * Math.PI) * 1.3;
+  ctx.save(); ctx.translate(600, 700); ctx.rotate(ang); ctx.strokeStyle = '#78350f'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(150, 0); ctx.stroke();
+  ctx.fillStyle = '#475569'; ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, 130, -30, 56, 60, 8); ctx.fill(); ctx.stroke(); ctx.restore();
+  if (hit) for (let k = 0; k < 12; k++) { const an = -Math.PI * (k / 11), r = 40 + a * 900; ctx.fillStyle = k % 2 ? '#fde047' : '#f97316'; ctx.beginPath(); ctx.arc(760 + Math.cos(an) * r, 705 + Math.sin(an) * r * 0.7, 6, 0, TAU); ctx.fill(); }
+  // the pile of finished horseshoes grows with the counter
+  const to = +p.counter_to || 1000, u = smooth(0.3, 3.8, t), nPile = Math.round(2 + u * 18);
+  for (let k = 0; k < nPile; k++) horseshoe(ctx, 1010 + (k % 6) * 46 - Math.floor(k / 6) * 10, 900 - Math.floor(k / 6) * 34, 0.55, (k % 3 - 1) * 0.4, false);
+  // a patient horse waiting
+  drawHorse(ctx, { x: 1600, y: 920, scale: 1.9, dir: -1, phase: t * 0.3, gait: 'idle', col: '#92400e' });
+  counterPanel(ctx, 1460, 380, String(p.counter_label || 'HORSESHOES').toUpperCase(), Math.round(to * u).toLocaleString('en-US'), u, '');
+  ctx.restore();
+  drawStamp(ctx, p.stamp_text, W / 2 + 160, 520, popEase(clamp((t - 3.3) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
+}
+globalThis.EMPIRE_DOMINO_CHAIN = (ctx, t, p) => render_domino_chain(ctx, t, p);
+globalThis.EMPIRE_HORSESHOE_FORGE = (ctx, t, p) => render_horseshoe_forge(ctx, t, p || {});
+
 export default {
   name: 'Napoleon 1812 (Claude)',
   scenes: [
@@ -1731,5 +1895,8 @@ export default {
     { id: 'moscow_burning', name_vi: 'Moscow Bốc Cháy (#158)', dur: 4.5,
       doc: 'An empty Moscow square (onion domes, the red Kremlin wall, nobody around), the emperor alone in the middle next to a wooden sign (sign_text). phase "empty" (quiet, wind blows papers), "burning" (fire jumps from roof to roof, black smoke), "both" = empty, then burning. params phase, sign_text, stamp_text.',
       params: { phase: 'both', sign_text: 'MOSCOW: POP. 0', stamp_text: 'CLIENT MOVED OUT.' }, render: render_moscow_burning },
+    { id: 'snowball_fight', name_vi: 'Đánh Trận Tuyết (#159)', dur: 4.5,
+      doc: 'A snowy field under a grey sky. phase "drill": two lines of red French soldiers lob snowballs at each other, an officer with a whistle and a roll-call board, the cast member (who, default "general" = Murat) frowns in the middle holding a snowball, stamp_text; phase "cooks_win": a line of cooks (white coats, tall hats, pots on heads) and a wheelbarrow of snow bury who, his plumed bicorne is knocked off into the snow, a scoreboard shows stamp_text, bubble. params phase, who, banner_text, bubble, stamp_text.',
+      params: { phase: 'drill', who: 'general', banner_text: 'WINTER DRILL', stamp_text: 'DRILL!' }, render: render_snowball_fight },
   ],
 };

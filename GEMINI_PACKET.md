@@ -25,7 +25,7 @@
 
 **Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies.
 
-**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 155 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
+**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 156 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -152,7 +152,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - silk_road_caravan: Silk Road caravans cross your desert tollgate while the tax clerk rings +15 GOLD! params {} (defaults; replace the texts for the episode).
 - mint_coin_factory: Secret Roman stimulus: you dump cheap copper into the gold vat to mint triple coins! params {} (defaults; replace the texts for the episode).
 - secret_eavesdrop: Hidden cleanly behind a marble pillar, your giant ear catches Cassius plotting a coup! params {} (defaults; replace the texts for the episode).
-- blacksmith_forge: Glowing sparks fly as your imperial smithies mass-produce shields and swords! params {} (defaults; replace the texts for the episode).
+- blacksmith_forge: Glowing sparks fly as your imperial smithies mass-produce shields and swords! Optional item "horseshoe": the smith hammers spiked winter horseshoes that pile up, a patient horse waits, no shields/swords; with sign_text, counter_label, counter_to, stamp_text. params {} (defaults; replace the texts for the episode).
 - farm_harvest: Opening your new irrigation canal turns cracked dust into endless golden wheat! params {} (defaults; replace the texts for the episode).
 - gold_silver_mine: Deep underground, miners swing pickaxes filling railcars with gleaming gold ore! params {} (defaults; replace the texts for the episode).
 - construction_wonder: Wooden cranes hoist stone blocks as a great structure jumps from 35% to 100%; params: structure (aqueduct = two-tier Roman aqueduct | fortress_walls = stone curtain wall with three towers, red flags at 100%). params {"structure":"aqueduct"} (defaults; replace the texts for the episode).
@@ -215,7 +215,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - record_scratch_freeze: *Record scratch* Yep, that’s me—probably wondering how I got surrounded by rebels. params {} (defaults; replace the texts for the episode).
 - timeline_scroll: From 200 AD bankruptcy to 250 AD Golden Age in one crisp OverSimplified timeline! params {} (defaults; replace the texts for the episode).
 - pros_cons_scale: Your pros look great—until a 100-ton ZERO CASH anvil slams straight onto the CONS side! params {} (defaults; replace the texts for the episode).
-- domino_chain_effect: One tiny +5% tax domino triggers a chain reaction smashing the entire Rome HQ tower! params {} (defaults; replace the texts for the episode).
+- domino_chain_effect: One tiny +5% tax domino triggers a chain reaction smashing the entire Rome HQ tower! Optional params: chain (3-5 labels; a row of dominoes on a snowy road, the first with a horse, the last a red army block, no tower), phase "setup" (standing, slow push-in, first one wobbles) | "chain" (they fall one by one, each label pops up with a shake, stamp_text when the last falls), title (strip at the top). params {} (defaults; replace the texts for the episode).
 - iceberg_chart: Above water: Official Glory (10%). Below water: Pure Office Chaos & Bribes (90%)! Optional params: above_label, above_items (1-2 lines), below_label (the stamp), below_items (up to 4 lines, shown one after another). params {} (defaults; replace the texts for the episode).
 - checklist_clipboard: Three green checkmarks—then a giant red FAIL on finally taking a peaceful weekend off! Optional params: title, items [{text, mark:"check"|"cross"}] (ticked one by one; cross = red X and the line struck through), stamp_text. params {} (defaults; replace the texts for the episode).
 - greek_fire_naval_battle: sea battle at night: a Byzantine dromon sprays Greek Fire from a bronze siphon onto Venetian galleys; their sailors throw buckets of seawater and the fire flares up bigger with every splash params {"ally_label":"BYZANTIUM","enemy_label":"VENICE","bubble_text":"STOP THROWING WATER!","splash_text":"WHOOSH!","stamp_text":"FLEET ON FIRE!"} (defaults; replace the texts for the episode).
@@ -235,6 +235,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - encircled_marshal: A muddy clearing in a smoky pine forest: one cast member (who, default "general" = Murat) in the middle. phase "trapped": a ring of 12 enemy soldiers (enemy_look) points bayonets at him and closes in, he grins nervously, bubble; phase "breakout": he gallops through the ring on a horse, soldiers fly, mud splashes, one boot spins through the air, the screen shakes. params who, enemy_look, phase, bubble, stamp_text. params {"who":"general","enemy_look":"russian","phase":"trapped","bubble":"I MEANT TO DO THAT!","stamp_text":"SURROUNDED!"} (defaults; replace the texts for the episode).
 - fortified_hill_battle: Side view: the enemy (enemy_look) dug in on a hill on the right (earth redoubt, trenches, a row of cannons), your army (ally_look) on the plain on the left. phase "dug_in": quiet, slow push-in, a counter climbs to counter_to; "barrage": both sides fire in turns, smoke, the screen shakes on every volley; "assault": red lines climb the slope while shells tear gaps in them, the counter counts the fallen. params phase, ally_look, enemy_look, banner_text (strip at the top), counter_label, counter_to, stamp_text. params {"phase":"dug_in","ally_look":"french","enemy_look":"russian","banner_text":"BORODINO · 1812","counter_label":"CANNONS","counter_to":400} (defaults; replace the texts for the episode).
 - moscow_burning: An empty Moscow square (onion domes, the red Kremlin wall, nobody around), the emperor alone in the middle next to a wooden sign (sign_text). phase "empty" (quiet, wind blows papers), "burning" (fire jumps from roof to roof, black smoke), "both" = empty, then burning. params phase, sign_text, stamp_text. params {"phase":"both","sign_text":"MOSCOW: POP. 0","stamp_text":"CLIENT MOVED OUT."} (defaults; replace the texts for the episode).
+- snowball_fight: A snowy field under a grey sky. phase "drill": two lines of red French soldiers lob snowballs at each other, an officer with a whistle and a roll-call board, the cast member (who, default "general" = Murat) frowns in the middle holding a snowball, stamp_text; phase "cooks_win": a line of cooks (white coats, tall hats, pots on heads) and a wheelbarrow of snow bury who, his plumed bicorne is knocked off into the snow, a scoreboard shows stamp_text, bubble. params phase, who, banner_text, bubble, stamp_text. params {"phase":"drill","who":"general","banner_text":"WINTER DRILL","stamp_text":"DRILL!"} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -341,7 +342,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (155):
+Offered in the scene picker and the AI prompt (156):
 
 | id | Tên |
 |---|---|
@@ -500,6 +501,7 @@ Offered in the scene picker and the AI prompt (155):
 | `encircled_marshal` | Thống Chế Bị Vây (#156) |
 | `fortified_hill_battle` | Đồi Pháo Đài (#157) |
 | `moscow_burning` | Moscow Bốc Cháy (#158) |
+| `snowball_fight` | Đánh Trận Tuyết (#159) |
 
 No hidden scenes left: every scene has its own drawing and is in the list above.
 
@@ -507,6 +509,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-09** — Cảnh mới #159 snowball_fight (drill: hai hàng lính Pháp ném tuyết, sĩ quan cầm bảng, who cau có; cooks_win: đầu bếp mũ cao/đội nồi + xe cút kít vùi who, mũ bicorne rơi vào tuyết, bảng điểm stamp_text). domino_chain_effect thêm chain / phase setup|chain / title / stamp_text (đường tuyết, quân đầu là ngựa, quân cuối là khối quân đỏ, không vẽ tháp Rome HQ). blacksmith_forge thêm item "horseshoe" + sign_text, counter_label, counter_to, stamp_text. construction_wonder: tập Napoleon vẽ công binh Pháp áo đỏ thay thợ áo xanh.
 - **2026-12-09** — App nhận ra tập Napoleon cả khi meta/cast trong app còn của tập cũ: tên tập có "Napoleon" hoặc era_year 1789–1815 → vua đội bicorne, tướng là Murat, nền đỏ ở mọi cảnh. meta.era "classic" vẫn giữ kiểu cũ.
 - **2026-12-09** — Tướng cũ (mũ sắt, kiếm thẳng) vẫn còn: tập không phải Napoleon tự dùng; trong tập Napoleon gọi bằng mã "knight" ở left/right (throne_hall, war_camp, command_tent); hoặc đặt meta.era "classic" để cả tập dùng kiểu cũ.
 - **2026-12-09** — Dán JSON vào một chương có sẵn: nếu file có meta / cast / map / initial_stats thì app cập nhật luôn (trước đây bỏ qua, nên tập mất king_hat "bicorne": vua đội vương miện, Murat thành hiệp sĩ mũ sắt). App cũng nhận ra tập Napoleon khi cast.king đội bicorne.

@@ -615,7 +615,8 @@
         },
 
         // #114: domino_chain_effect (5 Labeled Event Dominoes Falling in Sequence -> Smashing "ROME HQ" Tower!)
-        114(ctx, lt) {
+        114(ctx, lt, P = {}) {
+          if (Array.isArray(P.chain) && P.chain.length && globalThis.EMPIRE_DOMINO_CHAIN) return globalThis.EMPIRE_DOMINO_CHAIN(ctx, lt, P);   // labelled chain on a snowy road (napoleon_pack)
           ctx.fillStyle = '#1e1b2e'; ctx.fillRect(0, 0, W, 740);
           ctx.fillStyle = '#334155'; ctx.fillRect(0, 740, W, 340);
           ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 740); ctx.lineTo(W, 740); ctx.stroke();
@@ -1035,8 +1036,8 @@ export default {
       doc: 'Your pros look great—until a 100-ton ZERO CASH anvil slams straight onto the CONS side!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[113](ctx, t); } },
     { id: 'domino_chain_effect', name_vi: 'Hiệu Ứng Domino Sụp Đổ', dur: 4.5,
-      doc: 'One tiny +5% tax domino triggers a chain reaction smashing the entire Rome HQ tower!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[114](ctx, t); } },
+      doc: 'One tiny +5% tax domino triggers a chain reaction smashing the entire Rome HQ tower! Optional params: chain (3-5 labels; a row of dominoes on a snowy road, the first with a horse, the last a red army block, no tower), phase "setup" (standing, slow push-in, first one wobbles) | "chain" (they fall one by one, each label pops up with a shake, stamp_text when the last falls), title (strip at the top).',
+      params: {}, render: (ctx, t, p) => { ready(); RENDERERS[114](ctx, t, p || {}); } },
     { id: 'iceberg_chart', name_vi: 'Biểu Đồ Tảng Băng Trôi', dur: 4.5,
       doc: 'Above water: Official Glory (10%). Below water: Pure Office Chaos & Bribes (90%)! Optional params: above_label, above_items (1-2 lines), below_label (the stamp), below_items (up to 4 lines, shown one after another).',
       params: {}, render: (ctx, t, p) => { ready(); RENDERERS[115](ctx, t, p || {}); } },

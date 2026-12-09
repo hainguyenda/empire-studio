@@ -1387,6 +1387,7 @@ function tentCast(who) {
     guard: napo ? { role: 'french', weapon: 'musket', face: 'panic' } : { role: 'byzantine', weapon: 'spear', face: 'panic' },
     envoy: napo ? { role: 'tsar', weapon: 'scroll', face: 'troll' } : { role: 'citizen', tunicCol: '#d97706', weapon: 'scroll', face: 'troll' },
     chancellor: { role: 'citizen', tunicCol: '#f5ebe0', weapon: 'scroll', face: 'troll' }, senator: { role: 'citizen', tunicCol: '#f5ebe0', weapon: 'scroll', face: 'angry' },
+    knight: { role: 'general', weapon: 'sword', face: 'rage' },   // the old helmeted general, kept for any episode
     viking: { role: 'viking', weapon: 'axe', face: 'angry' }, rebel: { role: 'russian', weapon: 'musket', face: 'rage' },
     citizen: { role: 'citizen', tunicCol: '#d97706', face: 'delight' }, queen: { role: 'citizen', tunicCol: '#a21caf', face: 'delight', cape: true },
   };

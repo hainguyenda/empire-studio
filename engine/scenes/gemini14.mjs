@@ -636,6 +636,7 @@
         viking: { role: 'gaul', viking: true, weapon: 'axe', shield: true, face: 'angry' }, rebel: { role: 'gaul', weapon: 'spear', face: 'rage' },
         citizen: { role: 'citizen', face: 'delight' }, queen: { role: 'citizen', cape: true, face: 'proud', tintColor: '#a21caf' },
         office: { role: 'office', face: 'tired' },
+        knight: { role: 'roman', weapon: 'sword', shield: true, cape: true, face: 'rage' },   // the old helmeted general, kept for any episode
       };
       // the episode's era (player sets globalThis.EMPIRE_ERA): in a Napoleonic episode the cast codes look Napoleonic
       const NAPO_ROLES = {

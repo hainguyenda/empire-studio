@@ -1859,6 +1859,111 @@ function render_horseshoe_forge(ctx, t, p) {
 globalThis.EMPIRE_DOMINO_CHAIN = (ctx, t, p) => render_domino_chain(ctx, t, p);
 globalThis.EMPIRE_HORSESHOE_FORGE = (ctx, t, p) => render_horseshoe_forge(ctx, t, p || {});
 
+// =========================================================================
+// #160 russia_1812_map — hand-drawn parchment map: "campaign" (West -> East) | "borodino" (battlefield from above)
+// =========================================================================
+const RU_CITY = { 'VILNIUS': [640, 520], 'VITEBSK': [900, 440], 'SMOLENSK': [1170, 560], 'BORODINO': [1430, 610], 'MOSCOW': [1620, 650], 'ST PETERSBURG': [1430, 220] };
+const ruCity = n => RU_CITY[String(n || '').toUpperCase().replace(/\s+/g, ' ').trim()] || null;
+function parchment(ctx, cold) {
+  const g = ctx.createRadialGradient(W / 2, H / 2, 200, W / 2, H / 2, 1150); g.addColorStop(0, cold ? '#eef2f3' : '#f3e3bd'); g.addColorStop(1, cold ? '#b9c6cc' : '#c9a56b');
+  ctx.fillStyle = g; ctx.fillRect(-20, -20, W + 40, H + 40);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(120,80,40,${(0.03 + hash01(i * 3.3) * 0.05).toFixed(3)})`; ctx.beginPath(); ctx.arc(hash01(i * 1.7) * W, hash01(i * 5.1) * H, 20 + hash01(i * 2.9) * 90, 0, TAU); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(92,58,30,0.75)'; ctx.lineWidth = 10; ctx.strokeRect(24, 24, W - 48, H - 48); ctx.lineWidth = 3; ctx.strokeRect(40, 40, W - 80, H - 80);
+}
+function wobblyPoly(ctx, pts, seed) { ctx.beginPath(); pts.forEach(([x, y], i) => { const jx = Math.sin(i * 2.1 + seed) * 8, jy = Math.cos(i * 1.7 + seed) * 8; i ? ctx.lineTo(x + jx, y + jy) : ctx.moveTo(x + jx, y + jy); }); ctx.closePath(); }
+function mapArrow(ctx, a, b, col, k, dashed, label, bend = 0.18) {
+  if (k <= 0.01) return; const [x0, y0] = a, [x1, y1] = b, mx = (x0 + x1) / 2 - (y1 - y0) * bend, my = (y0 + y1) / 2 + (x1 - x0) * bend;
+  const P = u => [(1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * mx + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * my + u * u * y1];
+  ctx.save(); ctx.lineCap = 'round'; ctx.setLineDash(dashed ? [26, 18] : []);
+  for (const [c, w] of [[INK, 22], [col, 13]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); for (let u = 0.03; u <= k + 1e-6; u += 0.03) ctx.lineTo(...P(Math.min(u, k))); ctx.stroke(); }
+  ctx.setLineDash([]); const [hx, hy] = P(k), [qx, qy] = P(Math.max(0, k - 0.04)), an = Math.atan2(hy - qy, hx - qx);
+  ctx.translate(hx, hy); ctx.rotate(an); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(30, 0); ctx.lineTo(-16, -24); ctx.lineTo(-16, 24); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+  if (label && k > 0.6) { const [lx, ly] = P(0.5); drawTag(ctx, String(label), lx, ly - 40, col, '#ffffff', 26); }
+}
+function render_russia_campaign(ctx, t, p) {
+  const snow = !!p.snow;
+  parchment(ctx, snow);
+  // land: Poland / Prussia (left, red-tinted), Russia (right, green), the Baltic sea at the top left
+  ctx.fillStyle = snow ? 'rgba(148,163,184,0.25)' : 'rgba(96,165,250,0.3)'; wobblyPoly(ctx, [[60, 60], [760, 60], [700, 170], [520, 240], [300, 300], [60, 330]], 1); ctx.fill();
+  ctx.fillStyle = 'rgba(220,38,38,0.12)'; wobblyPoly(ctx, [[60, 330], [300, 300], [520, 260], [560, 520], [520, 820], [480, 1020], [60, 1020]], 2); ctx.fill();
+  ctx.fillStyle = snow ? 'rgba(22,101,52,0.14)' : 'rgba(22,101,52,0.22)'; wobblyPoly(ctx, [[560, 250], [760, 70], [1860, 70], [1860, 1020], [480, 1020], [520, 820], [560, 520]], 3); ctx.fill();
+  ctx.strokeStyle = 'rgba(92,58,30,0.6)'; ctx.lineWidth = 5; ctx.setLineDash([14, 10]); ctx.beginPath(); ctx.moveTo(540, 250); ctx.quadraticCurveTo(580, 520, 500, 1020); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(92,58,30,0.7)'; ctx.font = `900 46px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('PRUSSIA', 260, 470); ctx.fillText('POLAND', 270, 760); ctx.font = `900 80px ${FONT}`; ctx.fillStyle = 'rgba(22,101,52,0.35)'; ctx.fillText('R U S S I A', 1250, 860);
+  // the Niemen
+  ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(560, 250); for (let y = 250; y <= 1000; y += 30) ctx.lineTo(560 + Math.sin(y * 0.02) * 22 - (y - 250) * 0.06, y); ctx.stroke();
+  ctx.save(); ctx.translate(515, 880); ctx.rotate(-Math.PI / 2 + 0.06); ctx.fillStyle = '#1d4ed8'; ctx.font = `900 30px ${FONT}`; ctx.fillText('NIEMEN', 0, 0); ctx.restore();
+  // Paris, off the map to the left
+  mapArrow(ctx, [230, 560], [80, 560], '#dc2626', 1, false, null, 0); ctx.fillStyle = INK; ctx.font = `900 32px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText('PARIS ←', 100, 610);
+  // the route (red line drawing itself), burned villages along it
+  const route = (p.route || []).map(ruCity).filter(Boolean), ru = smooth(0.2, 3.0, t);
+  if (route.length > 1) {
+    const segs = []; let tot = 0; for (let i = 1; i < route.length; i++) { const d = Math.hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]); segs.push(d); tot += d; }
+    let left = tot * ru; const pts = [route[0]];
+    for (let i = 1; i < route.length && left > 0; i++) { const k = Math.min(1, left / segs[i - 1]); pts.push([lerp(route[i - 1][0], route[i][0], k), lerp(route[i - 1][1], route[i][1], k)]); left -= segs[i - 1];
+      for (let v = 1; v <= 2; v++) { const vk = v / 3; if (k < vk) continue; const vx = lerp(route[i - 1][0], route[i][0], vk), vy = lerp(route[i - 1][1], route[i][1], vk) + (v % 2 ? 34 : -34);
+        drawSmoke(ctx, vx, vy - 18 - (t * 20 % 20), 12, 0.6, '60,50,45'); ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(vx, vy, 7, 0, TAU); ctx.fill(); } }
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [c, w] of [[INK, 20], ['#dc2626', 12]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); }
+  }
+  // cities
+  for (const [name, [x, y]] of Object.entries(RU_CITY)) {
+    ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    if (name === 'MOSCOW') { ctx.fillStyle = '#f5f5f4'; ctx.fillRect(x - 34, y - 40, 68, 40); ctx.strokeRect(x - 34, y - 40, 68, 40);
+      [[-20, '#16a34a'], [0, '#facc15'], [20, '#2563eb']].forEach(([dx, c]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x + dx - 12, y - 40); ctx.bezierCurveTo(x + dx - 16, y - 60, x + dx - 2, y - 62, x + dx, y - 76); ctx.bezierCurveTo(x + dx + 2, y - 62, x + dx + 16, y - 60, x + dx + 12, y - 40); ctx.closePath(); ctx.fill(); ctx.stroke(); }); }
+    else if (name === 'ST PETERSBURG') { ctx.fillStyle = '#e7e5e4'; ctx.fillRect(x - 30, y - 36, 60, 36); ctx.strokeRect(x - 30, y - 36, 60, 36); ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(x - 6, y - 36); ctx.lineTo(x, y - 80); ctx.lineTo(x + 6, y - 36); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    else if (name === 'BORODINO') { ctx.fillStyle = '#a16207'; ctx.fillRect(x - 14, y - 20, 28, 20); ctx.strokeRect(x - 14, y - 20, 28, 20); ctx.fillStyle = '#7c2d12'; ctx.beginPath(); ctx.moveTo(x - 18, y - 20); ctx.lineTo(x, y - 36); ctx.lineTo(x + 18, y - 20); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    else { ctx.fillStyle = '#e7e5e4'; ctx.beginPath(); ctx.arc(x, y - 10, 18, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x, y - 10, 6, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = '#fffbeb'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.font = `900 ${name === 'BORODINO' ? 22 : 28}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const tw = ctx.measureText(name).width + 20; rRect(ctx, x - tw / 2, y + 12, tw, 36, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.fillText(name, x, y + 31);
+  }
+  // arrows (ally red / enemy green)
+  (p.arrows || []).forEach((a, i) => { const A = ruCity(a.from), B = ruCity(a.to); if (!A || !B) return;
+    mapArrow(ctx, A, B, a.side === 'ally' ? '#dc2626' : '#166534', smooth(0.8 + i * 0.4, 2.4 + i * 0.4, t), !!a.dashed, a.label, i % 2 ? -0.18 : 0.18); });
+  // you are here: red flag + a hopping bicorne
+  const Y = ruCity(p.you_at);
+  if (Y) { const [x, y] = Y; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x + 26, y - 10); ctx.lineTo(x + 26, y - 110); ctx.stroke();
+    const wv = Math.sin(t * 6) * 6; ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.moveTo(x + 26, y - 110); ctx.quadraticCurveTo(x + 60, y - 110 + wv, x + 92, y - 104); ctx.lineTo(x + 92, y - 66); ctx.quadraticCurveTo(x + 60, y - 72 + wv, x + 26, y - 70); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.fillRect(x + 54, y - 104, 8, 34); ctx.fillRect(x + 40, y - 91, 36, 8);
+    ctx.save(); ctx.translate(x - 30, y - 70 - Math.abs(Math.sin(t * 5)) * 28); drawBicorne(ctx, 26, 'napoleon'); ctx.restore(); }
+  if (snow) { ctx.fillStyle = 'rgba(255,255,255,0.85)'; for (let i = 0; i < 90; i++) { const x = (hash01(i * 3.1) * W + t * 25) % W, y = (hash01(i * 7.7) * H + t * 80) % H; ctx.beginPath(); ctx.arc(x, y, 3 + (i % 3) * 2, 0, TAU); ctx.fill(); }
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.ellipse(hash01(i * 4.4) * W, hash01(i * 6.6) * H, 140, 40, 0, 0, TAU); ctx.fill(); } }
+  bannerStrip(ctx, p.title);
+  drawStamp(ctx, p.stamp_text, 1000, 330, popEase(clamp((t - 3.2) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
+}
+function render_russia_borodino(ctx, t, p) {
+  parchment(ctx, false);
+  ctx.fillStyle = 'rgba(101,163,13,0.18)'; ctx.fillRect(48, 48, W - 96, H - 96);
+  // the hill with flèches
+  for (let k = 0; k < 4; k++) { ctx.strokeStyle = `rgba(92,58,30,${0.5 - k * 0.1})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(1470, 470, 330 - k * 70, 250 - k * 55, 0.1, 0, TAU); ctx.stroke(); }
+  [[1300, 330], [1270, 480], [1300, 630]].forEach(([x, y]) => { ctx.fillStyle = '#92400e'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - 50, y); ctx.lineTo(x + 30, y - 50); ctx.lineTo(x + 10, y); ctx.lineTo(x + 30, y + 50); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+  // the wood (bottom left)
+  for (let i = 0; i < 34; i++) { const x = 120 + hash01(i * 2.3) * 620, y = 760 + hash01(i * 5.9) * 170; ctx.fillStyle = i % 3 ? '#2f5d2a' : '#3b6e31'; ctx.strokeStyle = 'rgba(20,30,15,0.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 26 + (i % 3) * 6, 0, TAU); ctx.fill(); ctx.stroke(); }
+  // unit blocks
+  const flankU = smooth(0.4, 3.0, t), behind = flankU > 0.97, turn = smooth(3.0, 3.3, t);
+  const block = (cx, cy, cols, rows, col, face) => { for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const x = cx + (i - cols / 2) * 20, y = cy + (j - rows / 2) * 20;
+    ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(face) * 13, y + Math.sin(face) * 13); ctx.stroke();
+    ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(x, y, 7, 0, TAU); ctx.fill(); ctx.stroke(); } };
+  [[330, 6, 4], [480, 6, 4], [630, 6, 4]].forEach(([y, c, r]) => block(1450, y, c, r, '#166534', Math.PI + turn * Math.PI));
+  [[320, 6, 4], [480, 6, 4], [640, 6, 4]].forEach(([y, c, r]) => block(520, y, c, r, '#dc2626', 0));
+  // the French gun line, firing in turn
+  for (let k = 0; k < 5; k++) { const x = 760, y = 300 + k * 90, a = (t - k * 0.18) % 0.9; ctx.fillStyle = '#92400e'; ctx.strokeStyle = INK; ctx.lineWidth = 4; rRect(ctx, x - 26, y - 9, 52, 18, 5); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x - 16, y + 12, 8, 0, TAU); ctx.fill(); if (a >= 0 && a < 0.6) drawSmoke(ctx, x + 40 + a * 80, y - a * 20, 14 + a * 30, 0.75 * (1 - a / 0.6)); }
+  if (p.front_label) drawTag(ctx, String(p.front_label), 760, 220, '#dc2626', '#fef08a', 28);
+  // the flank march: from the French lines into the wood, then round behind the Russian hill
+  const PTS = [[560, 700], [420, 860], [900, 900], [1500, 900], [1820, 700], [1760, 470]];
+  const seg = u => { const n = PTS.length - 1, f = Math.min(n - 1e-6, u * n), i = Math.floor(f), k = f - i; return [lerp(PTS[i][0], PTS[i + 1][0], k), lerp(PTS[i][1], PTS[i + 1][1], k)]; };
+  ctx.save(); ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 10; ctx.setLineDash([24, 16]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...PTS[0]);
+  for (let u = 0.01; u <= Math.min(1, flankU + 0.08); u += 0.01) ctx.lineTo(...seg(u)); ctx.stroke(); ctx.setLineDash([]);
+  if (flankU > 0.9) { const [hx, hy] = seg(1), [qx, qy] = seg(0.97), an = Math.atan2(hy - qy, hx - qx); ctx.translate(hx, hy); ctx.rotate(an); ctx.fillStyle = '#dc2626'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(30, 0); ctx.lineTo(-14, -22); ctx.lineTo(-14, 22); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+  const [fx, fy] = seg(flankU), [gx, gy] = seg(Math.max(0, flankU - 0.02)); block(fx, fy, 4, 3, '#dc2626', Math.atan2(fy - gy, fx - gx));
+  if (p.flank_label) drawTag(ctx, String(p.flank_label), fx, fy - 60, '#dc2626', '#fef08a', 28);
+  if (behind) for (let i = 0; i < 3; i++) { const k = popEase(clamp((t - 3.0 - i * 0.08) / 0.25, 0, 1)); if (k > 0.01) drawTag(ctx, '?!', 1450 + 90, 330 + i * 150 - 50, '#facc15', INK, Math.round(40 * k)); }
+  bannerStrip(ctx, p.title);
+  drawStamp(ctx, p.stamp_text, 1050, 190, popEase(clamp((t - 3.4) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
+}
+function render_russia_1812_map(ctx, t, p) { p = p || {}; return p.view === 'borodino' ? render_russia_borodino(ctx, t, p) : render_russia_campaign(ctx, t, p); }
+
 export default {
   name: 'Napoleon 1812 (Claude)',
   scenes: [
@@ -1898,5 +2003,8 @@ export default {
     { id: 'snowball_fight', name_vi: 'Đánh Trận Tuyết (#159)', dur: 4.5,
       doc: 'A snowy field under a grey sky. phase "drill": two lines of red French soldiers lob snowballs at each other, an officer with a whistle and a roll-call board, the cast member (who, default "general" = Murat) frowns in the middle holding a snowball, stamp_text; phase "cooks_win": a line of cooks (white coats, tall hats, pots on heads) and a wheelbarrow of snow bury who, his plumed bicorne is knocked off into the snow, a scoreboard shows stamp_text, bubble. params phase, who, banner_text, bubble, stamp_text.',
       params: { phase: 'drill', who: 'general' }, render: render_snowball_fight },
+    { id: 'russia_1812_map', name_vi: 'Bản Đồ Nga 1812 (#160)', dur: 4.5,
+      doc: 'Hand-drawn parchment map, your side RED, Russia GREEN (does not use the episode map). view "campaign": West to East, Prussia/Poland left, the Niemen river, cities VILNIUS, VITEBSK, SMOLENSK, BORODINO, MOSCOW (onion domes), ST PETERSBURG, a "PARIS ←" arrow; route (city names: a thick red line drawing itself, burning villages along it), you_at (city: red flag + hopping bicorne), arrows [{from, to, side:"ally"|"enemy", label, dashed}] (city names), snow:true (cold map, falling snow). view "borodino": the battlefield from above: Russian green lines on a hill with arrow-shaped earth forts (right), French red lines and a firing gun row (left, front_label above it), a pine wood bottom left; a red column (flank_label) marches into the wood and swings round BEHIND the hill, the Russians turn round with "?!". Both: title, stamp_text.',
+      params: { view: 'campaign' }, render: render_russia_1812_map },
   ],
 };

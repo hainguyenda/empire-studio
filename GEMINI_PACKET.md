@@ -25,7 +25,7 @@
 
 **Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies.
 
-**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 156 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
+**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 157 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -236,6 +236,7 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - fortified_hill_battle: Side view: the enemy (enemy_look) dug in on a hill on the right (earth redoubt, trenches, a row of cannons), your army (ally_look) on the plain on the left. phase "dug_in": quiet, slow push-in, a counter climbs to counter_to; "barrage": both sides fire in turns, smoke, the screen shakes on every volley; "assault": red lines climb the slope while shells tear gaps in them, the counter counts the fallen. params phase, ally_look, enemy_look, banner_text (strip at the top), counter_label, counter_to, stamp_text. params {"phase":"dug_in","ally_look":"french","enemy_look":"russian","banner_text":"BORODINO · 1812","counter_label":"CANNONS","counter_to":400} (defaults; replace the texts for the episode).
 - moscow_burning: An empty Moscow square (onion domes, the red Kremlin wall, nobody around), the emperor alone in the middle next to a wooden sign (sign_text). phase "empty" (quiet, wind blows papers), "burning" (fire jumps from roof to roof, black smoke), "both" = empty, then burning. params phase, sign_text, stamp_text. params {"phase":"both","sign_text":"MOSCOW: POP. 0","stamp_text":"CLIENT MOVED OUT."} (defaults; replace the texts for the episode).
 - snowball_fight: A snowy field under a grey sky. phase "drill": two lines of red French soldiers lob snowballs at each other, an officer with a whistle and a roll-call board, the cast member (who, default "general" = Murat) frowns in the middle holding a snowball, stamp_text; phase "cooks_win": a line of cooks (white coats, tall hats, pots on heads) and a wheelbarrow of snow bury who, his plumed bicorne is knocked off into the snow, a scoreboard shows stamp_text, bubble. params phase, who, banner_text, bubble, stamp_text. params {"phase":"drill","who":"general"} (defaults; replace the texts for the episode).
+- russia_1812_map: Hand-drawn parchment map, your side RED, Russia GREEN (does not use the episode map). view "campaign": West to East, Prussia/Poland left, the Niemen river, cities VILNIUS, VITEBSK, SMOLENSK, BORODINO, MOSCOW (onion domes), ST PETERSBURG, a "PARIS ←" arrow; route (city names: a thick red line drawing itself, burning villages along it), you_at (city: red flag + hopping bicorne), arrows [{from, to, side:"ally"|"enemy", label, dashed}] (city names), snow:true (cold map, falling snow). view "borodino": the battlefield from above: Russian green lines on a hill with arrow-shaped earth forts (right), French red lines and a firing gun row (left, front_label above it), a pine wood bottom left; a red column (flank_label) marches into the wood and swings round BEHIND the hill, the Russians turn round with "?!". Both: title, stamp_text. params {"view":"campaign"} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -342,7 +343,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (156):
+Offered in the scene picker and the AI prompt (157):
 
 | id | Tên |
 |---|---|
@@ -502,6 +503,7 @@ Offered in the scene picker and the AI prompt (156):
 | `fortified_hill_battle` | Đồi Pháo Đài (#157) |
 | `moscow_burning` | Moscow Bốc Cháy (#158) |
 | `snowball_fight` | Đánh Trận Tuyết (#159) |
+| `russia_1812_map` | Bản Đồ Nga 1812 (#160) |
 
 No hidden scenes left: every scene has its own drawing and is in the list above.
 
@@ -509,6 +511,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-09** — Cảnh mới #160 russia_1812_map (bản đồ giấy da vẽ tay, ta đỏ – Nga xanh lục, không dùng map của tập): view "campaign" (Niemen, Vilnius, Vitebsk, Smolensk, Borodino, Moscow, St Petersburg, PARIS ←; route, you_at, arrows ally/enemy, snow) và view "borodino" (nhìn từ trên: đồi và pháo đài đất của Nga, hàng pháo Pháp front_label, rừng thông, cột quân flank_label vòng ra sau lưng, "?!"). title, stamp_text.
 - **2026-12-09** — snowball_fight: bỏ chữ mặc định "WINTER DRILL" / "DRILL!" (câu không ghi banner_text / stamp_text thì không hiện).
 - **2026-12-09** — Cảnh mới #159 snowball_fight (drill: hai hàng lính Pháp ném tuyết, sĩ quan cầm bảng, who cau có; cooks_win: đầu bếp mũ cao/đội nồi + xe cút kít vùi who, mũ bicorne rơi vào tuyết, bảng điểm stamp_text). domino_chain_effect thêm chain / phase setup|chain / title / stamp_text (đường tuyết, quân đầu là ngựa, quân cuối là khối quân đỏ, không vẽ tháp Rome HQ). blacksmith_forge thêm item "horseshoe" + sign_text, counter_label, counter_to, stamp_text. construction_wonder: tập Napoleon vẽ công binh Pháp áo đỏ thay thợ áo xanh.
 - **2026-12-09** — App nhận ra tập Napoleon cả khi meta/cast trong app còn của tập cũ: tên tập có "Napoleon" hoặc era_year 1789–1815 → vua đội bicorne, tướng là Murat, nền đỏ ở mọi cảnh. meta.era "classic" vẫn giữ kiểu cũ.

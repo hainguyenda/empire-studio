@@ -168,6 +168,13 @@ export function mergePasted(text, current, assets, target = '', title = '') {
   if (!current) throw new Error('Chưa có tập nào để thêm chương vào.');
   const ep = JSON.parse(JSON.stringify(current)), known = id => ep.chapters.some(c => c.id === id);
   // a pasted file that also carries meta / cast / map / initial_stats updates them (e.g. meta.king_hat "bicorne", a new cast member), the other chapters stay
+  // a pasted "chapters" list: a different episode (meta.episode_id) replaces the whole list; the same episode updates title / title_vi / music by id
+  if (Array.isArray(raw.chapters) && raw.chapters.length) {
+    const otherEp = raw.meta && raw.meta.episode_id && raw.meta.episode_id !== (ep.meta && ep.meta.episode_id);
+    if (otherEp) { ep.chapters = raw.chapters.filter(c => c && c.id).map((c, i) => ({ ...c, index: c.index || i + 1 })); ep.beats = []; }   // the old episode's lines go too
+    else for (const rc of raw.chapters) { if (!rc || !rc.id) continue; const c = ep.chapters.find(x => x.id === rc.id);
+      if (c) { for (const k of ['title', 'title_vi', 'music']) if (rc[k] !== undefined) c[k] = rc[k]; } else ep.chapters.push({ ...rc, index: rc.index || ep.chapters.length + 1 }); }
+  }
   if (raw.meta) ep.meta = { ...ep.meta, ...raw.meta };
   if (raw.cast) ep.cast = { ...ep.cast, ...raw.cast };
   if (raw.map) ep.map = raw.map;

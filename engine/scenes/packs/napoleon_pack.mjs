@@ -1430,6 +1430,7 @@ function tentSteed(ctx, x, y, s, dir, phase, gait) {
 }
 
 // other packs draw a cast member in the episode's era look through this (e.g. war_room_sandtable's general)
+globalThis.EMPIRE_DRAW_HEAD = (ctx, o) => drawHead(ctx, o);   // e.g. the Tsar's portrait in treaty_signing_desk
 globalThis.EMPIRE_DRAW_SOLDIER = (ctx, o) => drawChar(ctx, { weapon: 'musket', ...o });
 globalThis.EMPIRE_DRAW_CAST = (ctx, o) => { const C = tentCast(o.who); drawChar(ctx, { x: o.x, y: o.y, scale: o.scale, dir: o.dir, role: C.role, glasses: !!C.glasses, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face: tentFace(o.face || C.face), phase: o.phase || 0, pose: 'idle' }); };
 
@@ -2198,6 +2199,176 @@ function bucketMedal(ctx, x, y, s, t) {
   ctx.restore();
 }
 
+// #162 rabbit_stampede: Tilsit 1807, a hunting party where the released rabbits charge the emperor instead of fleeing
+function rabbit(ctx, x, y, s, dir, phase, glow, col) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s * dir, s);
+  const hop = Math.abs(Math.sin(phase * TAU)) * 10;
+  ctx.fillStyle = 'rgba(15,10,14,0.2)'; ctx.beginPath(); ctx.ellipse(0, 0, 22, 5, 0, 0, TAU); ctx.fill();
+  ctx.translate(0, -hop); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.fillStyle = col;
+  ctx.beginPath(); ctx.ellipse(-4, -16, 22, 15, 0, 0, TAU); ctx.fill(); ctx.stroke();            // body
+  ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-25, -20, 7, 0, TAU); ctx.fill(); ctx.stroke(); // tail
+  ctx.fillStyle = col;
+  for (const [ex, er] of [[12, -0.25], [20, 0.15]]) { ctx.save(); ctx.translate(ex, -38); ctx.rotate(er); ctx.beginPath(); ctx.ellipse(0, -18, 5.5, 17, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fda4af'; ctx.beginPath(); ctx.ellipse(0, -18, 2.4, 11, 0, 0, TAU); ctx.fill(); ctx.fillStyle = col; ctx.restore(); }
+  ctx.beginPath(); ctx.arc(16, -30, 13, 0, TAU); ctx.fill(); ctx.stroke();                         // head
+  if (glow) { ctx.fillStyle = 'rgba(250,204,21,0.55)'; ctx.beginPath(); ctx.arc(21, -33, 9, 0, TAU); ctx.fill(); ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(21, -33, 4.5, 0, TAU); ctx.fill(); }
+  else { ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(21, -33, 3, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.arc(29, -28, 3, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+const BUN_COL = ['#ffffff', '#f5f5f4', '#a16207', '#92400e', '#e7e5e4', '#d6a76c'];
+function leafyTree(ctx, x, y, s) {
+  ctx.fillStyle = '#5b3a1e'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.fillRect(x - 9 * s, y - 70 * s, 18 * s, 70 * s); ctx.strokeRect(x - 9 * s, y - 70 * s, 18 * s, 70 * s);
+  ctx.fillStyle = '#15803d'; for (const [dx, dy, r] of [[0, -120, 52], [-40, -90, 40], [42, -92, 42], [0, -80, 40]]) { ctx.beginPath(); ctx.arc(x + dx * s, y + dy * s, r * s, 0, TAU); ctx.fill(); ctx.stroke(); }
+}
+function bunCage(ctx, x, y, open) {
+  ctx.fillStyle = '#b45309'; ctx.strokeStyle = INK; ctx.lineWidth = 4; rRect(ctx, x - 42, y - 64, 84, 64, 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#3f2a1d'; ctx.fillRect(x - 30, y - 52, 60, 46);
+  ctx.strokeStyle = '#78350f'; ctx.lineWidth = 4; ctx.save(); ctx.translate(x - 30, y - 6); ctx.rotate(open * 1.5);   // front door hinged at the bottom-left, swings down
+  ctx.fillStyle = 'rgba(0,0,0,0)'; ctx.strokeRect(0, -46, 60, 46); for (let k = 1; k < 5; k++) { ctx.beginPath(); ctx.moveTo(k * 12, -46); ctx.lineTo(k * 12, 0); ctx.stroke(); } ctx.restore();
+  ctx.fillStyle = '#92400e'; ctx.strokeStyle = INK; ctx.lineWidth = 4; rRect(ctx, x - 48, y - 72, 96, 12, 4); ctx.fill(); ctx.stroke();
+}
+function imperialCoach(ctx, x, y, doorOpen) {
+  // red coach body (box x-150..x+150, bottom at y-50), gold trim, door at x-60..x+20
+  ctx.save(); ctx.translate(x, y); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+  ctx.fillStyle = 'rgba(15,10,14,0.25)'; ctx.beginPath(); ctx.ellipse(0, 0, 200, 14, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = '#3f2a1d'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-190, -60); ctx.lineTo(-290, -40); ctx.stroke(); ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  ctx.fillStyle = '#b91c1c'; ctx.beginPath(); ctx.moveTo(-170, -70); ctx.quadraticCurveTo(-180, -300, -120, -320); ctx.lineTo(130, -320); ctx.quadraticCurveTo(185, -300, 170, -70); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#facc15'; rRect(ctx, -140, -345, 280, 30, 10); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-160, -110); ctx.lineTo(160, -110); ctx.stroke();
+  ctx.strokeStyle = INK; ctx.lineWidth = 5;
+  ctx.fillStyle = '#bae6fd'; rRect(ctx, 50, -270, 90, 80, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#7f1d1d'; ctx.fillRect(52, -268, 26, 76);
+  if (doorOpen > 0) { ctx.fillStyle = '#1c1917'; ctx.fillRect(-60, -290, 80, 210); ctx.strokeRect(-60, -290, 80, 210); }
+  ctx.save(); ctx.translate(-60, -290); ctx.scale(1 - doorOpen * 1.6, 1);    // door folds open toward the viewer's left
+  ctx.fillStyle = '#991b1b'; ctx.fillRect(0, 0, 80, 210); ctx.strokeRect(0, 0, 80, 210);
+  ctx.fillStyle = '#facc15'; ctx.fillRect(28, 70, 24, 70); ctx.fillRect(14, 94, 52, 22); ctx.restore();
+  for (const wx of [-110, 120]) { const r = wx < 0 ? 62 : 56; ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(wx, -r, r, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(wx, -r, 12, 0, TAU); ctx.fill(); ctx.stroke(); ctx.lineWidth = 4; for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; ctx.beginPath(); ctx.moveTo(wx + Math.cos(a) * 12, -r + Math.sin(a) * 12); ctx.lineTo(wx + Math.cos(a) * (r - 6), -r + Math.sin(a) * (r - 6)); ctx.stroke(); } ctx.lineWidth = 5; }
+  ctx.restore();
+}
+function summerMeadow(ctx, t) {
+  sky(ctx, [[0, '#38bdf8'], [1, '#e0f2fe']], 640);
+  cloud(ctx, 420 + t * 10, 120, 0.9); cloud(ctx, 1220 + t * 7, 90, 0.7);
+  ctx.fillStyle = '#4d7c0f'; ctx.beginPath(); ctx.moveTo(0, 560); ctx.quadraticCurveTo(700, 520, 1300, 570); ctx.quadraticCurveTo(1650, 600, W, 560); ctx.lineTo(W, 660); ctx.lineTo(0, 660); ctx.closePath(); ctx.fill();
+  for (let i = 0; i < 9; i++) leafyTree(ctx, 40 + i * 150 + (i % 2) * 30, 640 + (i % 3) * 8, 0.95 + (i % 2) * 0.2);
+  const g = ctx.createLinearGradient(0, 640, 0, H); g.addColorStop(0, '#84cc16'); g.addColorStop(1, '#4d7c0f'); ctx.fillStyle = g; ctx.fillRect(0, 640, W, H - 640);
+  ctx.strokeStyle = 'rgba(54,83,20,0.55)'; ctx.lineWidth = 3;
+  for (let i = 0; i < 60; i++) { const gx = hash01(i * 3.7) * W, gy = 680 + hash01(i * 9.1) * 380; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 6, gy - 16); ctx.moveTo(gx, gy); ctx.lineTo(gx + 6, gy - 14); ctx.stroke(); }
+  for (let i = 0; i < 14; i++) { const fx = hash01(i * 5.3) * W, fy = 700 + hash01(i * 2.9) * 300; ctx.fillStyle = i % 2 ? '#fde047' : '#ffffff'; ctx.beginPath(); ctx.arc(fx, fy, 6, 0, TAU); ctx.fill(); }
+}
+const CAGE_X = [90, 210, 330, 450, 570, 690, 810];
+function render_rabbit_stampede(ctx, t, p) {
+  p = p || {}; const ph = p.phase === 'swarm' ? 'swarm' : 'release';
+  let shake = 0; if (ph === 'release' && t > 2.3) shake = Math.sin(t * 60) * 4 * clamp(t - 2.3, 0, 1);
+  ctx.save(); ctx.translate(shake, 0);
+  summerMeadow(ctx, t);
+  const COACH_X = 1690, COACH_Y = 920;
+  if (ph === 'release') {
+    imperialCoach(ctx, COACH_X, COACH_Y, 0);
+    const open = smooth(0.2, 0.7, t);
+    for (let k = 0; k < 4; k++) drawChar(ctx, { x: CAGE_X[k * 2] + 40, y: 770, scale: 1.25, dir: k % 2 ? -1 : 1, role: 'french', weapon: 'none', face: t < 1.8 ? 'delight' : 'terrified', sweat: t > 2.0, pose: t < 0.7 ? 'fight' : 'idle', phase: t * 2 + k });
+    CAGE_X.forEach((cx, i) => bunCage(ctx, cx, 800, open));
+    const KX = 1330, KY = 900, T1 = 1.7, T2 = 2.3;
+    const buns = [];
+    for (let i = 0; i < 110; i++) {
+      const c = i % CAGE_X.length, s0 = 0.45 + hash01(i * 1.3) * 0.9; if (t < s0) continue;
+      const ang = (hash01(i * 7.7) - 0.5) * Math.PI * 1.4 + (hash01(i * 2.2) > 0.3 ? 0 : Math.PI), sp = 160 + hash01(i * 4.4) * 260;
+      const tt = Math.min(t, T1) - s0;
+      let x = CAGE_X[c] + Math.cos(ang) * sp * tt, y = 830 + Math.abs(Math.sin(ang)) * sp * tt * 0.5 + hash01(i * 5.1) * 90;
+      x = clamp(x, 30, 1120); y = clamp(y, 820, 945);
+      let dir = Math.cos(ang) >= 0 ? 1 : -1, glow = false, ph2 = (t - s0) * 3 + hash01(i);
+      if (t > T1) { dir = 1; glow = true; ph2 = 0; }
+      if (t > T2) { const run = t - T2 - hash01(i * 6.1) * 0.3; if (run > 0) { const sp2 = 650 + hash01(i * 8.8) * 350; x = Math.min(x + run * sp2, KX - 60 - hash01(i * 3.3) * 90); y = lerp(y, KY - 10 + (hash01(i * 2.6) - 0.5) * 120, clamp(run * 0.8, 0, 1)); ph2 = run * 5 + hash01(i); } }
+      buns.push([y, x, dir, glow, ph2, BUN_COL[i % BUN_COL.length], t > T2]);
+    }
+    buns.sort((a, b) => a[0] - b[0]);
+    for (const [y, x, dir, glow, ph2, col, run] of buns) {
+      if (run) { drawSmoke(ctx, x - 40, y - 8, 18, 0.45, '214,190,140'); ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 90, y - 26); ctx.lineTo(x - 40, y - 26); ctx.stroke(); }
+      rabbit(ctx, x, y, 1.45, dir, ph2, glow, col);
+    }
+    if (t > T1 && t < T2 + 0.4) drawBurst(ctx, 640, 600, '!!!', popEase(clamp((t - T1) / 0.25, 0, 1)) * 0.8, '#fde047', '#dc2626');
+    if (t > T2) { ctx.save(); ctx.globalAlpha = 0.9; for (let k = 0; k < 3; k++) { const ay = 700 + k * 90, ax = 500 + ((t - T2) * 500 + k * 120) % 500;   // big speed arrows
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(ax, ay - 14); ctx.lineTo(ax + 90, ay - 14); ctx.lineTo(ax + 90, ay - 30); ctx.lineTo(ax + 130, ay); ctx.lineTo(ax + 90, ay + 30); ctx.lineTo(ax + 90, ay + 14); ctx.lineTo(ax, ay + 14); ctx.closePath(); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+    const kf = t < 1.6 ? 'smug' : t < 2.2 ? 'deadInside' : 'terrified';
+    drawChar(ctx, { x: KX, y: KY, scale: 2.1, dir: -1, role: 'king', cape: true, weapon: 'musket', face: kf, sweat: t > 1.6, phase: t * (t > 2.2 ? 3 : 0.6), pose: 'idle' });
+    if (t > 2.2) drawBurst(ctx, KX + 30, 470, 'CHARGE?!', popEase(clamp((t - 2.25) / 0.25, 0, 1)) * 0.75, '#ffffff', '#dc2626');
+  } else {
+    const RUN0 = 0.2, RUN1 = 2.3, SLAM = 2.45;
+    const doorOpen = t < RUN1 + 0.05 ? 1 : 1 - smooth(RUN1 + 0.05, SLAM, t);
+    // stream of rabbits pouring in from the left toward the coach
+    const stream = [];
+    for (let i = 0; i < 80; i++) { const sp = 380 + hash01(i * 2.3) * 260, off = hash01(i * 7.1) * 6;
+      let x = -60 + ((t + off) * sp) % (1640 + 60 * hash01(i)), y = 760 + hash01(i * 4.9) * 175;
+      if (x > COACH_X - 240 - hash01(i * 3.1) * 120) { const bounce = t > SLAM ? Math.abs(Math.sin((t + off) * 7)) : 0; x = COACH_X - 240 - hash01(i * 3.1) * 120 - bounce * 70; y -= bounce * 40; }
+      stream.push([y, x, i]); }
+    stream.sort((a, b) => a[0] - b[0]);
+    const kx = lerp(1150, COACH_X - 30, smooth(RUN0, RUN1, t)), inside = t > RUN1;
+    imperialCoach(ctx, COACH_X, COACH_Y, doorOpen);
+    for (const [y, x, i] of stream) if (y < 860) rabbit(ctx, x, y, 1.35, 1, t * 4 + hash01(i), true, BUN_COL[i % BUN_COL.length]);
+    // officers swatting with their hats
+    for (const [ox, who] of [[520, 'marshal'], [840, 'davout']]) {
+      globalThis.__NP_NOHAT = true;
+      drawChar(ctx, { x: ox, y: 880, scale: 1.8, dir: 1, role: who, weapon: 'none', face: 'angry', sweat: true, pose: 'cheer', phase: t * 3 + ox, shadow: true });
+      globalThis.__NP_NOHAT = false;
+      const sw = Math.sin(t * 14 + ox), hx = ox + 30 + sw * 50, hy = 880 - 250 + Math.abs(sw) * 10; ctx.save(); ctx.translate(hx, hy); ctx.rotate(sw * 0.7); drawBicorne(ctx, 40, who); ctx.restore(); }
+    if (!inside) {
+      drawChar(ctx, { x: kx, y: 900, scale: 2.1, dir: 1, role: 'king', cape: true, weapon: 'none', face: 'panic', sweat: true, pose: 'run', phase: t * 2.4 });
+      const S = 2.1, CL = [[-12, -10, 1], [14, -22, -1], [-22, -62, 1], [18, -72, -1], [-34, -92, 1], [26, -40, 1], [-6, -100, -1], [4, -126, 1]];   // rabbits hanging on legs, coat, cape and the hat
+      CL.forEach(([dx, dy, d], k) => { if (t < 0.15 + k * 0.12) return; rabbit(ctx, kx + dx * S, 900 + dy * S + Math.sin(t * 10 + k) * 5, k === CL.length - 1 ? 0.95 : 0.85, d, t * 2 + k, true, BUN_COL[(k + 2) % BUN_COL.length]); });
+    } else if (t < SLAM + 0.5) drawBurst(ctx, COACH_X - 40, 560, 'SLAM!', popEase(clamp((t - SLAM) / 0.2, 0, 1)), '#fde047', '#dc2626');
+    for (const [y, x, i] of stream) if (y >= 860) rabbit(ctx, x, y, 1.5, 1, t * 4 + hash01(i), true, BUN_COL[i % BUN_COL.length]);
+    if (t > SLAM) for (let k = 0; k < 3; k++) { const a = (t * 2.2 + k * 0.33) % 1; if (a < 0.35) drawBurst(ctx, COACH_X - 120 + k * 30, 700 + k * 60, 'THUD', 0.4, '#ffffff', INK); }
+  }
+  ctx.restore();
+  bannerStrip(ctx, p.banner_text);
+  drawStamp(ctx, p.stamp_text, 960, ph === 'swarm' ? 230 : 210, popEase(clamp((t - 3.1) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
+}
+
+// to_be_continued_outro in a Napoleonic episode: parchment map of Belgium, a red dot, a little bicorne hops onto it, next_text / teaser_text / stamp_text
+function render_tbc_belgium(ctx, t, p) {
+  p = p || {};
+  parchment(ctx, false);
+  // North Sea top-left, coast running down to the right
+  ctx.fillStyle = '#9fc5cf'; ctx.strokeStyle = 'rgba(92,58,30,0.8)'; ctx.lineWidth = 5;
+  wobblyPoly(ctx, [[40, 40], [900, 40], [760, 130], [560, 190], [380, 270], [220, 300], [40, 330]], 2.2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(30,64,90,0.55)'; ctx.font = `italic 800 40px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('NORTH SEA', 300, 150);
+  // borders (dashed) and rivers
+  ctx.setLineDash([18, 14]); ctx.strokeStyle = 'rgba(92,58,30,0.65)'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(220, 300); ctx.bezierCurveTo(600, 820, 1100, 780, 1580, 860); ctx.stroke();     // France border
+  ctx.beginPath(); ctx.moveTo(760, 130); ctx.bezierCurveTo(1000, 330, 1300, 260, 1600, 330); ctx.stroke();     // Netherlands border
+  ctx.beginPath(); ctx.moveTo(1600, 330); ctx.bezierCurveTo(1520, 520, 1600, 700, 1580, 860); ctx.stroke();    // Prussian Rhineland
+  ctx.setLineDash([]); ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 7;
+  ctx.beginPath(); ctx.moveTo(600, 900); ctx.bezierCurveTo(800, 700, 1100, 720, 1300, 600); ctx.bezierCurveTo(1400, 540, 1470, 520, 1560, 470); ctx.stroke();   // Sambre-Meuse
+  ctx.fillStyle = 'rgba(92,58,30,0.55)'; ctx.font = `900 44px ${FONT}`;
+  ctx.fillText('FRANCE', 520, 900); ctx.fillText('NETHERLANDS', 1180, 190); ctx.fillText('PRUSSIA →', 1720, 560);
+  ctx.fillStyle = 'rgba(92,58,30,0.4)'; ctx.font = `900 70px ${FONT}`; ctx.fillText('BELGIUM', 1080, 470);
+  const town = (x, y, n) => { ctx.fillStyle = '#5c3a1e'; ctx.beginPath(); ctx.arc(x, y, 9, 0, TAU); ctx.fill(); ctx.font = `800 28px ${FONT}`; ctx.fillText(n, x, y - 22); };
+  town(760, 400, 'BRUSSELS'); town(820, 730, 'CHARLEROI'); town(1260, 640, 'NAMUR'); town(1000, 290, 'ANTWERP');
+  // the red dot (Waterloo, just south of Brussels)
+  const DX = 760, DY = 520, pulse = (t * 1.2) % 1;
+  ctx.strokeStyle = `rgba(220,38,38,${(1 - pulse).toFixed(2)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(DX, DY, 20 + pulse * 60, 0, TAU); ctx.stroke();
+  ctx.fillStyle = '#dc2626'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(DX, DY, 20, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#7f1d1d'; ctx.font = `900 30px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText('?', DX + 32, DY + 10); ctx.textAlign = 'center';
+  // little bicorne hops in from the bottom-left (France) and lands on the dot
+  const land = 1.4, k = clamp(t / land, 0, 1), hops = 3, hk = (k * hops) % 1;
+  const bx = lerp(260, DX, k), by = lerp(880, DY - 14, k) - (k < 1 ? Math.sin(hk * Math.PI) * 120 : Math.abs(Math.sin((t - land) * 5)) * 10);
+  ctx.save(); ctx.translate(bx, by); const sq = k < 1 ? 1 : 1 + Math.max(0, 0.25 - (t - land)) * 1.2; ctx.scale(1 / sq, sq); drawBicorne(ctx, 34, 'napoleon'); ctx.restore();
+  // next_text big in the middle, teaser below, then the stamp
+  const pn = popEase(clamp((t - 1.6) / 0.35, 0, 1));
+  if (p.next_text && pn > 0) { ctx.save(); ctx.translate(W / 2 + 130, 620); ctx.scale(pn, pn); ctx.font = `900 120px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const tw = Math.min(1500, ctx.measureText(String(p.next_text)).width); ctx.fillStyle = 'rgba(43,26,15,0.82)'; rRect(ctx, -tw / 2 - 50, -90, tw + 100, 180, 24); ctx.fill();
+    ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.strokeText(String(p.next_text), 0, 6, 1500); ctx.fillStyle = '#fef3c7'; ctx.fillText(String(p.next_text), 0, 6, 1500); ctx.restore(); }
+  const pt = clamp((t - 2.1) / 0.4, 0, 1);
+  if (p.teaser_text && pt > 0) { ctx.globalAlpha = pt; ctx.fillStyle = '#5c3a1e'; ctx.font = `800 38px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(String(p.teaser_text), W / 2 + 130, 760, 1400); ctx.globalAlpha = 1; }
+  const ft = t - 2.6;
+  if (ft > 0) { const slide = popEase(clamp(ft / 0.4, 0, 1)); ctx.fillStyle = 'rgba(180,130,60,0.18)'; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(lerp(-760, 90, slide), 860); const txt = p.stamp_text || 'TO BE CONTINUED...'; ctx.font = `italic 900 44px ${FONT}`; const aw = Math.max(520, ctx.measureText(txt).width + 80);
+    ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(0, -48); ctx.lineTo(aw, -48); ctx.lineTo(aw, -76); ctx.lineTo(aw + 125, 0); ctx.lineTo(aw, 76); ctx.lineTo(aw, 48); ctx.lineTo(0, 48); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7f1d1d'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 34, 4); ctx.restore(); }
+}
+globalThis.EMPIRE_TBC_NAPOLEON = (ctx, t, p) => render_tbc_belgium(ctx, t, p);
+
 export default {
   name: 'Napoleon 1812 (Claude)',
   scenes: [
@@ -2243,5 +2414,8 @@ export default {
     { id: 'boiling_water_wall', name_vi: 'Dội Nước Sôi Từ Tường (#161)', dur: 4.5,
       doc: 'Side view like siege_wall: snowy wall on the left, snow field and green Russian ladders on the right, snow falling. phase "rush": the cast member (who, default "general" = Murat) on the wall raises a bucket and shouts (bubble), 5-6 red soldiers in laundry aprons run up the inner stairs, each carrying a big steaming copper pot, a wooden sign (sign_text) on the wall; "pour": the apron squad along the edge tip their pots, boiling water and steam run down the ladders, the climbing Russians panic and let go, Murat directs with his bucket; "ice": the ladders froze into shiny pale-blue slides, the Russians slide down one by one and pile up at the foot of the wall, the squad high-fives on the wall, stamp_text. params phase, who, bubble, sign_text, stamp_text.',
       params: { phase: 'pour', who: 'general' }, render: render_boiling_water_wall },
+    { id: 'rabbit_stampede', name_vi: 'Thỏ Xung Phong (#162)', dur: 4.5,
+      doc: 'A summer meadow by a forest (Tilsit 1807): a row of wooden cages, the emperor\'s red coach in the right corner. phase "release": red soldiers open the cages, hundreds of white/brown rabbits pour out and scatter, then all turn toward the emperor, eyes glowing, and charge him like cavalry (dust, speed arrows); the emperor stands with a hunting gun, smug, then panicking. phase "swarm": rabbits climb his legs, cling to his cape and sit on his bicorne while he runs to the coach, officers swat with their hats, the coach door slams and rabbits thud against it. params phase, banner_text, stamp_text.',
+      params: { phase: 'release' }, render: render_rabbit_stampede },
   ],
 };

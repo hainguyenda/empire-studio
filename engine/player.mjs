@@ -110,7 +110,14 @@ function withTexts(fn) {
     try { fn(ctx, S); } finally { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } };
 }
 export const SCENES = { ...HUB, ...PACK_SCENES, stats_dashboard: withTexts(stats_dashboard), village_market: withTexts(demoScene('village_market')), ...X(OS7), ...X(S2228),
-  ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_topdown', 'time_transition']) };
+  ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_topdown', 'time_transition']),
+  // outro: Napoleonic episodes get the Belgium parchment map; elsewhere next_text / stamp_text replace the hub texts and teaser_text goes on top (no new params = old drawing)
+  to_be_continued_outro: (ctx, S) => { const p = S.beat.params || {};
+    if (globalThis.EMPIRE_ERA === 'napoleonic' && globalThis.EMPIRE_TBC_NAPOLEON) { ctx.save(); try { globalThis.EMPIRE_TBC_NAPOLEON(ctx, Math.min(0.999, S.u) * 4.5, p); } finally { ctx.restore(); } return; }
+    const tx = { ...(p.next_text ? { 'PERSIA · 50,000 RIDERS': String(p.next_text) } : {}), ...(p.stamp_text ? { 'To Be Continued...': String(p.stamp_text) } : {}), ...(p.texts || {}) };
+    renderHub(ctx, 'to_be_continued_outro', S.u, { title: p.title, texts: tx });
+    if (p.teaser_text) { ctx.save(); ctx.font = '800 40px "DejaVu Sans", Arial, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 8; ctx.strokeStyle = '#2a1a1f'; ctx.fillStyle = '#fef3c7';
+      ctx.strokeText(String(p.teaser_text), 960, 110, 1600); ctx.fillText(String(p.teaser_text), 960, 110, 1600); ctx.restore(); } } };
 
 // the texts a scene writes (for the "sửa chữ" box): render it off screen at 30 moments and record every fillText / strokeText
 export function sceneTexts(id, beat, tl) {

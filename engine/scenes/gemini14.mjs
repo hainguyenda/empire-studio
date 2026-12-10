@@ -1152,7 +1152,7 @@
         const opts = (Array.isArray(p.options) && p.options.length ? p.options.slice(0, 3) : [
           { label: 'Pay 50 gold now', hint: '-50 Gold · Coup risk' },
           { label: 'Attack right away', hint: '-100 Gold · 15% win chance' },
-          { label: 'Pay 30 gold + a stake in Gaul', hint: '-30 Gold · +600 Army · +12 Morale' }
+          { label: globalThis.EMPIRE_ERA === 'napoleonic' ? 'Pay 30 gold + a stake in Poland' : 'Pay 30 gold + a stake in Gaul', hint: '-30 Gold · +600 Army · +12 Morale' }
         ]).map((o, i) => ({ id: 'ABC'[i], label: 'ABC'[i] + '. ' + (o.label || o), hint: o.hint || '' }));
         const pickId = 'ABC'[Math.min(opts.length - 1, Math.max(0, p.pick ?? opts.length - 1))];
         const picked = t > 1.6;
@@ -1618,6 +1618,7 @@
 
       // 14. time_transition
       function renderTimeTransition(ctx, p, t) {
+        if (p.year_from != null && p.year_to != null && +p.year_to < +p.year_from) return renderTimeRewind(ctx, p, t);
         ctx.fillStyle = '#0f1117'; ctx.fillRect(0, 0, W, H);
         // Rotating golden hourglass
         ctx.save(); ctx.translate(W / 2, 340); ctx.rotate(smoothstep(0.5, 1.8, t) * Math.PI);
@@ -1627,9 +1628,33 @@
 
         const yr = Math.round(lerp(+(p.year_from ?? 200), +(p.year_to ?? (+(p.year_from ?? 200) + 1)), smoothstep(0.6, 2.2, t)));
         ctx.fillStyle = '#fef08a'; ctx.font = `900 108px ${FONT_UI}`; ctx.textAlign = 'center';
-        ctx.fillText(`YEAR ${yr} AD`, W / 2, 620);
+        ctx.fillText(`YEAR ${yr}${globalThis.EMPIRE_ERA === 'napoleonic' ? '' : ' AD'}`, W / 2, 620);
         ctx.fillStyle = '#9ca3af'; ctx.font = `700 34px ${FONT_UI}`;
         ctx.fillText(p.subtitle || 'CHAPTER 2 · NEW FISCAL QUARTER', W / 2, 710);
+      }
+      // year_to < year_from: flashback. The counter runs backwards, the hourglass flips the other way, sepia tint, ◀◀ rewind marks
+      function renderTimeRewind(ctx, p, t) {
+        const g = ctx.createRadialGradient(W / 2, H / 2, 200, W / 2, H / 2, 1150); g.addColorStop(0, '#4a3520'); g.addColorStop(1, '#1c130b');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(245,222,179,0.08)'; ctx.lineWidth = 2;   // old-film scratches
+        for (let i = 0; i < 7; i++) { const x = ((i * 397 + Math.floor(t * 12) * 131) % W); ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 8, H); ctx.stroke(); }
+        ctx.save(); ctx.translate(W / 2, 340); ctx.rotate(Math.PI - smoothstep(0.5, 1.8, t) * Math.PI);
+        ctx.fillStyle = '#d6a75c'; ctx.strokeStyle = INK_DARK; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(-75, -100); ctx.lineTo(75, -100); ctx.lineTo(0, 0); ctx.lineTo(75, 100); ctx.lineTo(-75, 100); ctx.lineTo(0, 0); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fef3c7'; const sand = smoothstep(0.6, 2.2, t);   // sand climbing back up
+        ctx.beginPath(); ctx.moveTo(-60 * (1 - sand) - 10, 90); ctx.lineTo(60 * (1 - sand) + 10, 90); ctx.lineTo(0, 90 - 70 * (1 - sand)); ctx.closePath(); ctx.fill();
+        ctx.restore();
+        const blink = Math.floor(t * 3) % 2 === 0;
+        ctx.fillStyle = '#f5deb3'; ctx.globalAlpha = blink ? 1 : 0.45;
+        for (const sx of [-1, 1]) { ctx.save(); ctx.translate(W / 2 + sx * 300, 340); for (let k = 0; k < 2; k++) { ctx.beginPath(); ctx.moveTo(-k * 44 + 22, -40); ctx.lineTo(-k * 44 - 30, 0); ctx.lineTo(-k * 44 + 22, 40); ctx.closePath(); ctx.fill(); } ctx.restore(); }
+        ctx.globalAlpha = 1;
+        const yr = Math.round(lerp(+p.year_from, +p.year_to, smoothstep(0.6, 2.2, t)));
+        ctx.fillStyle = '#f5deb3'; ctx.font = `900 108px ${FONT_UI}`; ctx.textAlign = 'center';
+        ctx.fillText(`YEAR ${yr}${globalThis.EMPIRE_ERA === 'napoleonic' ? '' : ' AD'}`, W / 2, 620);
+        ctx.fillStyle = '#c8a97a'; ctx.font = `700 34px ${FONT_UI}`;
+        ctx.fillText(p.subtitle || 'REWIND', W / 2, 710);
+        ctx.fillStyle = 'rgba(112,66,20,0.12)'; ctx.fillRect(0, 0, W, H);
       }
 let baked = false;
 export const G14 = { office_isekai: renderOfficeIsekai, throne_hall: renderThroneHall, council_office_split: renderCouncilSplit, empire_map: renderEmpireMap,

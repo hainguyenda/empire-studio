@@ -278,3 +278,80 @@ Mỗi cảnh: (a) chữ cứng có sẵn (dùng làm khóa cho `params.texts`, c
 **(b) Còn kiểu cũ:** không có. Kỵ binh Cossack áo xanh lục đuổi theo một lính Pháp áo đỏ đang chạy, stamp_text hiện ở giữa. Lưu ý: ở cảnh này "ally" là phe đang xung phong (Cossack), nên muốn quân Nga đuổi quân Pháp thì đặt ally_look "cossack" + enemy_look "french" như trên.
 
 **(c) Tham số:** ally_look, enemy_look, stamp_text, texts.
+
+---
+
+# Chương 6: soát thêm 5 cảnh, kèm statue_unveil, to_be_continued_outro, time_transition
+
+Ở tập thời Napoleon (`EMPIRE_ERA` = napoleonic), mọi cảnh dưới đây đã đội mũ bicorne cho vua. Tập cũ vẫn giữ y nguyên hình cũ.
+
+## crisis_decree
+
+**(a) Chữ cứng:** `EMERGENCY DECISION:` (= title mặc định) và 3 lựa chọn mặc định khi không có `options`:
+
+- `Pay 50 gold now` / `-50 Gold · Coup risk`
+- `Attack right away` / `-100 Gold · 15% win chance`
+- `Pay 30 gold + a stake in Gaul` / `-30 Gold · +600 Army · +12 Morale`
+
+**(b) Còn kiểu cũ:** chữ "Gaul" là La Mã, nhưng chỉ hiện khi kịch bản không có `options`. Ở tập Napoleon, câu mặc định này đã đổi thành "a stake in Poland". Vua đội bicorne, không có toga. Muốn sạch hẳn thì luôn ghi `options`.
+
+**(c) Tham số:** title, options [{label, hint}], pick.
+
+## treaty_signing_desk
+
+**(a) Chữ cứng:** `SEAL` (trên dấu sáp). Còn lại đều là params: title, clause1, clause2, fine_print, stamp_text.
+
+**(b) Còn kiểu cũ:** chân dung sứ thần góc phải trước đội mũ đỏ kiểu Byzantine. Đã sửa: tập Napoleon giờ hiện Sa hoàng trên khung xanh lá đậm (màu Nga).
+
+**(c) Tham số:** title, clause1, clause2, fine_print, stamp_text.
+
+## all_hands_balcony
+
+**(a) Chữ cứng:** không có. Chữ trên băng rôn, lời phát biểu và dấu đều là params (mặc định `EMPIRE 2.0`, `NO TAX HIKE! FREE BREAD!`, `99% APPROVAL RATING!`).
+
+**(b) Còn kiểu cũ:** không có. Vua đội bicorne, cầm loa. Đám đông thường dân mặc áo nhiều màu, không có toga.
+
+**(c) Tham số:** banner_text, speech_text, stamp_text.
+
+## royal_powerpoint
+
+**(a) Chữ cứng:** không có. Chữ đều là params: slide_title, metric1–3, stamp_text (mặc định `Q4 IMPERIAL EARNINGS`, `DEBT: ZERO`, `GOLD: +900%`, `RIVALS: SPLIT`, `SYNERGY ACHIEVED!`).
+
+**(b) Còn kiểu cũ:** không có. Vua đội bicorne, khán giả chỉ là bóng đen cầm cốc cà phê.
+
+**(c) Tham số:** slide_title, metric1, metric2, metric3, stamp_text.
+
+## river_raft_summit
+
+**(a) Chữ cứng:** không có. Chữ đều là params: banner_text (mặc định `PEACE SUMMIT`) và stamp_text (mặc định `DEAL!`).
+
+**(b) Còn kiểu cũ:** không có. Cảnh vẽ riêng cho Napoleon: bờ trái quân đỏ cờ chữ thập vàng, bờ phải quân xanh cờ chéo Nga.
+
+**(c) Tham số:** banner_text, stamp_text.
+
+## statue_unveil (thêm params mới)
+
+**(a) Chữ cứng:** `OUR GLORIOUS CEO` (bệ tượng, đổi được bằng `texts`).
+
+**(b) Còn kiểu cũ:** trước đây tượng vua đội vương miện. Ở tập Napoleon, tượng giờ đội bicorne đá cẩm thạch.
+
+**(c) Tham số:** who, held_item, beside, beside_face, bubble, stamp_text. Khi có `beside`, người đó đứng thay chỗ nhà điêu khắc và nói `bubble`. Lời mặc định `Nailed the likeness, right boss?!` chỉ hiện khi không có `beside`.
+
+## to_be_continued_outro (thêm params mới)
+
+**(a) Chữ cứng:**
+
+- Tập cũ: `PERSIA · 50,000 RIDERS` và `To Be Continued...`. Hai chữ này giờ thay được bằng next_text và stamp_text.
+- Tập Napoleon: tên trên bản đồ (`NORTH SEA`, `NETHERLANDS`, `BELGIUM`, `PRUSSIA →`, `FRANCE`, `BRUSSELS`, `ANTWERP`, `CHARLEROI`, `NAMUR`).
+
+**(b) Còn kiểu cũ:** trước đây luôn vẽ kỵ binh Ba Tư. Đã sửa: tập Napoleon giờ hiện bản đồ giấy da vùng Bỉ có chấm đỏ, chiếc bicorne nhỏ nhảy lên chấm đó, không còn Ba Tư.
+
+**(c) Tham số:** next_text, teaser_text, stamp_text (mặc định `TO BE CONTINUED...`).
+
+## time_transition (tua ngược)
+
+**(a) Chữ cứng:** `YEAR …`. Subtitle mặc định là `CHAPTER 2 · NEW FISCAL QUARTER`; khi tua ngược thì mặc định là `REWIND`.
+
+**(b) Còn kiểu cũ:** đuôi "AD" đã bỏ ở tập Napoleon (giờ hiện "YEAR 1812").
+
+**(c) Tham số:** year_from, year_to, subtitle. Khi year_to nhỏ hơn year_from: số năm chạy lùi, đồng hồ cát lật ngược, màu ngả nâu sepia, có dấu ◀◀.

@@ -827,7 +827,12 @@
           ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(-42, -310, 22, 0, Math.PI * 2); ctx.arc(28, -268, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-32, -310, 7, 0, Math.PI * 2); ctx.arc(20, -268, 6, 0, Math.PI * 2); ctx.fill();
           ctx.beginPath(); ctx.moveTo(-36, -230); ctx.quadraticCurveTo(10, -205, 42, -238); ctx.stroke();
-          if (who === 'king' || who === 'you') {
+          if ((who === 'king' || who === 'you') && globalThis.EMPIRE_ERA === 'napoleonic') {
+            // marble bicorne, slightly crooked
+            ctx.fillStyle = '#d6d3d1'; ctx.lineWidth = 7;
+            ctx.beginPath(); ctx.moveTo(-115, -335); ctx.quadraticCurveTo(-70, -440, -8, -410); ctx.quadraticCurveTo(55, -440, 105, -335); ctx.quadraticCurveTo(-8, -365, -115, -335); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#f5f5f4'; ctx.beginPath(); ctx.arc(-8, -395, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else if (who === 'king' || who === 'you') {
             // Crooked tiny crown slipping off side!
             ctx.fillStyle = '#e7e5e4';
             ctx.beginPath(); ctx.moveTo(15, -365); ctx.lineTo(40, -425); ctx.lineTo(78, -380); ctx.lineTo(105, -415); ctx.lineTo(95, -345); ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -870,16 +875,19 @@
 
           // Emperor on Left pulling velvet rope -> DEAD INSIDE at the statue!
           drawChar(ctx, { x: 480, y: 840, scale: 2.25, dir: 1, role: 'king', cape: true, face: unveiled ? 'deadInside' : 'proud', sweat: unveiled, phase: lt });
-          // Nervous Sculptor on Right sweating bullets!
-          drawChar(ctx, { x: 1440, y: 840, scale: 2.1, dir: -1, role: 'citizen', tunicCol: '#78716c', face: 'panic', sweat: true, phase: lt * 2 });
+          // Nervous Sculptor on Right sweating bullets! (params.beside: a cast member stands at the statue's foot instead, looking up at it)
+          const beside = p.beside && p.beside !== 'none' && globalThis.EMPIRE_DRAW_CAST ? p.beside : null;
+          if (beside) { ctx.save(); ctx.translate(1300, 850); ctx.rotate(0.07); globalThis.EMPIRE_DRAW_CAST(ctx, { who: beside, x: 0, y: 0, scale: 2.15, dir: -1, face: p.beside_face || (unveiled ? 'proud' : 'sus'), phase: lt * 0.8 }); ctx.restore(); }
+          else drawChar(ctx, { x: 1440, y: 840, scale: 2.1, dir: -1, role: 'citizen', tunicCol: '#78716c', face: 'panic', sweat: true, phase: lt * 2 });
 
           // Cheering crowd on edges
           stamp(ctx, 'arena_crowd', lt * 12, 165, 855, 1.3, false);
           stamp(ctx, 'arena_crowd', lt * 12 + 3, 1755, 855, 1.3, true);
 
           if (unveiled) {
-            drawBubble(ctx, 1460, 460, 'Nailed the likeness, right boss?!', popEase(clamp((lt - unveilT - 0.35) / 0.28, 0, 1)), 'down', 480);
-            drawStamp(ctx, 'WE PAID 500 GOLD FOR THIS?! 🗿', W / 2, 130, popEase(clamp((lt - unveilT - 0.5) / 0.28, 0, 1)), '#dc2626', '#fef08a', -0.04);
+            const bub = beside ? p.bubble : (p.bubble || 'Nailed the likeness, right boss?!');
+            if (bub) drawBubble(ctx, beside ? 1330 : 1460, beside ? 420 : 460, String(bub), popEase(clamp((lt - unveilT - 0.35) / 0.28, 0, 1)), 'down', 480);
+            drawStamp(ctx, p.stamp_text || 'WE PAID 500 GOLD FOR THIS?! 🗿', W / 2, 130, popEase(clamp((lt - unveilT - 0.5) / 0.28, 0, 1)), '#dc2626', '#fef08a', -0.04);
           }
         },
 
@@ -1000,7 +1008,7 @@ export default {
       doc: 'Inside the steamy Roman bathhouse, senators in towels quietly trade insider $ROME tips!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[87](ctx, t); } },
     { id: 'statue_unveil', name_vi: 'Khánh Thành Tượng Vua', dur: 4.5,
-      doc: 'The crimson velvet curtain drops, revealing a hilariously lopsided marble statue; params: who (king|you = crown, general = feathered bicorne, anyone else = laurel band), held_item (none|bucket|sword) in the raised arm.',
+      doc: 'The crimson velvet curtain drops, revealing a hilariously lopsided marble statue; params: who (king|you = crown, or a marble bicorne in a Napoleonic episode; general = feathered bicorne, anyone else = laurel band), held_item (none|bucket|sword) in the raised arm, beside (a cast key, e.g. "general" = Murat: that person stands at the statue\'s foot looking up at it instead of the sculptor), beside_face, bubble (said by the person beside, or by the sculptor), stamp_text.',
       params: { who: 'king', held_item: 'none' }, render: (ctx, t, p) => { ready(); RENDERERS[88](ctx, t, p || {}); } },
     { id: 'angry_mob_gates', name_vi: 'Đám Đông Đốt Đuốc', dur: 4.5,
       doc: 'Furious citizens wave torches and rattle your palace gates while you sweat on the balcony!',

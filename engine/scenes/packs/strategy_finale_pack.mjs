@@ -523,9 +523,11 @@ function render_treaty_signing_desk(ctx, t, p, info) {
         drawHead(ctx, { x: kingBadge.x, y: kingBadge.y + 18, R: 68, role: 'king', face: 'troll', dir: 1 });
 
         const envoyBadge = { x: 1715, y: 200 };
-        ctx.fillStyle = '#7f1d1d'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 8;
+        const tsar = globalThis.EMPIRE_ERA === 'napoleonic' && globalThis.EMPIRE_DRAW_HEAD;   // Napoleonic episode: the other side is the Tsar, in Russian green
+        ctx.fillStyle = tsar ? '#14532d' : '#7f1d1d'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 8;
         ctx.beginPath(); ctx.arc(envoyBadge.x, envoyBadge.y, 118, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        drawHead(ctx, { x: envoyBadge.x, y: envoyBadge.y + 18, R: 68, role: 'envoy', face: lt > 2.1 ? 'terrified' : 'sus', dir: -1, sweat: lt > 2.1 });
+        if (tsar) globalThis.EMPIRE_DRAW_HEAD(ctx, { x: envoyBadge.x, y: envoyBadge.y + 18, R: 68, role: 'tsar', face: lt > 2.1 ? 'terrified' : 'sus', dir: -1, sweat: lt > 2.1 });
+        else drawHead(ctx, { x: envoyBadge.x, y: envoyBadge.y + 18, R: 68, role: 'envoy', face: lt > 2.1 ? 'terrified' : 'sus', dir: -1, sweat: lt > 2.1 });
 
         // Comic Magnifying Glass sliding in at 2.0s zooming on fine_print!
         if (lt >= 1.95) {

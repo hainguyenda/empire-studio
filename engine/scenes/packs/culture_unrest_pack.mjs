@@ -917,7 +917,7 @@
           const drop = smooth(unveilT, unveilT + 0.55, lt), cTop = grand ? 40 : 165;
           if (drop < 0.99) {
             ctx.fillStyle = '#991b1b'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
-            rRect(ctx, 735, lerp(cTop, 625, drop), 450, (625 - cTop) * (1 - drop), 28); ctx.fill(); ctx.stroke();
+            rRect(ctx, 735, lerp(cTop, 625, drop), 450, (grand ? 625 - cTop : 465) * (1 - drop), 28); ctx.fill(); ctx.stroke();
           }
 
           // Emperor on Left pulling velvet rope -> DEAD INSIDE at the statue!

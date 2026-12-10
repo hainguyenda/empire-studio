@@ -1094,7 +1094,7 @@ function render_bridge_chokepoint(ctx, t, p) {
   const deckY = 700;
   // musket armies on both sides (e.g. french vs russian): no shields, volleys with muzzle flash and smoke, BANG! instead of BONK!
   const GUNS = ['french', 'russian', 'cossack'], gunfight = GUNS.includes(cfg.ally_look) && GUNS.includes(cfg.enemy_look);
-  if (gunfight && !(p && p.clash_word)) cfg.clash_word = 'BANG!';
+  if (gunfight && (!p || !p.clash_word || p.clash_word === BRIDGE_DEFAULTS.clash_word)) cfg.clash_word = 'BANG!';
 
   const hits = [0.7, 1.8, 2.9, 4.0];
   let shake = 0, activeHit = -1, hitDt = 9;

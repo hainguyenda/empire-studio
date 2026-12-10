@@ -746,7 +746,7 @@ function drawRider(ctx, o) {
   drawHorse(ctx, { x, y, scale, dir, phase, gait, col: o.horseCol || '#92400e', mane: o.mane || '#3f230e', cloth: o.cloth || '#dc2626' });
 }
 
-function drawCannon(ctx, { x = 0, y = 0, scale = 1, dir = 1, recoil = 0, team = 'red' } = {}) {
+function drawCannon(ctx, { x = 0, y = 0, scale = 1, dir = 1, recoil = 0, team = 'red', sled = false } = {}) {
   ctx.save(); ctx.translate(x - dir * recoil * 26 * scale, y); ctx.scale(scale * dir, scale);
   ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.lineJoin = 'round';
   ctx.fillStyle = 'rgba(15,10,14,0.25)'; ctx.beginPath(); ctx.ellipse(0, 0, 70, 9, 0, 0, TAU); ctx.fill();
@@ -761,6 +761,13 @@ function drawCannon(ctx, { x = 0, y = 0, scale = 1, dir = 1, recoil = 0, team = 
   ctx.fillStyle = '#92400e'; rRect(ctx, 64, -13, 12, 26, 3); ctx.fill(); ctx.stroke();
   ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-50, 0, 5, 0, TAU); ctx.fill();
   ctx.restore();
+  if (sled) {   // a wooden sled instead of wheels: two curled runners and cross boards (slides back on the ice when it fires)
+    ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillStyle = '#a16207';
+    rRect(ctx, -70, -26, 130, 16, 5); ctx.fill(); ctx.stroke();
+    for (const k of [-40, 0, 40]) { ctx.fillRect(k - 5, -14, 10, 12); ctx.strokeRect(k - 5, -14, 10, 12); }
+    ctx.strokeStyle = '#78350f'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-80, -2); ctx.lineTo(60, -2); ctx.quadraticCurveTo(84, -2, 82, -24); ctx.stroke();
+    ctx.restore(); return;
+  }
   // wheel
   ctx.fillStyle = '#92400e'; ctx.beginPath(); ctx.arc(0, -30, 30, 0, TAU); ctx.fill(); ctx.stroke();
   ctx.strokeStyle = '#facc15'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, -30, 24, 0, TAU); ctx.stroke();
@@ -1292,7 +1299,7 @@ function render_cannon_battery_fire(ctx, t, p) {
   // the battery: gunner + cannon + powder smoke
   for (let k = 0; k < K; k++) { const a = taus[k], x = xs[k], y = 920, rec = a < 0.35 ? 1 - a / 0.35 : 0;
     drawChar(ctx, { x: x - 170, y: y + 6, scale: 1.6, dir: 1, role: 'french', weapon: 'torch', face: a < 0.3 ? 'terrified' : 'angry', sweat: a < 0.3, pose: 'idle', phase: t + k });
-    drawCannon(ctx, { x, y, scale: SC, dir: 1, recoil: rec });
+    drawCannon(ctx, { x, y, scale: SC, dir: 1, recoil: p.sleds ? rec * 2.2 : rec, sled: !!p.sleds });
     if (a < PERIOD) drawSmoke(ctx, x + 150 + a * 140, y - 110 - a * 120, 40 + a * 80, 0.85 * (1 - a / PERIOD));
     if (a < 0.14) drawBurst(ctx, x + 190, y - 120, p.boom_text || 'BOOM!', popEase(clamp(a / 0.08, 0, 1)) * 0.85, '#fde047', '#dc2626');
   }
@@ -1478,7 +1485,8 @@ function render_command_tent(ctx, t, p) {
   ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-40, 760); ctx.lineTo(W + 40, 760); ctx.stroke();
   // the king behind the map table
   const kface = tentFace(p.king_face || 'sus');
-  drawChar(ctx, { x: 960, y: 800, scale: 2.1, dir: 1, role: 'king', cape: true, face: kface, sweat: kface === 'terrified' || kface === 'panic', phase: t * 0.6, pose: 'idle' });
+  const gift = p.gift === 'bucket_medal' && (p.gift_to === 'left' || p.gift_to === 'right');   // the king steps over and pins a golden bucket medal on that person
+  if (!gift) drawChar(ctx, { x: 960, y: 800, scale: 2.1, dir: 1, role: 'king', cape: true, face: kface, sweat: kface === 'terrified' || kface === 'panic', phase: t * 0.6, pose: 'idle' });
   // map table with candles
   ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
   for (const lx of [720, 1200]) { ctx.fillRect(lx - 12, 740, 24, 140); ctx.strokeRect(lx - 12, 740, 24, 140); }
@@ -1515,6 +1523,10 @@ function render_command_tent(ctx, t, p) {
     return x;
   };
   const lx = side('left', 430, 1, 'chancellor'), rx = side('right', 1490, -1, 'general');
+  if (gift) { const tx = p.gift_to === 'left' ? lx : rx;
+    if (tx !== null) { const go = smooth(0.2, 1.3, t), kx = lerp(960, tx + (p.gift_to === 'left' ? 190 : -190), go);
+      drawChar(ctx, { x: kx, y: 915, scale: 2.1, dir: p.gift_to === 'left' ? -1 : 1, role: 'king', cape: true, face: t > 1.6 ? 'delight' : kface, phase: t * (go < 1 ? 1.6 : 0.6), pose: go < 1 ? 'run' : 'idle' });
+      const pin = smooth(1.3, 1.8, t), mx = lerp(kx, tx, pin), my = lerp(760, 790, pin); if (t > 1.0) bucketMedal(ctx, mx + (p.gift_to === 'left' ? 10 : -10), my, 1.3, t); } }
   if (door && kick >= 0 && kick < 0.8) {   // SWOOSH!
     const DX = door === 'left' ? 150 : W - 150;
     drawBurst(ctx, door === 'left' ? DX + 190 : DX - 190, 420, p.door_text || 'SWOOSH!', popEase(clamp(kick / 0.12, 0, 1)) * (1 - Math.max(0, kick - 0.5) / 0.3), '#fde047', '#b91c1c');
@@ -2048,6 +2060,112 @@ function render_siege_ladders(ctx, t, p, dur) {
 globalThis.EMPIRE_SIEGE_PHASE = (ctx, t, p, dur) => p.phase === 'warcry' ? render_siege_warcry(ctx, t, p, dur) : p.phase === 'charge' ? render_siege_charge(ctx, t, p, dur) : render_siege_ladders(ctx, t, p, dur);
 globalThis.EMPIRE_DRAW_BUBBLE = (ctx, x, y, text, pop, tail, maxW) => drawBubble(ctx, x, y, text, pop, tail, maxW);
 
+// =========================================================================
+// #161 boiling_water_wall · duel_champion (Napoleonic: left_who) · siege_wall "rider" · bucket medal
+// =========================================================================
+function snowyWallScene(ctx, t) {
+  sky(ctx, [[0, '#475569'], [1, '#cbd5e1']], 900);
+  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-20, 820, W + 40, 300);
+  ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillRect(-20, 330, 920, 600); ctx.strokeRect(-20, 330, 920, 600);
+  ctx.strokeStyle = 'rgba(42,26,31,0.3)'; ctx.lineWidth = 3; for (let y = 360; y < 830; y += 56) for (let x = (y / 56 % 2) * 60; x < 900; x += 120) ctx.strokeRect(x, y, 120, 56);
+  ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; for (let x = 0; x < 880; x += 130) { ctx.fillRect(x, 272, 80, 60); ctx.strokeRect(x, 272, 80, 60); ctx.fillStyle = '#f8fafc'; ctx.fillRect(x - 4, 264, 88, 12); ctx.fillStyle = '#a8a29e'; }
+  ctx.fillStyle = '#f8fafc'; ctx.fillRect(-20, 322, 920, 14);
+}
+const LADDERS = [[1180, 900, 905, 360], [1320, 905, 905, 470], [1450, 910, 905, 590]];
+function ladderPt(L, u) { return [lerp(L[0], L[2], u), lerp(L[1], L[3], u)]; }
+function render_boiling_water_wall(ctx, t, p) {
+  p = p || {}; const C = tentCast(p.who || 'general'), ice = p.phase === 'ice';
+  snowyWallScene(ctx, t);
+  if (p.sign_text) { ctx.save(); ctx.translate(450, 470); ctx.rotate(-0.03); ctx.font = `900 34px ${FONT}`; const tw = Math.max(300, ctx.measureText(String(p.sign_text)).width + 60);
+    ctx.fillStyle = '#a16207'; ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, -tw / 2, -42, tw, 84, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.sign_text), 0, 2); ctx.restore(); }
+  // the ladders (glazed in ice in the "ice" phase)
+  LADDERS.forEach(L => { const [x0, y0, x1, y1] = L, an = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(an) * 22, ny = Math.cos(an) * 22;
+    ctx.strokeStyle = '#78350f'; ctx.lineWidth = 9; ctx.lineCap = 'round';
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x0 + nx * s, y0 + ny * s); ctx.lineTo(x1 + nx * s, y1 + ny * s); ctx.stroke(); }
+    ctx.lineWidth = 5; for (let r = 1; r < 10; r++) { const [rx, ry] = ladderPt(L, r / 10); ctx.beginPath(); ctx.moveTo(rx - nx, ry - ny); ctx.lineTo(rx + nx, ry + ny); ctx.stroke(); }
+    if (ice) { ctx.strokeStyle = 'rgba(186,230,253,0.85)'; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x0 - 6, y0 - 10); ctx.lineTo(x1 - 6, y1 - 4); ctx.stroke();
+      for (let k = 0; k < 5; k++) { const [sx, sy] = ladderPt(L, (k + 0.5) / 5), tw = Math.abs(Math.sin(t * 6 + k)) * 10; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(sx, sy - tw); ctx.lineTo(sx + 3, sy); ctx.lineTo(sx, sy + tw); ctx.lineTo(sx - 3, sy); ctx.closePath(); ctx.fill(); } } });
+  // Russians on the ladders: climbing (pour) or sliding down one by one (ice), piling up in the snow
+  LADDERS.forEach((L, li) => { for (let m = 0; m < 2; m++) {
+    let u, rot = 0, pose = 'hop', face = 'rage';
+    if (!ice) u = clamp(0.35 + m * 0.25 + Math.sin(t + li) * 0.03 - smooth(1.8, 3.4, t) * 0.08, 0, 0.95);
+    else { const s0 = 0.4 + (li * 2 + m) * 0.35; u = clamp(0.75 - m * 0.25 - (t > s0 ? (t - s0) * 1.6 : 0), 0, 1); face = t > s0 ? 'terrified' : 'rage'; if (t > s0) { rot = -0.9; pose = 'idle'; } }
+    const [x, y] = ladderPt(L, u);
+    if (ice && u <= 0) { drawChar(ctx, { x: 1240 + li * 120 + m * 50, y: 930 - m * 30, scale: 1.0, dir: -1, role: 'russian', weapon: 'musket', face: 'terrified', pose: 'idle', phase: t }); continue; }
+    ctx.save(); ctx.translate(x + 20, y + 30); ctx.rotate(rot); drawChar(ctx, { x: 0, y: 0, scale: 1.0, dir: -1, role: 'russian', weapon: 'musket', face, pose, phase: t * 2 + m, shadow: false }); ctx.restore(); } });
+  if (ice) for (let k = 0; k < 4; k++) drawChar(ctx, { x: 1280 + k * 140, y: 960, scale: 1.05, dir: k % 2 ? 1 : -1, role: 'russian', weapon: 'none', face: 'terrified', pose: 'idle', phase: t + k });
+  // on the wall: the marshal and soldiers in laundry aprons tip a steaming cauldron over the edge
+  const tip = ice ? 0 : smooth(0.6, 1.6, t);
+  for (let k = 0; k < 4; k++) { const x = 300 + k * 120; drawChar(ctx, { x, y: 272, scale: 1.05, dir: 1, role: 'french', weapon: 'none', face: ice ? 'delight' : 'angry', sweat: !ice, pose: ice ? 'cheer' : 'pump', phase: t + k * 0.2, shadow: false });
+    ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = INK; ctx.lineWidth = 3; rRect(ctx, x - 16, 272 - 60, 32, 34, 4); ctx.fill(); ctx.stroke(); }
+  drawChar(ctx, { x: 790, y: 272, scale: 1.15, dir: 1, role: C.role, glasses: !!C.glasses, weapon: 'none', face: ice ? 'troll' : 'rage', pose: ice ? 'cheer' : 'pump', phase: t, shadow: false });
+  if (!ice) { ctx.save(); ctx.translate(870, 220); ctx.rotate(tip * 1.1); ctx.fillStyle = '#334155'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.ellipse(0, 0, 70, 22, 0, 0, Math.PI); ctx.lineTo(-64, -40); ctx.lineTo(64, -40); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    if (tip > 0.6) { ctx.strokeStyle = 'rgba(224,242,254,0.85)'; ctx.lineWidth = 26; ctx.lineCap = 'round'; LADDERS.forEach(L => { ctx.beginPath(); ctx.moveTo(920, 260); ctx.quadraticCurveTo(960, 320, L[2] + 30, L[3] + 40); ctx.lineTo(...ladderPt(L, 0.35)); ctx.stroke(); }); }
+    for (let k = 0; k < 9; k++) { const a = (t * 0.6 + k * 0.11) % 1; drawSmoke(ctx, 900 + Math.sin(k * 2 + t) * 60 + a * 80, 240 - a * 200 + (k % 3) * 120, 30 + a * 50, 0.7 * (1 - a), '248,250,252'); } }
+  drawStamp(ctx, p.stamp_text, 1400, 230, popEase(clamp((t - (ice ? 3.0 : 3.2)) / 0.3, 0, 1)), '#0369a1', '#ffffff', -0.05);
+}
+
+function render_duel_napoleon(ctx, t, p) {
+  const snow = p.weather === 'snow', L = tentCast(p.left_who || 'general'), rRole = p.right_look === 'russian' ? 'russian' : 'cossack', fin = 2.4, done = t > fin + 0.4;
+  let sh = 0; if (t > fin && t < fin + 0.5) sh = (1 - (t - fin) / 0.5) * 16;
+  ctx.save(); ctx.translate(Math.sin(t * 90) * sh, Math.cos(t * 77) * sh * 0.6);
+  if (snow) { sky(ctx, [[0, '#475569'], [1, '#cbd5e1']], 900); for (let i = 0; i < 16; i++) pine(ctx, -20 + i * 128, 640 + (i % 3) * 8, 0.85, '#3f5f45'); ctx.fillStyle = '#f1f5f9'; ctx.fillRect(-20, 650, W + 40, 500); }
+  else { sky(ctx, [[0, '#7dd3fc'], [1, '#fef3c7']], 900); ctx.fillStyle = '#84cc16'; ctx.fillRect(-20, 650, W + 40, 500); }
+  // fighters: the cast member with a bucket vs the Cossack leader with a long lance
+  const lx = t < fin ? 700 + Math.sin(t * 5) * 40 : lerp(700, 1080, smooth(fin - 0.3, fin, t)), rx = 1240 + Math.sin(t * 4 + 1) * 30;
+  const spin = done ? (t - fin - 0.4) * 9 : 0, fall = smooth(fin + 1.0, fin + 1.6, t);
+  ctx.save(); ctx.translate(rx, 900); ctx.rotate(fall * 1.45); ctx.translate(-rx, -900);
+  drawChar(ctx, { x: rx, y: 900, scale: 2.2, dir: done ? (Math.floor(spin) % 2 ? 1 : -1) : -1, role: rRole, weapon: 'lance', face: done ? 'terrified' : 'rage', pose: t < fin ? 'fight' : 'idle', phase: t * 1.4 });
+  if (done) { const hy = 900 - 2.2 * 101 - 20; ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(rx - 52, hy + 30); ctx.lineTo(rx - 40, hy - 50); ctx.lineTo(rx + 40, hy - 50); ctx.lineTo(rx + 52, hy + 30); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(rx - 48, hy); ctx.lineTo(rx + 48, hy); ctx.stroke(); }
+  ctx.restore();
+  if (done) for (let k = 0; k < 5; k++) { const a = t * 6 + k * 1.25; ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(rx + Math.cos(a) * 70, 900 - 2.2 * 101 - 90 + Math.sin(a) * 22, 9, 0, TAU); ctx.fill(); }
+  drawChar(ctx, { x: lx, y: 900, scale: 2.2, dir: 1, role: L.role, glasses: !!L.glasses, weapon: done ? 'none' : 'bucket', face: done ? 'troll' : 'rage', pose: t < fin ? 'fight' : 'cheer', phase: t * 1.6 });
+  ctx.restore();
+  // arcade health bars
+  const hpL = 1 - 0.35 * smooth(0.4, 2.0, t), hpR = done ? 0 : 1 - 0.45 * smooth(0.6, 2.2, t);
+  const bar = (x, w, v, col, name, right) => { ctx.fillStyle = '#111827'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; rRect(ctx, x, 40, w, 46, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col; rRect(ctx, right ? x + 6 + (w - 12) * (1 - v) : x + 6, 46, (w - 12) * v, 34, 7); ctx.fill();
+    ctx.fillStyle = '#fef08a'; ctx.font = `900 30px ${FONT}`; ctx.textAlign = right ? 'right' : 'left'; ctx.textBaseline = 'middle'; ctx.fillText(String(name).toUpperCase(), right ? x + w : x, 112); };
+  bar(120, 720, hpL, '#dc2626', p.left_name || 'MURAT', false); bar(1080, 720, hpR, '#166534', p.right_name || 'COSSACK CHIEF', true);
+  ctx.fillStyle = '#fef08a'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.font = `900 64px ${FONT}`; ctx.textAlign = 'center'; ctx.strokeText('VS', W / 2, 66); ctx.fillText('VS', W / 2, 66);
+  if (t > fin) drawBurst(ctx, 1150, 470, p.finisher_text || 'BUCKET BONK!', popEase(clamp((t - fin) / 0.15, 0, 1)) * (t < fin + 1.2 ? 1 : 0.9), '#fde047', '#dc2626');
+  drawStamp(ctx, p.stamp_text, W / 2, 260, popEase(clamp((t - 3.4) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
+}
+
+function render_siege_rider(ctx, t, p) {
+  sky(ctx, [[0, '#334155'], [1, '#cbd5e1']], 900);
+  ctx.fillStyle = '#e2e8f0'; ctx.fillRect(-20, 420, W + 40, 700);
+  ctx.fillStyle = 'rgba(148,163,184,0.5)'; ctx.beginPath(); ctx.moveTo(W / 2 - 30, 420); ctx.lineTo(W / 2 + 30, 420); ctx.lineTo(W / 2 + 300, 820); ctx.lineTo(W / 2 - 300, 820); ctx.closePath(); ctx.fill();   // the road to the gate
+  for (let i = 0; i < 14; i++) pine(ctx, -40 + i * 150, 440, 0.6, '#475569');
+  // the lone rider with a white flag, slowly coming closer
+  const u = smooth(0, 4.5, t), s = lerp(0.35, 1.0, u), y = lerp(470, 760, u);
+  drawRider(ctx, { x: W / 2 + Math.sin(t * 0.8) * 12, y, scale: s, dir: -1, phase: t * 0.7, gait: 'walk', horseCol: '#3f2a1d', mane: '#111827', cloth: '#166534', rider: { role: 'russian', weapon: 'none', face: 'deadInside', pose: 'ride' } });
+  const fx = W / 2 - 10 * s, fy = y - 150 * s, wv = Math.sin(t * 7) * 10 * s; ctx.strokeStyle = INK; ctx.lineWidth = 5 * s + 1; ctx.beginPath(); ctx.moveTo(fx, fy + 40 * s); ctx.lineTo(fx, fy - 140 * s); ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(fx, fy - 140 * s); ctx.quadraticCurveTo(fx + 50 * s, fy - 140 * s + wv, fx + 100 * s, fy - 130 * s); ctx.lineTo(fx + 100 * s, fy - 80 * s); ctx.quadraticCurveTo(fx + 50 * s, fy - 90 * s + wv, fx, fy - 84 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // your wall in the foreground, red soldiers with lowered muskets watching
+  ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillRect(-20, 880, W + 40, 240); ctx.strokeRect(-20, 880, W + 40, 240);
+  for (let k = 0; k < 6; k++) { const x = 180 + k * 300 + (k > 2 ? 120 : 0); drawChar(ctx, { x, y: 1000, scale: 1.6, dir: k < 3 ? 1 : -1, role: 'french', weapon: 'musket', face: 'sus', pose: 'idle', phase: t + k }); }
+  for (let x = 0; x < W; x += 170) { ctx.fillStyle = '#a8a29e'; ctx.fillRect(x, 850, 100, 60); ctx.strokeRect(x, 850, 100, 60); ctx.fillStyle = '#f8fafc'; ctx.fillRect(x - 4, 842, 108, 12); }
+  blizzard(ctx, t, 150, 0.85);
+  drawStamp(ctx, p.stamp_text, W / 2, 200, popEase(clamp((t - 3.2) / 0.3, 0, 1)), '#475569', '#ffffff', -0.05);
+}
+const _siegePhase = globalThis.EMPIRE_SIEGE_PHASE;
+globalThis.EMPIRE_SIEGE_PHASE = (ctx, t, p, dur) => (p.phase === 'rider' ? render_siege_rider(ctx, t, p, dur) : _siegePhase(ctx, t, p, dur));
+globalThis.EMPIRE_DUEL_NAPOLEON = (ctx, t, p) => render_duel_napoleon(ctx, t, p);
+
+// a small golden bucket medal on a tricolour ribbon (command_tent gift)
+function bucketMedal(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  [['#1d4ed8', -10], ['#f8fafc', 0], ['#dc2626', 10]].forEach(([c, dx]) => { ctx.fillStyle = c; ctx.fillRect(dx - 5, -30, 10, 26); }); ctx.strokeRect(-15, -30, 30, 26);
+  ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.moveTo(-16, -4); ctx.lineTo(16, -4); ctx.lineTo(12, 22); ctx.lineTo(-12, 22); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, -4, 14, Math.PI, 0); ctx.stroke();
+  for (let k = 0; k < 4; k++) { const a = t * 3 + k * 1.57, r = 26 + Math.sin(t * 8 + k) * 4; ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(Math.cos(a) * r, 6 + Math.sin(a) * r, 3.5, 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
+
 export default {
   name: 'Napoleon 1812 (Claude)',
   scenes: [
@@ -2067,10 +2185,10 @@ export default {
       doc: 'Red soldiers scrub uniforms in wooden tubs, red coats dry on a line, straw beds burn and panicking cartoon lice run away. params sign_text, stamp_text.',
       params: { sign_text: 'LAUNDRY DAY', stamp_text: 'LICE: EVICTED!' }, render: render_lice_laundry_camp },
     { id: 'cannon_battery_fire', name_vi: 'Dàn Đại Bác Khai Hỏa', dur: 4.5,
-      doc: 'A row of red cannons fires in sequence with smoke and BOOM bursts, drummers pound, the screen shakes on every shot and Russians in the tree line flee; a fake meeting-invite card pops up. params banner_text, when_text, where_text, boom_text, stamp_text.',
+      doc: 'A row of red cannons fires in sequence with smoke and BOOM bursts, drummers pound, the screen shakes on every shot and Russians in the tree line flee; a fake meeting-invite card pops up. params banner_text, when_text, where_text, boom_text, stamp_text, sleds:true (each gun sits on a wooden sled and slides back on the ice when it fires).',
       params: { banner_text: 'FAKE MEETING INVITE', when_text: 'WHEN: RIGHT NOW', where_text: 'WHERE: BEHIND YOU', boom_text: 'BOOM!', stamp_text: 'BOOM! BOOM!' }, render: render_cannon_battery_fire },
     { id: 'command_tent', name_vi: 'Lều Chỉ Huy Dã Chiến', dur: 4.5,
-      doc: 'Field command tent at night (canvas walls, wooden poles, a map table with candles, a red flag): the king stands at the map table with two cast members; use it instead of throne_hall while the army is on campaign. Same params as throne_hall: light (night|torch|sunset|morning), king_face, left / right (general|chancellor|soldier|guard|envoy|senator|none), left_face / right_face, left_mode / right_mode (idle|cheer|slash), enter (left|right walks in), door (left|right bursts in through the tent flap, SWOOSH!; door_text replaces it), mounted (left|right: that person is on a horse; with enter it gallops in, with door on the same side it bursts through the flap and rears up; a later line without mounted shows them standing), bubble, bubble_from (king|left|right).',
+      doc: 'Field command tent at night (canvas walls, wooden poles, a map table with candles, a red flag): the king stands at the map table with two cast members; use it instead of throne_hall while the army is on campaign. Same params as throne_hall: light (night|torch|sunset|morning), king_face, left / right (general|chancellor|soldier|guard|envoy|senator|none), left_face / right_face, left_mode / right_mode (idle|cheer|slash), enter (left|right walks in), door (left|right bursts in through the tent flap, SWOOSH!; door_text replaces it), gift "bucket_medal" + gift_to (left|right: the king walks over and pins a sparkling golden bucket medal on that person), mounted (left|right: that person is on a horse; with enter it gallops in, with door on the same side it bursts through the flap and rears up; a later line without mounted shows them standing), bubble, bubble_from (king|left|right).',
       params: { light: 'night', king_face: 'sus' }, render: render_command_tent },
     { id: 'river_raft_summit', name_vi: 'Thượng Đỉnh Trên Bè', dur: 5,
       doc: 'Napoleon and the Tsar meet on a wooden raft with a striped pavilion in the middle of a river and shake hands; red troops cheer on the left bank, green troops on the right. params banner_text, stamp_text.',
@@ -2090,5 +2208,8 @@ export default {
     { id: 'russia_1812_map', name_vi: 'Bản Đồ Nga 1812 (#160)', dur: 4.5,
       doc: 'Hand-drawn parchment map, your side RED, Russia GREEN (does not use the episode map). view "campaign": West to East, Prussia/Poland left, the Niemen river, cities VILNIUS, VITEBSK, SMOLENSK, BORODINO, MOSCOW (onion domes), ST PETERSBURG, a "PARIS ←" arrow; route (city names: a thick red line drawing itself, burning villages along it), you_at (city: red flag + hopping bicorne), arrows [{from, to, side:"ally"|"enemy", label, dashed}] (city names), snow:true (cold map, falling snow). view "borodino": the battlefield from above: Russian green lines on a hill with arrow-shaped earth forts (right), French red lines and a firing gun row (left, front_label above it), a pine wood bottom left; a red column (flank_label) marches into the wood and swings round BEHIND the hill, the Russians turn round with "?!". Both: title, stamp_text.',
       params: { view: 'campaign' }, render: render_russia_1812_map },
+    { id: 'boiling_water_wall', name_vi: 'Dội Nước Sôi Từ Tường (#161)', dur: 4.5,
+      doc: 'Side view of a snowy city wall with green Russian ladders against it. phase "pour": the cast member (who, default "general" = Murat) and red soldiers in laundry aprons tip a big steaming cauldron over the edge and down the ladders, clouds of steam, a wooden sign (sign_text) on the wall; phase "ice": the water has frozen the ladders into shiny slides, the Russians slide down one by one and pile up in the snow, stamp_text. params phase, who, sign_text, stamp_text.',
+      params: { phase: 'pour', who: 'general' }, render: render_boiling_water_wall },
   ],
 };

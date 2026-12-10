@@ -664,8 +664,10 @@
         },
 
         // #96: winter_freeze_camp (Howling Blizzard -> Thermometer Drops to -32°C -> Soldiers Frozen Solid in Ice Cubes!)
-        96(ctx, lt) {
-          const temp = Math.round(lerp(4, -32, smooth(0.2, 2.8, lt)));
+        96(ctx, lt, P = {}) {
+          // optional: enemy_look "russian" (the frozen ones are Russians in green, no red soldiers), temp_text (replaces the -32°C target), stamp_text
+          const RU = P.enemy_look === 'russian' && globalThis.EMPIRE_DRAW_SOLDIER, tTo = P.temp_text ? parseInt(String(P.temp_text).replace(/[^-0-9]/g, ''), 10) : -32;
+          const temp = Math.round(lerp(4, isNaN(tTo) ? -32 : tTo, smooth(0.2, 2.8, lt)));
           const frozen = lt >= 1.55;
 
           // Icy Blue Blizzard Sky & Snowdrifts
@@ -685,7 +687,8 @@
           const iceGrow = smooth(1.2, 2.2, lt);
           [560, 960, 1360].forEach((sx, i) => {
             const shiv = frozen ? 0 : Math.sin(lt * 55 + i) * 7;
-            drawChar(ctx, { x: sx + shiv, y: 835, scale: 2.1, dir: i === 2 ? -1 : 1, role: i === 1 ? 'king' : 'roman', cape: i === 1, face: 'frozen', phase: 0, pose: 'frozen' });
+            if (RU) globalThis.EMPIRE_DRAW_SOLDIER(ctx, { x: sx + shiv, y: 835, scale: 2.1, dir: i === 2 ? -1 : 1, role: 'russian', face: 'terrified', sweat: false, phase: 0, pose: 'idle' });
+            else drawChar(ctx, { x: sx + shiv, y: 835, scale: 2.1, dir: i === 2 ? -1 : 1, role: i === 1 ? 'king' : 'roman', cape: i === 1, face: 'frozen', phase: 0, pose: 'frozen' });
 
             // Translucent Blue Ice Cube enclosing each soldier!
             if (iceGrow > 0.02) {
@@ -721,7 +724,7 @@
             ctx.beginPath(); ctx.arc(fx, fy, 4 + (s % 4), 0, Math.PI * 2); ctx.fill();
           }
 
-          drawStamp(ctx, 'WINTER ATTRITION: -32°C! ❄️🧊', W / 2 + 80, 155, popEase(clamp((lt - 0.5) / 0.3, 0, 1)), '#0369a1', '#fef08a', -0.04);
+          drawStamp(ctx, P.stamp_text || 'WINTER ATTRITION: -32°C! ❄️🧊', W / 2 + 80, 155, popEase(clamp((lt - 0.5) / 0.3, 0, 1)), '#0369a1', '#fef08a', -0.04);
         },
 
         // #97: slave_revolt_chains (Roaring Rebellion Flames + Giant Iron Chains Snapping Apart + Spartacus!)
@@ -955,8 +958,8 @@ export default {
   name: 'Crisis & voyages (Tập 10)',
   scenes: [
     { id: 'winter_freeze_camp', name_vi: 'Bão Tuyết Đóng Băng', dur: 4.5,
-      doc: 'A brutal blizzard drops temperatures to -32°C—freezing your whole army into ice cubes!',
-      params: {}, render: (ctx, t) => { ready(); RENDERERS[96](ctx, t); } },
+      doc: 'A brutal blizzard drops temperatures to -32°C—freezing your whole army into ice cubes! Optional params: enemy_look "russian" (the frozen ones are green Russians, no red soldiers), temp_text (e.g. "-35°C"), stamp_text.',
+      params: {}, render: (ctx, t, p) => { ready(); RENDERERS[96](ctx, t, p || {}); } },
     { id: 'bread_line_ration', name_vi: 'Xếp Hàng Phát Bánh Mì', dur: 4.5,
       doc: 'An endless line of starving citizens waits with empty bowls for one single bread crumb!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[91](ctx, t); } },

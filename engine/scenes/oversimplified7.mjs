@@ -771,7 +771,7 @@
       // --- SCENE #17: siege_wall (8.0s - 12.5s) ---
       function renderSiegeWall(ctx, lt, p = {}) {
         // cold-open phases (napoleon_pack): warcry | charge | ladders; no phase = the original scene
-        if ((p.phase === 'warcry' || p.phase === 'charge' || p.phase === 'ladders') && globalThis.EMPIRE_SIEGE_PHASE) return globalThis.EMPIRE_SIEGE_PHASE(ctx, lt, p, 4.5);
+        if ((p.phase === 'warcry' || p.phase === 'charge' || p.phase === 'ladders' || p.phase === 'rider') && globalThis.EMPIRE_SIEGE_PHASE) return globalThis.EMPIRE_SIEGE_PHASE(ctx, lt, p, 4.5);
         // params (all optional; without them the scene is the original drawing):
         //   ally_look "french" = musketeers in shakos on the wall; enemy_look "russian"|"cossack"|"french" = musket attackers + cannons instead of the ram/catapult
         //   weather "snow"; defenders_extra "bucket" = the feather-hat marshal on the wall holding a laundry bucket

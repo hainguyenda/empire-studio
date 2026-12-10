@@ -159,9 +159,11 @@ export function createPlayer(canvas, opts = {}) {
       c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.fillStyle = '#111'; c2.fillRect(0, 0, W, H);
       const cam = cameraFx(S);
       c2.save(); c2.translate(W / 2 + cam.dx, H / 2 + cam.dy); c2.rotate(cam.rot || 0); c2.scale(cam.z, cam.z); c2.translate(-W / 2, -H / 2);
-      try { if (scene) scene(c2, S); else throw new Error('missing scene ' + beat.scene); }
+      const snow = beat.params && beat.params.weather === 'snow' && SNOW_GROUND[beat.scene] && typeof CanvasRenderingContext2D !== 'undefined';
+      try { if (scene) { if (snow) withSnow(c2, beat.scene, () => scene(c2, S)); else scene(c2, S); } else throw new Error('missing scene ' + beat.scene); }
       catch (e) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#400'; c2.fillRect(0, 0, W, H); c2.fillStyle = '#fff'; c2.font = `bold 50px ${FONT}`; c2.fillText(beat.id + ': ' + e.message, 80, 200); }
       c2.restore();
+      if (snow) snowFall(c2, f);
       // place change: 7-frame crossfade from the last frame of the previous line (the reference films almost never hard-cut)
       const XF = 7;
       if (S.prev && S.d < XF && S.prev.scene !== beat.scene && beat.f0 > 0 && typeof document !== 'undefined') {
@@ -178,6 +180,38 @@ export function createPlayer(canvas, opts = {}) {
     },
   };
   return P;
+}
+
+// params.weather "snow" on outdoor scenes drawn for warm weather: the scene's own sky and ground colours are swapped for snow
+// (white ground, cold grey sky), then falling snow goes on top. Only the listed ground colours change, so uniforms and wood keep theirs.
+const SNOW_GROUND = {
+  cannon_battery_fire: { '#4d7c0f': '#e2e8f0', '#3f6212': '#cbd5e1' },
+  battle_topdown: { '#86a35f': '#f1f5f9', '#5d7344': '#cbd5e1', '#7c945d': '#e2e8f0' },
+  battle_clash: { '#6b5036': '#e2e8f0' },
+  retreat_stampede: { '#785a3a': '#e2e8f0' },
+  bridge_chokepoint: {},
+  cavalry_charge: { '#5c4033': '#94a3b8', '#b48a5a': '#f1f5f9', '#6b4c2e': '#cbd5e1', '#fef08a': '#f1f5f9' },
+  supply_depot_wagons: { '#86efac': '#e2e8f0', '#65a30d': '#f1f5f9' },
+};
+const hex6 = c => { if (typeof c !== 'string') return null; const m = c.trim().toLowerCase().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/); if (!m) return null; const h = m[1]; return '#' + (h.length === 3 ? h.split('').map(x => x + x).join('') : h); };
+const cold = c => { const h = hex6(c); if (!h) return c; const n = parseInt(h.slice(1), 16), L = (0.3 * (n >> 16) + 0.59 * ((n >> 8) & 255) + 0.11 * (n & 255)) / 255, v = Math.round(110 + L * 120);
+  return `rgb(${v - 12},${v - 5},${Math.min(255, v + 10)})`; };
+function withSnow(ctx, id, draw) {
+  const map = SNOW_GROUND[id], proto = CanvasRenderingContext2D.prototype, desc = Object.getOwnPropertyDescriptor(proto, 'fillStyle'), lg = ctx.createLinearGradient, rg = ctx.createRadialGradient;
+  const sw = c => { const h = hex6(c); return h && map[h] ? map[h] : c; };
+  Object.defineProperty(ctx, 'fillStyle', { configurable: true, get() { return desc.get.call(this); }, set(v) { desc.set.call(this, sw(v)); } });
+  ctx.createLinearGradient = function (x0, y0, x1, y1) { const g = lg.call(this, x0, y0, x1, y1), sky = x0 === x1 && Math.abs(y1 - y0) >= 300, add = g.addColorStop.bind(g);
+    g.addColorStop = (o, c) => add(o, map[hex6(c)] || (sky ? cold(c) : c)); return g; };
+  ctx.createRadialGradient = function (...a) { const g = rg.apply(this, a), add = g.addColorStop.bind(g); g.addColorStop = (o, c) => add(o, map[hex6(c)] || c); return g; };
+  try { draw(); } finally { delete ctx.fillStyle; delete ctx.createLinearGradient; delete ctx.createRadialGradient; }
+}
+function snowFall(ctx, f) {
+  const t = f / 30; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(203,213,225,0.10)'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  for (let i = 0; i < 120; i++) { const a = Math.sin(i * 12.9898) * 43758.5453, r1 = a - Math.floor(a), b = Math.sin(i * 78.233) * 12543.11, r2 = b - Math.floor(b);
+    const x = ((r1 * (W + 200) - t * (40 + r2 * 60)) % (W + 200) + W + 200) % (W + 200) - 100, y = (r2 * H + t * (70 + r1 * 80)) % H;
+    ctx.beginPath(); ctx.arc(x, y, 2.5 + (i % 3) * 1.6, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
 }
 
 // corner chapter strip: on the first line of chapter 2+, "CHAPTER N · title" slides in at the top left (0.3 s), stays 2 s, slides out (0.3 s)

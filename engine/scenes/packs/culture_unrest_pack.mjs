@@ -811,8 +811,54 @@
           ctx.fillStyle = '#e7e5e4'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
           rRect(ctx, 770, 610, 380, 225, 12); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#92400e'; ctx.font = `900 30px ${FONT}`; ctx.textAlign = 'center';
-          ctx.fillText('OUR GLORIOUS CEO', W / 2, 725);
+          ctx.fillText(p.plaque_text ? String(p.plaque_text) : 'OUR GLORIOUS CEO', W / 2, 725, 350);
 
+          // Napoleonic episode + who "general": a proud white-marble Murat (plumed bicorne, one arm straight up holding a laundry bucket like a sword)
+          const grand = who === 'general' && globalThis.EMPIRE_ERA === 'napoleonic';
+          if (grand) {
+            const M = '#ece9e6', SH = '#c9c4bf', CARVE = '#78716c';
+            const limb = (pts, w) => { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (const [c, lw] of [[INK, w + 8], [M, w]]) { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); } };
+            ctx.save(); ctx.translate(W / 2, 612); ctx.scale(1.08, 0.93); ctx.strokeStyle = INK; ctx.lineWidth = 6;
+            limb([[-52, -220], [-108, -172], [-62, -128]], 24);                                   // hand on hip
+            ctx.fillStyle = M; rRect(ctx, -44, -104, 32, 104, 8); ctx.fill(); ctx.stroke(); rRect(ctx, 12, -104, 32, 104, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = SH; rRect(ctx, -48, -34, 40, 34, 6); ctx.fill(); ctx.stroke(); rRect(ctx, 8, -34, 40, 34, 6); ctx.fill(); ctx.stroke();   // boots
+            ctx.fillStyle = M; ctx.beginPath(); ctx.moveTo(-60, -235); ctx.lineTo(60, -235); ctx.lineTo(72, -84); ctx.lineTo(-72, -84); ctx.closePath(); ctx.fill(); ctx.stroke();   // coat
+            ctx.strokeStyle = SH; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(-50, -226); ctx.lineTo(52, -112); ctx.stroke();   // carved sash
+            ctx.fillStyle = SH; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillRect(-64, -122, 128, 14); ctx.strokeRect(-64, -122, 128, 14);
+            for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * 58, -230, 22, 11, sx * 0.3, 0, Math.PI * 2); ctx.fillStyle = SH; ctx.fill(); ctx.stroke(); }   // epaulettes
+            ctx.fillStyle = CARVE; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.arc(-24, -210 + k * 24, 4, 0, Math.PI * 2); ctx.fill(); }
+            // head, chin up, proud carved face
+            ctx.fillStyle = M; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, -284, 48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = CARVE; ctx.lineWidth = 5; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(-28, -306); ctx.lineTo(-8, -300); ctx.moveTo(8, -300); ctx.lineTo(28, -306); ctx.stroke();      // stern brows
+            ctx.beginPath(); ctx.arc(-18, -290, 8, Math.PI * 1.05, Math.PI * 1.95); ctx.moveTo(26, -290); ctx.arc(18, -290, 8, Math.PI * 1.05, Math.PI * 1.95, false); ctx.stroke();   // eyes half shut, proud
+            ctx.beginPath(); ctx.moveTo(-18, -258); ctx.quadraticCurveTo(0, -248, 20, -262); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(-26, -270); ctx.quadraticCurveTo(-6, -276, 0, -268); ctx.quadraticCurveTo(6, -276, 26, -270); ctx.stroke();   // moustache
+            // big carved plume, then the bicorne over its base
+            ctx.lineWidth = 5; ctx.strokeStyle = INK;
+            [-1.05, -0.7, -0.35, 0, 0.35, 0.7, 1.05].forEach((ang, k) => { ctx.save(); ctx.translate(0, -352); ctx.rotate(ang); const L = 74 - Math.abs(ang) * 12;
+              ctx.fillStyle = k % 2 ? SH : M; ctx.beginPath(); ctx.ellipse(0, -L, 17, L, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.strokeStyle = CARVE; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, -L * 1.8); ctx.lineTo(0, -6); ctx.stroke(); ctx.restore(); ctx.strokeStyle = INK; ctx.lineWidth = 5; });
+            ctx.fillStyle = M; ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.moveTo(-104, -304); ctx.quadraticCurveTo(-64, -392, 0, -372); ctx.quadraticCurveTo(64, -392, 104, -304); ctx.quadraticCurveTo(0, -336, -104, -304); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = SH; ctx.beginPath(); ctx.arc(0, -338, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            // the raised arm, straight up, and the laundry bucket held high
+            limb([[52, -222], [66, -330], [72, -428]], 24);
+            ctx.save(); ctx.translate(72, -436); ctx.rotate(0.06);
+            ctx.fillStyle = M; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+            ctx.beginPath(); ctx.moveTo(-72, -104); ctx.lineTo(72, -104); ctx.lineTo(54, 0); ctx.lineTo(-54, 0); ctx.closePath(); ctx.fill(); ctx.stroke();   // bucket body
+            ctx.strokeStyle = SH; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(-66, -74); ctx.lineTo(66, -74); ctx.moveTo(-60, -30); ctx.lineTo(60, -30); ctx.stroke();   // hoops
+            ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-68, -78); ctx.lineTo(68, -78); ctx.moveTo(-62, -26); ctx.lineTo(62, -26); ctx.stroke();
+            ctx.fillStyle = '#a8a29e'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(0, -104, 72, 20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();   // open mouth
+            ctx.fillStyle = '#78716c'; ctx.beginPath(); ctx.ellipse(0, -100, 56, 12, 0, 0, Math.PI); ctx.fill();
+            ctx.strokeStyle = INK; ctx.lineWidth = 13; ctx.beginPath(); ctx.ellipse(0, -104, 74, 70, 0, Math.PI * 1.04, Math.PI * 1.96); ctx.stroke();   // handle
+            ctx.strokeStyle = M; ctx.lineWidth = 6; ctx.stroke();
+            for (const sx of [-74, 74]) { ctx.fillStyle = SH; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(sx * 0.98, -106, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+            ctx.fillStyle = M; ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, -26, -8, 52, 26, 10); ctx.fill(); ctx.stroke();   // fist under the bucket
+            ctx.strokeStyle = CARVE; ctx.lineWidth = 3; for (const fx of [-12, 0, 12]) { ctx.beginPath(); ctx.moveTo(fx, -6); ctx.lineTo(fx, 6); ctx.stroke(); }
+            ctx.restore();
+            ctx.restore();
+          } else {
           // HILARIOUSLY DERPY LOPSIDED MARBLE STATUE OF THE EMPEROR!
           ctx.save(); ctx.translate(W / 2, 610);
           // Wonky tilted marble body
@@ -865,19 +911,20 @@
             ctx.restore();
           }
           ctx.restore();
+          }
 
           // Giant Crimson Velvet Curtain dropping cleanly down when rope is pulled at 1.35s!
-          const drop = smooth(unveilT, unveilT + 0.55, lt);
+          const drop = smooth(unveilT, unveilT + 0.55, lt), cTop = grand ? 40 : 165;
           if (drop < 0.99) {
             ctx.fillStyle = '#991b1b'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
-            rRect(ctx, 735, lerp(165, 625, drop), 450, 465 * (1 - drop), 28); ctx.fill(); ctx.stroke();
+            rRect(ctx, 735, lerp(cTop, 625, drop), 450, (625 - cTop) * (1 - drop), 28); ctx.fill(); ctx.stroke();
           }
 
           // Emperor on Left pulling velvet rope -> DEAD INSIDE at the statue!
           drawChar(ctx, { x: 480, y: 840, scale: 2.25, dir: 1, role: 'king', cape: true, face: unveiled ? 'deadInside' : 'proud', sweat: unveiled, phase: lt });
           // Nervous Sculptor on Right sweating bullets! (params.beside: a cast member stands at the statue's foot instead, looking up at it)
           const beside = p.beside && p.beside !== 'none' && globalThis.EMPIRE_DRAW_CAST ? p.beside : null;
-          if (beside) { ctx.save(); ctx.translate(1300, 850); ctx.rotate(0.07); globalThis.EMPIRE_DRAW_CAST(ctx, { who: beside, x: 0, y: 0, scale: 2.15, dir: -1, face: p.beside_face || (unveiled ? 'proud' : 'sus'), phase: lt * 0.8 }); ctx.restore(); }
+          if (beside) { ctx.save(); ctx.translate(1300, 850); ctx.rotate(0.07); globalThis.EMPIRE_DRAW_CAST(ctx, { who: beside, x: 0, y: 0, scale: 2.15, dir: -1, face: p.beside_face || (unveiled ? 'proud' : 'sus'), phase: lt * 0.8, ...(unveiled ? { pose: 'pointup', weapon: 'none' } : {}) }); ctx.restore(); }
           else drawChar(ctx, { x: 1440, y: 840, scale: 2.1, dir: -1, role: 'citizen', tunicCol: '#78716c', face: 'panic', sweat: true, phase: lt * 2 });
 
           // Cheering crowd on edges
@@ -887,7 +934,7 @@
           if (unveiled) {
             const bub = beside ? p.bubble : (p.bubble || 'Nailed the likeness, right boss?!');
             if (bub) drawBubble(ctx, beside ? 1330 : 1460, beside ? 420 : 460, String(bub), popEase(clamp((lt - unveilT - 0.35) / 0.28, 0, 1)), 'down', 480);
-            drawStamp(ctx, p.stamp_text || 'WE PAID 500 GOLD FOR THIS?! 🗿', W / 2, 130, popEase(clamp((lt - unveilT - 0.5) / 0.28, 0, 1)), '#dc2626', '#fef08a', -0.04);
+            drawStamp(ctx, p.stamp_text || 'WE PAID 500 GOLD FOR THIS?! 🗿', grand ? 470 : W / 2, grand ? 170 : 130, popEase(clamp((lt - unveilT - 0.5) / 0.28, 0, 1)), '#dc2626', '#fef08a', -0.04);
           }
         },
 
@@ -1008,7 +1055,7 @@ export default {
       doc: 'Inside the steamy Roman bathhouse, senators in towels quietly trade insider $ROME tips!',
       params: {}, render: (ctx, t) => { ready(); RENDERERS[87](ctx, t); } },
     { id: 'statue_unveil', name_vi: 'Khánh Thành Tượng Vua', dur: 4.5,
-      doc: 'The crimson velvet curtain drops, revealing a hilariously lopsided marble statue; params: who (king|you = crown, or a marble bicorne in a Napoleonic episode; general = feathered bicorne, anyone else = laurel band), held_item (none|bucket|sword) in the raised arm, beside (a cast key, e.g. "general" = Murat: that person stands at the statue\'s foot looking up at it instead of the sculptor), beside_face, bubble (said by the person beside, or by the sculptor), stamp_text.',
+      doc: 'The crimson velvet curtain drops, revealing a hilariously lopsided marble statue; params: who (king|you = crown, or a marble bicorne in a Napoleonic episode; general = feathered bicorne, anyone else = laurel band), held_item (none|bucket|sword) in the raised arm, beside (a cast key, e.g. "general" = Murat: that person stands at the statue\'s foot looking up and pointing at it instead of the sculptor), beside_face, bubble (said by the person beside, or by the sculptor), plaque_text (carved on the pedestal), stamp_text. In a Napoleonic episode who "general" = a proud white-marble Murat with a big carved plume on his bicorne, one arm straight up holding a laundry bucket.',
       params: { who: 'king', held_item: 'none' }, render: (ctx, t, p) => { ready(); RENDERERS[88](ctx, t, p || {}); } },
     { id: 'angry_mob_gates', name_vi: 'Đám Đông Đốt Đuốc', dur: 4.5,
       doc: 'Furious citizens wave torches and rattle your palace gates while you sweat on the balcony!',

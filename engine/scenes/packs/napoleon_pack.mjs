@@ -481,6 +481,8 @@ function drawChar(ctx, opts = {}) {
   } else if (pose === 'scrub') {
     bob = Math.sin(cyc * 2) * -3; lean = 0.32 * dir; legA = 0.28; legB = -0.28;
     armAng = 0.9 + Math.sin(cyc * 2) * 0.35;
+  } else if (pose === 'pointup') {   // arm up and forward, index finger out (pointing at something above)
+    armAng = -1.25;
   } else if (pose === 'ride') {
     legA = 0.95; legB = 0.75; armAng = -0.5 + Math.sin(cyc) * 0.15;
   } else if (pose === 'throw') {
@@ -591,11 +593,13 @@ function drawChar(ctx, opts = {}) {
 
   // Front Arm + Weapon
   const lsY = -torsoH * 0.72;
-  const hx = dir * 22 + Math.cos(armAng) * 14 * dir;
-  const hy = lsY + 14 + Math.sin(armAng) * 18;
+  let hx = dir * 22 + Math.cos(armAng) * 14 * dir;
+  let hy = lsY + 14 + Math.sin(armAng) * 18;
+  if (pose === 'pointup') { hx = dir * (torsoW * 0.24 + 26); hy = lsY - 30; }   // long arm reaching up and forward
   ctx.strokeStyle = INK; ctx.lineWidth = 6.8;
   ctx.beginPath(); ctx.moveTo(dir * torsoW * 0.24, lsY); ctx.lineTo(hx, hy); ctx.stroke();
   ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx, hy, 5.2, 0, TAU); ctx.fill();
+  if (pose === 'pointup') { ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + dir * 10, hy - 13); ctx.stroke(); }
 
   if (weapon === 'axe') {
     ctx.save(); ctx.translate(hx, hy); ctx.rotate((armAng + 0.7) * dir);
@@ -1432,7 +1436,7 @@ function tentSteed(ctx, x, y, s, dir, phase, gait) {
 // other packs draw a cast member in the episode's era look through this (e.g. war_room_sandtable's general)
 globalThis.EMPIRE_DRAW_HEAD = (ctx, o) => drawHead(ctx, o);   // e.g. the Tsar's portrait in treaty_signing_desk
 globalThis.EMPIRE_DRAW_SOLDIER = (ctx, o) => drawChar(ctx, { weapon: 'musket', ...o });
-globalThis.EMPIRE_DRAW_CAST = (ctx, o) => { const C = tentCast(o.who); drawChar(ctx, { x: o.x, y: o.y, scale: o.scale, dir: o.dir, role: C.role, glasses: !!C.glasses, tunicCol: C.tunicCol || null, weapon: C.weapon || 'none', cape: !!C.cape, face: tentFace(o.face || C.face), phase: o.phase || 0, pose: 'idle' }); };
+globalThis.EMPIRE_DRAW_CAST = (ctx, o) => { const C = tentCast(o.who); drawChar(ctx, { x: o.x, y: o.y, scale: o.scale, dir: o.dir, role: C.role, glasses: !!C.glasses, tunicCol: C.tunicCol || null, weapon: o.weapon || C.weapon || 'none', cape: !!C.cape, face: tentFace(o.face || C.face), phase: o.phase || 0, pose: o.pose || 'idle' }); };
 
 function render_command_tent(ctx, t, p) {
   p = p || {};

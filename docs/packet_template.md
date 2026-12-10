@@ -148,6 +148,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-10** — Có sẵn âm thanh miễn phí bản quyền (Freesound CC0, không cần ghi nguồn; xem assets/LICENSES.md): hiệu ứng `params.sfx` = "warcry" (đám đông hô xung phong) | "charge" (quân chạy trên tuyết + súng hoả mai); nhạc chương `chapters[].music` = "tense" | "march" | "epic" | "comedy" | "sad".
 - **2026-12-10** — Âm thanh v2: giọng "general" không còn vang, khô và rõ như các nhân vật khác; "soldier" vẫn tiếng radio/xa. Ô 3 "Giọng từng nhân vật" có thêm ô hiệu ứng cho từng nhân vật (không / vang / radio), lưu vào meta.voice_fx (vd {"general":"echo","soldier":"radio"}); đổi hiệu ứng không cần đọc lại giọng.
 - **2026-12-10** — Sửa chữ toàn app: bong bóng thoại tự xuống dòng (tối đa 3 dòng, bong bóng nở theo chữ, chữ nhỏ dần không dưới 60%), dấu đóng tự né mặt/mũ nhân vật chính và mép khung, chữ dài trên biển / cờ / băng rôn / thẻ tự thu nhỏ hoặc xuống dòng (cờ treo dọc xếp chữ dọc), không còn chữ bị ép dẹt. Thêm `node pipeline/text_check.mjs` (đo mọi chữ của từng câu, ghi docs/napoleon_text_check.md). Viết chữ dài thoải mái, app tự co cho vừa.
 - **2026-12-10** — statue_unveil: tập Napoleon + who "general" = tượng Murat cẩm thạch trắng oai vệ (bicorne có chùm lông vũ lớn khắc đá, tay chống hông, một tay giơ thẳng cầm xô giặt đồ to thấy rõ quai và miệng xô). Thêm plaque_text (chữ khắc trên bệ). Có beside: người đó ngẩng lên, chỉ tay vào tượng; bubble và stamp_text lấy từ params.

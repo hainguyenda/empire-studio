@@ -203,6 +203,7 @@
       }
 
       function drawHead(ctx, { x, y, R = 48, role = 'king', face = 'proud', dir = 1, sweat = false, glasses = false, dart = 0 }) {
+        globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
         ctx.save();
         ctx.translate(x, y);
 
@@ -395,6 +396,7 @@
 
       function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.08) {
         if (pop <= 0.01) return;
+        const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 44, pad: 68, min: 320, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
         ctx.save();
         ctx.translate(x, y); ctx.rotate(rot); ctx.scale(pop, pop);
         ctx.font = `900 44px ${FONT}`;
@@ -464,7 +466,7 @@
         ctx.fillText('👑  #empire-leaders-200AD', wx + 42, wy + 52);
         ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(wx + ww - 235, wy + 52, 11, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#e5e7eb'; ctx.font = `700 24px ${FONT}`;
-        ctx.fillText('4 Emperors Online', wx + ww - 210, wy + 53);
+        ctx.fillText('4 Emperors Online', wx + ww - 210, wy + 53, 194);
 
         // Message 1 (0.3s): Rome (You)
         const p1 = easeOutBack(clamp((lt - 0.3) / 0.32, 0, 1));
@@ -675,8 +677,9 @@
         ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
         rrect(ctx, -64, -22, 128, 44, 10); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fca5a5'; ctx.font = `900 18px ${FONT}`; ctx.textAlign = 'center';
-        ctx.fillText('TOP SECRET', 0, -34);
+        ctx.font = `900 18px ${FONT}`; ctx.textAlign = 'center';
+        { const tw = Math.min(250, ctx.measureText('TOP SECRET').width) + 18; ctx.fillStyle = 'rgba(15,10,14,0.72)'; rrect(ctx, -tw / 2, -47, tw, 26, 8); ctx.fill(); }   // (Claude) dark pill behind the label
+        ctx.fillStyle = '#fca5a5'; ctx.fillText('TOP SECRET', 0, -34, 250);
         ctx.restore();
 
         // Gold pouch
@@ -1037,7 +1040,7 @@ export function renderScene(ctx, id, u, texts) {
   if (!baked) { prebakeCitizens(); baked = true; }
   const map = texts && Object.keys(texts).length ? texts : null, sw = s => (map && Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s);
   const f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
-  if (map) { ctx.fillText = function (s, ...a) { return f.call(this, sw(s), ...a); }; ctx.strokeText = function (s, ...a) { return st.call(this, sw(s), ...a); }; ctx.measureText = function (s) { return mt.call(this, sw(s)); }; }
+  if (map) { globalThis.EMPIRE_SWAP_INSTALL(ctx, sw, f, st, mt); } globalThis.EMPIRE_TEXT_SWAP = map ? sw : null;
   try { FN[id](ctx, Math.min(0.999, Math.max(0, u)) * DUR[id]); }
-  finally { if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
+  finally { globalThis.EMPIRE_TEXT_SWAP = null; if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
 }

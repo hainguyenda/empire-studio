@@ -1,4 +1,5 @@
 // Player: createPlayer(canvas) -> { load(timeline), render(f), timeline }. Also exposes window.setup / window.renderFrame for the node renderer.
+import './text_fit.mjs';
 import { makeCast, charImage } from './characters.mjs';
 import { W, H, cameraFx, FONT, roundRect, clamp } from './draw.mjs';
 import stats_dashboard from './scenes/stats_dashboard.mjs';
@@ -26,10 +27,10 @@ function looksOf(S) {
 function packScene(sc) {
   return (ctx, S) => { const bp = S.beat.params || {}, p = { ...(sc.params || {}), ...looksOf(S), ...bp }, map = bp.texts && Object.keys(bp.texts).length ? bp.texts : null;
     const sw = s => (map && Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s), f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
-    if (map) { ctx.fillText = function (s, ...a) { return f.call(this, sw(s), ...a); }; ctx.strokeText = function (s, ...a) { return st.call(this, sw(s), ...a); }; ctx.measureText = function (s) { return mt.call(this, sw(s)); }; }
+    if (map) { globalThis.EMPIRE_SWAP_INSTALL(ctx, sw, f, st, mt); } globalThis.EMPIRE_TEXT_SWAP = map ? sw : null;
     ctx.save();
     try { sc.render(ctx, Math.min(0.999, S.u) * (sc.dur || 4), p, { u: S.u, frame: S.f, fps: S.fps, meta: S.tl.meta, map: S.tl.map, cast: S.tl.cast, characters: S.beat.characters || [], events: (S.beat.events || []).map(e => ({ ...e, t: (e.f - S.beat.f0) / S.len * (sc.dur || 4) })) }); }
-    finally { ctx.restore(); if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
+    finally { ctx.restore(); globalThis.EMPIRE_TEXT_SWAP = null; if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
   };
 }
 const PACK_SCENES = Object.fromEntries(PACKS.flatMap(pk => pk.scenes).map(sc => [sc.id, packScene(sc)]));
@@ -106,8 +107,8 @@ const G = ids => Object.fromEntries(ids.map(id => [id, withTexts(g14(id))]));
 function withTexts(fn) {
   return (ctx, S) => { const map = S.beat.params && S.beat.params.texts; if (!map || !Object.keys(map).length) return fn(ctx, S);
     const sw = s => (Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s), f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
-    ctx.fillText = function (s, ...a) { return f.call(this, sw(s), ...a); }; ctx.strokeText = function (s, ...a) { return st.call(this, sw(s), ...a); }; ctx.measureText = function (s) { return mt.call(this, sw(s)); };
-    try { fn(ctx, S); } finally { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } };
+    globalThis.EMPIRE_SWAP_INSTALL(ctx, sw, f, st, mt);
+    globalThis.EMPIRE_TEXT_SWAP = sw; try { fn(ctx, S); } finally { globalThis.EMPIRE_TEXT_SWAP = null; delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } };
 }
 export const SCENES = { ...HUB, ...PACK_SCENES, stats_dashboard: withTexts(stats_dashboard), village_market: withTexts(demoScene('village_market')), ...X(OS7), ...X(S2228),
   ...G(['office_isekai', 'throne_hall', 'council_office_split', 'empire_map', 'king_meme_closeup', 'diplomacy_envoy', 'crisis_decree', 'war_camp', 'army_march', 'battle_topdown', 'time_transition']),
@@ -167,8 +168,10 @@ export function createPlayer(canvas, opts = {}) {
       const cam = cameraFx(S);
       c2.save(); c2.translate(W / 2 + cam.dx, H / 2 + cam.dy); c2.rotate(cam.rot || 0); c2.scale(cam.z, cam.z); c2.translate(-W / 2, -H / 2);
       const snow = beat.params && beat.params.weather === 'snow' && SNOW_GROUND[beat.scene] && typeof CanvasRenderingContext2D !== 'undefined';
+      globalThis.EMPIRE_HEADS = []; globalThis.__EMPIRE_IN_SCENE = true;   // heads drawn this frame (stamps avoid them, engine/text_fit.mjs)
       try { if (scene) { if (snow) withSnow(c2, beat.scene, () => scene(c2, S)); else scene(c2, S); } else throw new Error('missing scene ' + beat.scene); }
       catch (e) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#400'; c2.fillRect(0, 0, W, H); c2.fillStyle = '#fff'; c2.font = `bold 50px ${FONT}`; c2.fillText(beat.id + ': ' + e.message, 80, 200); }
+      finally { globalThis.__EMPIRE_IN_SCENE = false; }
       c2.restore();
       if (snow) snowFall(c2, f);
       // place change: 7-frame crossfade from the last frame of the previous line (the reference films almost never hard-cut)

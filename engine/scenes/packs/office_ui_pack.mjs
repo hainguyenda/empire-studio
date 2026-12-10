@@ -31,6 +31,7 @@
 
       function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.06) {
         if (pop <= 0.01) return;
+        const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 44, pad: 68, min: 300, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
         ctx.save();
         ctx.translate(x, y); ctx.rotate(rot); ctx.scale(pop, pop);
         ctx.font = `900 44px ${FONT}`;
@@ -45,6 +46,7 @@
 
       function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 500) {
         if (pop <= 0.01) return;
+        if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tail, maxW, { font: 28, pad: 54, min: 210, bh: 74, shrink: true })) return;   // long text: wrap / shrink (engine/text_fit.mjs)
         ctx.save();
         ctx.translate(x, y); ctx.scale(pop, pop);
         ctx.font = `900 28px ${FONT}`;
@@ -174,6 +176,7 @@
       }
 
       function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'proud', dir = 1, sweat = false, glasses = false, dart = 0 }) {
+        globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
         ctx.save();
         ctx.translate(x, y);
 
@@ -550,7 +553,7 @@
           ctx.fillStyle = '#facc15'; ctx.font = `900 36px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
           ctx.fillText('👑  #empire-leaders-200AD', wx + 42, wy + 52);
           ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(wx + ww - 235, wy + 52, 11, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#e5e7eb'; ctx.font = `700 24px ${FONT}`; ctx.fillText('4 Emperors Online', wx + ww - 210, wy + 53);
+          ctx.fillStyle = '#e5e7eb'; ctx.font = `700 24px ${FONT}`; ctx.fillText('4 Emperors Online', wx + ww - 210, wy + 53, 194);
 
           const p1 = popEase(clamp((lt - 0.3) / 0.32, 0, 1));
           if (p1 > 0.01) {
@@ -720,7 +723,8 @@
           ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
           rRect(ctx, -64, -22, 128, 44, 10); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, 0, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#fca5a5'; ctx.font = `900 18px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('TOP SECRET', 0, -34);
+          ctx.font = `900 18px ${FONT}`; ctx.textAlign = 'center'; { const tw = Math.min(250, ctx.measureText('TOP SECRET').width) + 18; ctx.fillStyle = 'rgba(15,10,14,0.72)'; rRect(ctx, -tw / 2, -47, tw, 26, 8); ctx.fill(); }   // (Claude) dark pill so a longer label stays readable
+          ctx.fillStyle = '#fca5a5'; ctx.fillText('TOP SECRET', 0, -34, 250);
           ctx.restore();
 
           const px = lerp(1140, 760, exP), py = 720 + Math.sin(exP * Math.PI) * 35;

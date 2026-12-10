@@ -34,6 +34,7 @@ function rRect(ctx, x, y, w, h, r) {
 
 function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.05) {
   if (pop <= 0.01 || !text) return;
+  const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 46, pad: 76, min: 300, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot);
@@ -85,6 +86,7 @@ function drawTag(ctx, text, x, y, bgCol, txtCol = '#ffffff', size = 30) {
 
 function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 540) {
   if (pop <= 0.01 || !text) return;
+  if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tail, maxW, { font: 30, pad: 58, min: 220, bh: 78, shrink: true })) return;   // long text: wrap / shrink (engine/text_fit.mjs)
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(pop, pop);
@@ -143,6 +145,8 @@ function drawBurst(ctx, x, y, text, pop, col = '#fde047', txtCol = INK) {
   ctx.fill();
   ctx.stroke();
   ctx.font = `900 50px ${FONT}`;
+  { const _w = ctx.measureText(text).width; if (_w > 198) ctx.font = `900 ${Math.max(25, Math.floor(50 * 198 / _w))}px ${FONT}`; }   // long word: shrink to stay inside the burst
+  if (ctx.measureText(text).width > 198 * 1.02) { globalThis.EMPIRE_FIT_TEXT(ctx, text, 0, 3, 218, 125, { size: 50, color: txtCol, stroke: '#ffffff', strokeWidth: 6, pad: 4 }); ctx.restore(); return; }   // still too long: two lines
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineWidth = 6;
@@ -284,6 +288,7 @@ function drawFace(ctx, face, R, dir = 1, sweat = false) {
 }
 
 function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', dir = 1, sweat = false, beard = '#ea580c' }) {
+  globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
   ctx.save();
   ctx.translate(x, y);
   // White egg head with crescent rim shading

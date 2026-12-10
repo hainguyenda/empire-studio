@@ -211,6 +211,7 @@
        * Draws a standalone cartoon head + headgear (for map_dialogue, org_chart, etc.)
        */
       function drawHead(ctx, { x, y, R = 48, role = 'king', face = 'angry', dir = 1, sweat = false, breath = 0 }) {
+        globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
         ctx.save();
         ctx.translate(x, y);
 
@@ -502,6 +503,7 @@
        */
       function drawSpeechBubble(ctx, { x, y, text, tailDir = 'down', pop = 1, maxW = 420 }) {
         if (pop <= 0.01) return;
+        if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tailDir, maxW, { font: 30, pad: 56, min: 220, bh: 80 })) return;
         ctx.save();
         ctx.translate(x, y);
         ctx.scale(pop, pop);
@@ -548,6 +550,7 @@
        */
       function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.09) {
         if (pop <= 0.01) return;
+        const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 44, pad: 64, min: 300, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(rot);
@@ -726,10 +729,12 @@
         // Giant Headline & Subheadline
         ctx.fillStyle = '#991b1b';
         ctx.font = `900 94px ${FONT}`;
+        { const _w = ctx.measureText('EMPIRE GOES BROKE!').width; if (_w > 1040) ctx.font = `900 ${Math.floor(94 * 1040 / _w)}px ${FONT}`; }   // (Claude) a longer headline shrinks to the page
         ctx.fillText('EMPIRE GOES BROKE!', 0, -ph / 2 + 168);
 
         ctx.fillStyle = INK;
         ctx.font = `800 34px ${FONT}`;
+        { const _w = ctx.measureText('NEW CEO FORGOT TREASURY PASSWORD').width; if (_w > 1040) ctx.font = `800 ${Math.floor(34 * 1040 / _w)}px ${FONT}`; }   // (Claude) a longer headline shrinks to the page
         ctx.fillText('NEW CEO FORGOT TREASURY PASSWORD', 0, -ph / 2 + 232);
 
         // Center Framed Illustration Box
@@ -1400,7 +1405,7 @@ export function renderScene(ctx, id, u, texts, params = {}) {
   
   const map = texts && Object.keys(texts).length ? texts : null, sw = s => (map && Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s);
   const f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
-  if (map) { ctx.fillText = function (s, ...a) { return f.call(this, sw(s), ...a); }; ctx.strokeText = function (s, ...a) { return st.call(this, sw(s), ...a); }; ctx.measureText = function (s) { return mt.call(this, sw(s)); }; }
+  if (map) { globalThis.EMPIRE_SWAP_INSTALL(ctx, sw, f, st, mt); } globalThis.EMPIRE_TEXT_SWAP = map ? sw : null;
   try { FN[id](ctx, Math.min(0.999, Math.max(0, u)) * DUR[id], params || {}); }
-  finally { if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
+  finally { globalThis.EMPIRE_TEXT_SWAP = null; if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
 }

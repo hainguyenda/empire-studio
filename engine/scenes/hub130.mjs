@@ -39,6 +39,7 @@
 
       function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.06) {
         if (pop <= 0.01) return;
+        const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 42, pad: 64, min: 290, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
         ctx.save();
         ctx.translate(x, y); ctx.rotate(rot); ctx.scale(pop, pop);
         ctx.font = `900 42px ${FONT}`;
@@ -53,6 +54,7 @@
 
       function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 460) {
         if (pop <= 0.01) return;
+        if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tail, maxW, { font: 28, pad: 52, min: 210, bh: 74 })) return;   // long text: wrap / shrink (engine/text_fit.mjs)
         ctx.save();
         ctx.translate(x, y); ctx.scale(pop, pop);
         ctx.font = `900 28px ${FONT}`;
@@ -169,6 +171,7 @@
       }
 
       function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'proud', dir = 1, sweat = false }) {
+        globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
         ctx.save();
         ctx.translate(x, y);
 
@@ -1660,7 +1663,7 @@ export function renderHub(ctx, id, u, { title, texts } = {}) {
   const meta = { ...sc, title: title || sc.id.replace(/_/g, ' ').toUpperCase() };
   const map = texts && Object.keys(texts).length ? texts : null, sw = s => (map && Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s);
   const f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
-  if (map) { ctx.fillText = function (s, ...a) { return f.call(this, sw(s), ...a); }; ctx.strokeText = function (s, ...a) { return st.call(this, sw(s), ...a); }; ctx.measureText = function (s) { return mt.call(this, sw(s)); }; }
+  if (map) { globalThis.EMPIRE_SWAP_INSTALL(ctx, sw, f, st, mt); } globalThis.EMPIRE_TEXT_SWAP = map ? sw : null;
   try { const lt = Math.min(0.999, Math.max(0, u)) * (sc.dur || 4), fn = RENDERERS[sc.num]; if (fn) fn(ctx, lt); else renderThemedPackScene(ctx, meta, lt); }
-  finally { if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
+  finally { globalThis.EMPIRE_TEXT_SWAP = null; if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
 }

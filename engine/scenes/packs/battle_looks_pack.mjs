@@ -121,6 +121,7 @@ function getLook(name, fallback) {
 // =========================================================================
 function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.05) {
   if (pop <= 0.01 || !text) return;
+  const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 48, pad: 78, min: 320, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot);
@@ -170,6 +171,7 @@ function drawTag(ctx, text, x, y, bgCol, txtCol = '#ffffff', size = 30) {
 
 function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 580) {
   if (pop <= 0.01 || !text) return;
+  if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tail, maxW, { font: 28, pad: 54, min: 220, bh: 74, shrink: true })) return;   // long text: wrap / shrink (engine/text_fit.mjs)
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(pop, pop);
@@ -226,6 +228,8 @@ function drawBurst(ctx, x, y, text, pop, col = '#fde047', txtCol = '#dc2626') {
   ctx.fill();
   ctx.stroke();
   ctx.font = `900 56px ${FONT}`;
+  { const _w = ctx.measureText(text).width; if (_w > 219) ctx.font = `900 ${Math.max(28, Math.floor(56 * 219 / _w))}px ${FONT}`; }   // long word: shrink to stay inside the burst
+  if (ctx.measureText(text).width > 219 * 1.02) { globalThis.EMPIRE_FIT_TEXT(ctx, text, 0, 3, 239, 140, { size: 56, color: txtCol, stroke: '#ffffff', strokeWidth: 6, pad: 4 }); ctx.restore(); return; }   // still too long: two lines
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineWidth = 7;

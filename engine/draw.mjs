@@ -61,9 +61,10 @@ export function cameraFx(S) {
 export function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 
 // bold label with ink outline, optional box
-export function label(ctx, text, x, y, { size = 48, fill = '#fff', stroke = INK, lw = 10, align = 'center', box = null, boxPad = 22, rot = 0, scale = 1, alpha = 1, weight = 'bold' } = {}) {
+export function label(ctx, text, x, y, { size = 48, fill = '#fff', stroke = INK, lw = 10, align = 'center', box = null, boxPad = 22, rot = 0, scale = 1, alpha = 1, weight = 'bold', maxW = 0 } = {}) {
   ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
   ctx.font = `${weight} ${size}px ${FONT}`; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  if (maxW > 0) { const w = ctx.measureText(text).width + lw; if (w > maxW) { size = Math.max(8, Math.floor(size * maxW / w)); ctx.font = `${weight} ${size}px ${FONT}`; } }   // too wide for its box: smaller font
   if (box) { const w = ctx.measureText(text).width + boxPad * 2, h = size * 1.45, bx = align === 'center' ? -w / 2 : align === 'left' ? -boxPad : -w + boxPad;
     roundRect(ctx, bx, -h / 2, w, h, 16); ctx.fillStyle = box; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke(); }
   ctx.lineJoin = 'round';

@@ -54,6 +54,7 @@ function drawSkyGround(ctx, skyTop, skyBot, groundCol, horizonY = 720) {
 
 function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.05) {
         if (pop <= 0.01) return;
+        const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 44, pad: 72, min: 310, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(rot);
@@ -78,6 +79,7 @@ function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', 
 
 function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 540) {
         if (pop <= 0.01) return;
+        if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tail, maxW, { font: 28, pad: 54, min: 210, bh: 76, shrink: true })) return;   // long text: wrap / shrink (engine/text_fit.mjs)
         ctx.save();
         ctx.translate(x, y);
         ctx.scale(pop, pop);
@@ -211,6 +213,7 @@ function drawFace(ctx, face, R, dir = 1, sweat = false) {
       }
 
 function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', dir = 1, sweat = false }) {
+        globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
         ctx.save();
         ctx.translate(x, y);
         ctx.fillStyle = '#ffffff';
@@ -460,13 +463,12 @@ function render_treaty_signing_desk(ctx, t, p, info) {
           ctx.save();
           ctx.textAlign = 'center';
           ctx.fillStyle = '#7f1d1d'; ctx.font = `900 50px ${FONT}`;
-          ctx.fillText(title, W / 2, 235);
+          if (ctx.measureText(title).width <= sw - 80) ctx.fillText(title, W / 2, 235); else globalThis.EMPIRE_FIT_TEXT(ctx, title, W / 2, 218, sw - 40, 64, { size: 50, color: ctx.fillStyle, pad: 20 });
           ctx.strokeStyle = '#b45309'; ctx.lineWidth = 4;
           ctx.beginPath(); ctx.moveTo(560, 268); ctx.lineTo(1360, 268); ctx.stroke();
 
           ctx.fillStyle = INK; ctx.font = `900 38px ${FONT}`;
-          ctx.fillText('1. ' + clause1, W / 2, 355);
-          ctx.fillText('2. ' + clause2, W / 2, 435);
+          for (const [cl, cy] of [['1. ' + clause1, 355], ['2. ' + clause2, 435]]) { if (ctx.measureText(cl).width <= sw - 80) ctx.fillText(cl, W / 2, cy); else globalThis.EMPIRE_FIT_TEXT(ctx, cl, W / 2, cy - 13, sw - 40, 76, { size: 38, color: ctx.fillStyle, pad: 20 }); }
 
           // Animated scribbled signature (0..1.2s)
           const sigP = smooth(0.25, 1.2, lt);
@@ -664,7 +666,7 @@ function render_war_room_sandtable(ctx, t, p, info) {
         ctx.fillStyle = '#991b1b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6;
         rRect(ctx, 430, 46, 1060, 74, 16); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#fef08a'; ctx.font = `900 38px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(planTitle, W / 2, 84);
+        if (ctx.measureText(planTitle).width <= 1010) ctx.fillText(planTitle, W / 2, 84); else globalThis.EMPIRE_FIT_TEXT(ctx, planTitle, W / 2, 83, 1060, 74, { size: 38, color: '#fef08a', pad: 20 });
 
         // King (left) & General (right) leaning over table
         drawChar(ctx, { x: 255, y: 740, scale: 2.25, dir: 1, role: 'king', cape: true, face: 'troll', phase: lt });
@@ -701,7 +703,7 @@ function render_war_room_sandtable(ctx, t, p, info) {
             const x = front - i * GAP, y = 575; ctx.font = `900 ${lab.length > 10 ? 20 : 24}px ${FONT}`;
             const w = Math.max(150, Math.min(190, ctx.measureText(lab).width + 30));
             ctx.fillStyle = colOf(lab); ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, x - w / 2, y - 36, w, 72, 10); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lab, x, y + 2);
+            globalThis.EMPIRE_FIT_TEXT(ctx, lab, x, y + 2, w, 72, { size: lab.length > 10 ? 20 : 24, color: '#fff', pad: 10 });
           });
           if (lt > 2.3) drawStamp(ctx, stampText, W / 2, 235, popEase(clamp((lt - 2.3) / 0.28, 0, 1)), '#dc2626', '#fef08a', -0.04);
           return;
@@ -714,12 +716,12 @@ function render_war_room_sandtable(ctx, t, p, info) {
         // North Block (labelA)
         ctx.fillStyle = '#d97706'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
         rRect(ctx, ax - 95, ay - 36, 190, 72, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.font = `900 24px ${FONT}`; ctx.fillText(labelA, ax, ay + 2);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; globalThis.EMPIRE_FIT_TEXT(ctx, labelA, ax, ay + 2, 190, 72, { size: 24, color: '#fff', pad: 10 });
 
         // South Block (labelB)
         ctx.fillStyle = '#059669';
         rRect(ctx, bx - 95, by - 36, 190, 72, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#fff'; ctx.fillText(labelB, bx, by + 2);
+        globalThis.EMPIRE_FIT_TEXT(ctx, labelB, bx, by + 2, 190, 72, { size: 24, color: '#fff', pad: 10 });
 
         // Glowing Chalk Tactical Arrows splitting them apart
         const arrowP = smooth(0.4, 1.8, lt);
@@ -996,7 +998,7 @@ function render_royal_powerpoint(ctx, t, p, info) {
         rRect(ctx, 595, 72, 1210, 685, 18); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#1e3a8a'; ctx.fillRect(601, 78, 1198, 96);
         ctx.fillStyle = '#fef08a'; ctx.font = `900 42px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(slideTitle, 1200, 126);
+        if (ctx.measureText(slideTitle).width <= 1150) ctx.fillText(slideTitle, 1200, 126); else globalThis.EMPIRE_FIT_TEXT(ctx, slideTitle, 1200, 126, 1198, 96, { size: 42, color: '#fef08a', pad: 20 });
 
         // 3 Bold KPI Pills popping in sequentially
         const metrics = [
@@ -1010,7 +1012,7 @@ function render_royal_powerpoint(ctx, t, p, info) {
           ctx.save(); ctx.translate(800 + i * 395, 240); ctx.scale(mp, mp);
           ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5;
           rRect(ctx, -172, -38, 344, 76, 14); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#fff'; ctx.font = `900 28px ${FONT}`; ctx.fillText(txt, 0, 2);
+          ctx.fillStyle = '#fff'; ctx.font = `900 28px ${FONT}`; if (ctx.measureText(txt).width <= 316) ctx.fillText(txt, 0, 2); else globalThis.EMPIRE_FIT_TEXT(ctx, txt, 0, 1, 344, 76, { size: 28, color: '#fff', pad: 12 });
           ctx.restore();
         });
 
@@ -1089,7 +1091,7 @@ function render_all_hands_balcony(ctx, t, p, info) {
           ctx.beginPath(); ctx.moveTo(bx, 137); ctx.lineTo(bx + 120, 137); ctx.lineTo(bx + 120, 560);
           ctx.lineTo(bx + 60, 620); ctx.lineTo(bx, 560); ctx.closePath(); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#fef08a'; ctx.font = `900 22px ${FONT}`; ctx.textAlign = 'center';
-          ctx.fillText(bannerText, bx + 60, 355);
+          if (ctx.measureText(bannerText).width <= 104) ctx.fillText(bannerText, bx + 60, 355); else globalThis.EMPIRE_FIT_TEXT(ctx, bannerText, bx + 60, 350, 120, 400, { size: 34, color: '#fef08a', pad: 10 });   // (Claude) hanging banner: stacked
         });
 
         // Emperor on Elevated Balcony Podium with Brass Megaphone
@@ -1098,7 +1100,7 @@ function render_all_hands_balcony(ctx, t, p, info) {
         rRect(ctx, 640, 440, 640, 115, 12); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#991b1b'; rRect(ctx, 845, 456, 230, 82, 8); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#facc15'; ctx.font = `900 28px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(bannerText, W / 2, 498);
+        if (ctx.measureText(bannerText).width <= 210) ctx.fillText(bannerText, W / 2, 498); else globalThis.EMPIRE_FIT_TEXT(ctx, bannerText, W / 2, 497, 230, 82, { size: 28, color: '#facc15', pad: 10 });
 
         // Speech bubble from Emperor
         if (lt > 0.35) {

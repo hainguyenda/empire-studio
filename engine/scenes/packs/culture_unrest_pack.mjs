@@ -31,6 +31,7 @@
 
       function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.06) {
         if (pop <= 0.01) return;
+        const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 44, pad: 68, min: 300, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
         ctx.save();
         ctx.translate(x, y); ctx.rotate(rot); ctx.scale(pop, pop);
         ctx.font = `900 44px ${FONT}`;
@@ -45,6 +46,7 @@
 
       function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 540) {
         if (pop <= 0.01) return;
+        if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tail, maxW, { font: 27, pad: 52, min: 210, bh: 74, shrink: true })) return;   // long text: wrap / shrink (engine/text_fit.mjs)
         ctx.save();
         ctx.translate(x, y); ctx.scale(pop, pop);
         ctx.font = `900 27px ${FONT}`;
@@ -149,6 +151,7 @@
       }
 
       function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'proud', dir = 1, sweat = false, soot = false }) {
+        globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
         ctx.save();
         ctx.translate(x, y);
         ctx.fillStyle = soot ? '#27272a' : '#ffffff';
@@ -811,7 +814,7 @@
           ctx.fillStyle = '#e7e5e4'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
           rRect(ctx, 770, 610, 380, 225, 12); ctx.fill(); ctx.stroke();
           ctx.fillStyle = '#92400e'; ctx.font = `900 30px ${FONT}`; ctx.textAlign = 'center';
-          ctx.fillText(p.plaque_text ? String(p.plaque_text) : 'OUR GLORIOUS CEO', W / 2, 725, 350);
+          { const pt = p.plaque_text ? String(p.plaque_text) : 'OUR GLORIOUS CEO'; if (ctx.measureText(pt).width <= 350) ctx.fillText(pt, W / 2, 725, 350); else globalThis.EMPIRE_FIT_TEXT(ctx, pt, W / 2, 722, 380, 150, { size: 30, color: '#92400e', pad: 18 }); }
 
           // Napoleonic episode + who "general": a proud white-marble Murat (plumed bicorne, one arm straight up holding a laundry bucket like a sword)
           const grand = who === 'general' && globalThis.EMPIRE_ERA === 'napoleonic';

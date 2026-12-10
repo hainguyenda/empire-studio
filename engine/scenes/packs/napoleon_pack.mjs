@@ -36,6 +36,7 @@ function rRect(ctx, x, y, w, h, r) {
 
 function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.05) {
   if (pop <= 0.01 || !text) return;
+  const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 46, pad: 76, min: 300, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot);
@@ -87,6 +88,7 @@ function drawTag(ctx, text, x, y, bgCol, txtCol = '#ffffff', size = 30) {
 
 function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 540) {
   if (pop <= 0.01 || !text) return;
+  if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tail, maxW, { font: 30, pad: 58, min: 220, bh: 78, shrink: true })) return;   // long text: wrap / shrink (engine/text_fit.mjs)
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(pop, pop);
@@ -145,6 +147,8 @@ function drawBurst(ctx, x, y, text, pop, col = '#fde047', txtCol = INK) {
   ctx.fill();
   ctx.stroke();
   ctx.font = `900 50px ${FONT}`;
+  { const _w = ctx.measureText(text).width; if (_w > 198) ctx.font = `900 ${Math.max(25, Math.floor(50 * 198 / _w))}px ${FONT}`; }   // long word: shrink to stay inside the burst
+  if (ctx.measureText(text).width > 198 * 1.02) { globalThis.EMPIRE_FIT_TEXT(ctx, text, 0, 3, 218, 125, { size: 50, color: txtCol, stroke: '#ffffff', strokeWidth: 6, pad: 4 }); ctx.restore(); return; }   // still too long: two lines
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineWidth = 6;
@@ -286,6 +290,7 @@ function drawFace(ctx, face, R, dir = 1, sweat = false) {
 }
 
 function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', dir = 1, sweat = false, beard = '#ea580c' }) {
+  globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
   ctx.save();
   ctx.translate(x, y);
   // White egg head with crescent rim shading
@@ -797,7 +802,7 @@ function drawWagon(ctx, { x = 0, y = 0, scale = 1, dir = 1, phase = 0, cargo = '
   ctx.strokeStyle = INK; ctx.lineWidth = 4;
   // cargo peeking out / canvas cover
   if (cargo === 'bread') { ctx.fillStyle = '#d97706'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(-84 + i * 36, -100, 20, 12, 0.2, 0, TAU); ctx.fill(); ctx.stroke(); } }
-  else if (cargo === 'barrels') { for (let i = 0; i < 4; i++) { ctx.fillStyle = '#b45309'; rRect(ctx, -100 + i * 44, -132, 36, 42, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f8fafc'; ctx.fillRect(-94 + i * 44, -118, 24, 12); ctx.fillStyle = INK; ctx.font = `900 10px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('FLOUR', -82 + i * 44, -109); } }
+  else if (cargo === 'barrels') { for (let i = 0; i < 4; i++) { ctx.fillStyle = '#b45309'; rRect(ctx, -100 + i * 44, -132, 36, 42, 8); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f8fafc'; ctx.fillRect(-97 + i * 44, -118, 30, 12); ctx.fillStyle = INK; ctx.font = `900 7px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('FLOUR', -82 + i * 44, -109, 27); } }
   else if (cargo === 'meat') { for (let i = 0; i < 4; i++) { ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.ellipse(-80 + i * 44, -108, 22, 16, -0.3, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(-62 + i * 44, -118, 6, 0, TAU); ctx.fill(); ctx.stroke(); } }
   else if (cargo === 'grain') { ctx.fillStyle = '#e7d3a1'; for (let i = 0; i < 4; i++) { rRect(ctx, -100 + i * 44, -132, 36, 44, 12); ctx.fill(); ctx.stroke(); } }
   if (cover) {
@@ -1098,11 +1103,11 @@ function render_grande_armee_march(ctx, t, p) {
   const bt = p.banner_text || 'THE GRAND ARMY';
   const bp = popEase(clamp((t - 0.3) / 0.35, 0, 1));
   if (bp > 0.01) { ctx.save(); ctx.translate(960, 96); ctx.scale(bp, bp);
-    ctx.font = `900 46px ${FONT}`; const bw = ctx.measureText(bt).width + 120;
+    ctx.font = `900 46px ${FONT}`; const bw = Math.min(1400, ctx.measureText(bt).width + 120);
     ctx.fillStyle = '#7f1d1d'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
     for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * bw / 2, -26); ctx.lineTo(sd * (bw / 2 + 60), -26); ctx.lineTo(sd * (bw / 2 + 40), 8); ctx.lineTo(sd * (bw / 2 + 60), 42); ctx.lineTo(sd * bw / 2, 42); ctx.closePath(); ctx.fill(); ctx.stroke(); }
     ctx.fillStyle = '#dc2626'; rRect(ctx, -bw / 2, -40, bw, 80, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(bt, 0, 2);
+    ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (ctx.measureText(bt).width <= bw - 60) ctx.fillText(bt, 0, 2); else globalThis.EMPIRE_FIT_TEXT(ctx, bt, 0, 2, bw, 80, { size: 46, color: '#fef08a', pad: 20 });
     ctx.restore(); }
   drawStamp(ctx, p.stamp_text || (spring ? 'BACK HOME ALIVE!' : 'SLOW AND STEADY'), 1460, 290, popEase(clamp((t - 3.1) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.06);
 }
@@ -1204,7 +1209,7 @@ function render_supply_depot_wagons(ctx, t, p) {
   ctx.fillRect(1272, 520, 30, 290); ctx.strokeRect(1272, 520, 30, 290); ctx.fillRect(1440, 520, 30, 290); ctx.strokeRect(1440, 520, 30, 290);
   ctx.fillStyle = '#fef3c7'; rRect(ctx, 1220, 470, 300, 84, 12); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#7f1d1d'; ctx.font = `900 50px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(p.sign_text || 'DEPOT #3', 1370, 513, 272);
+  { const st = p.sign_text || 'DEPOT #3'; if (ctx.measureText(st).width <= 272) ctx.fillText(st, 1370, 513, 272); else globalThis.EMPIRE_FIT_TEXT(ctx, st, 1370, 512, 300, 84, { size: 50, color: '#7f1d1d', pad: 12 }); }
   // wagons rolling in, big in the foreground
   const N = 4, span = 1900, cargos = ['bread', 'barrels', 'meat', 'bread'];
   const wag = [];
@@ -1246,9 +1251,9 @@ function render_lice_laundry_camp(ctx, t, p) {
       ctx.fillStyle = 'rgba(120,113,108,0.5)'; ctx.beginPath(); ctx.arc(12, 66, 5, 0, TAU); ctx.fill(); }
     ctx.fillStyle = '#a16207'; ctx.fillRect(-4, -10, 8, 18); ctx.restore(); });
   // sign
-  ctx.fillStyle = '#78350f'; ctx.fillRect(150, 470, 20, 300); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.strokeRect(150, 470, 20, 300);
-  ctx.save(); ctx.translate(160, 470); ctx.rotate(-0.05); ctx.fillStyle = '#fef3c7'; ctx.lineWidth = 7; rRect(ctx, -150, -100, 300, 100, 12); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#1d4ed8'; ctx.font = `900 44px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.sign_text || 'LAUNDRY DAY', 0, -50, 276); ctx.restore();
+  ctx.fillStyle = '#78350f'; ctx.fillRect(205, 470, 20, 300); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.strokeRect(205, 470, 20, 300);
+  ctx.save(); ctx.translate(215, 470); ctx.rotate(-0.05); ctx.fillStyle = '#fef3c7'; ctx.lineWidth = 7; rRect(ctx, -170, -110, 340, 110, 12); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; globalThis.EMPIRE_FIT_TEXT(ctx, p.sign_text || 'LAUNDRY DAY', 0, -55, 340, 110, { size: 44, color: '#1d4ed8' }); ctx.restore();
   // burning straw beds (right)
   for (let k = 0; k < 7; k++) { const a = (t * 0.4 + k / 7) % 1; drawSmoke(ctx, 1640 + a * 80, 700 - a * 560, 30 + a * 60, 0.5 * (1 - a), '120,113,108'); }
   ctx.fillStyle = '#eab308'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
@@ -1705,9 +1710,9 @@ function render_moscow_burning(ctx, t, p) {
   }
   // the emperor alone in the middle, next to a wooden sign
   if (p.sign_text) { const sx = 1180, sy = 930; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillStyle = '#78350f'; ctx.fillRect(sx - 9, sy - 200, 18, 200); ctx.strokeRect(sx - 9, sy - 200, 18, 200);
-    ctx.font = `900 36px ${FONT}`; const tw = Math.max(260, ctx.measureText(String(p.sign_text)).width + 60);
+    ctx.font = `900 36px ${FONT}`; const tw = Math.min(560, Math.max(260, ctx.measureText(String(p.sign_text)).width + 60));
     ctx.save(); ctx.translate(sx, sy - 220); ctx.rotate(0.04); ctx.fillStyle = '#a16207'; rRect(ctx, -tw / 2, -50, tw, 92, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.sign_text), 0, -4); ctx.restore(); }
+    ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (ctx.measureText(String(p.sign_text)).width <= tw - 40) ctx.fillText(String(p.sign_text), 0, -4); else globalThis.EMPIRE_FIT_TEXT(ctx, String(p.sign_text), 0, -4, tw, 92, { size: 36, color: '#fef3c7', pad: 14 }); ctx.restore(); }
   drawChar(ctx, { x: 900, y: 935, scale: 2.2, dir: 1, role: 'king', cape: true, face: fire > 0.3 ? 'terrified' : 'deadInside', sweat: fire > 0.3, pose: 'idle', phase: t * 0.6 });
   drawStamp(ctx, p.stamp_text, W / 2, 180, popEase(clamp((t - (phase === 'empty' ? 2.6 : 3.3)) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
 }
@@ -1725,7 +1730,7 @@ function snowField(ctx, t) {
 function snowball(ctx, x, y, r = 12) { ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke(); }
 function bannerStrip(ctx, text) {
   if (!text) return; ctx.save(); ctx.fillStyle = 'rgba(17,24,39,0.88)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; rRect(ctx, 420, 26, 1080, 78, 16); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#fef08a'; ctx.font = `900 38px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(text), W / 2, 66, 1040); ctx.restore();
+  ctx.fillStyle = '#fef08a'; ctx.font = `900 38px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (ctx.measureText(String(text)).width <= 1040) ctx.fillText(String(text), W / 2, 66, 1040); else globalThis.EMPIRE_FIT_TEXT(ctx, String(text), W / 2, 66, 1080, 78, { size: 38, color: '#fef08a', pad: 18 }); ctx.restore();
 }
 function render_snowball_fight(ctx, t, p) {
   p = p || {};
@@ -1853,8 +1858,8 @@ function render_horseshoe_forge(ctx, t, p) {
   ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(280, 640, 92 - fl * 0.3, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(280, 640, 54, Math.PI, 0); ctx.closePath(); ctx.fill();
   const g = ctx.createRadialGradient(280, 600, 20, 280, 600, 520); g.addColorStop(0, 'rgba(251,146,60,0.32)'); g.addColorStop(1, 'rgba(251,146,60,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 1080);
   // wooden sign
-  if (p.sign_text) { ctx.save(); ctx.translate(800, 150); ctx.rotate(-0.03); ctx.font = `900 34px ${FONT}`; const tw = Math.max(320, ctx.measureText(String(p.sign_text)).width + 60);
-    ctx.fillStyle = '#a16207'; ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, -tw / 2, -44, tw, 88, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.sign_text), 0, 2); ctx.restore(); }
+  if (p.sign_text) { ctx.save(); ctx.translate(800, 150); ctx.rotate(-0.03); ctx.font = `900 34px ${FONT}`; const tw = Math.min(620, Math.max(320, ctx.measureText(String(p.sign_text)).width + 60));
+    ctx.fillStyle = '#a16207'; ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, -tw / 2, -44, tw, 88, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (ctx.measureText(String(p.sign_text)).width <= tw - 40) ctx.fillText(String(p.sign_text), 0, 2); else globalThis.EMPIRE_FIT_TEXT(ctx, String(p.sign_text), 0, 2, tw, 86, { size: 34, color: ctx.fillStyle, pad: 14 }); ctx.restore(); }
   // anvil + smith + hammer
   ctx.fillStyle = '#334155'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(640, 760); ctx.lineTo(880, 760); ctx.lineTo(920, 730); ctx.lineTo(600, 730); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillRect(700, 760, 120, 110); ctx.strokeRect(700, 760, 120, 110); ctx.fillRect(660, 870, 200, 26); ctx.strokeRect(660, 870, 200, 26);
@@ -2090,9 +2095,9 @@ function render_boiling_water_wall(ctx, t, p) {
   ctx.strokeStyle = 'rgba(42,26,31,0.3)'; ctx.lineWidth = 3; for (let y = TOP + 30; y < H; y += 56) for (let x = (Math.round(y / 56) % 2) * 60; x < EDGE; x += 120) ctx.strokeRect(x, y, 120, 56);
   ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = INK; ctx.lineWidth = 4; rRect(ctx, -20, TOP - 12, EDGE + 26, 20, 8); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#78716c'; for (let k = 0; k < 7; k++) { const sx = 30 + k * 44, sy = GY + 20 - k * 48; ctx.fillRect(sx, sy, 60, 48); ctx.strokeRect(sx, sy, 60, 48); }   // inner stairs
-  if (p.sign_text) { ctx.save(); ctx.translate(620, 760); ctx.rotate(-0.03); ctx.font = `900 34px ${FONT}`; const tw = Math.max(300, ctx.measureText(String(p.sign_text)).width + 60);
+  if (p.sign_text) { ctx.save(); ctx.translate(620, 760); ctx.rotate(-0.03); ctx.font = `900 34px ${FONT}`; const tw = Math.min(560, Math.max(300, ctx.measureText(String(p.sign_text)).width + 60));
     ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-tw / 3, -42); ctx.lineTo(0, -90); ctx.lineTo(tw / 3, -42); ctx.stroke();
-    ctx.fillStyle = '#a16207'; ctx.lineWidth = 5; rRect(ctx, -tw / 2, -42, tw, 84, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.sign_text), 0, 2); ctx.restore(); }
+    ctx.fillStyle = '#a16207'; ctx.lineWidth = 5; rRect(ctx, -tw / 2, -42, tw, 84, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (ctx.measureText(String(p.sign_text)).width <= tw - 40) ctx.fillText(String(p.sign_text), 0, 2); else globalThis.EMPIRE_FIT_TEXT(ctx, String(p.sign_text), 0, 2, tw, 86, { size: 34, color: ctx.fillStyle, pad: 14 }); ctx.restore(); }
   // ladders against the outer face (ice: glazed)
   const LAD = [[1230, GY + 10, EDGE + 4, TOP + 40], [1380, GY + 20, EDGE + 4, TOP + 120], [1530, GY + 30, EDGE + 4, TOP + 200]];
   const lp = (L, u) => [lerp(L[0], L[2], u), lerp(L[1], L[3], u)];
@@ -2163,11 +2168,11 @@ function render_duel_napoleon(ctx, t, p) {
   ctx.restore();
   // arcade health bars
   const hpL = 1 - 0.35 * smooth(0.4, 2.0, t), hpR = done ? 0 : 1 - 0.45 * smooth(0.6, 2.2, t);
-  const bar = (x, w, v, col, name, right) => { ctx.fillStyle = '#111827'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; rRect(ctx, x, 40, w, 46, 10); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = col; rRect(ctx, right ? x + 6 + (w - 12) * (1 - v) : x + 6, 46, (w - 12) * v, 34, 7); ctx.fill();
-    ctx.fillStyle = '#fef08a'; ctx.font = `900 30px ${FONT}`; ctx.textAlign = right ? 'right' : 'left'; ctx.textBaseline = 'middle'; ctx.fillText(String(name).toUpperCase(), right ? x + w : x, 112); };
+  const bar = (x, w, v, col, name, right) => { ctx.fillStyle = '#111827'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; rRect(ctx, x, 64, w, 46, 10); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col; rRect(ctx, right ? x + 6 + (w - 12) * (1 - v) : x + 6, 70, (w - 12) * v, 34, 7); ctx.fill();
+    ctx.fillStyle = '#fef08a'; ctx.font = `900 30px ${FONT}`; ctx.textAlign = right ? 'right' : 'left'; ctx.textBaseline = 'middle'; ctx.fillText(String(name).toUpperCase(), right ? x + w : x, 136); };
   bar(120, 720, hpL, '#dc2626', p.left_name || 'MURAT', false); bar(1080, 720, hpR, '#166534', p.right_name || 'COSSACK CHIEF', true);
-  ctx.fillStyle = '#fef08a'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.font = `900 64px ${FONT}`; ctx.textAlign = 'center'; ctx.strokeText('VS', W / 2, 66); ctx.fillText('VS', W / 2, 66);
+  ctx.fillStyle = '#fef08a'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.font = `900 64px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.strokeText('VS', W / 2, 88); ctx.fillText('VS', W / 2, 88); ctx.textBaseline = 'alphabetic';
   if (t > fin) drawBurst(ctx, 1150, 470, p.finisher_text || 'BUCKET BONK!', popEase(clamp((t - fin) / 0.15, 0, 1)) * (t < fin + 1.2 ? 1 : 0.9), '#fde047', '#dc2626');
   drawStamp(ctx, p.stamp_text, W / 2, 260, popEase(clamp((t - 3.4) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
 }

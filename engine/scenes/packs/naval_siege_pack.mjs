@@ -54,6 +54,7 @@ function drawSkyGround(ctx, skyTop, skyBot, groundCol, horizonY = 720) {
 
 function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.05) {
         if (pop <= 0.01) return;
+        const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 44, pad: 72, min: 300, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(rot);
@@ -78,6 +79,7 @@ function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', 
 
 function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 540) {
         if (pop <= 0.01) return;
+        if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tail, maxW, { font: 30, pad: 58, min: 210, bh: 78, shrink: true })) return;   // long text: wrap / shrink (engine/text_fit.mjs)
         ctx.save();
         ctx.translate(x, y);
         ctx.scale(pop, pop);
@@ -241,6 +243,7 @@ function drawFace(ctx, face, R, dir = 1, sweat = false) {
       }
 
 function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', dir = 1, sweat = false }) {
+        globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
         ctx.save();
         ctx.translate(x, y);
         // Round egg white head with cool shading
@@ -1040,7 +1043,7 @@ function render_shipyard_hackathon(ctx, t, p, info) {
         ctx.fillStyle = '#fef08a'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
         rRect(ctx, -148, -46, 296, 92, 6); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#991b1b'; ctx.font = `900 20px ${FONT}`; ctx.textAlign = 'center';
-        ctx.fillText(noteText, 0, 6);
+        ctx.fillText(noteText, 0, 6, 272);
         ctx.restore();
 
         // Top HUD Progress Bar: 0/12 -> 12/12 FIRE BARGES READY
@@ -1265,7 +1268,7 @@ function render_enemy_camp_panic(ctx, t, p, info) {
         ctx.fillStyle = '#991b1b'; ctx.font = `900 22px ${FONT}`; ctx.textAlign = 'center';
         ctx.fillText('LEAKED INTEL:', 0, -18);
         ctx.fillStyle = INK; ctx.font = `900 18px ${FONT}`;
-        ctx.fillText(scrollText, 0, 22);
+        ctx.fillText(scrollText, 0, 22, 330);
         ctx.restore();
 
         // Center & Right: 4 Panicking Venetian/Crusader soldiers sprinting chaotically!
@@ -1443,7 +1446,7 @@ function render_harbor_iron_chain(ctx, t, p, info) {
           ctx.fillStyle = '#ffffff'; ctx.font = `900 22px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText('LOCKED', 0, -12);
           ctx.fillStyle = '#fef08a'; ctx.font = `900 18px ${FONT}`;
-          ctx.fillText(shieldLabel, 0, 18);
+          ctx.fillText(shieldLabel, 0, 18, 120);
           ctx.restore();
 
           drawStamp(ctx, stampText, W / 2, 145, popEase(clamp((dt - 0.15) / 0.28, 0, 1)), '#0369a1', '#fef08a', -0.03);

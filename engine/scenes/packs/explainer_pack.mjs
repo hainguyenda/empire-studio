@@ -30,6 +30,7 @@
 
       function drawStamp(ctx, text, x, y, pop, bgCol = '#dc2626', txtCol = '#fef08a', rot = -0.06) {
         if (pop <= 0.01) return;
+        const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, x, y, { font: 44, pad: 68, min: 300, h: 84 }); if (_fx) { x = _fx.x; y = _fx.y; pop *= _fx.k; }
         ctx.save();
         ctx.translate(x, y); ctx.rotate(rot); ctx.scale(pop, pop);
         ctx.font = `900 44px ${FONT}`;
@@ -44,6 +45,7 @@
 
       function drawBubble(ctx, x, y, text, pop = 1, tail = 'down', maxW = 540) {
         if (pop <= 0.01) return;
+        if (globalThis.EMPIRE_BUBBLE && globalThis.EMPIRE_BUBBLE(ctx, x, y, text, pop, tail, maxW, { font: 27, pad: 52, min: 210, bh: 74, shrink: true })) return;   // long text: wrap / shrink (engine/text_fit.mjs)
         ctx.save();
         ctx.translate(x, y); ctx.scale(pop, pop);
         ctx.font = `900 27px ${FONT}`;
@@ -129,6 +131,7 @@
       }
 
       function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'proud', dir = 1, sweat = false }) {
+        globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
         ctx.save();
         ctx.translate(x, y);
         ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3.8, R * 0.11);
@@ -461,8 +464,12 @@
             ctx.fillStyle = sl.col; ctx.strokeStyle = INK; ctx.lineWidth = 7;
             ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 315, sl.a0, sl.a1); ctx.closePath(); ctx.fill(); ctx.stroke();
             ctx.fillStyle = '#ffffff'; ctx.font = `900 28px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = INK;
-            ctx.strokeText(sl.lbl, Math.cos(mid) * 185, Math.sin(mid) * 185);
-            ctx.fillText(sl.lbl, Math.cos(mid) * 185, Math.sin(mid) * 185);
+            let lr = 185;
+            { const limAt = r => Math.min(300, sl.a1 - sl.a0 >= 2.4 ? 1e9 : 2 * r * Math.sin(Math.min(Math.PI, sl.a1 - sl.a0) / 2), 2 * (300 - r * Math.abs(Math.cos(mid)))) - 16, w = ctx.measureText(sl.lbl).width;   // (Claude) long labels stay inside their slice
+              if (w > limAt(185) && sl.a1 - sl.a0 > 1.6) lr = 105;   // a big slice: move the label in toward the centre, where it is wide
+              const lim = limAt(lr); if (w > lim) ctx.font = `900 ${Math.max(16, Math.floor(28 * lim / w))}px ${FONT}`; }
+            ctx.strokeText(sl.lbl, Math.cos(mid) * lr, Math.sin(mid) * lr);
+            ctx.fillText(sl.lbl, Math.cos(mid) * lr, Math.sin(mid) * lr);
             ctx.restore();
           });
           ctx.restore();

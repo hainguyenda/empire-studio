@@ -34,10 +34,10 @@ export default function stats_dashboard(ctx, S) {
     ctx.save(); ctx.translate(x + cw / 2, y0 + ch / 2 + lift); ctx.scale(sc, sc); ctx.translate(-cw / 2, -ch / 2);
     roundRect(ctx, 0, 0, cw, ch, 26); ctx.fillStyle = '#f3e3c3'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = focus ? (v < m.low ? '#d62839' : '#2a9d8f') : INK; ctx.stroke();
     roundRect(ctx, 0, 0, cw, 80, 26); ctx.fillStyle = m.col; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
-    label(ctx, m.name, cw / 2, 42, { size: 40, fill: '#fff', lw: 8 });
+    label(ctx, m.name, cw / 2, 42, { size: 40, fill: '#fff', lw: 8, maxW: cw - 30 });
     icon(ctx, m.k, cw / 2, 165, 1.25);
     const pk = d < Infinity && d < 12 ? 1 + 0.12 * Math.sin(Math.PI * d / 12) : 1;
-    label(ctx, v.toLocaleString('en-US') + m.unit, cw / 2, 290, { size: m.unit.length > 3 ? 64 : 80, fill: v < m.low ? '#d62839' : INK, stroke: '#fff', lw: 8, scale: pk });
+    label(ctx, v.toLocaleString('en-US') + m.unit, cw / 2, 290, { size: m.unit.length > 3 ? 64 : 80, fill: v < m.low ? '#d62839' : INK, stroke: '#fff', lw: 8, scale: pk, maxW: cw - 44 });
     // bar
     roundRect(ctx, 30, 360, cw - 60, 30, 15); ctx.fillStyle = '#d9c6a3'; ctx.fill(); ctx.lineWidth = 4; ctx.stroke();
     const fr = clamp(v / m.max); if (fr > 0.02) { roundRect(ctx, 30, 360, (cw - 60) * fr, 30, 15); ctx.fillStyle = v < m.low ? '#d62839' : '#2a9d8f'; ctx.fill(); ctx.stroke(); }
@@ -61,7 +61,7 @@ export default function stats_dashboard(ctx, S) {
     drawPuppet(ctx, { x: W - 215, y: 1000 + 140 * (1 - k), scale: 4.4, dir: -1, role: 'king', cape: true, face, phase: (S.f / 40) % 1, mode: face === 'delight' ? 'cheer' : 'idle' });
     ctx.restore();
   }
-  if (p.caption) label(ctx, p.caption, (W - 340) / 2, 770, { size: 46, fill: '#fff', box: '#9b2226', lw: 0, alpha: clamp((S.d - 8) / 6), scale: backOut((S.d - 8) / 10) });
+  if (p.caption) label(ctx, p.caption, (W - 340) / 2, 770, { size: 46, fill: '#fff', box: '#9b2226', lw: 0, maxW: W - 340 - 120, alpha: clamp((S.d - 8) / 6), scale: backOut((S.d - 8) / 10) });
   const sh = since(S, 'shake'); if (sh < 10) { ctx.fillStyle = `rgba(214,40,57,${0.25 * (1 - sh / 10)})`; ctx.fillRect(0, 0, W, H); }
   vignette(ctx, .5);
 }

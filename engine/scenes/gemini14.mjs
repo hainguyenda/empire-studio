@@ -268,6 +268,7 @@
         const hipY = -legLen + bob;
         const shoulderY = hipY - torsoH * 0.74;
         const headY = hipY - torsoH - headR * 0.72;
+        globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, 0, headY, headR);
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
@@ -541,6 +542,7 @@
 
       function drawStampBanner(ctx, text, cx, cy, pop, bgCol, txtCol, rot = -0.07) {
         if (pop <= 0.01) return;
+        const _fx = globalThis.EMPIRE_STAMP_FIX && globalThis.EMPIRE_STAMP_FIX(ctx, text, cx, cy, { font: 44, pad: 72, min: 360, h: 88 }); if (_fx) { cx = _fx.x; cy = _fx.y; pop *= _fx.k; }
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(rot);
@@ -603,7 +605,7 @@
         ctx.fillStyle = '#334155'; rrect(ctx, 210, 210, 580, 380, 18); ctx.fill(); ctx.stroke();
         ctx.fillStyle = '#0f172a'; rrect(ctx, 236, 236, 528, 328, 8); ctx.fill();
         ctx.fillStyle = '#ef4444'; ctx.font = `900 44px ${FONT_UI}`; ctx.textAlign = 'center';
-        ctx.fillText(p.kpi_text || 'Q4 BUDGET: -42%', 500, 365);
+        { const kt = p.kpi_text || 'Q4 BUDGET: -42%', kw = ctx.measureText(kt).width; if (kw <= 490) ctx.fillText(kt, 500, 365); else globalThis.EMPIRE_FIT_TEXT(ctx, kt, 500, 350, 528, 130, { size: 44, color: '#ef4444', family: FONT_UI, pad: 18 }); }   // (Claude) fit the screen
         ctx.fillStyle = '#94a3b8'; ctx.font = `700 22px ${FONT_UI}`;
         ctx.fillText('10:00 PM · FRIDAY NIGHT', 500, 430);
         // Tired worker
@@ -884,6 +886,8 @@
           ctx.scale(pulse, pulse);
           ctx.font = `900 32px ${FONT_UI}`;
           const pw = Math.max(185, ctx.measureText(r.tag).width + 52);
+          { const m = ctx.getTransform(), top = m.f - 30 * m.d, L = m.e - (pw / 2 + 4) * m.a, R = m.e + (pw / 2 + 4) * m.a;   // (Claude) keep the pill on screen when the camera zooms
+            ctx.translate(L < 10 ? (10 - L) / m.a : R > W - 10 ? (W - 10 - R) / m.a : 0, top < 10 ? 178 : 0); }   // no room above the castle: the pill goes under the region name
           ctx.fillStyle = '#c82333';
           ctx.strokeStyle = INK_DARK;
           ctx.lineWidth = 5;

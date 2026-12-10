@@ -9,8 +9,9 @@ import { FONT, clamp, backOut } from './draw.mjs';
 import { isDialogue, speakerName } from '../core/speakers.mjs';
 
 export const SW = 1080, SH = 1920, LW = 1920, LH = 1080;
-const MID_H = Math.round(SH * 0.6), MID_Y = 300, CROP = LW * SW / LW / (MID_H / LH);   // source width shown in the middle (~1012 px)
-const SAFE_R = 180, SAFE_B = 280, SUB_FONT = 70;
+const MID_H = Math.round(SH * 0.6), MID_Y = 280, CROP = LW * SW / LW / (MID_H / LH);   // source width shown in the middle (~1012 px)
+// Shorts safe area (YouTube / Reels / TikTok): top ~140 px search bar, bottom ~420 px channel name + caption, right ~140 px buttons
+const SAFE_T = 140, SAFE_R = 150, SAFE_B = 420, SUB_FONT = 68;
 
 // scenes whose subject is not a character's head (charts, maps, documents): fixed focus x on the 16:9 frame
 export const SHORT_FOCUS = {
@@ -47,11 +48,14 @@ export function makeShort(land) {
     ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, MID_Y - 6, SW, 6); ctx.fillRect(0, MID_Y + MID_H, SW, 6);
     const t = f / TL.fps;
     if (f >= endF) return endCard(ctx, (f - endF) / TL.fps, TL);
-    if (TL.meta.hook_text && t < 2.5) hook(ctx, String(TL.meta.hook_text), t);
+    const hookOn = TL.meta.hook_text && t < 2.5;
+    if (hookOn) hook(ctx, String(TL.meta.hook_text), t);
+    else if (p.caption) hook(ctx, String(p.caption), (f - beat.f0) / TL.fps, true);   // params.caption: a big line for this beat
     subtitles(ctx, f, beat, TL);
   };
 }
 
+const sp0 = ctx => ctx.measureText(' ').width;
 function wrap(ctx, words, maxW) {
   const lines = [[]]; let w = 0; const sp = ctx.measureText(' ').width;
   for (const x of words) { const ww = ctx.measureText(x.w).width; if (lines[lines.length - 1].length && w + sp + ww > maxW) { lines.push([]); w = 0; }
@@ -59,11 +63,11 @@ function wrap(ctx, words, maxW) {
   return lines;
 }
 
-function hook(ctx, text, t) {
-  const k = backOut(clamp(t / 0.35)), a = t > 2.2 ? clamp((2.5 - t) / 0.3) : 1; if (a <= 0) return;
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(SW / 2, 160); ctx.scale(k, k);
+function hook(ctx, text, t, hold = false) {
+  const k = backOut(clamp(t / 0.35)), a = !hold && t > 2.2 ? clamp((2.5 - t) / 0.3) : 1; if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(SW / 2, SAFE_T + 125); ctx.scale(k, k);
   let size = 86; ctx.font = `900 ${size}px ${FONT}`; let lines = wrap(ctx, text.split(/\s+/).map(w => ({ w })), SW - 120);
-  while ((lines.length > 3 || lines.length * size * 1.12 > 250 || lines.some(l => l.reduce((s, x) => s + x.ww, 0) > SW - 120)) && size > 44) { size -= 4; ctx.font = `900 ${size}px ${FONT}`; lines = wrap(ctx, text.split(/\s+/).map(w => ({ w })), SW - 120); }
+  while ((lines.length > 3 || lines.length * size * 1.12 > 240 || lines.some(l => l.reduce((s, x) => s + x.ww, 0) > SW - 120)) && size > 44) { size -= 4; ctx.font = `900 ${size}px ${FONT}`; lines = wrap(ctx, text.split(/\s+/).map(w => ({ w })), SW - 120); }
   const lh = size * 1.12, y0 = -((lines.length - 1) * lh) / 2;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   lines.forEach((ln, i) => { const s = ln.map(x => x.w).join(' '); ctx.lineWidth = size * 0.2; ctx.strokeStyle = '#000'; ctx.strokeText(s, 0, y0 + i * lh); ctx.fillStyle = '#fde047'; ctx.fillText(s, 0, y0 + i * lh); });
@@ -73,11 +77,16 @@ function hook(ctx, text, t) {
 function subtitles(ctx, f, beat, TL) {
   const ws = beat.words || []; if (!ws.length) return;
   ctx.save(); ctx.font = `900 ${SUB_FONT}px ${FONT}`; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  const left = 50, maxW = SW - left - SAFE_R - 10, lines = wrap(ctx, ws, maxW);
+  const left = 60, maxW = SW - left - SAFE_R - 10, lines = wrap(ctx, ws, maxW);
   // pages of two lines: show the page that holds the word being spoken
   const pages = []; for (let i = 0; i < lines.length; i += 2) pages.push(lines.slice(i, i + 2));
+  // two lines of a page: re-break them evenly so the last line is never one lonely word
+  for (let k = 0; k < pages.length; k++) { const pg = pages[k]; if (pg.length !== 2) continue; const words = pg.flat(), tot = words.reduce((s, w) => s + w.ww, 0) + sp0(ctx) * (words.length - 1);
+    let best = null; for (let cut = 1; cut < words.length; cut++) { const a = words.slice(0, cut), b = words.slice(cut), wa = a.reduce((s, w) => s + w.ww, 0) + sp0(ctx) * (a.length - 1), wb = tot - wa - sp0(ctx);
+      if (wa > maxW || wb > maxW) continue; const d = Math.abs(wa - wb); if (!best || d < best.d) best = { d, a, b }; }
+    if (best) pages[k] = [best.a, best.b]; }
   let pi = pages.findIndex(pg => pg.flat().some(w => f < w.f1 + 4)); if (pi < 0) pi = pages.length - 1;
-  const page = pages[pi], lh = SUB_FONT * 1.18, bottom = SH - SAFE_B - 20, y0 = bottom - (page.length - 1) * lh - SUB_FONT / 2, cx = left + maxW / 2, sp = ctx.measureText(' ').width;
+  const page = pages[pi], lh = SUB_FONT * 1.18, bottom = SH - SAFE_B - 30, y0 = bottom - (page.length - 1) * lh - SUB_FONT / 2, cx = left + maxW / 2, sp = ctx.measureText(' ').width;
   if (isDialogue(beat)) { const nm = speakerName(TL, beat.speaker).toUpperCase(); ctx.font = `900 34px ${FONT}`; const tw = ctx.measureText(nm).width + 36;
     ctx.fillStyle = '#60a5fa'; ctx.beginPath(); ctx.roundRect(cx - tw / 2, y0 - SUB_FONT / 2 - 64, tw, 48, 12); ctx.fill(); ctx.fillStyle = '#0b1020'; ctx.textAlign = 'center'; ctx.fillText(nm, cx, y0 - SUB_FONT / 2 - 39); ctx.font = `900 ${SUB_FONT}px ${FONT}`; }
   page.forEach((ln, li) => { const tw = ln.reduce((s, w) => s + w.ww, 0) + sp * (ln.length - 1); let x = cx - tw / 2; const y = y0 + li * lh;
@@ -88,16 +97,24 @@ function subtitles(ctx, f, beat, TL) {
 }
 
 function endCard(ctx, t, TL) {
-  ctx.fillStyle = `rgba(0,0,0,${0.55 * clamp(t / 0.25)})`; ctx.fillRect(0, 0, SW, SH);
-  const text = String(TL.meta.end_text || 'FULL STORY ON THE CHANNEL'), k = backOut(clamp(t / 0.35));
-  ctx.save(); ctx.translate(SW / 2, 820); ctx.scale(k, k);
-  let size = 92; ctx.font = `900 ${size}px ${FONT}`; let lines = wrap(ctx, text.split(/\s+/).map(w => ({ w })), SW - 140);
-  while (lines.length > 3 && size > 50) { size -= 4; ctx.font = `900 ${size}px ${FONT}`; lines = wrap(ctx, text.split(/\s+/).map(w => ({ w })), SW - 140); }
-  const lh = size * 1.12, y0 = -((lines.length - 1) * lh) / 2; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  lines.forEach((ln, i) => { const s = ln.map(x => x.w).join(' '); ctx.lineWidth = size * 0.2; ctx.strokeStyle = '#000'; ctx.strokeText(s, 0, y0 + i * lh); ctx.fillStyle = '#ffffff'; ctx.fillText(s, 0, y0 + i * lh); });
+  // like the long-video promo card: play logo, meta.end_text, meta.end_sub, then an arrow down to the Shorts "related video" link (bottom left)
+  ctx.fillStyle = `rgba(0,0,0,${0.5 * clamp(t / 0.25)})`; ctx.fillRect(0, 0, SW, SH);
+  const cw = 900, chh = 660, k = backOut(clamp(t / 0.45));
+  ctx.save(); ctx.translate(SW / 2, 780); ctx.scale(k, k); ctx.globalAlpha = clamp(t * 4);
+  ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 36; ctx.fillStyle = 'rgba(16,18,26,0.94)'; ctx.beginPath(); ctx.roundRect(-cw / 2, -chh / 2, cw, chh, 32); ctx.fill();
+  ctx.shadowBlur = 0; ctx.strokeStyle = '#ff3b30'; ctx.lineWidth = 5; ctx.stroke();
+  const beat = 1 + Math.sin(t * 5) * 0.05; ctx.save(); ctx.translate(0, -chh / 2 + 140); ctx.scale(beat, beat);
+  ctx.fillStyle = '#ff0033'; ctx.beginPath(); ctx.roundRect(-110, -76, 220, 152, 40); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(-30, -42); ctx.lineTo(50, 0); ctx.lineTo(-30, 42); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  const text = String(TL.meta.end_text || 'FULL STORY ON THE CHANNEL'); let size = 72; ctx.font = `900 ${size}px ${FONT}`; let lines = wrap(ctx, text.split(/\s+/).map(w => ({ w })), cw - 100);
+  while (lines.length > 2 && size > 44) { size -= 4; ctx.font = `900 ${size}px ${FONT}`; lines = wrap(ctx, text.split(/\s+/).map(w => ({ w })), cw - 100); }
+  lines.forEach((ln, i) => { ctx.fillStyle = '#ffffff'; ctx.fillText(ln.map(x => x.w).join(' '), 0, -chh / 2 + 290 + i * size * 1.1); });
+  let y = -chh / 2 + 290 + lines.length * size * 1.1 + 20;
+  if (TL.meta.end_sub) { ctx.font = `700 38px ${FONT}`; ctx.fillStyle = '#cbd5e1'; const sl = wrap(ctx, String(TL.meta.end_sub).split(/\s+/).map(w => ({ w })), cw - 120).slice(0, 3);
+    sl.forEach((ln, i) => ctx.fillText(ln.map(x => x.w).join(' '), 0, y + i * 50)); y += sl.length * 50 + 10; }
+  ctx.font = `800 42px ${FONT}`; ctx.fillStyle = '#ffbe76'; ctx.fillText(String(TL.meta.end_link_text || 'TAP THE LINK BELOW'), 0, Math.max(y + 40, chh / 2 - 60));
   ctx.restore();
-  // bouncing arrow pointing down (toward the channel name / subscribe button)
-  const by = 1130 + Math.abs(Math.sin(t * 6)) * 40;
-  ctx.save(); ctx.translate(SW / 2, by); ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#000'; ctx.lineWidth = 10; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(-40, -110); ctx.lineTo(40, -110); ctx.lineTo(40, 0); ctx.lineTo(95, 0); ctx.lineTo(0, 110); ctx.lineTo(-95, 0); ctx.lineTo(-40, 0); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore();
+  if (t > 0.6) {   // bouncing arrow down to the related-video link Shorts shows above the channel name
+    const bob = Math.sin(t * 6) * 18, ax = 300, ay = SH - SAFE_B + 20 + bob; ctx.save(); ctx.globalAlpha = clamp((t - 0.6) * 3);
+    ctx.fillStyle = '#ffbe76'; ctx.strokeStyle = '#000'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(ax - 18, ay - 90); ctx.lineTo(ax + 18, ay - 90); ctx.lineTo(ax + 18, ay); ctx.lineTo(ax + 50, ay); ctx.lineTo(ax, ay + 64); ctx.lineTo(ax - 50, ay); ctx.lineTo(ax - 18, ay); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore(); }
 }

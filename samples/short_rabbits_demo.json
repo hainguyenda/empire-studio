@@ -6,7 +6,8 @@
   "era": "napoleonic",
   "sound": "v2",
   "hook_text": "NAPOLEON LOST A BATTLE TO... RABBITS?!",
-  "end_text": "FULL STORY ON THE CHANNEL"
+  "end_text": "FULL STORY ON THE CHANNEL",
+  "end_sub": "How Napoleon marched 600,000 men into Russia, and what went wrong"
  },
  "cast": {
   "king": {
@@ -172,7 +173,7 @@
    "text": "They climb his legs, his coat, his hat. He retreats to his carriage.",
    "params": {
     "phase": "swarm",
-    "stamp_text": "RABBITS 1 · EMPEROR 0"
+    "caption": "RABBITS: 1  EMPEROR: 0"
    }
   },
   {

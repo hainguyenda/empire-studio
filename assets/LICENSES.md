@@ -24,4 +24,4 @@ gửi phản đối kèm link trang Freesound bên dưới.
 | march.mp3 (2:14) | quân hành, trống snare + kèn, hơi hài | "Colonel Chartered's March (music sample)" – DontCallMeTwinky – https://freesound.org/people/DontCallMeTwinky/sounds/881211/ | giữ nguyên, mờ dần 2 s ở cuối để lặp êm |
 | epic.mp3 (2:25) | hoành tráng, dàn nhạc + trống | "Epic Synth/Orchestral Music" – Bertsz – https://freesound.org/people/Bertsz/sounds/545459/ | bản 1:14 nối 2 lần, giao nhau 3 s |
 | comedy.mp3 (2:42) | hài nhẹ, pizzicato | "Life is pizzicato2" – Jim-Bretherick – https://freesound.org/people/Jim-Bretherick/sounds/665068/ | giữ nguyên, mờ dần 2 s ở cuối |
-| sad.mp3 | buồn, đàn dây chậm | "Sweeping Sad Strings" – BuytheField – https://freesound.org/people/BuytheField/sounds/414442/ | (đang thêm) |
+| sad.mp3 (2:58) | buồn, đàn dây chậm | "Sweeping Sad Strings" – BuytheField – https://freesound.org/people/BuytheField/sounds/414442/ | cắt 2:58 đầu (bản gốc 3:25), mờ dần 5 s ở cuối |

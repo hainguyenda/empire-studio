@@ -7,7 +7,7 @@ import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
 import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, deleteChapter, moveChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
 import { TONES, voiceSig } from './core/prosody.mjs';
 import { SPEAKERS, speakerVoice } from './core/speakers.mjs';
-import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR, TONE_SPEED } from './core/voice.mjs';
+import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR, TONE_SPEED, VOICE_FX, fxOf } from './core/voice.mjs';
 import { VOICES as KOKORO_VOICES, toWav } from './core/tts.mjs';
 import { exportVideo } from './core/exporter.mjs';
 import { createPlayer, sceneTexts, eraOf } from './engine/player.mjs';
@@ -58,7 +58,7 @@ async function finish(raw) {
 async function track() {
   if (FULL) return finish(FULL.buffer);
   if (!Object.keys(BUFS).length) return null;
-  if (trackDirty || !RAW) { RAW = await mixTrack(EP.beats, BUFS, layout(EP.beats, BUFS, { v2: V2() }), { v2: V2() }); trackDirty = false; }
+  if (trackDirty || !RAW) { RAW = await mixTrack(EP.beats, BUFS, layout(EP.beats, BUFS, { v2: V2() }), { v2: V2(), fx: EP.meta.voice_fx || {} }); trackDirty = false; }
   return finish(RAW);
 }
 let refreshT = 0;
@@ -236,8 +236,11 @@ function renderSpeakerVoices() {
   box.hidden = S.engine === 'file';
   const used = new Set(EP.beats.map(b => b.speaker).filter(Boolean));
   box.innerHTML = `<summary>🗣 Giọng từng nhân vật (${used.size ? [...used].map(k => SPEAKERS[k] ? SPEAKERS[k].vi : k).join(', ') : 'chưa có câu thoại'})</summary>` +
-    Object.entries(SPEAKERS).filter(([k]) => k !== 'narrator').map(([k, s]) => `<label class="spkrow"><span>${s.vi}${used.has(k) ? ' ●' : ''}</span><select data-spk="${k}">${list.map(([v, n]) => `<option value="${v}" ${v === speakerVoice(EP, { speaker: k }, eng) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`).join('');
-  box.querySelectorAll('select').forEach(sel => sel.onchange = () => { const k = sel.dataset.spk; EP.meta.voices = EP.meta.voices || {}; EP.meta.voices[k] = { ...(EP.meta.voices[k] || {}), [eng]: sel.value };
+    Object.entries(SPEAKERS).filter(([k]) => k !== 'narrator').map(([k, s]) => `<label class="spkrow"><span>${s.vi}${used.has(k) ? ' ●' : ''}</span><select data-spk="${k}">${list.map(([v, n]) => `<option value="${v}" ${v === speakerVoice(EP, { speaker: k }, eng) ? 'selected' : ''}>${n}</option>`).join('')}</select>` +
+      `<select data-fx="${k}" title="Hiệu ứng giọng">${VOICE_FX.map(([v, n]) => `<option value="${v}" ${v === fxOf(k, { v2: V2(), fx: EP.meta.voice_fx || {} }) ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`).join('');
+  box.querySelectorAll('select[data-fx]').forEach(sel => sel.onchange = () => { const k = sel.dataset.fx; EP.meta.voice_fx = { ...(EP.meta.voice_fx || {}), [k]: sel.value };   // effect only: no need to re-read the lines
+    FULL = null; persist(); changed({ voice: true }); vmsg(`Hiệu ứng giọng ${SPEAKERS[k].vi}: ${VOICE_FX.find(x => x[0] === sel.value)[1]}.`); });
+  box.querySelectorAll('select[data-spk]').forEach(sel => sel.onchange = () => { const k = sel.dataset.spk; EP.meta.voices = EP.meta.voices || {}; EP.meta.voices[k] = { ...(EP.meta.voices[k] || {}), [eng]: sel.value };
     for (const b of EP.beats) if (b.speaker === k) { delete BUFS[b.id]; delVoice(b.id); } FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); vmsg(`Đã đổi giọng ${SPEAKERS[k].vi}. Bấm "Tạo toàn bộ giọng đọc" để đọc lại các câu của nhân vật này.`); });
 }
 const expressiveOn = () => S.engine !== 'file' && S.expressive !== false;

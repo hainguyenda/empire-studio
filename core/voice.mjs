@@ -85,16 +85,20 @@ export function layout(beats, bufs, opt = {}) {
 }
 
 // ---- one mixed track (mono, 48 kHz) from the per-beat buffers ----
-// opt.v2: whisper -20 %, dramatic +10 %; characters sound different: soldier = far-away radio, general = a bigger, echoing voice
+// opt.v2: whisper -20 %, dramatic +10 %, the soldier sounds like a far-away radio.
+// opt.fx (meta.voice_fx): per speaker "none" | "echo" | "radio"; overrides the v2 default and works with v2 off too.
+export const VOICE_FX = [['none', 'không'], ['echo', 'vang'], ['radio', 'radio']];
+export const fxOf = (sp, opt = {}) => (sp && opt.fx && opt.fx[sp]) || (opt.v2 && sp === 'soldier' ? 'radio' : 'none');
 export async function mixTrack(beats, bufs, lay, opt = {}) {
   const len = Math.ceil(lay.total * SR), oc = new OfflineAudioContext(1, len, SR);
   beats.forEach((b, i) => { const buf = bufs[b.id]; if (!buf) return; const n = oc.createBufferSource(); n.buffer = buf;
-    if (!opt.v2) { n.connect(oc.destination); n.start(lay.starts[i]); return; }
-    const g = oc.createGain(); g.gain.value = (!b.speaker || b.speaker === 'narrator') ? (TONE_GAIN[b.tone] || 1) : 1; n.connect(g);
-    if (b.speaker === 'soldier') { const hp = oc.createBiquadFilter(), lp = oc.createBiquadFilter(), ws = oc.createWaveShaper(), cv = new Float32Array(256);
+    const fx = b.speaker && b.speaker !== 'narrator' ? fxOf(b.speaker, opt) : 'none';
+    if (!opt.v2 && fx === 'none') { n.connect(oc.destination); n.start(lay.starts[i]); return; }
+    const g = oc.createGain(); g.gain.value = opt.v2 && (!b.speaker || b.speaker === 'narrator') ? (TONE_GAIN[b.tone] || 1) : 1; n.connect(g);
+    if (fx === 'radio') { const hp = oc.createBiquadFilter(), lp = oc.createBiquadFilter(), ws = oc.createWaveShaper(), cv = new Float32Array(256);
       hp.type = 'highpass'; hp.frequency.value = 450; lp.type = 'lowpass'; lp.frequency.value = 2800; for (let k = 0; k < 256; k++) { const xx = k / 128 - 1; cv[k] = Math.tanh(xx * 2.2) * 0.9; } ws.curve = cv;
       g.connect(hp); hp.connect(lp); lp.connect(ws); ws.connect(oc.destination); }
-    else if (b.speaker === 'general') { const d = oc.createDelay(1), fb = oc.createGain(), wet = oc.createGain(); d.delayTime.value = 0.075; fb.gain.value = 0.35; wet.gain.value = 0.4;
+    else if (fx === 'echo') { const d = oc.createDelay(1), fb = oc.createGain(), wet = oc.createGain(); d.delayTime.value = 0.075; fb.gain.value = 0.35; wet.gain.value = 0.4;
       g.connect(oc.destination); g.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(oc.destination); }
     else g.connect(oc.destination);
     n.start(lay.starts[i]); });

@@ -43,7 +43,7 @@ canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;di
 #json-target{min-width:0;max-width:100%}
 .card .top select.tone{max-width:130px}
 .card.dlg{border-left:4px solid #60a5fa}.card .top select.spk{max-width:130px}
-.spk-voices{margin:6px 0;font-size:12px}.spk-voices summary{cursor:pointer;color:var(--gold)}.spk-voices .spkrow{display:flex;gap:8px;align-items:center;margin:4px 0}.spk-voices .spkrow span{width:110px;flex:none}
+.spk-voices{margin:6px 0;font-size:12px}.spk-voices summary{cursor:pointer;color:var(--gold)}.spk-voices .spkrow{display:flex;gap:8px;align-items:center;margin:4px 0}.spk-voices .spkrow span{width:110px;flex:none}.spk-voices .spkrow select[data-fx]{width:auto;flex:none}
 input[type=range]{padding:0;border:0;border-radius:0;background:transparent;height:22px;margin:0;accent-color:#3b82f6;cursor:pointer}
 .chap .mv{padding:1px 6px;font-size:11px;background:transparent;border-color:transparent;opacity:.6}.chap .mv:hover:not(:disabled){opacity:1;border-color:var(--gold)}.chap .mv:disabled{opacity:.15}.chap.empty{opacity:.7;border-style:dashed;border-color:var(--line)}.chap-empty{margin:4px 0 8px 10px}
 .card .acts .edtx.on{background:var(--gold);color:#111}

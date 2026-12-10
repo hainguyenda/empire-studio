@@ -23,7 +23,7 @@ label.file{display:inline-block;margin:0;color:var(--ink);font-size:14px;cursor:
 .chk{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px}.chk input{width:auto}
 .seg{display:flex;margin-bottom:8px}.seg button{flex:1;border-radius:0;background:transparent;font-size:12px}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}.seg button.on{background:var(--gold);color:#221a10;font-weight:700}
 .bar{height:8px;background:#100e15;border-radius:4px;overflow:hidden;margin:10px 0 4px}.bar div{height:100%;width:0;background:var(--green);transition:width .25s}#exp-bar{background:var(--gold)}
-canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}
+canvas#screen{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block}body.short canvas#screen{aspect-ratio:9/16;width:auto;height:min(78vh,900px);margin:0 auto}
 .controls{display:flex;gap:10px;align-items:center;margin-top:8px}.controls input{flex:1}#time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:12px}
 #gates div{display:flex;gap:8px;font-size:12px;padding:2px 0}#gates b{width:44px;flex:none}.PASS{color:#7bd389}.WARN{color:var(--gold)}.FAIL{color:var(--red)}summary{cursor:pointer;color:var(--mute);font-size:12px;margin:4px 0}
 #ep-title{margin:6px 0;font-size:15px}
@@ -51,3 +51,5 @@ input[type=range]{padding:0;border:0;border-radius:0;background:transparent;heig
 .txrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;font-size:13px}
 .txrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mute)}.txrow input{font-size:13px;padding:4px 6px}
 .card .top select:not(.spk):not(.tone){max-width:230px}.card .acts button{white-space:nowrap}
+
+.proj{margin-left:auto;font-size:12px;display:flex;gap:6px;align-items:center}.proj select{max-width:260px}

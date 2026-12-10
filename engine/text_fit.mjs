@@ -32,16 +32,17 @@ export function stampFix(ctx, text, x, y, st) {
   if (!ctx.getTransform || !text) return null;
   ctx.save(); ctx.font = `900 ${st.font}px ${FAM}`; const bw = Math.max(st.min || 300, ctx.measureText(String(text)).width + (st.pad || 70)); ctx.restore();
   const m = ctx.getTransform(), s = Math.hypot(m.a, m.b) || 1, bh = (st.h || 84) + 12;
-  let k = 1; if (bw * s > W - 80) k = (W - 80) / (bw * s);
+  const SX = (globalThis.__EMPIRE_IN_SCENE && globalThis.EMPIRE_SAFE_X) || [14, W - 14];   // a Short shows only a slice of the frame: keep stamps inside it
+  let k = 1; if (bw * s > SX[1] - SX[0] - 40) k = (SX[1] - SX[0] - 40) / (bw * s);
   const w = bw * s * k, h = bh * s * k, heads = (globalThis.__EMPIRE_IN_SCENE && globalThis.EMPIRE_HEADS) || [];
   const box = (cx, cy) => ({ x: cx - w / 2, y: cy - h / 2, w, h });
   const bad = (cx, cy) => { const b = box(cx, cy); let o = 0; for (const hd of heads) o += overlap(b, hd); return o; };
-  const inside = (cx, cy) => cx - w / 2 >= 14 && cx + w / 2 <= W - 14 && cy - h / 2 >= 8 && cy + h / 2 <= SUB_TOP;
+  const inside = (cx, cy) => cx - w / 2 >= SX[0] && cx + w / 2 <= SX[1] && cy - h / 2 >= 8 && cy + h / 2 <= SUB_TOP;
   const [X, Y] = toScreen(m, x, y);
   if (k === 1 && inside(X, Y) && !bad(X, Y)) return null;
-  const cl = (v, a, b) => Math.min(b, Math.max(a, v)), CX = cl(X, w / 2 + 14, W - w / 2 - 14), CY = cl(Y, h / 2 + 8, SUB_TOP - h / 2);
-  const cands = [[CX, CY], [w / 2 + 40, h / 2 + 40], [W - w / 2 - 40, h / 2 + 40], [W / 2, h / 2 + 40], [CX, h / 2 + 40],
-    [w / 2 + 40, h / 2 + 170], [W - w / 2 - 40, h / 2 + 170], [CX, CY - 160], [CX, CY + 160]].filter(([a, b]) => inside(a, b));
+  const cl = (v, a, b) => Math.min(b, Math.max(a, v)), CX = cl(X, SX[0] + w / 2, SX[1] - w / 2), CY = cl(Y, h / 2 + 8, SUB_TOP - h / 2), L0 = SX[0] + 26, R0 = SX[1] - 26, MX = (SX[0] + SX[1]) / 2;
+  const cands = [[CX, CY], [L0 + w / 2, h / 2 + 40], [R0 - w / 2, h / 2 + 40], [MX, h / 2 + 40], [CX, h / 2 + 40],
+    [L0 + w / 2, h / 2 + 170], [R0 - w / 2, h / 2 + 170], [CX, CY - 160], [CX, CY + 160]].filter(([a, b]) => inside(a, b));
   cands.sort((p, q) => (bad(...p) - bad(...q)) || (Math.hypot(p[0] - X, p[1] - Y) - Math.hypot(q[0] - X, q[1] - Y)));
   const best = cands[0] || [CX, CY];
   if (k === 1 && Math.abs(best[0] - X) < 1 && Math.abs(best[1] - Y) < 1) return null;

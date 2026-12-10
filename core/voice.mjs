@@ -79,7 +79,7 @@ export function layout(beats, bufs, opt = {}) {
     const dur = bufs[b.id] ? bufs[b.id].duration : estDur(b.text); starts.push(t);
     const ws = b.text.split(/\s+/).filter(Boolean), wt = ws.map(w => w.length + 2 + (/[,;:]$/.test(w) ? 3 : /[.?!]$/.test(w) ? 4 : 0)), sw = wt.reduce((p, q) => p + q, 0) || 1;
     let s = t; ws.forEach((w, k) => { const d = dur * wt[k] / sw; words.push({ word: w, start: +s.toFixed(3), end: +(s + d * .9).toFixed(3) }); s += d; });
-    t += dur + (opt.v2 ? tonePause(b) : PAUSE);
+    t += dur + (opt.short ? 0.15 : opt.v2 ? tonePause(b) : PAUSE);   // Shorts: tight 0.15 s between lines
   });
   return { starts, words, total: t + 0.5 };
 }

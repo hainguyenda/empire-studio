@@ -1,0 +1,189 @@
+{
+ "meta": {
+  "episode_id": "short_rabbits",
+  "title": "Napoleon vs the Rabbits",
+  "format": "short",
+  "era": "napoleonic",
+  "sound": "v2",
+  "hook_text": "NAPOLEON LOST A BATTLE TO... RABBITS?!",
+  "end_text": "FULL STORY ON THE CHANNEL"
+ },
+ "cast": {
+  "king": {
+   "role": "king",
+   "name": "You (Napoleon)",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "outfit_alt": "officeShirt",
+   "hair": "sidePart",
+   "hat": "bicorne",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  },
+  "general": {
+   "role": "general",
+   "name": "Marshal Murat",
+   "office_analog": "Sales VP who only cares about trophies",
+   "form": "chad",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "hair": "curlyCrop",
+   "hat": "bicorne",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#7a2434"
+   }
+  },
+  "davout": {
+   "role": "general",
+   "name": "Marshal Davout",
+   "office_analog": "The junior who actually reads the map",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "hair": "buzz",
+   "hat": "bicorne",
+   "accessory": "glasses",
+   "outfit_pal": {
+    "a": "#a31f26",
+    "b": "#b8b8b8",
+    "c": "#ffffff"
+   }
+  },
+  "chancellor": {
+   "role": "minister",
+   "name": "Quartermaster Daru",
+   "office_analog": "Head of Operations",
+   "form": "elder",
+   "size": "thin",
+   "outfit": "regencyGent",
+   "hair": "elderGrey",
+   "hat": null,
+   "outfit_pal": {
+    "a": "#7a2434",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  },
+  "envoy": {
+   "role": "envoy",
+   "name": "The Tsar's Envoy",
+   "office_analog": "Rival company negotiator",
+   "form": "noodle",
+   "size": "thin",
+   "outfit": "aristocrat",
+   "hair": "slickBack",
+   "hat": "ushanka",
+   "outfit_pal": {
+    "a": "#2f6b3a",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  },
+  "soldier": {
+   "role": "soldier",
+   "name": "Grenadier",
+   "office_analog": "Intern who brings bad news",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "hair": "buzz",
+   "hat": "kepi",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  }
+ },
+ "initial_stats": {
+  "gold": 300,
+  "food": 24,
+  "army": 600000,
+  "morale": 90
+ },
+ "map": {
+  "regions": {
+   "home": {
+    "label": "GRAND ARMY (YOU)",
+    "color": "#c0262d"
+   },
+   "north": {
+    "label": "ST PETERSBURG",
+    "color": "#2f6b3a"
+   },
+   "west": {
+    "label": "PARIS",
+    "color": "#3d5a80"
+   },
+   "south": {
+    "label": "MOSCOW ROAD",
+    "color": "#4f7a3a"
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "Rabbits",
+   "music": "comedy"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "tone": "excited",
+   "text": "In 1807, Napoleon had just beaten Russia. So he threw a rabbit hunt to celebrate.",
+   "params": {
+    "face": "smug",
+    "pop_text": "1807"
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "rabbit_stampede",
+   "tone": "deadpan",
+   "text": "His staff bought hundreds of rabbits. Farm rabbits. Tame ones.",
+   "params": {
+    "phase": "release",
+    "banner_text": "TILSIT · 1807"
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "rabbit_stampede",
+   "tone": "panic",
+   "text": "The cages open, and the rabbits do not run away. They run straight at the Emperor.",
+   "params": {
+    "phase": "release",
+    "sfx": "charge"
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "rabbit_stampede",
+   "tone": "panic",
+   "text": "They climb his legs, his coat, his hat. He retreats to his carriage.",
+   "params": {
+    "phase": "swarm",
+    "stamp_text": "RABBITS 1 · EMPEROR 0"
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "tone": "deadpan",
+   "text": "The man who conquered Europe, defeated by breakfast.",
+   "params": {
+    "face": "deadInside",
+    "pop_text": "DEFEAT"
+   }
+  }
+ ]
+}

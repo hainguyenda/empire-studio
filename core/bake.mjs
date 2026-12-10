@@ -6,7 +6,7 @@ export const splitWords = t => t.split(/\s+/).filter(Boolean);
 
 // chapter change: "corner" (default) = the next line starts at once and a small "CHAPTER 2 · title" strip slides in at the top left;
 // "full" = the old full-screen chapter_title_card lines. Unset + the episode already has chapter_title_card lines -> "full" (older episodes unchanged).
-export const chapterCardMode = ep => ep.meta?.chapter_card || ((ep.beats || []).some(b => b.scene === 'chapter_title_card') ? 'full' : 'corner');
+export const chapterCardMode = ep => (ep.meta?.format === 'short' ? 'none' : null) || ep.meta?.chapter_card || ((ep.beats || []).some(b => b.scene === 'chapter_title_card') ? 'full' : 'corner');
 
 export function bake(ep, { words = null, chapter = null } = {}) {
   const fps = ep.meta.fps || 30, beats = ep.beats.filter(b => !chapter || b.chapter === chapter);
@@ -32,7 +32,8 @@ export function bake(ep, { words = null, chapter = null } = {}) {
     out.push({ ...b, before, after: { ...stats }, t0, t1, words: ws.map(x => ({ w: x.w, f0: Math.round(x.s * fps), f1: Math.round(x.e * fps) })), events });
   }
   out.forEach((b, i) => { b.f0 = i === 0 ? 0 : Math.round((b.t0 - (+(b.params && b.params.pre_black) || 0)) * fps) - 2; });   // a pre_black line starts with its black screen
-  const end = out.length ? Math.round((out[out.length - 1].t1 + 0.9) * fps) : fps;
-  out.forEach((b, i) => { b.f1 = i + 1 < out.length ? out[i + 1].f0 : end; });
-  return { meta: ep.meta, fps, frames: end, chapter, chapter_list: (ep.chapters || []).map((c, i) => ({ id: c.id, n: c.index || i + 1, title: c.title || '' })), card_mode: chapterCardMode(ep), timing: words ? 'audio' : 'estimate', cast: ep.cast, map: ep.map, beats: out };
+  const short = ep.meta?.format === 'short', endF = out.length ? Math.round((out[out.length - 1].t1 + (short ? 0.4 : 0.9)) * fps) : fps;
+  const end = short ? endF + 2 * fps : endF;   // a Short ends with a 2 s end card (meta.end_text), then loops
+  out.forEach((b, i) => { b.f1 = i + 1 < out.length ? out[i + 1].f0 : endF; });
+  return { meta: ep.meta, fps, frames: end, chapter, chapter_list: (ep.chapters || []).map((c, i) => ({ id: c.id, n: c.index || i + 1, title: c.title || '' })), card_mode: chapterCardMode(ep), ...(short ? { short_end_f: endF } : {}), timing: words ? 'audio' : 'estimate', cast: ep.cast, map: ep.map, beats: out };
 }

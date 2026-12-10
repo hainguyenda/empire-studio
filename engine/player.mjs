@@ -9,6 +9,7 @@ import * as OS7 from './scenes/oversimplified7.mjs';
 import * as S2228 from './scenes/scenes22_28.mjs';
 import { META as HUB_META, renderHub } from './scenes/hub130.mjs';
 import { PACKS } from './scenes/packs/index.mjs';
+import { makeShort, SW, SH } from './short.mjs';
 import { isDialogue, speakerName } from '../core/speakers.mjs';
 
 // scene packs (GEMINI_PACKET.md): render(ctx, t, params, info) on 1920x1080, t = 0..dur seconds stretched over the beat;
@@ -158,7 +159,13 @@ export function createPlayer(canvas, opts = {}) {
       return { beats: tl.beats.length, frames: tl.frames, images: IMG.size, missing: [...IMG.values()].filter(v => !v).length };
     },
     beatAt(f) { const i = TL.beats.findIndex(b => f >= b.f0 && f < b.f1); return i < 0 ? TL.beats.length - 1 : i; },
+    // meta.format "short": the normal 16:9 frame (land) laid out on a 1080x1920 canvas by engine/short.mjs
     render(f, c2 = ctx, noSubs = false) {
+      if (TL && TL.meta && TL.meta.format === 'short' && c2 === ctx) { if (canvas.width !== SW) { canvas.width = SW; canvas.height = SH; } (P._short || (P._short = makeShort((g, c, n) => P.land(g, c, n))))(ctx, f, P, TL); return; }
+      if (c2 === ctx && canvas.width !== W) { canvas.width = W; canvas.height = H; }
+      return P.land(f, c2, noSubs);
+    },
+    land(f, c2 = ctx, noSubs = false) {
       globalThis.EMPIRE_ERA = eraOf(TL); globalThis.EMPIRE_KING_HAT = (TL.meta && TL.meta.king_hat) || (TL.cast && TL.cast.king && TL.cast.king.hat === 'bicorne' ? 'bicorne' : null) || (globalThis.EMPIRE_ERA === 'napoleonic' && TL.meta?.era !== 'classic' ? 'bicorne' : null); globalThis.EMPIRE_ERA = eraOf(TL); globalThis.EMPIRE_CAST = TL.cast || {};
       const bi = P.beatAt(f), beat = TL.beats[bi];
       const S = { f, beat, prev: TL.beats[bi - 1], next: TL.beats[bi + 1], tl: TL, d: f - beat.f0, len: beat.f1 - beat.f0, fps: TL.fps };
@@ -178,7 +185,7 @@ export function createPlayer(canvas, opts = {}) {
       const XF = 7;
       if (S.prev && S.d < XF && S.prev.scene !== beat.scene && beat.f0 > 0 && typeof document !== 'undefined') {
         const xf = P._xf || (P._xf = Object.assign(document.createElement('canvas'), { width: W, height: H })), xc = xf.getContext('2d');
-        P.render(beat.f0 - 1, xc, true); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;
+        P.land(beat.f0 - 1, xc, true); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;
       } else if (S.d < 3) { c2.fillStyle = `rgba(0,0,0,${0.2 * (1 - S.d / 3)})`; c2.fillRect(0, 0, W, H); }
       if (!noSubs) chapterStrip(c2, S);
       // params.pre_black: the screen stays black until the line's first word, then the picture comes in with a white flash

@@ -2074,37 +2074,69 @@ function snowyWallScene(ctx, t) {
 const LADDERS = [[1180, 900, 905, 360], [1320, 905, 905, 470], [1450, 910, 905, 590]];
 function ladderPt(L, u) { return [lerp(L[0], L[2], u), lerp(L[1], L[3], u)]; }
 function render_boiling_water_wall(ctx, t, p) {
-  p = p || {}; const C = tentCast(p.who || 'general'), ice = p.phase === 'ice';
-  snowyWallScene(ctx, t);
-  if (p.sign_text) { ctx.save(); ctx.translate(450, 470); ctx.rotate(-0.03); ctx.font = `900 34px ${FONT}`; const tw = Math.max(300, ctx.measureText(String(p.sign_text)).width + 60);
-    ctx.fillStyle = '#a16207'; ctx.strokeStyle = INK; ctx.lineWidth = 5; rRect(ctx, -tw / 2, -42, tw, 84, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.sign_text), 0, 2); ctx.restore(); }
-  // the ladders (glazed in ice in the "ice" phase)
-  LADDERS.forEach(L => { const [x0, y0, x1, y1] = L, an = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(an) * 22, ny = Math.cos(an) * 22;
-    ctx.strokeStyle = '#78350f'; ctx.lineWidth = 9; ctx.lineCap = 'round';
-    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x0 + nx * s, y0 + ny * s); ctx.lineTo(x1 + nx * s, y1 + ny * s); ctx.stroke(); }
-    ctx.lineWidth = 5; for (let r = 1; r < 10; r++) { const [rx, ry] = ladderPt(L, r / 10); ctx.beginPath(); ctx.moveTo(rx - nx, ry - ny); ctx.lineTo(rx + nx, ry + ny); ctx.stroke(); }
-    if (ice) { ctx.strokeStyle = 'rgba(186,230,253,0.85)'; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x0 - 6, y0 - 10); ctx.lineTo(x1 - 6, y1 - 4); ctx.stroke();
-      for (let k = 0; k < 5; k++) { const [sx, sy] = ladderPt(L, (k + 0.5) / 5), tw = Math.abs(Math.sin(t * 6 + k)) * 10; ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.moveTo(sx, sy - tw); ctx.lineTo(sx + 3, sy); ctx.lineTo(sx, sy + tw); ctx.lineTo(sx - 3, sy); ctx.closePath(); ctx.fill(); } } });
-  // Russians on the ladders: climbing (pour) or sliding down one by one (ice), piling up in the snow
-  LADDERS.forEach((L, li) => { for (let m = 0; m < 2; m++) {
-    let u, rot = 0, pose = 'hop', face = 'rage';
-    if (!ice) u = clamp(0.35 + m * 0.25 + Math.sin(t + li) * 0.03 - smooth(1.8, 3.4, t) * 0.08, 0, 0.95);
-    else { const s0 = 0.4 + (li * 2 + m) * 0.35; u = clamp(0.75 - m * 0.25 - (t > s0 ? (t - s0) * 1.6 : 0), 0, 1); face = t > s0 ? 'terrified' : 'rage'; if (t > s0) { rot = -0.9; pose = 'idle'; } }
-    const [x, y] = ladderPt(L, u);
-    if (ice && u <= 0) { drawChar(ctx, { x: 1240 + li * 120 + m * 50, y: 930 - m * 30, scale: 1.0, dir: -1, role: 'russian', weapon: 'musket', face: 'terrified', pose: 'idle', phase: t }); continue; }
-    ctx.save(); ctx.translate(x + 20, y + 30); ctx.rotate(rot); drawChar(ctx, { x: 0, y: 0, scale: 1.0, dir: -1, role: 'russian', weapon: 'musket', face, pose, phase: t * 2 + m, shadow: false }); ctx.restore(); } });
-  if (ice) for (let k = 0; k < 4; k++) drawChar(ctx, { x: 1280 + k * 140, y: 960, scale: 1.05, dir: k % 2 ? 1 : -1, role: 'russian', weapon: 'none', face: 'terrified', pose: 'idle', phase: t + k });
-  // on the wall: the marshal and soldiers in laundry aprons tip a steaming cauldron over the edge
-  const tip = ice ? 0 : smooth(0.6, 1.6, t);
-  for (let k = 0; k < 4; k++) { const x = 300 + k * 120; drawChar(ctx, { x, y: 272, scale: 1.05, dir: 1, role: 'french', weapon: 'none', face: ice ? 'delight' : 'angry', sweat: !ice, pose: ice ? 'cheer' : 'pump', phase: t + k * 0.2, shadow: false });
-    ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = INK; ctx.lineWidth = 3; rRect(ctx, x - 16, 272 - 60, 32, 34, 4); ctx.fill(); ctx.stroke(); }
-  drawChar(ctx, { x: 790, y: 272, scale: 1.15, dir: 1, role: C.role, glasses: !!C.glasses, weapon: 'none', face: ice ? 'troll' : 'rage', pose: ice ? 'cheer' : 'pump', phase: t, shadow: false });
-  if (!ice) { ctx.save(); ctx.translate(870, 220); ctx.rotate(tip * 1.1); ctx.fillStyle = '#334155'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
-      ctx.beginPath(); ctx.ellipse(0, 0, 70, 22, 0, 0, Math.PI); ctx.lineTo(-64, -40); ctx.lineTo(64, -40); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
-    if (tip > 0.6) { ctx.strokeStyle = 'rgba(224,242,254,0.85)'; ctx.lineWidth = 26; ctx.lineCap = 'round'; LADDERS.forEach(L => { ctx.beginPath(); ctx.moveTo(920, 260); ctx.quadraticCurveTo(960, 320, L[2] + 30, L[3] + 40); ctx.lineTo(...ladderPt(L, 0.35)); ctx.stroke(); }); }
-    for (let k = 0; k < 9; k++) { const a = (t * 0.6 + k * 0.11) % 1; drawSmoke(ctx, 900 + Math.sin(k * 2 + t) * 60 + a * 80, 240 - a * 200 + (k % 3) * 120, 30 + a * 50, 0.7 * (1 - a), '248,250,252'); } }
-  drawStamp(ctx, p.stamp_text, 1400, 230, popEase(clamp((t - (ice ? 3.0 : 3.2)) / 0.3, 0, 1)), '#0369a1', '#ffffff', -0.05);
+  // side view like siege_wall: snowy wall on the left (top at y 560 so people on it stay whole), snow field and ladders on the right
+  p = p || {}; const C = tentCast(p.who || 'general'), ph = p.phase === 'ice' ? 'ice' : p.phase === 'pour' ? 'pour' : 'rush';
+  const TOP = 560, EDGE = 1000, GY = 900, S = 1.45;
+  sky(ctx, [[0, '#475569'], [1, '#cbd5e1']], 900);
+  for (let i = 0; i < 9; i++) pine(ctx, 1060 + i * 110, 700 + (i % 2) * 10, 0.7, '#475569');
+  ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.moveTo(EDGE, 720); ctx.quadraticCurveTo(1500, 690, W + 20, 720); ctx.lineTo(W + 20, H + 20); ctx.lineTo(EDGE, H + 20); ctx.closePath(); ctx.fill();
+  // the wall: stone face, snowy top, inner stairs on the left
+  ctx.fillStyle = '#a8a29e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillRect(-20, TOP, EDGE + 20, H - TOP + 20); ctx.strokeRect(-20, TOP, EDGE + 20, H - TOP + 20);
+  ctx.strokeStyle = 'rgba(42,26,31,0.3)'; ctx.lineWidth = 3; for (let y = TOP + 30; y < H; y += 56) for (let x = (Math.round(y / 56) % 2) * 60; x < EDGE; x += 120) ctx.strokeRect(x, y, 120, 56);
+  ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = INK; ctx.lineWidth = 4; rRect(ctx, -20, TOP - 12, EDGE + 26, 20, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#78716c'; for (let k = 0; k < 7; k++) { const sx = 30 + k * 44, sy = GY + 20 - k * 48; ctx.fillRect(sx, sy, 60, 48); ctx.strokeRect(sx, sy, 60, 48); }   // inner stairs
+  if (p.sign_text) { ctx.save(); ctx.translate(620, 760); ctx.rotate(-0.03); ctx.font = `900 34px ${FONT}`; const tw = Math.max(300, ctx.measureText(String(p.sign_text)).width + 60);
+    ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-tw / 3, -42); ctx.lineTo(0, -90); ctx.lineTo(tw / 3, -42); ctx.stroke();
+    ctx.fillStyle = '#a16207'; ctx.lineWidth = 5; rRect(ctx, -tw / 2, -42, tw, 84, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fef3c7'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.sign_text), 0, 2); ctx.restore(); }
+  // ladders against the outer face (ice: glazed)
+  const LAD = [[1230, GY + 10, EDGE + 4, TOP + 40], [1380, GY + 20, EDGE + 4, TOP + 120], [1530, GY + 30, EDGE + 4, TOP + 200]];
+  const lp = (L, u) => [lerp(L[0], L[2], u), lerp(L[1], L[3], u)];
+  LAD.forEach(L => { const [x0, y0, x1, y1] = L, an = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(an) * 20, ny = Math.cos(an) * 20;
+    ctx.strokeStyle = '#78350f'; ctx.lineWidth = 9; ctx.lineCap = 'round'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x0 + nx * s, y0 + ny * s); ctx.lineTo(x1 + nx * s, y1 + ny * s); ctx.stroke(); }
+    ctx.lineWidth = 5; for (let r = 1; r < 9; r++) { const [rx, ry] = lp(L, r / 9); ctx.beginPath(); ctx.moveTo(rx - nx, ry - ny); ctx.lineTo(rx + nx, ry + ny); ctx.stroke(); }
+    if (ph === 'ice') { ctx.strokeStyle = 'rgba(186,230,253,0.9)'; ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x0 - 8, y0 - 12); ctx.lineTo(x1 - 6, y1 - 6); ctx.stroke();
+      for (let k = 0; k < 4; k++) { const [sx, sy] = lp(L, (k + 0.5) / 4), tw = 6 + Math.abs(Math.sin(t * 6 + k)) * 10; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(sx, sy - tw); ctx.lineTo(sx + 3, sy); ctx.lineTo(sx, sy + tw); ctx.lineTo(sx - 3, sy); ctx.closePath(); ctx.fill(); } } });
+  // water + steam pouring down the ladders
+  const tipK = ph === 'pour' ? smooth(0.4, 1.2, t) : 0;
+  if (ph === 'pour' && tipK > 0.5) LAD.forEach((L, i) => { const flow = smooth(0.9 + i * 0.15, 1.8 + i * 0.15, t);
+    ctx.strokeStyle = 'rgba(224,242,254,0.9)'; ctx.lineWidth = 24; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(EDGE - 20, TOP - 30); ctx.quadraticCurveTo(EDGE + 30, TOP - 10, L[2] + 10, L[3]);
+    const [ex, ey] = lp(L, 1 - flow); ctx.lineTo(ex, ey); ctx.stroke();
+    for (let k = 0; k < 4; k++) { const a = (t * 0.7 + k * 0.25 + i * 0.1) % 1, [sx, sy] = lp(L, 1 - a * flow); drawSmoke(ctx, sx + a * 30, sy - 30 - a * 60, 22 + a * 30, 0.75 * (1 - a), '248,250,252'); } });
+  // Russians on the ladders
+  LAD.forEach((L, li) => { for (let m = 0; m < 2; m++) {
+    let u, rot = 0, face = 'rage', pose = 'hop';
+    if (ph === 'rush') u = 0.35 + m * 0.25 + Math.sin(t * 2 + li) * 0.02;
+    else if (ph === 'pour') { const hit = 1.1 + li * 0.15; u = 0.4 + m * 0.25 - (t > hit ? smooth(hit, hit + 1.4, t) * (0.35 + m * 0.2) : 0); if (t > hit) { face = 'terrified'; rot = -0.4; pose = 'idle'; } }
+    else { const s0 = 0.3 + (li * 2 + m) * 0.33; u = 0.75 - m * 0.25 - (t > s0 ? (t - s0) * 1.7 : 0); face = t > s0 ? 'terrified' : 'rage'; if (t > s0) { rot = -0.95; pose = 'idle'; } }
+    if (u <= 0) continue; const [x, y] = lp(L, Math.min(0.95, u));
+    ctx.save(); ctx.translate(x + 26, y + 34); ctx.rotate(rot); drawChar(ctx, { x: 0, y: 0, scale: 1.05, dir: -1, role: 'russian', weapon: ph === 'rush' ? 'musket' : 'none', face, sweat: face === 'terrified', pose, phase: t * 2 + m, shadow: false }); ctx.restore(); } });
+  if (ph !== 'rush') { const n = ph === 'ice' ? Math.min(6, Math.floor(smooth(0.6, 3.6, t) * 6.99)) : Math.floor(smooth(1.6, 3.6, t) * 2.99);   // the pile at the foot of the wall
+    for (let k = 0; k < n; k++) { ctx.save(); ctx.translate(1100 + k * 85, GY + 40 - (k % 2) * 26); ctx.rotate(k % 2 ? 1.3 : -1.4); drawChar(ctx, { x: 0, y: 0, scale: 1.0, dir: k % 2 ? 1 : -1, role: 'russian', weapon: 'none', face: 'terrified', pose: 'idle', phase: t, shadow: false }); ctx.restore(); } }
+  // the laundry squad: aprons + big copper pots
+  const apron = (x, y) => { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = INK; ctx.lineWidth = 3; rRect(ctx, x - 17 * S / 1.45, y - 92 * S / 1.45, 34 * S / 1.45, 44 * S / 1.45, 5); ctx.fill(); ctx.stroke(); };
+  const pot = (x, y, tilt, steam) => { ctx.save(); ctx.translate(x, y); ctx.rotate(tilt); ctx.fillStyle = '#b45309'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-38, -26); ctx.lineTo(38, -26); ctx.quadraticCurveTo(40, 26, 0, 30); ctx.quadraticCurveTo(-40, 26, -38, -26); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fcd34d'; ctx.fillRect(-36, -26, 72, 7); ctx.strokeRect(-44, -20, 8, 10); ctx.strokeRect(36, -20, 8, 10); ctx.restore();
+    if (steam) for (let k = 0; k < 3; k++) { const a = (t * 0.8 + k * 0.33) % 1; drawSmoke(ctx, x + Math.sin(k * 3 + t) * 12, y - 40 - a * 90, 12 + a * 18, 0.6 * (1 - a), '248,250,252'); } };
+  if (ph === 'rush') {
+    for (let k = 0; k < 6; k++) { const u = clamp((t * 0.55 + k * 0.17) % 1.3, 0, 1);   // a line running up the stairs and along the wall top
+      const x = u < 0.45 ? lerp(40, 340, u / 0.45) : lerp(340, 560 + k * 10, (u - 0.45) / 0.55), y = u < 0.45 ? lerp(GY + 20, TOP, u / 0.45) : TOP;
+      drawChar(ctx, { x, y, scale: S, dir: 1, role: 'french', weapon: 'none', face: 'angry', sweat: true, pose: 'run', phase: t * 2 + k * 0.3, shadow: false }); apron(x, y); pot(x + 42, y - 72 * S, 0, true); }
+    drawChar(ctx, { x: 820, y: TOP, scale: 1.7, dir: -1, role: C.role, glasses: !!C.glasses, weapon: 'bucket', face: 'rage', pose: 'cheer', phase: t * 1.4, shadow: false });
+    drawBubble(ctx, 820, TOP - 260, p.bubble, popEase(clamp((t - 0.4) / 0.3, 0, 1)), 'down', 460);
+  } else {
+    const xs = [470, 580, 690, 800, 910];
+    if (ph === 'pour') drawChar(ctx, { x: 330, y: TOP, scale: 1.7, dir: 1, role: C.role, glasses: !!C.glasses, weapon: 'bucket', face: 'rage', pose: 'fight', phase: t * 1.2, shadow: false });
+    xs.forEach((x, k) => { const cheer = ph === 'ice', dir = cheer ? (k % 2 ? -1 : 1) : 1;
+      drawChar(ctx, { x, y: TOP, scale: S, dir, role: 'french', weapon: 'none', face: cheer ? 'delight' : 'angry', sweat: !cheer, pose: cheer ? 'cheer' : 'pump', phase: t * (cheer ? 2 : 1) + k * 0.25, shadow: false }); apron(x, TOP);
+      if (!cheer) pot(x + 46, TOP - 70 * S, tipK * 1.3, tipK < 0.6); });
+    if (ph === 'ice') { for (let k = 0; k < 2; k++) { const x = (xs[k * 2] + xs[k * 2 + 1]) / 2, a = Math.abs(Math.sin(t * 4 + k)); if (a > 0.7) drawBurst(ctx, x, TOP - 230, 'CLAP!', 0.45, '#fde047', '#dc2626'); }
+      drawChar(ctx, { x: 330, y: TOP, scale: 1.7, dir: 1, role: C.role, glasses: !!C.glasses, weapon: 'bucket', face: 'troll', pose: 'cheer', phase: t * 1.6, shadow: false }); }
+    if (p.bubble) drawBubble(ctx, 330, TOP - 260, p.bubble, popEase(clamp((t - 0.4) / 0.3, 0, 1)), 'down', 460);
+  }
+  blizzard(ctx, t, 90, 0.7);
+  drawStamp(ctx, p.stamp_text, 1450, 230, popEase(clamp((t - 3.0) / 0.3, 0, 1)), '#0369a1', '#ffffff', -0.05);
 }
 
 function render_duel_napoleon(ctx, t, p) {
@@ -2209,7 +2241,7 @@ export default {
       doc: 'Hand-drawn parchment map, your side RED, Russia GREEN (does not use the episode map). view "campaign": West to East, Prussia/Poland left, the Niemen river, cities VILNIUS, VITEBSK, SMOLENSK, BORODINO, MOSCOW (onion domes), ST PETERSBURG, a "PARIS ←" arrow; route (city names: a thick red line drawing itself, burning villages along it), you_at (city: red flag + hopping bicorne), arrows [{from, to, side:"ally"|"enemy", label, dashed}] (city names), snow:true (cold map, falling snow). view "borodino": the battlefield from above: Russian green lines on a hill with arrow-shaped earth forts (right), French red lines and a firing gun row (left, front_label above it), a pine wood bottom left; a red column (flank_label) marches into the wood and swings round BEHIND the hill, the Russians turn round with "?!". Both: title, stamp_text.',
       params: { view: 'campaign' }, render: render_russia_1812_map },
     { id: 'boiling_water_wall', name_vi: 'Dội Nước Sôi Từ Tường (#161)', dur: 4.5,
-      doc: 'Side view of a snowy city wall with green Russian ladders against it. phase "pour": the cast member (who, default "general" = Murat) and red soldiers in laundry aprons tip a big steaming cauldron over the edge and down the ladders, clouds of steam, a wooden sign (sign_text) on the wall; phase "ice": the water has frozen the ladders into shiny slides, the Russians slide down one by one and pile up in the snow, stamp_text. params phase, who, sign_text, stamp_text.',
+      doc: 'Side view like siege_wall: snowy wall on the left, snow field and green Russian ladders on the right, snow falling. phase "rush": the cast member (who, default "general" = Murat) on the wall raises a bucket and shouts (bubble), 5-6 red soldiers in laundry aprons run up the inner stairs, each carrying a big steaming copper pot, a wooden sign (sign_text) on the wall; "pour": the apron squad along the edge tip their pots, boiling water and steam run down the ladders, the climbing Russians panic and let go, Murat directs with his bucket; "ice": the ladders froze into shiny pale-blue slides, the Russians slide down one by one and pile up at the foot of the wall, the squad high-fives on the wall, stamp_text. params phase, who, bubble, sign_text, stamp_text.',
       params: { phase: 'pour', who: 'general' }, render: render_boiling_water_wall },
   ],
 };

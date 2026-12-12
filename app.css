@@ -53,3 +53,4 @@ input[type=range]{padding:0;border:0;border-radius:0;background:transparent;heig
 .card .top select:not(.spk):not(.tone){max-width:230px}.card .acts button{white-space:nowrap}
 
 .proj{margin-left:auto;font-size:12px;display:flex;gap:6px;align-items:center}.proj select{max-width:260px}
+.tabs{display:flex;gap:8px;align-items:center;margin:0 0 12px}.tabs .tab{padding:10px 18px;border-radius:10px 10px 0 0;font-weight:800;background:var(--panel,#1c1828);opacity:.7;border:1px solid #3a3350;border-bottom:3px solid transparent}.tabs .tab.on{opacity:1;border-bottom-color:var(--gold,#f5b301)}.short-box{margin-bottom:12px}.short-box textarea{width:100%}.short-box code{font-size:11px}

@@ -73,7 +73,7 @@ function setEpisode(ep, { keepVoices = false } = {}) {
   EP = ep; try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {}
   if (!keepVoices) { FULL = null; }
   for (const id of Object.keys(BUFS)) if (!EP.beats.some(b => b.id === id && b._voiceText === BUFS[id]._text)) delete BUFS[id];
-  TL = null; trackDirty = true; renderCards(); renderSpeakerVoices(); refresh();
+  TL = null; trackDirty = true; renderCards(); renderSpeakerVoices(); refresh(); if ($('tab-long')) updateTabs();
 }
 const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {} };
 // projects: the episode being edited lives in empire_ep; the others (e.g. a Short next to the long episode) in empire_projects
@@ -81,10 +81,50 @@ const projKey = ep => (ep.meta.format === 'short' ? 'short:' : 'long:') + (ep.me
 const projName = ep => (ep.meta.format === 'short' ? '📱 Short · ' : '🎬 ') + (ep.meta.title || ep.meta.episode_id || 'Không tên');
 const loadProjects = () => { try { return JSON.parse(LS.getItem('empire_projects') || '{}'); } catch (e) { return {}; } };
 function saveProjects(P) { try { LS.setItem('empire_projects', JSON.stringify(P)); } catch (e) { vmsg('⚠ Bộ nhớ trình duyệt đầy, không lưu được danh sách dự án.'); } }
-function renderProjects() {
-  const P = loadProjects(), cur = projKey(EP); delete P[cur];
-  $('proj').innerHTML = `<option value="${cur}" selected>${projName(EP)}</option>` + Object.entries(P).map(([k, e]) => `<option value="${k}">${projName(e)}</option>`).join('');
+function renderProjects() {   // only the projects of the open tab (long videos / Shorts)
+  const P = loadProjects(), cur = projKey(EP), kind = cur.split(':')[0] + ':'; delete P[cur];
+  $('proj').innerHTML = `<option value="${cur}" selected>${projName(EP)}</option>` + Object.entries(P).filter(([k]) => k.startsWith(kind)).map(([k, e]) => `<option value="${k}">${projName(e)}</option>`).join('');
+  updateTabs();
 }
+// tabs: "Video dài" and "Short" each open their own last project; the Short tab has its own JSON box
+function updateTabs() {
+  const sh = SHORT(); $('tab-long').classList.toggle('on', !sh); $('tab-short').classList.toggle('on', sh); $('short-box').hidden = !sh;
+  $('tab-hint').textContent = sh ? 'Khung dọc 1080×1920 · dưới 60 giây · phụ đề to · hook + thẻ cuối' : 'Khung ngang 1920×1080 · nhiều chương';
+  $('exp-title').textContent = sh ? '4. Xuất Short (9:16)' : '4. Xuất video MP4';
+  try { LS.setItem(sh ? 'empire_last_short' : 'empire_last_long', projKey(EP)); } catch (e) {}
+}
+async function openTab(kind) {
+  if ((kind === 'short') === SHORT()) return;
+  const P = loadProjects(), last = LS.getItem(kind === 'short' ? 'empire_last_short' : 'empire_last_long'), pre = kind + ':';
+  const key = last && P[last] && last.startsWith(pre) ? last : Object.keys(P).find(k => k.startsWith(pre));
+  if (key) return switchProject(P[key]);
+  // no project of that kind yet: start from the sample (Short demo / long sample episode)
+  const ep = kind === 'short' ? await fetch('samples/short_rabbits_demo.json').then(r => r.json()) : sample;
+  await switchProject(ep);
+  if (kind === 'short') $('short-log').textContent = 'Đang mở Short mẫu "Napoleon vs the Rabbits". Dán JSON Short của bạn ở ô trên rồi bấm "Áp dụng Short".';
+}
+$('tab-long').onclick = () => openTab('long');
+$('tab-short').onclick = () => openTab('short');
+$('short-apply').onclick = () => { try {
+    const r = mergePasted($('short-in').value, EP, assets, '', '');
+    if (r.kind !== 'new') throw new Error('JSON Short cần có "meta" và "beats" (cả Short trong một khối).');
+    const ep = r.ep; ep.meta.format = 'short'; ep.meta.episode_id = ep.meta.episode_id || 'short_' + Date.now().toString(36);
+    if (!ep.chapters || !ep.chapters.length) ep.chapters = [{ id: 'ch01', title: ep.meta.title || 'Short' }];
+    if (projKey(ep) === projKey(EP)) { setEpisode(normalizeEpisode(ep, assets), { keepVoices: true }); renderProjects(); }
+    else switchProject(ep);
+    const tl = bake(normalizeEpisode(ep, assets)), secs = tl.frames / tl.fps;
+    $('short-log').textContent = `✓ Đã nạp Short "${ep.meta.title || ep.meta.episode_id}": ${ep.beats.length} câu, ước tính ${fmt(secs)}${secs > 60 ? ' ⚠ hơi dài, nên dưới 60 giây' : ''}. Bấm "Tạo toàn bộ giọng đọc" ở ô 3 rồi "Xuất Short (9:16)" ở ô 4.`; $('short-in').value = '';
+  } catch (e) { $('short-log').textContent = 'JSON lỗi: ' + e.message; } };
+$('short-prompt').onclick = async () => {
+  const topic = $('short-topic').value.trim() || 'a funny little-known moment from the episode';
+  await navigator.clipboard.writeText(`Write a YouTube Short (under 60 seconds) for my channel "You wake up as an emperor": second-person comedy history in English, office-life jokes.
+Topic: ${topic}
+Return ONLY one JSON block:
+{"meta": {"format": "short", "episode_id": "short_<slug>", "title": "<title>", "hook_text": "<3-8 word question shown big for 2.5 s>", "end_text": "FULL STORY ON THE CHANNEL", "end_sub": "<one line about the long video>"},
+ "chapters": [{"id": "ch01", "title": "<title>", "music": "comedy|tense|march|epic|sad"}],
+ "beats": [{"chapter": "ch01", "scene": "<scene id from the Empire Studio packet, PHẦN E>", "text": "English narration, 8-18 words", "text_vi": "Vietnamese translation", "tone"?: "excited|deadpan|sarcastic|dramatic|panic|whisper|proud", "speaker"?: "...", "params": {"caption"?: "BIG MEME LINE", "focus_x"?: 0.5, "sfx"?: "warcry|charge", ...scene params}}]}
+Rules: 5-9 beats; beat 1 is the hook (the strangest fact first), the last beat is the punchline; numbers in words; punchline at the end of each line.`);
+  $('short-log').textContent = '✓ Đã copy lệnh. Dán vào Claude hoặc Gemini chat (kèm packet nếu cần danh sách cảnh), copy khối JSON trả lời rồi dán vào ô trên → "Áp dụng Short".'; };
 async function switchProject(ep) {   // keep the current episode in the list, open another one with its own saved voices
   stop(); const P = loadProjects(); P[projKey(EP)] = JSON.parse(JSON.stringify(EP)); delete P[projKey(ep)]; saveProjects(P);
   EP = normalizeEpisode(ep, assets); BUFS = {}; FULL = null;

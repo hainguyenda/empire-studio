@@ -9,6 +9,15 @@
   <p class="hint">Kịch bản song ngữ → giọng tiếng Anh tự động → hoạt hình + bản đồ + bảng chỉ số → MP4 1080p 16:9</p>
   <div class="hdr-btns"><button id="guide-btn" class="ghost">📖 Hướng dẫn</button><button id="reset-sample" class="ghost">Nạp lại tập mẫu</button></div>
 </header>
+<nav class="tabs"><button id="tab-long" class="tab on">🎬 Video dài (16:9)</button><button id="tab-short" class="tab">📱 Short (9:16)</button><span id="tab-hint" class="hint"></span></nav>
+<div id="short-box" class="panel short-box" hidden>
+  <h2>📱 Short: dán JSON Short ở đây</h2>
+  <p class="hint">Mỗi Short là một dự án riêng, không đụng tới video dài. JSON Short = <code>{"meta": {"format": "short", "episode_id": "short_…", "title": "…", "hook_text": "CÂU HỎI GÂY TÒ MÒ?!", "end_text": "FULL STORY ON THE CHANNEL", "end_sub": "…"}, "chapters": [{"id": "ch01", "music": "comedy"}], "beats": [5–9 câu]}</code>, dưới 60 giây. Thiếu <code>"format": "short"</code> thì app tự thêm.</p>
+  <textarea id="short-in" rows="7" placeholder='{"meta": {"format": "short", ...}, "beats": [...]}'></textarea>
+  <div class="row wrap"><button id="short-apply" class="primary">Áp dụng Short</button><button id="short-prompt" class="ghost">📋 Copy lệnh nhờ Claude / Gemini viết Short</button>
+    <label>Chủ đề <input id="short-topic" placeholder="VD: Napoleon thua trận trước đàn thỏ"></label></div>
+  <div id="short-log" class="log"></div>
+</div>
 
 <section id="guide" class="panel guide">
   <h2>📖 Làm một video trong 4 bước</h2>
@@ -100,7 +109,7 @@
         <div class="row wrap"><button id="dl-voice" class="ghost">⬇ Tải giọng cả bài (WAV)</button><button id="clear-voice" class="ghost">Xoá hết giọng</button></div>
       </section>
       <section class="panel">
-        <h2>4. Xuất video MP4</h2>
+        <h2 id="exp-title">4. Xuất video MP4</h2>
         <label>Chất lượng <select id="bitrate"><option value="6000000">Nhẹ (6 Mbps)</option><option value="10000000" selected>Tốt (10 Mbps)</option><option value="16000000">Cao (16 Mbps)</option></select></label>
         <label class="chk"><input id="exp-subs" type="checkbox"> Giữ phụ đề trong video</label>
         <label class="chk"><input id="exp-auto" type="checkbox" checked> Xong thì tự tải video về máy</label>

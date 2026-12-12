@@ -16,7 +16,9 @@ export function validate(ep, tl, keys = null) {
   let run = 1, worst = 1, at = ''; B.forEach((b, i) => { run = i && b.scene === B[i - 1].scene ? run + 1 : 1; if (run > worst) { worst = run; at = b.id; } });
   gate('Không lặp cảnh', worst <= 3, worst === 4, `dài nhất ${worst} câu liền (${at})`);
   const miss = B.flatMap(b => b.events.filter(e => e.missing).map(e => `${b.id}: "${e.at[0]}"`)); gate('Từ neo có trong câu', !miss.length, false, miss.join(', ') || 'đủ');
-  const k = B.find(b => (b.characters || []).some(c => (c.who || '').startsWith('king'))); gate('Vua xuất hiện trong 5 giây đầu', k && k.f0 / fps <= 5, false, k ? `ở giây ${(k.f0 / fps).toFixed(1)}` : 'không thấy vua');
+  const short = ep.meta && ep.meta.format === 'short';   // a Short: the scenes draw the king themselves, no office-metaphor quota
+  const k = B.find(b => (b.characters || []).some(c => (c.who || '').startsWith('king'))); if (!short) gate('Vua xuất hiện trong 5 giây đầu', k && k.f0 / fps <= 5, false, k ? `ở giây ${(k.f0 / fps).toFixed(1)}` : 'không thấy vua');
+  if (short) { const secs = tl.frames / fps; gate('Short dưới 60 giây', secs <= 60, false, `dài ${secs.toFixed(0)} giây`); gate('Short 5–9 câu', B.length >= 5 && B.length <= 9, B.length >= 3 && B.length <= 12, `${B.length} câu`); }
   if (keys) { const m = [];
     for (const [w, c] of Object.entries(ep.cast || {})) { for (const o of [c.outfit, c.outfit_alt].filter(Boolean)) if (!keys.outfits.has(o)) m.push(`${w}.outfit=${o}`);
       if (c.hair && !keys.hair.has(c.hair)) m.push(`${w}.hair=${c.hair}`); if (c.hat && !keys.hats.has(c.hat)) m.push(`${w}.hat=${c.hat}`); if (c.gear && !keys.gear.has(c.gear)) m.push(`${w}.gear=${c.gear}`); }
@@ -27,6 +29,6 @@ export function validate(ep, tl, keys = null) {
   gate('Có biến cố ít nhất mỗi 25 giây', gap <= 25, gap <= 32, `đoạn yên ắng dài nhất ${gap.toFixed(1)} giây`);
   const len = B.filter(b => (b.f1 - b.f0) / fps > 10 || (b.f1 - b.f0) / fps < 1.2); gate('Độ dài mỗi câu 1,2–10 giây', !len.length, len.length <= 3, len.map(b => `${b.id}: ${((b.f1 - b.f0) / fps).toFixed(1)}s`).join(', ') || 'đều ổn');
   const neg = B.filter(b => Object.values(b.after).some(v => v < 0)); gate('Chỉ số không âm', !neg.length, false, neg.map(b => b.id).join(', ') || 'ổn');
-  const met = B.filter(b => b.office_metaphor).length, chs = new Set(B.map(b => b.chapter)).size; gate('Đủ phép so sánh công sở', met >= 2 * chs, met >= chs, `${met} phép so sánh / ${chs} chương`);
+  const met = B.filter(b => b.office_metaphor).length, chs = new Set(B.map(b => b.chapter)).size; if (!short) gate('Đủ phép so sánh công sở', met >= 2 * chs, met >= chs, `${met} phép so sánh / ${chs} chương`);
   return R;
 }

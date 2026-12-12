@@ -183,7 +183,8 @@ export function createPlayer(canvas, opts = {}) {
       if (snow) snowFall(c2, f);
       // place change: 7-frame crossfade from the last frame of the previous line (the reference films almost never hard-cut)
       const XF = 7;
-      if (S.prev && S.d < XF && S.prev.scene !== beat.scene && beat.f0 > 0 && typeof document !== 'undefined') {
+      const cut = TL.meta && TL.meta.format === 'short';   // Shorts cut hard between lines
+      if (cut) {} else if (S.prev && S.d < XF && S.prev.scene !== beat.scene && beat.f0 > 0 && typeof document !== 'undefined') {
         const xf = P._xf || (P._xf = Object.assign(document.createElement('canvas'), { width: W, height: H })), xc = xf.getContext('2d');
         P.land(beat.f0 - 1, xc, true); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;
       } else if (S.d < 3) { c2.fillStyle = `rgba(0,0,0,${0.2 * (1 - S.d / 3)})`; c2.fillRect(0, 0, W, H); }

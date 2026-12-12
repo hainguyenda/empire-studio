@@ -33,7 +33,7 @@ export function bake(ep, { words = null, chapter = null } = {}) {
   }
   out.forEach((b, i) => { b.f0 = i === 0 ? 0 : Math.round((b.t0 - (+(b.params && b.params.pre_black) || 0)) * fps) - 2; });   // a pre_black line starts with its black screen
   const short = ep.meta?.format === 'short', endF = out.length ? Math.round((out[out.length - 1].t1 + (short ? 0.4 : 0.9)) * fps) : fps;
-  const end = short ? endF + 2 * fps : endF;   // a Short ends with a 2 s end card (meta.end_text), then loops
+  const end = short ? endF + Math.round(1.5 * fps) : endF;   // a Short ends with a 1.5 s end card (meta.end_text), then loops
   out.forEach((b, i) => { b.f1 = i + 1 < out.length ? out[i + 1].f0 : endF; });
   return { meta: ep.meta, fps, frames: end, chapter, chapter_list: (ep.chapters || []).map((c, i) => ({ id: c.id, n: c.index || i + 1, title: c.title || '' })), card_mode: chapterCardMode(ep), ...(short ? { short_end_f: endF } : {}), timing: words ? 'audio' : 'estimate', cast: ep.cast, map: ep.map, beats: out };
 }

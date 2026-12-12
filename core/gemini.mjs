@@ -139,7 +139,7 @@ export function repair(ep, assets) {
     if (b.scene === 'throne_hall' && !b.characters.some(c => c.slot === 'throne') && ep.cast.king) b.characters.unshift({ who: 'king', slot: 'throne', pose: 'sit_chair', face: 'standard' });
     const words = b.text.toLowerCase().replace(/[^a-z0-9%' ]/g, ' ').split(/\s+/).filter(Boolean);
     b.anchors = (b.anchors || []).filter(a => a && Array.isArray(a.at)).map(a => words.includes(String(a.at[0]).toLowerCase().replace(/[^a-z0-9%']/g, '')) ? a : { ...a, at: [words[words.length - 1], 1] });
-    if (!b.anchors.length) b.anchors = [{ at: [words[Math.floor(words.length * .6)] || words[0], 1], event: 'punch' }];
+    if (!b.anchors.length) b.anchors = [{ at: [words[Math.floor(words.length * .6)] || words[0], 1], event: 'punch', auto: true }];   // auto: placed by the app, not a word the writer chose
     if (b.stats_delta) for (const k of Object.keys(b.stats_delta)) { if (!['gold', 'food', 'army', 'morale'].includes(k) || typeof b.stats_delta[k] !== 'number') delete b.stats_delta[k]; }
   }
   return ep;

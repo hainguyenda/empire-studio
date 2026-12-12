@@ -1,0 +1,347 @@
+{
+ "meta": {
+  "format": "short",
+  "episode_id": "short_who_wins",
+  "title": "Who wins?",
+  "era_year": 1203,
+  "hook_text": "1,200 VS 20,000. WHO WINS?",
+  "end_text": "FULL STORY ON THE CHANNEL",
+  "end_sub": "How a broke emperor out-thought the Fourth Crusade"
+ },
+ "cast": {
+  "king": {
+   "role": "king",
+   "name": "You (the Emperor)",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "emperor",
+   "outfit_alt": "officeShirt",
+   "hair": "sidePart",
+   "hat": "crown"
+  },
+  "chancellor": {
+   "role": "minister",
+   "name": "The Chancellor",
+   "office_analog": "CFO",
+   "form": "elder",
+   "size": "thin",
+   "outfit": "hanRobe",
+   "hair": "elderGrey",
+   "hat": "fez"
+  },
+  "general": {
+   "role": "general",
+   "name": "The General",
+   "office_analog": "Head of Sales",
+   "form": "chad",
+   "size": "fat",
+   "outfit": "knight",
+   "hair": "topknot",
+   "gear": "spartan"
+  },
+  "envoy": {
+   "role": "envoy",
+   "name": "Khanate Envoy",
+   "office_analog": "Big client",
+   "form": "noodle",
+   "size": "thin",
+   "outfit": "mongol",
+   "hair": "mongolBraids",
+   "hat": "ushanka"
+  }
+ },
+ "map": {
+  "regions": {
+   "home": {
+    "label": "VALORIA (YOU)",
+    "color": "#c8553d",
+    "poly": [
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.35,
+      0.48
+     ]
+    ]
+   },
+   "north": {
+    "label": "NORTHERN KHANATE",
+    "color": "#3d5a80",
+    "poly": [
+     [
+      0.22,
+      0.08
+     ],
+     [
+      0.78,
+      0.06
+     ],
+     [
+      0.8,
+      0.28
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.25,
+      0.3
+     ]
+    ]
+   },
+   "west": {
+    "label": "WESTERN KINGDOM",
+    "color": "#4a8c6f",
+    "poly": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.25,
+      0.3
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.35,
+      0.48
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.3,
+      0.78
+     ],
+     [
+      0.08,
+      0.72
+     ]
+    ]
+   },
+   "south": {
+    "label": "SOUTHERN PORTS",
+    "color": "#d9a441",
+    "poly": [
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.74,
+      0.62
+     ],
+     [
+      0.8,
+      0.86
+     ],
+     [
+      0.42,
+      0.92
+     ],
+     [
+      0.3,
+      0.78
+     ]
+    ]
+   }
+  },
+  "capitals": {
+   "home": [
+    0.49,
+    0.5
+   ],
+   "north": [
+    0.52,
+    0.18
+   ],
+   "west": [
+    0.18,
+    0.52
+   ],
+   "south": [
+    0.58,
+    0.78
+   ]
+  },
+  "home": "home"
+ },
+ "initial_stats": {
+  "gold": 120,
+  "food": 21,
+  "army": 800,
+  "morale": 35
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "Who wins?",
+   "music": "tense"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Twelve hundred guards against twenty thousand Crusaders. Who wins?",
+   "params": {
+    "phase": "standoff",
+    "terrain": "field",
+    "left_count": 1200,
+    "left_label": "YOU",
+    "left_look": "byzantine",
+    "right_count": 20000,
+    "right_label": "CRUSADERS",
+    "right_look": "crusader",
+    "middle_text": "VS"
+   },
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Normally, the Crusaders. But you have something they don't. Office skills.",
+   "params": {
+    "phase": "standoff",
+    "terrain": "field",
+    "left_count": 1200,
+    "left_label": "YOU + OFFICE SKILLS",
+    "left_look": "byzantine",
+    "right_count": 20000,
+    "right_label": "CRUSADERS",
+    "right_look": "crusader",
+    "middle_text": "VS"
+   },
+   "tone": "sarcastic",
+   "anchors": [
+    {
+     "at": [
+      "skills.",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "You pay the guards in equity instead of gold.",
+   "params": {
+    "face": "smug",
+    "pop_text": "PAID IN EQUITY",
+    "fullbleed": true
+   },
+   "tone": "deadpan",
+   "anchors": [
+    {
+     "at": [
+      "equity",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "The Crusaders charge, straight into a very narrow street.",
+   "params": {
+    "phase": "charge",
+    "terrain": "field",
+    "left_count": 1200,
+    "left_label": "YOU + OFFICE SKILLS",
+    "right_count": 20000,
+    "right_label": "CRUSADERS",
+    "right_look": "crusader",
+    "middle_text": "VS",
+    "sfx": "charge"
+   },
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Only ten can fight at a time. Twelve hundred shareholders hold the line.",
+   "params": {
+    "phase": "clash",
+    "terrain": "field",
+    "left_count": 1200,
+    "left_label": "SHAREHOLDERS",
+    "right_count": 20000,
+    "right_label": "CRUSADERS",
+    "right_look": "crusader"
+   },
+   "tone": "excited",
+   "anchors": [
+    {
+     "at": [
+      "line.",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "And the biggest army in Europe goes home. Quarterly results: excellent.",
+   "params": {
+    "phase": "rout",
+    "terrain": "field",
+    "left_count": 1200,
+    "left_label": "YOU",
+    "right_count": 20000,
+    "right_label": "CRUSADERS",
+    "right_look": "crusader",
+    "loser": "right"
+   },
+   "tone": "proud"
+  }
+ ]
+}

@@ -1,0 +1,341 @@
+{
+ "meta": {
+  "format": "short",
+  "episode_id": "short_2600_30000",
+  "title": "2,600 vs 30,000",
+  "era_year": 1203,
+  "hook_text": "2,600 VS 30,000 ON ONE BRIDGE",
+  "end_text": "FULL STORY ON THE CHANNEL",
+  "end_sub": "The bridge that saved Constantinople"
+ },
+ "cast": {
+  "king": {
+   "role": "king",
+   "name": "You (the Emperor)",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "emperor",
+   "outfit_alt": "officeShirt",
+   "hair": "sidePart",
+   "hat": "crown"
+  },
+  "chancellor": {
+   "role": "minister",
+   "name": "The Chancellor",
+   "office_analog": "CFO",
+   "form": "elder",
+   "size": "thin",
+   "outfit": "hanRobe",
+   "hair": "elderGrey",
+   "hat": "fez"
+  },
+  "general": {
+   "role": "general",
+   "name": "The General",
+   "office_analog": "Head of Sales",
+   "form": "chad",
+   "size": "fat",
+   "outfit": "knight",
+   "hair": "topknot",
+   "gear": "spartan"
+  },
+  "envoy": {
+   "role": "envoy",
+   "name": "Khanate Envoy",
+   "office_analog": "Big client",
+   "form": "noodle",
+   "size": "thin",
+   "outfit": "mongol",
+   "hair": "mongolBraids",
+   "hat": "ushanka"
+  }
+ },
+ "map": {
+  "regions": {
+   "home": {
+    "label": "VALORIA (YOU)",
+    "color": "#c8553d",
+    "poly": [
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.35,
+      0.48
+     ]
+    ]
+   },
+   "north": {
+    "label": "NORTHERN KHANATE",
+    "color": "#3d5a80",
+    "poly": [
+     [
+      0.22,
+      0.08
+     ],
+     [
+      0.78,
+      0.06
+     ],
+     [
+      0.8,
+      0.28
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.25,
+      0.3
+     ]
+    ]
+   },
+   "west": {
+    "label": "WESTERN KINGDOM",
+    "color": "#4a8c6f",
+    "poly": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.25,
+      0.3
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.35,
+      0.48
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.3,
+      0.78
+     ],
+     [
+      0.08,
+      0.72
+     ]
+    ]
+   },
+   "south": {
+    "label": "SOUTHERN PORTS",
+    "color": "#d9a441",
+    "poly": [
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.74,
+      0.62
+     ],
+     [
+      0.8,
+      0.86
+     ],
+     [
+      0.42,
+      0.92
+     ],
+     [
+      0.3,
+      0.78
+     ]
+    ]
+   }
+  },
+  "capitals": {
+   "home": [
+    0.49,
+    0.5
+   ],
+   "north": [
+    0.52,
+    0.18
+   ],
+   "west": [
+    0.18,
+    0.52
+   ],
+   "south": [
+    0.58,
+    0.78
+   ]
+  },
+  "home": "home"
+ },
+ "initial_stats": {
+  "gold": 120,
+  "food": 21,
+  "army": 800,
+  "morale": 35
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "2,600 vs 30,000",
+   "music": "tense"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Two thousand six hundred defenders. Thirty thousand invaders. One stone bridge.",
+   "params": {
+    "phase": "standoff",
+    "terrain": "river",
+    "left_count": 2600,
+    "left_label": "DEFENDERS",
+    "right_count": 30000,
+    "right_label": "INVADERS",
+    "right_look": "crusader",
+    "middle_text": "VS"
+   },
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "The invaders scream so loud the river shakes.",
+   "params": {
+    "phase": "warcry",
+    "terrain": "river",
+    "left_count": 2600,
+    "left_label": "DEFENDERS",
+    "right_count": 30000,
+    "right_label": "INVADERS",
+    "right_look": "crusader",
+    "bubble_right": "FOR GLORY!",
+    "sfx": "warcry"
+   },
+   "tone": "panic",
+   "anchors": [
+    {
+     "at": [
+      "shakes.",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "bridge_chokepoint",
+   "text": "But the bridge only fits ten men at once.",
+   "params": {},
+   "tone": "deadpan",
+   "anchors": [
+    {
+     "at": [
+      "once.",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Thirty thousand men, waiting in a very long queue.",
+   "params": {
+    "phase": "charge",
+    "terrain": "river",
+    "left_count": 2600,
+    "left_label": "DEFENDERS",
+    "right_count": 30000,
+    "right_label": "QUEUE",
+    "right_look": "crusader",
+    "sfx": "charge"
+   },
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Your shield wall holds. The queue does not.",
+   "params": {
+    "phase": "clash",
+    "terrain": "river",
+    "left_count": 2600,
+    "left_label": "SHIELD WALL",
+    "right_count": 30000,
+    "right_label": "QUEUE",
+    "right_look": "crusader"
+   },
+   "tone": "excited"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Thirty thousand men run home, beaten by a bottleneck.",
+   "params": {
+    "phase": "rout",
+    "terrain": "river",
+    "left_count": 2600,
+    "left_label": "DEFENDERS",
+    "right_count": 30000,
+    "right_label": "INVADERS",
+    "right_look": "crusader",
+    "loser": "right"
+   },
+   "tone": "proud",
+   "anchors": [
+    {
+     "at": [
+      "bottleneck.",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  }
+ ]
+}

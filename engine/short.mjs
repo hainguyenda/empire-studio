@@ -1,8 +1,8 @@
 // YouTube Shorts (meta.format "short"), 1080x1920. The normal 16:9 frame is drawn as usual, then laid out in 3 bands:
 //  - top (0-400): meta.hook_text, held all video on a dark band (pops in on the first line)
-//  - middle (400-1420): the WHOLE 16:9 scene, width 1080, zoomed 1.0-1.35 toward the scene's focus box {x,y,w,h} (16:9 coords)
-//    so the box always stays fully in view (only the sides are trimmed, never the subject). Behind it: the same frame
-//    blown up, blurred, 40 % darker. Slow push-in 4 % per line, an 8 % kick on punch / stamp anchors (back in 150 ms).
+//  - middle (420-1495): the WHOLE 16:9 scene, width 1080, never cropped; behind it the same frame blown up, blurred, 40 % darker.
+//    Slow push-in 4 % per line toward the scene's focus box, an 8 % kick on punch / stamp / shake anchors (back in 150 ms).
+//    params.fullbleed: the scene fills the 9:16 frame instead (default for king_meme_closeup).
 //  - bottom: subtitles in meaning groups of 3-5 words (max 2 lines), the spoken word bigger + yellow, anchor words alone at 1.3x
 //  Close-up scenes (king_meme_closeup...) go full-bleed 9:16 instead. A thin progress bar at the very bottom; the last 1.5 s
 //  are an end card (meta.end_text, meta.end_sub) with an arrow down to the related-video link. Lines cut, no fades.
@@ -10,7 +10,7 @@ import { FONT, clamp, backOut } from './draw.mjs';
 import { isDialogue, speakerName } from '../core/speakers.mjs';
 
 export const SW = 1080, SH = 1920, LW = 1920, LH = 1080;
-const TOP_H = 400, MID_Y = 400, MID_H = 1020, SAFE_T = 140, SAFE_R = 150, SUB_Y = 1535, ZMAX = 1.35;
+const TOP_H = 420, MID_Y = 420, MID_H = 1075, SAFE_T = 140, SAFE_R = 150, SUB_Y = 1560, ZMAX = 1.0;   // the middle band shows the WHOLE 16:9 scene (no zoom crop)
 
 // focus boxes (16:9 coords): the characters / objects the line is about. Scenes not listed use the main characters' heads.
 const BOX = (x, y, w, h) => ({ x, y, w, h });
@@ -27,7 +27,9 @@ export const SHORT_FOCUS = {
 // faces that fill the screen: full-bleed 9:16 (no bands)
 export const SHORT_FULL = new Set(['king_meme_closeup', 'ghost_ancestor_scold']);
 // words a meaning group never ends on (keeps "in equity", "the throne", "to Moscow" together)
-const GLUE = new Set('a an the of in on at to for from with by into onto over under about than as and or but nor so your my his her its our their this that these those no not very just is are was were be been will would can could do did has have had who which'.split(' '));
+const GLUE = new Set('a an the of in on at to for from with by into onto over under about than as and or but nor so your my his her its our their this that these those no not very just is are was were be been will would can could do did has have had who which i we you they he she'.split(' '));
+const ADJ = /^(big|biggest|small|smallest|long|longest|great|greatest|old|new|whole|entire|narrow|wide|little|huge|tiny|rich|poor|loyal|angry|first|last|best|worst|only|same|other|.*est)$/;   // an adjective is not cut from its noun
+const PREP = new Set('of in on at from with by into onto over under about than'.split(' '));   // a cut right before these splits a noun phrase ("the biggest army | in Europe"): avoided when possible
 const norm = w => String(w).toLowerCase().replace(/[^a-z0-9%']/g, '');
 
 function headsBox(heads) {
@@ -45,9 +47,9 @@ const NUMTAIL = new Set(['hundred', 'thousand', 'million', 'billion']);
 function chunk(run) {   // split one run (no punctuation inside) into groups of ~3-5 by DP over allowed cut points
   const n = run.length; if (n <= 5) return [run];
   const ok = k => { const a = norm(run[k - 1].w), b = norm(run[k].w); return !GLUE.has(a) && !NUMTAIL.has(b) && !(NUM.has(a) && a !== 'and' && NUM.has(b)); };   // cut between k-1 and k
-  const cost = len => (len < 2 ? 50 : len > 6 ? 50 : (len - 4) * (len - 4));
+  const cost = len => (len < 2 ? 50 : len > 6 ? 50 : (len - 4) * (len - 4)), cutCost = k => (k > 0 && k < n ? (PREP.has(norm(run[k].w)) ? 9 : 0) + (ADJ.test(norm(run[k - 1].w)) || (NUM.has(norm(run[k - 1].w)) && norm(run[k - 1].w) !== 'and') ? 7 : 0) : 0);   // nor a number from what it counts
   const best = Array(n + 1).fill(Infinity), prev = Array(n + 1).fill(-1); best[0] = 0;
-  for (let e = 1; e <= n; e++) for (let st = Math.max(0, e - 7); st < e; st++) { if (st > 0 && !ok(st)) continue; const c = best[st] + cost(e - st); if (c < best[e]) { best[e] = c; prev[e] = st; } }
+  for (let e = 1; e <= n; e++) for (let st = Math.max(0, e - 7); st < e; st++) { if (st > 0 && !ok(st)) continue; const c = best[st] + cost(e - st) + cutCost(st); if (c < best[e]) { best[e] = c; prev[e] = st; } }
   if (!isFinite(best[n])) return [run];
   const out = []; for (let e = n; e > 0; e = prev[e]) out.unshift(run.slice(prev[e], e)); return out;
 }
@@ -55,9 +57,13 @@ export function groups(words, anchors) {
   const out = []; let run = [];
   const flush = () => { if (!run.length) return; for (const g of chunk(run)) out.push({ words: g, big: false }); run = []; };
   words.forEach((w, i) => {
-    if (anchors.has(norm(w.w))) {   // the anchor and the little words right before it: one big group
-      const lead = []; while (run.length && GLUE.has(norm(run[run.length - 1].w)) && lead.length < 2) lead.unshift(run.pop());
-      if (run.length && run.length <= 2 && out.length && !/[.!?]$/.test(out[out.length - 1].words.slice(-1)[0].w) && out[out.length - 1].words.length + run.length <= 6) { out[out.length - 1].words.push(...run); run = []; }
+    if (anchors.has(norm(w.w))) {   // the anchor and the words that belong to it ("in equity", "the harbor fees.", "Office skills."): one big group
+      const lead = [], popGlue = () => { while (run.length && GLUE.has(norm(run[run.length - 1].w)) && lead.length < 3) lead.unshift(run.pop()); };
+      popGlue();
+      if (!lead.length && /[.!?]$/.test(w.w) && run.length && !/[.,;:!?]$/.test(run[run.length - 1].w)) { lead.unshift(run.pop()); popGlue(); }   // a sentence-final anchor keeps its noun ("harbor fees.")
+      if (run.length && run.length <= 2) { const pv = out[out.length - 1];
+        if (pv && !pv.big && !/[.!?]$/.test(pv.words.slice(-1)[0].w) && pv.words.length + run.length <= 6) { pv.words.push(...run); run = []; }
+        else if (lead.length + run.length <= 4) { lead.unshift(...run); run = []; } }
       flush(); out.push({ words: [...lead, w], big: true }); return; }
     run.push(w); if (/[.,;:!?]$/.test(w.w)) flush();
   });
@@ -77,23 +83,20 @@ export function makeShort(land) {
     const p = beat.params || {};
     if (p.focus && isFinite(+p.focus.w)) return { x: +p.focus.x || 0, y: +p.focus.y || 0, w: +p.focus.w, h: +p.focus.h || LH };
     let box = SHORT_FOCUS[beat.scene] || null;
-    if (!box) { const key = beat.id + ':' + beat.f0; if (!boxes.has(key)) { let b = null;
-        for (const u of [0.25, 0.55, 0.85]) { land(Math.round(beat.f0 + (beat.f1 - beat.f0) * u), lc, true); b = unite(b, headsBox(globalThis.EMPIRE_HEADS)); }
-        boxes.set(key, b || { x: 360, y: 120, w: 1200, h: 840 }); }
-      box = boxes.get(key); }
+    if (!box) box = { x: 360, y: 120, w: 1200, h: 840 };   // whole scene shown: the box only steers the slow push-in
     if (p.focus_x != null && isFinite(+p.focus_x)) box = { ...box, x: clamp(+p.focus_x) * LW - box.w / 2 };
     return box;
   }
   return function renderShort(ctx, f, P, TL) {
     const bi = P.beatAt(f), beat = TL.beats[bi], fps = TL.fps, endF = TL.short_end_f ?? TL.frames, t = f / fps, lt = (f - beat.f0) / fps;
-    const full = SHORT_FULL.has(beat.scene) && !(beat.params && beat.params.focus);
+    const bp = beat.params || {}, full = bp.fullbleed === true || (bp.fullbleed !== false && SHORT_FULL.has(beat.scene) && !bp.focus);   // params.fullbleed: the scene fills 9:16
     const box = full ? null : focusOf(beat, P, TL);
     if (box) { const z = clamp(LW / (box.w * 1.08), 1, ZMAX), sw = LW / z, c0 = clamp(box.x + box.w / 2, sw / 2, LW - sw / 2); globalThis.EMPIRE_SAFE_X = [c0 - sw / 2 + 16, c0 + sw / 2 - 16]; }   // stamps stay in the visible window
     try { land(f, lc, true); } finally { globalThis.EMPIRE_SAFE_X = null; }   // the normal frame, without subtitles / chapter strip
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
     // motion: slow push-in over the line + an 8 % kick on punch / stamp anchors, back in 150 ms
     const u = clamp((f - beat.f0) / Math.max(1, Math.min(beat.f1, endF) - beat.f0));
-    let kick = 0; for (const e of beat.events || []) if (!e.missing && (e.event === 'punch' || e.event === 'stamp') && f >= e.f) kick = Math.max(kick, 0.08 * clamp(1 - (f - e.f) / (0.15 * fps)));
+    let kick = 0; for (const e of beat.events || []) if (!e.missing && (e.event === 'punch' || e.event === 'stamp' || e.event === 'shake') && f >= e.f) kick = Math.max(kick, 0.08 * clamp(1 - (f - e.f) / (0.15 * fps)));
     const push = 1 + 0.04 * u + kick;
     // backdrop: the same frame, cover-scaled, blurred, 40 % darker
     const bw = LH * SW / SH, bx = clamp((box ? box.x + box.w / 2 : LW / 2) - bw / 2, 0, LW - bw);

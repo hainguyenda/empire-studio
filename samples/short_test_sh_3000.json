@@ -1,0 +1,332 @@
+{
+ "meta": {
+  "format": "short",
+  "episode_id": "short_3000_20000",
+  "title": "3,000 vs 20,000",
+  "era_year": 1203,
+  "hook_text": "3,000 GUARDS VS A 20,000-MAN FLEET",
+  "end_text": "FULL STORY ON THE CHANNEL",
+  "end_sub": "The harbor defence of 1203, explained like an office"
+ },
+ "cast": {
+  "king": {
+   "role": "king",
+   "name": "You (the Emperor)",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "emperor",
+   "outfit_alt": "officeShirt",
+   "hair": "sidePart",
+   "hat": "crown"
+  },
+  "chancellor": {
+   "role": "minister",
+   "name": "The Chancellor",
+   "office_analog": "CFO",
+   "form": "elder",
+   "size": "thin",
+   "outfit": "hanRobe",
+   "hair": "elderGrey",
+   "hat": "fez"
+  },
+  "general": {
+   "role": "general",
+   "name": "The General",
+   "office_analog": "Head of Sales",
+   "form": "chad",
+   "size": "fat",
+   "outfit": "knight",
+   "hair": "topknot",
+   "gear": "spartan"
+  },
+  "envoy": {
+   "role": "envoy",
+   "name": "Khanate Envoy",
+   "office_analog": "Big client",
+   "form": "noodle",
+   "size": "thin",
+   "outfit": "mongol",
+   "hair": "mongolBraids",
+   "hat": "ushanka"
+  }
+ },
+ "map": {
+  "regions": {
+   "home": {
+    "label": "VALORIA (YOU)",
+    "color": "#c8553d",
+    "poly": [
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.35,
+      0.48
+     ]
+    ]
+   },
+   "north": {
+    "label": "NORTHERN KHANATE",
+    "color": "#3d5a80",
+    "poly": [
+     [
+      0.22,
+      0.08
+     ],
+     [
+      0.78,
+      0.06
+     ],
+     [
+      0.8,
+      0.28
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.25,
+      0.3
+     ]
+    ]
+   },
+   "west": {
+    "label": "WESTERN KINGDOM",
+    "color": "#4a8c6f",
+    "poly": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.25,
+      0.3
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.35,
+      0.48
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.3,
+      0.78
+     ],
+     [
+      0.08,
+      0.72
+     ]
+    ]
+   },
+   "south": {
+    "label": "SOUTHERN PORTS",
+    "color": "#d9a441",
+    "poly": [
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.74,
+      0.62
+     ],
+     [
+      0.8,
+      0.86
+     ],
+     [
+      0.42,
+      0.92
+     ],
+     [
+      0.3,
+      0.78
+     ]
+    ]
+   }
+  },
+  "capitals": {
+   "home": [
+    0.49,
+    0.5
+   ],
+   "north": [
+    0.52,
+    0.18
+   ],
+   "west": [
+    0.18,
+    0.52
+   ],
+   "south": [
+    0.58,
+    0.78
+   ]
+  },
+  "home": "home"
+ },
+ "initial_stats": {
+  "gold": 120,
+  "food": 21,
+  "army": 800,
+  "morale": 35
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "3,000 vs 20,000",
+   "music": "epic"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Three thousand guards on the docks. Twenty thousand Venetians on the ships.",
+   "params": {
+    "phase": "standoff",
+    "terrain": "harbor",
+    "left_count": 3000,
+    "left_label": "GUARDS",
+    "right_count": 20000,
+    "right_label": "VENICE",
+    "right_look": "venetian",
+    "middle_text": "VS"
+   },
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Venice sends one message: pay up or we land.",
+   "params": {
+    "phase": "warcry",
+    "terrain": "harbor",
+    "left_count": 3000,
+    "left_label": "GUARDS",
+    "right_count": 20000,
+    "right_label": "VENICE",
+    "right_look": "venetian",
+    "bubble_right": "PAY UP!",
+    "sfx": "warcry"
+   },
+   "tone": "sarcastic",
+   "anchors": [
+    {
+     "at": [
+      "land.",
+      1
+     ],
+     "event": "shake"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "vs_comparison_card",
+   "text": "On paper, it is not even close.",
+   "params": {},
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "So you hand the guards a stake in the harbor fees.",
+   "params": {
+    "phase": "standoff",
+    "terrain": "harbor",
+    "left_count": 3000,
+    "left_label": "GUARDS + PROFIT SHARE",
+    "right_count": 20000,
+    "right_label": "VENICE",
+    "right_look": "venetian"
+   },
+   "tone": "excited",
+   "anchors": [
+    {
+     "at": [
+      "fees.",
+      1
+     ],
+     "event": "stamp"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Venice lands, and meets three thousand very motivated employees.",
+   "params": {
+    "phase": "clash",
+    "terrain": "harbor",
+    "left_count": 3000,
+    "left_label": "GUARDS + PROFIT SHARE",
+    "right_count": 20000,
+    "right_label": "VENICE",
+    "right_look": "venetian",
+    "sfx": "charge"
+   },
+   "tone": "panic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "The fleet rows home. The guards ask about their bonus.",
+   "params": {
+    "phase": "rout",
+    "terrain": "harbor",
+    "left_count": 3000,
+    "left_label": "GUARDS",
+    "right_count": 20000,
+    "right_label": "VENICE",
+    "right_look": "venetian",
+    "loser": "right"
+   },
+   "tone": "proud"
+  }
+ ]
+}

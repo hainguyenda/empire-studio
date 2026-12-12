@@ -25,8 +25,12 @@ if (!(S.cfgV >= 2)) { if (+S.speed === 1) S.speed = 1.15; S.cfgV = 2; }   // 202
 const saveCfg = () => LS.setItem('empire_voice_cfg', JSON.stringify(S));
 
 // ---------------- timeline ----------------
+// voices whose text / tone / voice still match the line (a stale one is never used for timing, subtitles or the mix)
+// after a paste or a text edit: lines whose voice no longer matches are read again by themselves (Edge / Kokoro)
+function autoVoice() { if (!EP || busy || S.engine === 'file') return; if (EP.beats.some(b => !(BUFS[b.id] && BUFS[b.id]._text === sigOf(b)))) setTimeout(() => !busy && $('gen-all').onclick(), 300); }
+function okBufs() { const o = {}; for (const b of EP.beats) { const v = BUFS[b.id]; if (v && v._text === sigOf(b)) o[b.id] = v; } return o; }
 function timeline() {
-  if (!TL) { const words = FULL ? FULL.words : layout(EP.beats, BUFS, { v2: V2(), short: SHORT() }).words; TL = bake(EP, { words }); }
+  if (!TL) { const words = FULL ? FULL.words : layout(EP.beats, okBufs(), { v2: V2(), short: SHORT() }).words; TL = bake(EP, { words }); }
   return TL;
 }
 function changed({ voice = false } = {}) { TL = null; if (voice) { trackDirty = true; } refresh(); }
@@ -35,7 +39,9 @@ let RAW = null, MIXKEY = '', MUSIC = null;
 // YouTube Short (meta.format "short"): 9:16 layout (engine/short.mjs), 0.15 s between lines, narrator x1.1, no chapter card, end card
 const SHORT = () => !!EP && EP.meta.format === 'short';
 // saved voices are keyed by line id; a Short keeps its own keys so its lines never mix with the long episode's
-const vk = id => (SHORT() ? `short:${EP.meta.episode_id || EP.meta.title || 'short'}:` : '') + id;
+const slug = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+const shortId = ep => ep.meta.short_id || `${ep.meta.episode_id || 'short'}~${slug(ep.meta.title)}`;
+const vk = id => (SHORT() ? `short:${shortId(EP)}:` : '') + id;
 const V2 = () => !!EP && EP.meta.sound !== 'classic' && (EP.meta.sound === 'v2' || eraOf({ meta: EP.meta, cast: EP.cast }) === 'napoleonic');
 // assets/sfx/<name>.mp3 and assets/music/<name>.mp3, decoded once; a missing file is skipped silently
 const AUD = {};
@@ -62,7 +68,7 @@ async function finish(raw) {
 async function track() {
   if (FULL) return finish(FULL.buffer);
   if (!Object.keys(BUFS).length) return null;
-  if (trackDirty || !RAW) { RAW = await mixTrack(EP.beats, BUFS, layout(EP.beats, BUFS, { v2: V2(), short: SHORT() }), { v2: V2(), fx: EP.meta.voice_fx || {} }); trackDirty = false; }
+  if (trackDirty || !RAW) { const VB = okBufs(); RAW = await mixTrack(EP.beats, VB, layout(EP.beats, VB, { v2: V2(), short: SHORT() }), { v2: V2(), fx: EP.meta.voice_fx || {} }); trackDirty = false; }
   return finish(RAW);
 }
 let refreshT = 0;
@@ -77,7 +83,7 @@ function setEpisode(ep, { keepVoices = false } = {}) {
 }
 const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {} };
 // projects: the episode being edited lives in empire_ep; the others (e.g. a Short next to the long episode) in empire_projects
-const projKey = ep => (ep.meta.format === 'short' ? 'short:' : 'long:') + (ep.meta.episode_id || ep.meta.title || 'untitled');
+const projKey = ep => (ep.meta.format === 'short' ? 'short:' + shortId(ep) : 'long:' + (ep.meta.episode_id || ep.meta.title || 'untitled'));
 const projName = ep => (ep.meta.format === 'short' ? '📱 Short · ' : '🎬 ') + (ep.meta.title || ep.meta.episode_id || 'Không tên');
 const loadProjects = () => { try { return JSON.parse(LS.getItem('empire_projects') || '{}'); } catch (e) { return {}; } };
 function saveProjects(P) { try { LS.setItem('empire_projects', JSON.stringify(P)); } catch (e) { vmsg('⚠ Bộ nhớ trình duyệt đầy, không lưu được danh sách dự án.'); } }
@@ -110,8 +116,8 @@ $('short-apply').onclick = () => { try {
     if (r.kind !== 'new') throw new Error('JSON Short cần có "meta" và "beats" (cả Short trong một khối).');
     const ep = r.ep; ep.meta.format = 'short'; ep.meta.episode_id = ep.meta.episode_id || 'short_' + Date.now().toString(36);
     if (!ep.chapters || !ep.chapters.length) ep.chapters = [{ id: 'ch01', title: ep.meta.title || 'Short' }];
-    if (projKey(ep) === projKey(EP)) { setEpisode(normalizeEpisode(ep, assets), { keepVoices: true }); renderProjects(); }
-    else switchProject(ep);
+    if (projKey(ep) === projKey(EP)) { setEpisode(normalizeEpisode(ep, assets), { keepVoices: true }); renderProjects(); autoVoice(); }
+    else switchProject(ep).then(autoVoice);
     const tl = bake(normalizeEpisode(ep, assets)), secs = tl.frames / tl.fps;
     $('short-log').textContent = `✓ Đã nạp Short "${ep.meta.title || ep.meta.episode_id}": ${ep.beats.length} câu, ước tính ${fmt(secs)}${secs > 60 ? ' ⚠ hơi dài, nên dưới 60 giây' : ''}. Bấm "Tạo toàn bộ giọng đọc" ở ô 3 rồi "Xuất Short (9:16)" ở ô 4.`; $('short-in').value = '';
   } catch (e) { $('short-log').textContent = 'JSON lỗi: ' + e.message; } };
@@ -168,7 +174,7 @@ function renderCards() {
       el.querySelector('.spk').onchange = e => { b.speaker = e.target.value === 'narrator' ? undefined : e.target.value; el.classList.toggle('dlg', !!b.speaker); delete BUFS[b.id]; delVoice(vk(b.id)); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
       el.querySelector('.tone').onchange = e => { b.tone = e.target.value === 'auto' ? undefined : e.target.value; delete BUFS[b.id]; delVoice(vk(b.id)); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
       el.querySelector('select').onchange = e => { b.scene = e.target.value; if (b.params) delete b.params.texts; el.querySelector('.edtx').classList.remove('on'); el.querySelector('.txed').hidden = true; repair(EP, assets); persist(); changed(); };
-      el.querySelector('textarea').onchange = e => { b.text = e.target.value.trim(); repair(EP, assets); delete BUFS[b.id]; delVoice(vk(b.id)); FULL = null; persist(); changed({ voice: true }); };
+      el.querySelector('textarea').onchange = e => { b.text = e.target.value.trim(); repair(EP, assets); delete BUFS[b.id]; delVoice(vk(b.id)); FULL = null; persist(); changed({ voice: true }); autoVoice(); };
       el.querySelector('.edtx').onclick = () => { const box = el.querySelector('.txed'); box.hidden = !box.hidden; if (!box.hidden) textEditor(b, box, i); };
       if ((b.params?.texts && Object.keys(b.params.texts).length)) el.querySelector('.edtx').classList.add('on');
       el.querySelector('.listen').onclick = () => listen(b);
@@ -223,12 +229,12 @@ $('fold-all').onclick = () => { EP.chapters.forEach(c => COLLAPSED.add(c.id)); s
 $('open-all').onclick = () => { COLLAPSED.clear(); saveCollapsed(); renderCards(); };
 function updVoiceInfo() {
   if (!EP) return;
-  document.querySelectorAll('.card').forEach(el => { const b = EP.beats[+el.dataset.i], buf = BUFS[b.id];
+  const OK = okBufs(); document.querySelectorAll('.card').forEach(el => { const b = EP.beats[+el.dataset.i], buf = OK[b.id];
     el.querySelector('.vstat').innerHTML = FULL ? '<span class="ok">✓ file cả bài</span>' : buf ? `<span class="ok">✓ ${buf.duration.toFixed(1)}s</span>` : '<span class="no">• chưa có giọng</span>'; });
-  const tl = TL; document.querySelectorAll('.chap .cm').forEach(el => { const bs = EP.beats.filter(b => b.chapter === el.dataset.ch), v = FULL ? bs.length : bs.filter(b => BUFS[b.id]).length;
+  const tl = TL; document.querySelectorAll('.chap .cm').forEach(el => { const bs = EP.beats.filter(b => b.chapter === el.dataset.ch), v = FULL ? bs.length : bs.filter(b => OK[b.id]).length;
     let dur = ''; if (tl) { const tb = tl.beats.filter(b => b.chapter === el.dataset.ch); if (tb.length) dur = ' · ' + fmt((tb[tb.length - 1].f1 - tb[0].f0) / tl.fps); }
     el.innerHTML = bs.length ? `${bs.length} câu${dur} · <span class="${v === bs.length ? 'ok' : 'no'}">giọng ${v}/${bs.length}</span>` : 'chưa có câu'; });
-  const miss = FULL ? 0 : EP.beats.filter(b => !BUFS[b.id]).length;
+  const miss = FULL ? 0 : EP.beats.filter(b => !OK[b.id]).length;
   const long = SHORT() && tl && tl.frames / tl.fps > 60, warn = [miss ? `Còn ${miss}/${EP.beats.length} câu chưa có giọng: video sẽ im lặng ở những câu đó. Bấm "Tạo toàn bộ giọng đọc" ở ô 3.` : '', long ? `⚠ Short dài ${fmt(tl.frames / tl.fps)}, quá 60 giây: YouTube có thể không xếp vào Shorts. Bớt câu hoặc rút gọn lời.` : ''].filter(Boolean);
   $('exp-warn').hidden = !warn.length; $('exp-warn').textContent = warn.join('\n');
   $('exp-go').textContent = SHORT() ? '🎬 Xuất Short (9:16)' : '🎬 Xuất MP4'; const pt = document.querySelector('#screen')?.closest('.panel')?.querySelector('h2'); if (pt) pt.textContent = SHORT() ? '2. Xem trước (Short 9:16)' : '2. Xem trước (16:9)';
@@ -248,8 +254,8 @@ $('json-apply').onclick = () => { try { const target = $('json-target').value;
     if (target && target !== NEW_CHAPTER && EP.beats.some(b => b.chapter === target) && !confirm(`Thay toàn bộ câu của ${chapName(EP.chapters.find(c => c.id === target))} bằng JSON vừa dán?`)) return;
     const isShort = /"format"\s*:\s*"short"/.test($('json-in').value);
     if (isShort || SHORT()) { const r0 = mergePasted($('json-in').value, EP, assets, '', $('json-title').value);   // Short <-> long: never overwrite the other project
-      if (r0.kind === 'new' && projKey(r0.ep) !== projKey(EP)) { switchProject(r0.ep); $('json-log').textContent = `✓ Đã mở ${projName(r0.ep)} thành dự án riêng (${r0.ep.beats.length} câu). Tập trước vẫn còn trong ô "Dự án".`; $('json-in').value = ''; $('json-title').value = ''; return; } }
-    const r = mergePasted($('json-in').value, EP, assets, target, $('json-title').value); setEpisode(r.ep, { keepVoices: r.kind === 'chapter' }); if (r.kind === 'chapter') { EP.chapters.forEach(c => c.id !== r.chapter && COLLAPSED.add(c.id)); COLLAPSED.delete(r.chapter); saveCollapsed(); renderCards(); }
+      if (r0.kind === 'new' && projKey(r0.ep) !== projKey(EP)) { switchProject(r0.ep).then(autoVoice); $('json-log').textContent = `✓ Đã mở ${projName(r0.ep)} thành dự án riêng (${r0.ep.beats.length} câu). Tập trước vẫn còn trong ô "Dự án".`; $('json-in').value = ''; $('json-title').value = ''; return; } }
+    const r = mergePasted($('json-in').value, EP, assets, target, $('json-title').value); setEpisode(r.ep, { keepVoices: r.kind === 'chapter' }); autoVoice(); if (r.kind === 'chapter') { EP.chapters.forEach(c => c.id !== r.chapter && COLLAPSED.add(c.id)); COLLAPSED.delete(r.chapter); saveCollapsed(); renderCards(); }
     $('json-log').textContent = r.kind === 'new' ? `✓ Đã nạp tập mới: ${r.ep.beats.length} câu.` : `✓ Đã ${r.replaced ? 'thay' : 'thêm'} ${chapName(r.ep.chapters.find(c => c.id === r.chapter))} (${r.chapter}): ${r.ep.beats.filter(b => b.chapter === r.chapter).length} câu. Tổng ${r.ep.beats.length} câu.`; $('json-in').value = ''; $('json-title').value = ''; }
   catch (e) { $('json-log').textContent = 'JSON lỗi: ' + e.message + '\nHãy copy đúng khối ```json mà AI trả lời (đủ từ { đến }).'; } };
 $('copy-prompt').onclick = async () => { await navigator.clipboard.writeText(buildChatPrompt($('ai-topic').value.trim(), +$('ai-chapters').value || 5, assets, sample));
@@ -313,7 +319,8 @@ function renderSpeakerVoices() {
 const expressiveOn = () => S.engine !== 'file' && S.expressive !== false;
 const dialogEdge = () => S.engine === 'kokoro' && S.dialogEdge !== false;
 // cache key: text + tone + delivery mode (+ 'k' when Kokoro reads it), so switching engine or mode re-reads the line
-const sigOf = b => voiceSig(b, expressiveOn()) + (engineOf(b) === 'kokoro' ? '|k' + (V2() && !b.speaker ? '|v2' + (b.tone || '') : '') : '') + (SHORT() && (!b.speaker || b.speaker === 'narrator') ? '|short' : '');
+const voiceOf = b => (engineOf(b) === 'kokoro' ? speakerVoice(EP, b, 'kokoro') || S.kokoroVoice : speakerVoice(EP, b, 'edge') || S.edgeVoice);
+const sigOf = b => voiceSig(b, expressiveOn()) + `|t:${b.tone || 'auto'}|v:${voiceOf(b)}|s:${S.speed}` + (engineOf(b) === 'kokoro' ? '|k' + (V2() && !b.speaker ? '|v2' + (b.tone || '') : '') : '') + (SHORT() && (!b.speaker || b.speaker === 'narrator') ? '|short' : '');
 // which engine reads this line: Kokoro narrator + Edge characters when "dialogEdge" is on
 const engineOf = b => S.engine === 'kokoro' && !(dialogEdge() && speakerVoice(EP, b, 'edge')) ? 'kokoro' : 'edge';
 async function synth(b) {
@@ -323,7 +330,7 @@ async function synth(b) {
   return edgeVoice(b.text, speakerVoice(EP, b, 'edge') || S.edgeVoice, S.speed * (SHORT() && (!b.speaker || b.speaker === 'narrator') ? 1.1 : 1), opt);
 }
 async function genBeat(b, force = false) {
-  if (BUFS[b.id] && !force) return BUFS[b.id];
+  if (BUFS[b.id] && BUFS[b.id]._text === sigOf(b) && !force) return BUFS[b.id];
   const sig = sigOf(b), bytes = await synth(b), buf = await decode(bytes); buf._text = sig; b._voiceText = sig;
   BUFS[b.id] = buf; FULL = null; await putVoice(vk(b.id), { bytes, text: sig, voice: engineOf(b) === 'kokoro' ? S.kokoroVoice : S.edgeVoice });
   changed({ voice: true }); return buf;
@@ -334,7 +341,7 @@ async function listen(b) { try { const buf = BUFS[b.id] || await genBeat(b); lct
 let genStop = false;
 $('gen-all').onclick = async () => {
   if (busy) return; busy = true; genStop = false; askNotify(); $('gen-all').disabled = true; $('gen-stop').hidden = false; const t0 = performance.now();
-  const todo = EP.beats.filter(b => !BUFS[b.id]); let done = 0, fails = 0;
+  const todo = EP.beats.filter(b => !(BUFS[b.id] && BUFS[b.id]._text === sigOf(b))); let done = 0, fails = 0;
   try {
     if (!todo.length) vmsg('Tất cả câu đã có giọng. Muốn đọc lại một câu: bấm ↻ trên thẻ câu đó, hoặc "Xoá hết giọng" rồi tạo lại.');
     // 3 at a time with Edge (fast server), 1 at a time with Kokoro (runs on this computer)

@@ -77,7 +77,7 @@ export function groups(words, anchors) {
 
 export function makeShort(land) {
   const L = document.createElement('canvas'); L.width = LW; L.height = LH; const lc = L.getContext('2d');
-  const boxes = new Map(), groupCache = new Map();
+  const groupCache = new WeakMap();   // keyed by the line's own word list: a new text (or another project) never reuses old groups
   // focus box of a line: params.focus {x,y,w,h} / focus_x, else the scene's box, else the heads seen at 3 moments of the line
   function focusOf(beat, P, TL) {
     const p = beat.params || {};
@@ -158,8 +158,8 @@ function caption(ctx, text, lt, full) {   // params.caption: a big meme line at 
 
 function subtitles(ctx, f, beat, TL, cache) {
   const ws = beat.words || []; if (!ws.length) return;
-  const key = beat.id + ':' + beat.f0; let G = cache.get(key);
-  if (!G) { const anchors = new Set((beat.anchors || []).filter(a => !a.auto && ['stamp', 'punch', 'shake'].includes(a.event)).map(a => norm(a.at && a.at[0]))); G = groups(ws, anchors); cache.set(key, G); }
+  let G = cache.get(ws);
+  if (!G) { const anchors = new Set((beat.anchors || []).filter(a => !a.auto && ['stamp', 'punch', 'shake'].includes(a.event)).map(a => norm(a.at && a.at[0]))); G = groups(ws, anchors); cache.set(ws, G); }
   let gi = G.findIndex((g, i) => f < (G[i + 1] ? G[i + 1].words[0].f0 : Infinity)); if (gi < 0) gi = G.length - 1;
   const g = G[gi], base = g.big ? 96 : 74, left = 60, maxW = SW - left - SAFE_R - 10, cx = left + maxW / 2;
   ctx.save(); ctx.textBaseline = 'middle';

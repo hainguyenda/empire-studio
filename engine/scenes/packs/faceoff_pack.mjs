@@ -9,7 +9,9 @@ const rr = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, 
 
 // look -> rig role + weapon
 const LOOK = { byzantine: ['byzantine', 'spear'], roman: ['byzantine', 'spear'], you: ['byzantine', 'spear'], crusader: ['crusader', 'sword'], venetian: ['venetian', 'spear'],
-  gaul: ['venetian', 'axe'], rebel: ['venetian', 'spear'], viking: ['viking', 'axe'], french: ['french', 'musket'], russian: ['russian', 'musket'], cossack: ['cossack', 'lance'] };
+  gaul: ['venetian', 'axe'], rebel: ['venetian', 'spear'], viking: ['viking', 'axe'], french: ['french', 'musket'], russian: ['russian', 'musket'], cossack: ['cossack', 'lance'],
+  france: ['french', 'musket'], grande_armee: ['french', 'musket'], napoleon: ['french', 'musket'], russia: ['russian', 'musket'], tsar: ['russian', 'musket'] };
+const FRENCH_BLUE = '#1e40af';   // only here: the French side of a face-off wears the real blue coat (white crossbelts, red collar); other scenes keep the red player coat
 const lookOf = (l, side) => LOOK[String(l || '').toLowerCase()] || (globalThis.EMPIRE_ERA === 'napoleonic' ? (side < 0 ? LOOK.french : LOOK.russian) : (side < 0 ? LOOK.byzantine : LOOK.crusader));
 const FACES = ['angry', 'rage', 'smug', 'delight', 'angry', 'terrified'];
 
@@ -24,7 +26,42 @@ function slots(side) {
 }
 const SLOTS = { [-1]: null, [1]: null };
 
+function snowGround(ctx, t) {
+  const sk = ctx.createLinearGradient(0, 0, 0, 440); sk.addColorStop(0, '#64748b'); sk.addColorStop(1, '#cbd5e1');   // leaden winter sky
+  ctx.fillStyle = sk; ctx.fillRect(0, 0, W, 440);
+  ctx.fillStyle = 'rgba(148,163,184,0.75)'; for (const [cx, cy, s] of [[260, 120, 1.2], [1000, 90, 1.4], [1650, 140, 1.1]]) for (const [dx, dy, r] of [[0, 0, 60], [70, -20, 72], [150, 0, 58], [75, 22, 60]]) { ctx.beginPath(); ctx.arc(cx + dx * s + t * 4, cy + dy * s, r * s, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.moveTo(0, 420); ctx.quadraticCurveTo(600, 380, 1100, 420); ctx.quadraticCurveTo(1500, 450, W, 410); ctx.lineTo(W, 460); ctx.lineTo(0, 460); ctx.closePath(); ctx.fill();
+  for (const [x, s] of [[70, 1.1], [180, 0.8], [330, 1.25], [1590, 1.0], [1720, 1.3], [1850, 0.9], [560, 0.7], [1380, 0.75]]) {   // snow-covered pines on the horizon
+    const by = 438; ctx.fillStyle = '#3f2a1d'; ctx.fillRect(x - 5 * s, by - 18 * s, 10 * s, 20 * s);
+    for (let k = 0; k < 3; k++) { const w = (54 - k * 12) * s, y0 = by - 14 * s - k * 30 * s, h = 46 * s;
+      ctx.fillStyle = '#14532d'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - w, y0); ctx.lineTo(x, y0 - h); ctx.lineTo(x + w, y0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.moveTo(x - w * 0.55, y0 - h * 0.45); ctx.lineTo(x, y0 - h); ctx.lineTo(x + w * 0.55, y0 - h * 0.45); ctx.quadraticCurveTo(x, y0 - h * 0.3, x - w * 0.55, y0 - h * 0.45); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x - w, y0); ctx.quadraticCurveTo(x, y0 - 12 * s, x + w, y0); ctx.quadraticCurveTo(x, y0 - 4 * s, x - w, y0); ctx.fill(); } }
+  const g = ctx.createLinearGradient(0, 440, 0, H); g.addColorStop(0, '#f1f5f9'); g.addColorStop(1, '#cbd5e1'); ctx.fillStyle = g; ctx.fillRect(0, 440, W, H - 440);
+  ctx.fillStyle = 'rgba(148,163,184,0.35)'; for (let i = 0; i < 14; i++) { const x = hash(i * 13) * W, y = 480 + hash(i * 17) * 560; ctx.beginPath(); ctx.ellipse(x, y, 90 + hash(i) * 80, 10 + hash(i * 3) * 6, 0, 0, TAU); ctx.fill(); }   // drifts
+  ctx.fillStyle = 'rgba(203,213,225,0.7)'; ctx.beginPath(); ctx.moveTo(930, 440); ctx.lineTo(990, 440); ctx.lineTo(1040, H); ctx.lineTo(880, H); ctx.closePath(); ctx.fill();   // trodden strip between the armies
+}
+function weatherFx(ctx, kind, t) {
+  if (kind !== 'snow' && kind !== 'blizzard') return;
+  const bliz = kind === 'blizzard', n = bliz ? 480 : 90; ctx.save();
+  for (let i = 0; i < n; i++) {
+    const sp = bliz ? 1100 + hash(i * 5) * 700 : 60 + hash(i * 5) * 50, drift = bliz ? -1.6 : 0.15, y = (hash(i * 3) * (H + 200) + t * sp) % (H + 200) - 100;
+    const x = ((hash(i) * (W + 600) + (y + 100) * drift + Math.sin(t * 1.3 + i) * (bliz ? 0 : 18)) % (W + 600) + W + 600) % (W + 600) - 300, r = 1.6 + hash(i * 7) * (bliz ? 2.2 : 3.4);
+    if (bliz) { ctx.strokeStyle = `rgba(255,255,255,${(0.5 + hash(i * 11) * 0.45).toFixed(2)})`; ctx.lineWidth = r; const L = 40 + hash(i * 13) * 50; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + L * 0.85, y - L * 0.53); ctx.stroke(); }
+    else { ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
+  }
+  if (bliz) {   // white haze toward the frame edges, gusting
+    for (let k = 0; k < 3; k++) { const y = 300 + k * 260, x = ((t * (500 + k * 140) + k * 700) % (W + 1400)) - 700, f = ctx.createLinearGradient(x - 600, 0, x + 600, 0);   // gusts of blown snow sweeping across
+      f.addColorStop(0, 'rgba(241,245,249,0)'); f.addColorStop(0.5, 'rgba(241,245,249,0.38)'); f.addColorStop(1, 'rgba(241,245,249,0)'); ctx.fillStyle = f; ctx.fillRect(x - 600, y - 110, 1200, 220); }
+    const a = 0.72 + 0.15 * Math.sin(t * 2.3), v = ctx.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 1100);
+    v.addColorStop(0, 'rgba(241,245,249,0)'); v.addColorStop(1, `rgba(241,245,249,${a.toFixed(2)})`); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = `rgba(226,232,240,${(0.12 + 0.06 * Math.sin(t * 3.1)).toFixed(2)})`; ctx.fillRect(0, 0, W, H);
+  }
+  ctx.restore();
+}
+
 function ground(ctx, terrain, t) {
+  if (terrain === 'snow') return snowGround(ctx, t);
   const sk = ctx.createLinearGradient(0, 0, 0, 440); sk.addColorStop(0, '#7dd3fc'); sk.addColorStop(1, '#e0f2fe');
   ctx.fillStyle = sk; ctx.fillRect(0, 0, W, 440);
   ctx.fillStyle = 'rgba(255,255,255,0.9)'; for (const [cx, cy, s] of [[300, 110, 1], [1500, 80, 0.8], [980, 150, 0.6]]) for (const [dx, dy, r] of [[0, 0, 46], [52, -18, 56], [110, 0, 44]]) { ctx.beginPath(); ctx.arc(cx + dx * s + t * 6, cy + dy * s, r * s, 0, TAU); ctx.fill(); }
@@ -57,21 +94,23 @@ function ground(ctx, terrain, t) {
 function puff(ctx, x, y, r, a, col = '214,196,160') { ctx.fillStyle = `rgba(${col},${a})`; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); }
 
 function crowd(ctx, side, n, look, t, phase, P) {
-  const [role, weapon] = lookOf(look, side), S = SLOTS[side] || (SLOTS[side] = slots(side)), list = S.slice(0, n).sort((a, b) => a.y - b.y);
+  const [role, weapon] = lookOf(look, side), tunicCol = role === 'french' ? FRENCH_BLUE : null, snow = P.terrain === 'snow', shiver = P.weather === 'blizzard' && side < 0, S = SLOTS[side] || (SLOTS[side] = slots(side)), list = S.slice(0, n).sort((a, b) => a.y - b.y);
   const raise = phase === 'warcry' && P.cheer === side, fleeing = phase === 'rout' && P.loser === side, charging = phase === 'charge' && side > 0;
   const draw = globalThis.EMPIRE_DRAW_SOLDIER; if (!draw) return;
   for (const c of list) {
-    const ph = hash(c.k) * 7, face = fleeing ? 'terrified' : FACES[c.k % FACES.length];
+    const ph = hash(c.k) * 7, face = fleeing ? 'terrified' : shiver && phase === 'standoff' ? (c.k % 3 ? 'terrified' : 'panic') : FACES[c.k % FACES.length];
     let x = c.x, y = c.y, dir = -side, pose = 'idle';
     if (raise) pose = (Math.floor(t * 3 + ph) % 2) ? 'cheer' : 'fight';
     if (charging) { const d = smooth(0.2, 3.0, t) * 420; x -= d * (0.6 + hash(c.k + 3) * 0.5); x = Math.max(x, 980); pose = 'run'; }
     if (phase === 'clash') { const front = Math.abs(c.x - W / 2) < 260; if (front) x = W / 2 + side * (70 + hash(c.k) * 120); pose = front ? 'fight' : 'cheer'; }
     if (fleeing) { const d = smooth(0.3, 3.4, t) * 900; x += side * d * (0.7 + hash(c.k + 5) * 0.5); dir = side; pose = 'run'; }
     if (phase === 'rout' && !fleeing) pose = 'cheer';
+    if (shiver && pose === 'idle') x += (W / 2 - x) * 0.12 + Math.sin(t * 46 + ph * 9) * 2.2;   // blizzard: huddle toward the middle and shiver
     if (x < -60 || x > W + 60) continue;
-    const bob = pose === 'idle' ? Math.sin(t * 3 + ph) * 3 : 0;
-    draw(ctx, { x, y: y + bob, scale: c.s * 0.85, dir, role, weapon, face, pose, phase: t * (pose === 'run' ? 2.2 : 1.2) + ph, shadow: true });
-    if (charging || fleeing) { const a = 0.35 * (1 - (t * 2 + ph) % 1); puff(ctx, x + side * (charging ? 30 : -30), y - 6, 16 + 10 * ((t * 2 + ph) % 1), a); }
+    const bob = pose === 'idle' && !shiver ? Math.sin(t * 3 + ph) * 3 : 0, sink = snow ? 7 * c.s : 0;
+    draw(ctx, { x, y: y + bob + sink, scale: c.s * 0.85, dir, role, weapon, face, pose, tunicCol, phase: t * (pose === 'run' ? 2.2 : 1.2) + ph, shadow: !snow });
+    if (snow) { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = 'rgba(100,116,139,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y + 2, 26 * c.s, 9 * c.s, 0, 0, TAU); ctx.fill(); ctx.stroke(); }   // feet sunk in the snow
+    if (charging || fleeing) { const a = 0.35 * (1 - (t * 2 + ph) % 1); puff(ctx, x + side * (charging ? 30 : -30), y - 6, 16 + 10 * ((t * 2 + ph) % 1), a, snow ? '241,245,249' : undefined); }
   }
 }
 
@@ -82,10 +121,10 @@ function label(ctx, x, y, count, lab, pop, t, prevCount, side) {
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   ctx.font = `900 112px ${FONT}`; ctx.lineWidth = 18; ctx.strokeStyle = INK; ctx.strokeText(countText(shown), 0, 0, 820); ctx.fillStyle = side < 0 ? '#fde047' : '#ffffff'; ctx.fillText(countText(shown), 0, 0, 820);
   if (lab) { ctx.save(); ctx.translate(0, 92); const fit = globalThis.EMPIRE_FIT_TEXT;
-    ctx.font = `900 46px ${FONT}`; const tw = Math.min(820, ctx.measureText(String(lab)).width + 60);
-    ctx.fillStyle = side < 0 ? '#b91c1c' : '#334155'; ctx.strokeStyle = INK; ctx.lineWidth = 6; rr(ctx, -tw / 2, -36, tw, 72, 16); ctx.fill(); ctx.stroke();
-    if (fit) fit(ctx, String(lab), 0, 2, tw, 72, { size: 46, color: '#ffffff', pad: 18 }); else { ctx.fillStyle = '#fff'; ctx.fillText(String(lab), 0, 2, tw - 30); }
-    if (pop && t < 0.6) { ctx.strokeStyle = `rgba(253,224,71,${(1 - t / 0.6).toFixed(2)})`; ctx.lineWidth = 10; rr(ctx, -tw / 2 - 12, -48, tw + 24, 96, 22); ctx.stroke(); }
+    ctx.font = `900 46px ${FONT}`; const lw = ctx.measureText(String(lab)).width, two = lw > 420 && /\s/.test(String(lab).trim()), tw = two ? clamp(lw * 0.6 + 70, 380, 680) : Math.min(820, lw + 60), bh = two ? 124 : 72, by = two ? 26 : 0;   // a long label wraps onto 2 lines (stays inside the Short frame)
+    ctx.fillStyle = side < 0 ? '#b91c1c' : '#334155'; ctx.strokeStyle = INK; ctx.lineWidth = 6; rr(ctx, -tw / 2, by - bh / 2, tw, bh, 16); ctx.fill(); ctx.stroke();
+    if (fit) fit(ctx, String(lab), 0, by + 2, tw, bh, { size: 46, color: '#ffffff', pad: 18 }); else { ctx.fillStyle = '#fff'; ctx.fillText(String(lab), 0, by + 2, tw - 30); }
+    if (pop && t < 0.6) { ctx.strokeStyle = `rgba(253,224,71,${(1 - t / 0.6).toFixed(2)})`; ctx.lineWidth = 10; rr(ctx, -tw / 2 - 12, by - bh / 2 - 12, tw + 24, bh + 24, 22); ctx.stroke(); }
     ctx.restore(); }
   ctx.restore();
 }
@@ -113,12 +152,15 @@ function render_army_faceoff(ctx, t, p, info) {
   const prev = info && info.prev_params, P = { cheer: p.bubble_right && !p.bubble_left ? 1 : -1, loser: p.loser === 'left' ? -1 : p.loser === 'right' ? 1 : (rc >= lc ? -1 : 1) };
   if (phase === 'warcry' && p.bubble_left && p.bubble_right) P.cheer = 0;
   const shake = phase === 'warcry' || phase === 'clash' ? Math.sin(t * 42) * (phase === 'clash' ? 7 : 4) : 0;
+  const terrain = ['river', 'harbor', 'snow'].includes(p.terrain) ? p.terrain : 'field', weather = p.weather === 'snow' || p.weather === 'blizzard' ? p.weather : null;
+  P.terrain = terrain; P.weather = weather;
   ctx.save(); ctx.translate(shake, shake * 0.4);
-  ground(ctx, p.terrain === 'river' ? 'river' : p.terrain === 'harbor' ? 'harbor' : 'field', t);
+  ground(ctx, terrain, t);
   const both = P.cheer === 0;
   if (both) { crowd(ctx, -1, nL, p.left_look, t, phase, { ...P, cheer: -1 }); crowd(ctx, 1, nR, p.right_look, t, phase, { ...P, cheer: 1 }); }
   else { crowd(ctx, -1, nL, p.left_look, t, phase, P); crowd(ctx, 1, nR, p.right_look, t, phase, P); }
   if (phase === 'clash') dustCloud(ctx, t);
+  weatherFx(ctx, weather, t);
   ctx.restore();
   // labels: the count climbs from 0 (or from the last line's number); a label that changed from the last line pops
   const popL = prev && prev.left_label !== undefined && prev.left_label !== p.left_label, popR = prev && prev.right_label !== undefined && prev.right_label !== p.right_label;
@@ -135,7 +177,7 @@ export default {
   name: 'Army face-off (Claude)',
   scenes: [
     { id: 'army_faceoff', name_vi: 'Hai Đạo Quân Đối Mặt', dur: 4.5,
-      doc: 'Two crowds face each other across a line ("100 vs 10" cartoon): your side on the left, the enemy on the right, many small round characters, the bigger army fills its half and the other is drawn in proportion (12-120 figures), so the gap is obvious. Above each side a big count (climbs from 0, thousands separators) and a label. Middle: middle_text (e.g. "VS"). params left_label, left_count, left_look, right_label, right_count, right_look (byzantine | crusader | venetian | viking | french | russian | cossack | gaul), terrain (field | river = a river with a stone bridge in the middle | harbor = docks with warships behind the right side), middle_text, bubble_left, bubble_right, sfx, loser (left | right, for rout), phase: "standoff" (both sides bob, counts climb), "warcry" (the side with a bubble raises its weapons, the screen shakes), "charge" (the right side rushes to the middle, dust), "clash" (both meet in a cartoon dust cloud, weapons poking out), "rout" (the loser turns and runs off its edge). When the label changes from the previous line of the same scene (e.g. "YOU" -> "YOU + OFFICE SKILLS") it pops.',
+      doc: 'Two crowds face each other across a line ("100 vs 10" cartoon): your side on the left, the enemy on the right, many small round characters, the bigger army fills its half and the other is drawn in proportion (12-120 figures), so the gap is obvious. Above each side a big count (climbs from 0, thousands separators) and a label (a long label like "YOU + OFFICE SKILLS" wraps onto 2 lines). Middle: middle_text (e.g. "VS"). params left_label, left_count, left_look, right_label, right_count, right_look (byzantine | crusader | venetian | viking | french = blue coat with white crossbelts and shako | russian = dark-green coat and fur hat | cossack | gaul), terrain (field | river = a river with a stone bridge in the middle | harbor = docks with warships behind the right side | snow = white-grey snowfield, leaden sky, snowy pines, feet sunk in the snow), weather (snow = light snowfall | blizzard = hard slanted blizzard, white haze at the frame edges, the left side shivers and huddles; add sfx "wind" for the howling wind), middle_text, bubble_left, bubble_right, sfx, loser (left | right, for rout), phase: "standoff" (both sides bob, counts climb), "warcry" (the side with a bubble raises its weapons, the screen shakes), "charge" (the right side rushes to the middle, dust), "clash" (both meet in a cartoon dust cloud, weapons poking out), "rout" (the loser turns and runs off its edge). When the label changes from the previous line of the same scene (e.g. "YOU" -> "YOU + OFFICE SKILLS") it pops.',
       params: { phase: 'standoff', left_count: 1200, right_count: 20000, left_label: 'YOU', right_label: 'CRUSADERS', middle_text: 'VS', terrain: 'field' }, render: render_army_faceoff },
   ],
 };

@@ -538,7 +538,7 @@ function drawChar(ctx, opts = {}) {
   else if (role === 'viking') { col = tunicCol || '#92400e'; shade = '#78350f'; }
   else if (role === 'crusader') { col = '#f8fafc'; shade = '#cbd5e1'; }
   else if (role === 'venetian') { col = tunicCol || '#7e22ce'; shade = '#581c87'; }
-  else if (role === 'french' || role === 'napoleon' || role === 'marshal' || role === 'davout') { col = tunicCol || '#dc2626'; shade = '#7f1d1d'; }
+  else if (role === 'french' || role === 'napoleon' || role === 'marshal' || role === 'davout') { col = tunicCol || '#dc2626'; shade = role === 'french' && tunicCol ? '#172554' : '#7f1d1d'; }
   else if (role === 'russian' || role === 'tsar') { col = tunicCol || '#166534'; shade = '#14532d'; }
   else if (role === 'cossack') { col = tunicCol || '#14532d'; shade = '#052e16'; }
 
@@ -571,7 +571,7 @@ function drawChar(ctx, opts = {}) {
     ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.moveTo(-torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(torsoW * 0.6, -torsoH * 0.16);
     ctx.moveTo(torsoW * 0.62, -torsoH * 0.9); ctx.lineTo(-torsoW * 0.6, -torsoH * 0.16); ctx.stroke();
-    ctx.fillStyle = role === 'russian' ? '#dc2626' : '#1d4ed8';
+    ctx.fillStyle = role === 'russian' || tunicCol ? '#dc2626' : '#1d4ed8';   // a blue French coat (tunicCol) gets the red collar
     rRect(ctx, -torsoW * 0.5, -torsoH * 1.0, torsoW, 8, 3); ctx.fill();
   } else if (role === 'cossack') {
     ctx.fillStyle = '#dc2626';

@@ -1,0 +1,359 @@
+{
+ "meta": {
+  "format": "short",
+  "episode_id": "short_nap600",
+  "title": "Napoleon 600000",
+  "era_year": 1812,
+  "empire_name": "France",
+  "ally_look": "french",
+  "enemy_look": "russian",
+  "king_hat": "bicorne",
+  "hook_text": "600,000 MEN. WHAT COULD GO WRONG?",
+  "end_text": "FULL STORY ON THE CHANNEL",
+  "end_sub": "You wake up as Napoleon in 1812"
+ },
+ "cast": {
+  "king": {
+   "role": "king",
+   "name": "You (Napoleon)",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "outfit_alt": "officeShirt",
+   "hair": "sidePart",
+   "hat": "bicorne",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  },
+  "general": {
+   "role": "general",
+   "name": "Marshal Murat",
+   "office_analog": "Sales VP who only cares about trophies",
+   "form": "chad",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "hair": "curlyCrop",
+   "hat": "bicorne",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#7a2434"
+   }
+  },
+  "davout": {
+   "role": "general",
+   "name": "Marshal Davout",
+   "office_analog": "The junior who actually reads the map",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "hair": "buzz",
+   "hat": "bicorne",
+   "accessory": "glasses",
+   "outfit_pal": {
+    "a": "#a31f26",
+    "b": "#b8b8b8",
+    "c": "#ffffff"
+   }
+  },
+  "chancellor": {
+   "role": "minister",
+   "name": "Quartermaster Daru",
+   "office_analog": "Head of Operations",
+   "form": "elder",
+   "size": "thin",
+   "outfit": "regencyGent",
+   "hair": "elderGrey",
+   "hat": null,
+   "outfit_pal": {
+    "a": "#7a2434",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  },
+  "envoy": {
+   "role": "envoy",
+   "name": "The Tsar's Envoy",
+   "office_analog": "Rival company negotiator",
+   "form": "noodle",
+   "size": "thin",
+   "outfit": "aristocrat",
+   "hair": "slickBack",
+   "hat": "ushanka",
+   "outfit_pal": {
+    "a": "#2f6b3a",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  },
+  "soldier": {
+   "role": "soldier",
+   "name": "Grenadier",
+   "office_analog": "Intern who brings bad news",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "napoleonic",
+   "hair": "buzz",
+   "hat": "kepi",
+   "outfit_pal": {
+    "a": "#c0262d",
+    "b": "#e2b13c",
+    "c": "#ffffff"
+   }
+  }
+ },
+ "map": {
+  "regions": {
+   "home": {
+    "label": "VALORIA (YOU)",
+    "color": "#c8553d",
+    "poly": [
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.35,
+      0.48
+     ]
+    ]
+   },
+   "north": {
+    "label": "NORTHERN KHANATE",
+    "color": "#3d5a80",
+    "poly": [
+     [
+      0.22,
+      0.08
+     ],
+     [
+      0.78,
+      0.06
+     ],
+     [
+      0.8,
+      0.28
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.25,
+      0.3
+     ]
+    ]
+   },
+   "west": {
+    "label": "WESTERN KINGDOM",
+    "color": "#4a8c6f",
+    "poly": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.25,
+      0.3
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.35,
+      0.48
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.3,
+      0.78
+     ],
+     [
+      0.08,
+      0.72
+     ]
+    ]
+   },
+   "south": {
+    "label": "SOUTHERN PORTS",
+    "color": "#d9a441",
+    "poly": [
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.74,
+      0.62
+     ],
+     [
+      0.8,
+      0.86
+     ],
+     [
+      0.42,
+      0.92
+     ],
+     [
+      0.3,
+      0.78
+     ]
+    ]
+   }
+  },
+  "capitals": {
+   "home": [
+    0.49,
+    0.5
+   ],
+   "north": [
+    0.52,
+    0.18
+   ],
+   "west": [
+    0.18,
+    0.52
+   ],
+   "south": [
+    0.58,
+    0.78
+   ]
+  },
+  "home": "home"
+ },
+ "initial_stats": {
+  "gold": 120,
+  "food": 21,
+  "army": 800,
+  "morale": 35
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "Napoleon 600000",
+   "music": "tense"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Six hundred thousand men march into Russia. The biggest army in Europe.",
+   "params": {
+    "terrain": "field",
+    "left_look": "french",
+    "right_look": "russian",
+    "middle_text": "VS",
+    "phase": "standoff",
+    "left_count": 600000,
+    "left_label": "GRANDE ARMÉE",
+    "right_count": 200000,
+    "right_label": "RUSSIA"
+   },
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "And you, the office worker, are now Napoleon.",
+   "params": {
+    "face": "smug",
+    "pop_text": "CEO OF EUROPE",
+    "fullbleed": true
+   },
+   "tone": "sarcastic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "But Russia has a secret weapon. Winter.",
+   "params": {
+    "terrain": "snow",
+    "left_look": "french",
+    "right_look": "russian",
+    "middle_text": "VS",
+    "weather": "blizzard",
+    "phase": "standoff",
+    "left_count": 600000,
+    "left_label": "YOU + OFFICE SKILLS",
+    "right_count": 200000,
+    "right_label": "RUSSIA + WINTER",
+    "sfx": "wind"
+   },
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "text": "Minus thirty degrees. Your men freeze. The Russians just wait.",
+   "params": {
+    "terrain": "snow",
+    "left_look": "french",
+    "right_look": "russian",
+    "middle_text": "VS",
+    "weather": "snow",
+    "phase": "rout",
+    "loser": "left",
+    "left_count": 100000,
+    "left_label": "YOU + OFFICE SKILLS",
+    "right_count": 200000,
+    "right_label": "RUSSIA + WINTER"
+   },
+   "tone": "deadpan"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "king_meme_closeup",
+   "text": "Lesson one: never start a project in winter.",
+   "params": {
+    "face": "rage",
+    "pop_text": "BAD Q4 LAUNCH",
+    "fullbleed": true
+   },
+   "tone": "sarcastic"
+  }
+ ]
+}

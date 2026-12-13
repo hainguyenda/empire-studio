@@ -4,3 +4,4 @@
 Thiếu file thì app bỏ qua, không lỗi. Có sẵn (CC0, nguồn ở assets/LICENSES.md):
 - warcry: đám đông hô xung phong, mạnh ngay từ đầu (4,6 s)
 - charge: quân đông chạy trên tuyết + súng hoả mai (5,5 s)
+- wind: gió bão tuyết rít mạnh (6,5 s), dùng cùng weather "blizzard"

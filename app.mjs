@@ -1,3 +1,4 @@
+import { audition } from './core/audition.mjs';
 // Empire Studio: one page like Kai 3D Studio. Script cards (left) | preview, voice, export (right).
 import { buildSrt } from './core/srt.mjs';
 import { finalMix } from './core/mix.mjs';
@@ -320,7 +321,7 @@ const expressiveOn = () => S.engine !== 'file' && S.expressive !== false;
 const dialogEdge = () => S.engine === 'kokoro' && S.dialogEdge !== false;
 // cache key: text + tone + delivery mode (+ 'k' when Kokoro reads it), so switching engine or mode re-reads the line
 const voiceOf = b => (engineOf(b) === 'kokoro' ? speakerVoice(EP, b, 'kokoro') || S.kokoroVoice : speakerVoice(EP, b, 'edge') || S.edgeVoice);
-const sigOf = b => voiceSig(b, expressiveOn()) + `|t:${b.tone || 'auto'}|v:${voiceOf(b)}|s:${S.speed}` + (engineOf(b) === 'kokoro' ? '|k' + (V2() && !b.speaker ? '|v2' + (b.tone || '') : '') : '') + (SHORT() && (!b.speaker || b.speaker === 'narrator') ? '|short' : '');
+const sigOf = b => voiceSig(b, expressiveOn()) + `|t:${b.tone || 'auto'}|v:${voiceOf(b)}|s:${S.speed}` + (engineOf(b) === 'kokoro' ? '|k' + (V2() && !b.speaker ? '|v3' + (b.tone || '') : '') : '') + (SHORT() && (!b.speaker || b.speaker === 'narrator') ? '|short' : '');
 // which engine reads this line: Kokoro narrator + Edge characters when "dialogEdge" is on
 const engineOf = b => S.engine === 'kokoro' && !(dialogEdge() && speakerVoice(EP, b, 'edge')) ? 'kokoro' : 'edge';
 async function synth(b) {
@@ -338,6 +339,17 @@ async function genBeat(b, force = false) {
 let lctx = null;
 async function listen(b) { try { const buf = BUFS[b.id] || await genBeat(b); lctx && lctx.close(); lctx = new AudioContext(); const s = lctx.createBufferSource(); s.buffer = buf; s.connect(lctx.destination); s.start(); }
   catch (e) { vmsg('Lỗi: ' + e.message); } }
+audition($('audition'), voice => {
+  if (busy) return vmsg('Chờ tác vụ hiện tại hoàn tất trước khi đổi giọng.');
+  Object.assign(S, { kokoroVoice:voice, speed:1.05, expressive:true, dialogEdge:false });
+  $('expressive').checked = true;
+  $('dlg-edge').checked = false;
+  $('speed').value = '1.05'; $('speed-v').textContent = '1.05';
+  setEngine('kokoro');
+  dropStaleVoices();
+  changed({voice:true}); updVoiceInfo();
+  vmsg('Đã chọn ' + KOKORO_VOICES.find(([id]) => id === voice)[1] + '. Bấm Tạo toàn bộ giọng đọc để cập nhật.');
+});
 let genStop = false;
 $('gen-all').onclick = async () => {
   if (busy) return; busy = true; genStop = false; askNotify(); $('gen-all').disabled = true; $('gen-stop').hidden = false; const t0 = performance.now();

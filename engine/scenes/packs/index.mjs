@@ -1,3 +1,4 @@
+import venice from './venice.mjs';
 // Scene packs: drop-in scene files written to the contract in GEMINI_PACKET.md (PHẦN D, "Scene pack contract").
 // To add a pack: put the file in this folder, import it here and add it to PACKS. Nothing else in the app needs to change.
 import chapter_cards from './chapter_cards.mjs';
@@ -22,4 +23,4 @@ import mongol_pack from './mongol_pack.mjs';
 import mongol_pack2 from './mongol_pack2.mjs';
 
 // a pack scene with the id of a hidden template scene replaces it (and moves it into the scene picker)
-export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack, court_trade_pack, map_court_pack, culture_unrest_pack, crisis_voyage_pack, world_tour_pack, explainer_pack, harbor_battle_pack, battle_looks_pack, court_seizure_pack, napoleon_pack, faceoff_pack, mongol_pack, mongol_pack2];
+export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack, court_trade_pack, map_court_pack, culture_unrest_pack, crisis_voyage_pack, world_tour_pack, explainer_pack, harbor_battle_pack, battle_looks_pack, court_seizure_pack, napoleon_pack, faceoff_pack, mongol_pack, mongol_pack2, venice];

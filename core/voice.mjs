@@ -26,6 +26,8 @@ export async function kokoroVoice(text, voice, rate, onLoad, { tone = 'auto', ex
     for (const st of sents.map(x => x.trim()).filter(Boolean)) { const a = await speak(st, { voice, speed: rate }); sr = a.sr; let x = a.x, s0 = 0, e = x.length - 1;
       while (s0 < x.length && Math.abs(x[s0]) < 0.01) s0++; while (e > s0 && Math.abs(x[e]) < 0.01) e--;
       parts.push([x.subarray(Math.max(0, s0 - Math.round(sr * .02)), Math.min(x.length, e + Math.round(sr * .05))), /\?["')]*$/.test(st) ? 0.35 : /!["')]*$/.test(st) ? 0.2 : 0.25]); }
+    if (expressive && parts.length > 1 && ['deadpan','sarcastic'].includes(tone))
+      parts[parts.length - 2][1] += 0.18;
     const n = parts.reduce((m, [y, g], i) => m + y.length + (i < parts.length - 1 ? Math.round(g * sr) : 0), 0), out = new Float32Array(n); let o = 0;
     parts.forEach(([y, g]) => { out.set(y, o); o += y.length + Math.round(g * sr); }); return await toWav(out, sr).arrayBuffer();
   }

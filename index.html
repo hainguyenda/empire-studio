@@ -82,13 +82,25 @@
     <div class="two">
       <section class="panel">
         <h2>3. Giọng đọc tiếng Anh (tự động)</h2>
-        <div class="seg"><button data-eng="edge" class="on">Edge · nhanh</button><button data-eng="kokoro">Kokoro · onyx</button><button data-eng="file">File của bạn</button></div>
+        <div class="seg"><button data-eng="edge" class="on">Edge · nhanh</button><button data-eng="kokoro">Kokoro · miễn phí</button><button data-eng="file">File của bạn</button></div>
         <div id="eng-ai">
           <label>Giọng <select id="voice"></select></label>
           <label>Tốc độ đọc (người kể, mặc định 1,15x): <b id="speed-v">1.15</b>x <input id="speed" type="range" min="0.8" max="1.3" step="0.05" value="1.15"></label>
           <label class="chk" id="expressive-wrap"><input id="expressive" type="checkbox" checked> Nhấn nhá: đọc từng vế với tốc độ và cao độ riêng, ngừng trước câu chốt. Giọng điệu từng câu (tỉnh bơ, hoảng loạn, mỉa mai…) chọn trên thẻ câu. Dùng được cho cả Edge và Kokoro.</label>
           <label class="chk" id="dlg-edge-wrap" hidden><input id="dlg-edge" type="checkbox" checked> Kokoro đọc lời người kể, còn câu thoại của nhân vật (có speaker) đọc bằng giọng Edge riêng của từng nhân vật</label>
           <p id="eng-note" class="hint"></p>
+          <details id="audition" class="spk-voices">
+            <summary>Nghe thử 10 giọng Kokoro · OutOfTime</summary>
+            <p class="hint">Các mẫu đọc ở tốc độ nền 1,05×, có nhấn nhá theo cảm xúc. Lần đầu cần tải mô hình.</p>
+            <textarea id="sample-text" rows="2" maxlength="260" aria-label="Câu nghe thử">Venice just sold your palace. You still live in it.</textarea>
+            <select id="sample-tone" aria-label="Cảm xúc mẫu"><option value="deadpan">Tỉnh bơ</option><option value="sarcastic">Mỉa mai</option><option value="dramatic">Kịch tính</option><option value="panic">Hoảng loạn</option><option value="excited">Hào hứng</option><option value="proud">Tự hào</option><option value="whisper">Thì thầm</option></select>
+            <div id="audition-buttons" class="row wrap"></div>
+            <button id="audition-three">So sánh Michael, Puck, Fable</button>
+            <button id="audition-all">Tạo cả 10 mẫu</button><button id="audition-stop" hidden>Dừng</button>
+            <p id="audition-status" role="status" class="hint"></p><div id="clips"></div>
+            <p class="hint">Áp dụng sẽ chuyển sang Kokoro cho cả người kể và nhân vật, bật nhấn nhá, đặt tốc độ 1,05×. Câu đổi giọng cần tạo lại.</p>
+            <button id="apply-oot">Dùng cấu hình OutOfTime · Michael</button>
+          </details>
           <details id="spk-voices" class="spk-voices"></details>
           <button id="gen-all" class="primary big">🎙️ Tạo toàn bộ giọng đọc</button> <button id="gen-stop" class="ghost" hidden>Dừng</button>
         </div>

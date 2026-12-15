@@ -11,6 +11,8 @@
 
 ## PHẦN A — The app today (what it can do)
 
+**OutOfTime** — Mục giọng đọc có thể so sánh 10 giọng Kokoro trên cùng một câu và áp dụng cấu hình Michael 1,05× cho người kể, Kokoro riêng theo meta.voices cho từng vai. Nhịp kể tỉnh bơ và mỉa mai có khoảng ngắt thêm trước câu chốt khi dùng sound v2 và bật nhấn nhá. Các cảnh venice_* hỗ trợ tập 1204, sử dụng title, line, stamp và nhân vật theo phần C.
+
 **Empire Studio** (https://empire-studio-opal.vercel.app/) is a browser app that turns a bilingual script into a finished animated YouTube video (MP4 1920x1080, 30 fps). Workflow in 4 panels:
 
 1. **Script (Anh – Việt).** Each line ("beat") = one English narration sentence + Vietnamese translation + one animated scene + scene settings. Scripts come in as JSON (pasted from Claude/Gemini chat, opened from a file, or written by Gemini through the API). Chapters can be collapsed, deleted, replaced or added (the "Dán JSON" box lets the user choose which chapter a pasted JSON goes into). A checker flags wrong scene ids, same scene too many times in a row, quiet stretches > 25 s, too few office jokes, missing king in the first 5 s.
@@ -152,6 +154,8 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 ---
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
+
+- **2026-12-15** — OutOfTime: so giọng Kokoro, cấu hình 1,05×, ngắt trước câu chốt và 15 cảnh cho tuyến Venice năm 1204.
 
 - **2026-12-15** — Tập 1 Phần 2 "Byzantium 1204 vs Mông Cổ": 11 cảnh mới (mongol_pack, mongol_pack2): mongol_wall_assault (charge / arrows / ladders / push / fire / melee / corridor), horde_horizon (arrive / lineup / second_wave), theodosian_walls (calm + citizens_buckets / pitch / corridor "TRAP"), feigned_retreat (chase / turn / ambush), refugees_gate (counter), aqueduct_cut, basilica_cistern, subutai_hill (notes_text, bubble), mongol_ger (như throne_hall: center / left / right), bokh_wrestling (grapple / throw / hug), golden_gate_table (signing / dagger / standoff). Quy tắc đánh nhau mới (fall_fx): kẻ địch NGÃ TỪNG NGƯỜI (giật lùi, mặt X_X / mắt xoáy, ngã ngửa, bụi "poof", nằm lại; kỵ binh văng khỏi ngựa, ngựa chạy mất; người trèo thang rơi ngửa kêu "AAA!"), cách nhau 80–150 ms, mỗi anchor punch/shake một đợt; params.fallen_counter = bảng gỗ "MONGOLS DOWN" đếm từng người (fallen_label, fallen_per, fallen_start, count). Áp dụng luôn cho battle_clash, retreat_stampede, army_faceoff phase clash (falls: false để tắt; battle_clash loser "ally" để phe mình ngã). Look "mongol" (áo deel nâu viền xanh lam, mũ lông viền, cung ngắn, ống tên) cho army_faceoff / battle_clash / retreat_stampede / ambush / bridge; nhân vật Subutai (râu dài mỏng, mũ lông nhọn, deel xanh đậm viền vàng, mặt bình thản / tò mò, cầm sổ). Âm thanh mới (Freesound CC0): arrows, hit, fall. Mẫu thử samples/mongol_1204_test.json.
 - **2026-12-13** — army_faceoff: terrain "snow" (đồng tuyết trắng xám, trời xám chì, thông phủ tuyết, chân lính lún tuyết); param weather "snow" (tuyết rơi nhẹ) | "blizzard" (bão tuyết xiên mạnh, mù trắng mép khung, gió cuốn tuyết, phe trái run rẩy co cụm mặt hoảng); left_look/right_look "french" (cảnh này: áo xanh dương, dây chéo trắng, cổ đỏ, mũ shako; các cảnh khác giữ áo đỏ phe mình) và "russian" (áo xanh lá đậm, mũ lông), thêm tên gọi khác france / grande_armee / napoleon / russia / tsar; nhãn dài (vd "YOU + OFFICE SKILLS", "RUSSIA + WINTER") xuống 2 dòng, không bị cắt trong khung 9:16. Âm thanh mới assets/sfx/wind.mp3 (gió bão rít, Freesound CC0) dùng sfx "wind". Mẫu thử samples/short_test_nap600.json.

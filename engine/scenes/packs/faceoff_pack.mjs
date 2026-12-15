@@ -1,5 +1,6 @@
 // army_faceoff (Claude): two crowds face each other across a line ("100 vs 10" cartoons). Characters are the Napoleon-pack rig
 // (globalThis.EMPIRE_DRAW_SOLDIER), drawn small and staggered; the bigger army fills its half (120), the other in proportion (min 12).
+import { fallTimes, fallenCount, lastFall, topple, drawFalling, fallCounter, downLabel } from './fall_fx.mjs';
 const W = 1920, H = 1080, INK = '#2a1a1f', FONT = '"DejaVu Sans", Arial, sans-serif', TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), lerp = (a, b, u) => a + (b - a) * u;
 const smooth = (a, b, x) => { const u = clamp((x - a) / (b - a)); return u * u * (3 - 2 * u); };
@@ -10,7 +11,7 @@ const rr = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, 
 // look -> rig role + weapon
 const LOOK = { byzantine: ['byzantine', 'spear'], roman: ['byzantine', 'spear'], you: ['byzantine', 'spear'], crusader: ['crusader', 'sword'], venetian: ['venetian', 'spear'],
   gaul: ['venetian', 'axe'], rebel: ['venetian', 'spear'], viking: ['viking', 'axe'], french: ['french', 'musket'], russian: ['russian', 'musket'], cossack: ['cossack', 'lance'],
-  france: ['french', 'musket'], grande_armee: ['french', 'musket'], napoleon: ['french', 'musket'], russia: ['russian', 'musket'], tsar: ['russian', 'musket'] };
+  france: ['french', 'musket'], grande_armee: ['french', 'musket'], napoleon: ['french', 'musket'], russia: ['russian', 'musket'], tsar: ['russian', 'musket'], mongol: ['mongol', 'bow'], mongols: ['mongol', 'bow'] };
 const FRENCH_BLUE = '#1e40af';   // only here: the French side of a face-off wears the real blue coat (white crossbelts, red collar); other scenes keep the red player coat
 const lookOf = (l, side) => LOOK[String(l || '').toLowerCase()] || (globalThis.EMPIRE_ERA === 'napoleonic' ? (side < 0 ? LOOK.french : LOOK.russian) : (side < 0 ? LOOK.byzantine : LOOK.crusader));
 const FACES = ['angry', 'rage', 'smug', 'delight', 'angry', 'terrified'];
@@ -97,6 +98,14 @@ function crowd(ctx, side, n, look, t, phase, P) {
   const [role, weapon] = lookOf(look, side), tunicCol = role === 'french' ? FRENCH_BLUE : null, snow = P.terrain === 'snow', shiver = P.weather === 'blizzard' && side < 0, S = SLOTS[side] || (SLOTS[side] = slots(side)), list = S.slice(0, n).sort((a, b) => a.y - b.y);
   const raise = phase === 'warcry' && P.cheer === side, fleeing = phase === 'rout' && P.loser === side, charging = phase === 'charge' && side > 0;
   const draw = globalThis.EMPIRE_DRAW_SOLDIER; if (!draw) return;
+  // clash: the losing side front fighters go down one by one (fall_fx), one wave per punch/shake anchor
+  const FT = {};
+  if (phase === 'clash' && P.loser === side && P.falls !== false) {
+    const fronts = list.filter(c => Math.abs(c.x - W / 2) < 260).sort((a, b) => Math.abs(a.x - W / 2) - Math.abs(b.x - W / 2));
+    const ft = fallTimes(fronts.length, P.info, { waves: [1.2, 2.0, 2.8], count: Math.min(fronts.length, +P.fallCount || 8), seed: 8 }); fronts.forEach((c, j) => { FT[c.k] = ft[j]; });
+    if (P.downTimes) P.downTimes.push(...ft.filter(isFinite));
+  }
+  const downs = [];
   for (const c of list) {
     const ph = hash(c.k) * 7, face = fleeing ? 'terrified' : shiver && phase === 'standoff' ? (c.k % 3 ? 'terrified' : 'panic') : FACES[c.k % FACES.length];
     let x = c.x, y = c.y, dir = -side, pose = 'idle';
@@ -107,11 +116,17 @@ function crowd(ctx, side, n, look, t, phase, P) {
     if (phase === 'rout' && !fleeing) pose = 'cheer';
     if (shiver && pose === 'idle') x += (W / 2 - x) * 0.12 + Math.sin(t * 46 + ph * 9) * 2.2;   // blizzard: huddle toward the middle and shiver
     if (x < -60 || x > W + 60) continue;
+    if (FT[c.k] !== undefined && t >= FT[c.k]) {   // hit: recoil, X_X, topple back towards its own side, stays down
+      const fx = phase === 'clash' ? W / 2 + side * (190 + hash(c.k + 9) * 130) : x, sc = c.s * 0.95;   // knocked out of the dust cloud, drawn on top so each fall is seen
+      downs.push(() => drawFalling(ctx, fx, y, sc, topple(t - FT[c.k], side), (xx, yy, st) => draw(ctx, { x: xx, y: yy, scale: sc, dir, role, weapon: st && st.landed ? 'none' : weapon, face: 'ko', pose: st ? st.pose : 'idle', tunicCol, phase: t * 4 + ph, shadow: false }), t));
+      continue;
+    }
     const bob = pose === 'idle' && !shiver ? Math.sin(t * 3 + ph) * 3 : 0, sink = snow ? 7 * c.s : 0;
     draw(ctx, { x, y: y + bob + sink, scale: c.s * 0.85, dir, role, weapon, face, pose, tunicCol, phase: t * (pose === 'run' ? 2.2 : 1.2) + ph, shadow: !snow });
     if (snow) { ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = 'rgba(100,116,139,0.55)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y + 2, 26 * c.s, 9 * c.s, 0, 0, TAU); ctx.fill(); ctx.stroke(); }   // feet sunk in the snow
     if (charging || fleeing) { const a = 0.35 * (1 - (t * 2 + ph) % 1); puff(ctx, x + side * (charging ? 30 : -30), y - 6, 16 + 10 * ((t * 2 + ph) % 1), a, snow ? '241,245,249' : undefined); }
   }
+  if (P.downDraw) P.downDraw.push(...downs); else downs.forEach(f => f());
 }
 
 function countText(v) { return Math.round(v).toLocaleString('en-US'); }
@@ -153,18 +168,20 @@ function render_army_faceoff(ctx, t, p, info) {
   if (phase === 'warcry' && p.bubble_left && p.bubble_right) P.cheer = 0;
   const shake = phase === 'warcry' || phase === 'clash' ? Math.sin(t * 42) * (phase === 'clash' ? 7 : 4) : 0;
   const terrain = ['river', 'harbor', 'snow'].includes(p.terrain) ? p.terrain : 'field', weather = p.weather === 'snow' || p.weather === 'blizzard' ? p.weather : null;
-  P.terrain = terrain; P.weather = weather;
+  P.terrain = terrain; P.weather = weather; P.info = info; P.falls = p.falls; P.fallCount = p.fall_count; P.downTimes = []; P.downDraw = [];
   ctx.save(); ctx.translate(shake, shake * 0.4);
   ground(ctx, terrain, t);
   const both = P.cheer === 0;
   if (both) { crowd(ctx, -1, nL, p.left_look, t, phase, { ...P, cheer: -1 }); crowd(ctx, 1, nR, p.right_look, t, phase, { ...P, cheer: 1 }); }
   else { crowd(ctx, -1, nL, p.left_look, t, phase, P); crowd(ctx, 1, nR, p.right_look, t, phase, P); }
   if (phase === 'clash') dustCloud(ctx, t);
+  P.downDraw.forEach(f => f());   // the fallen, on top of the dust
   weatherFx(ctx, weather, t);
   ctx.restore();
   // labels: the count climbs from 0 (or from the last line's number); a label that changed from the last line pops
   const popL = prev && prev.left_label !== undefined && prev.left_label !== p.left_label, popR = prev && prev.right_label !== undefined && prev.right_label !== p.right_label;
   const pcL = prev && prev.left_count != null ? +prev.left_count : null, pcR = prev && prev.right_count != null ? +prev.right_count : null;
+  if (p.fallen_counter && phase === 'clash') { const lf = lastFall(P.downTimes, t); fallCounter(ctx, 960, 360, downLabel(P.loser < 0 ? p.left_look : p.right_look, p), (+p.fallen_start || 0) + fallenCount(P.downTimes, t) * Math.max(1, +p.fallen_per || 1), lf < 0 ? 9 : t - lf); }
   label(ctx, 470, 150, lc, p.left_label, popL, t, pcL, -1);
   label(ctx, 1450, 150, rc, p.right_label, popR, t, pcR, 1);
   burst(ctx, 960, 175, p.middle_text, prev && prev.middle_text === p.middle_text ? 1 : popEase(clamp((t - 0.3) / 0.35)));   // same VS as the last line: no re-pop
@@ -177,7 +194,7 @@ export default {
   name: 'Army face-off (Claude)',
   scenes: [
     { id: 'army_faceoff', name_vi: 'Hai Đạo Quân Đối Mặt', dur: 4.5,
-      doc: 'Two crowds face each other across a line ("100 vs 10" cartoon): your side on the left, the enemy on the right, many small round characters, the bigger army fills its half and the other is drawn in proportion (12-120 figures), so the gap is obvious. Above each side a big count (climbs from 0, thousands separators) and a label (a long label like "YOU + OFFICE SKILLS" wraps onto 2 lines). Middle: middle_text (e.g. "VS"). params left_label, left_count, left_look, right_label, right_count, right_look (byzantine | crusader | venetian | viking | french = blue coat with white crossbelts and shako | russian = dark-green coat and fur hat | cossack | gaul), terrain (field | river = a river with a stone bridge in the middle | harbor = docks with warships behind the right side | snow = white-grey snowfield, leaden sky, snowy pines, feet sunk in the snow), weather (snow = light snowfall | blizzard = hard slanted blizzard, white haze at the frame edges, the left side shivers and huddles; add sfx "wind" for the howling wind), middle_text, bubble_left, bubble_right, sfx, loser (left | right, for rout), phase: "standoff" (both sides bob, counts climb), "warcry" (the side with a bubble raises its weapons, the screen shakes), "charge" (the right side rushes to the middle, dust), "clash" (both meet in a cartoon dust cloud, weapons poking out), "rout" (the loser turns and runs off its edge). When the label changes from the previous line of the same scene (e.g. "YOU" -> "YOU + OFFICE SKILLS") it pops.',
+      doc: 'Two crowds face each other across a line ("100 vs 10" cartoon): your side on the left, the enemy on the right, many small round characters, the bigger army fills its half and the other is drawn in proportion (12-120 figures), so the gap is obvious. Above each side a big count (climbs from 0, thousands separators) and a label (a long label like "YOU + OFFICE SKILLS" wraps onto 2 lines). Middle: middle_text (e.g. "VS"). params left_label, left_count, left_look, right_label, right_count, right_look (byzantine | crusader | venetian | viking | french = blue coat with white crossbelts and shako | russian = dark-green coat and fur hat | cossack | gaul | mongol = steppe rider with bow, brown deel and fur-trimmed hat), terrain (field | river = a river with a stone bridge in the middle | harbor = docks with warships behind the right side | snow = white-grey snowfield, leaden sky, snowy pines, feet sunk in the snow), weather (snow = light snowfall | blizzard = hard slanted blizzard, white haze at the frame edges, the left side shivers and huddles; add sfx "wind" for the howling wind), middle_text, bubble_left, bubble_right, sfx, loser (left | right, for rout), phase: "standoff" (both sides bob, counts climb), "warcry" (the side with a bubble raises its weapons, the screen shakes), "charge" (the right side rushes to the middle, dust), "clash" (both meet in a cartoon dust cloud, weapons poking out; the losing side front fighters go down ONE BY ONE, one wave per punch/shake anchor, and stay down; fallen_counter: true = wooden "<ENEMY> DOWN" board, fallen_label, fallen_per, fall_count, falls: false = no falls), "rout" (the loser turns and runs off its edge). When the label changes from the previous line of the same scene (e.g. "YOU" -> "YOU + OFFICE SKILLS") it pops.',
       params: { phase: 'standoff', left_count: 1200, right_count: 20000, left_label: 'YOU', right_label: 'CRUSADERS', middle_text: 'VS', terrain: 'field' }, render: render_army_faceoff },
   ],
 };

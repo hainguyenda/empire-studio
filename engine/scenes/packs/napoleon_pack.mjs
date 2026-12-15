@@ -268,6 +268,24 @@ function drawFace(ctx, face, R, dir = 1, sweat = false) {
     ctx.beginPath();
     ctx.moveTo(-R * 0.22, my + R * 0.08); ctx.lineTo(R * 0.22, my + R * 0.08);
     ctx.stroke();
+  } else if (face === 'ko') {   // X_X: knocked out
+    ctx.lineWidth = Math.max(3, R * 0.1);
+    for (const ex of [exL, exR]) { ctx.beginPath(); ctx.moveTo(ex - R * 0.13, ey - R * 0.13); ctx.lineTo(ex + R * 0.13, ey + R * 0.13); ctx.moveTo(ex + R * 0.13, ey - R * 0.13); ctx.lineTo(ex - R * 0.13, ey + R * 0.13); ctx.stroke(); }
+    ctx.beginPath(); ctx.moveTo(-R * 0.24, my + R * 0.06); ctx.quadraticCurveTo(-R * 0.12, my - R * 0.06, 0, my + R * 0.06); ctx.quadraticCurveTo(R * 0.12, my + R * 0.18, R * 0.24, my + R * 0.06); ctx.stroke();
+    ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.ellipse(R * 0.08, my + R * 0.16, R * 0.08, R * 0.12, 0, 0, Math.PI); ctx.fill();
+  } else if (face === 'dizzy') {   // swirly eyes
+    ctx.lineWidth = Math.max(2, R * 0.06);
+    for (const ex of [exL, exR]) { ctx.beginPath(); for (let a = 0; a < TAU * 2.4; a += 0.25) { const r = R * 0.02 + a * R * 0.016; const px = ex + Math.cos(a) * r, py = ey + Math.sin(a) * r; a ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.stroke(); }
+    ctx.fillStyle = '#7f1d1d'; ctx.beginPath(); ctx.ellipse(0, my + R * 0.08, R * 0.12, R * 0.15, 0, 0, TAU); ctx.fill(); ctx.stroke();
+  } else if (face === 'calm' || face === 'curious') {   // calm monolid eyes (Subutai); curious: one brow up
+    ctx.lineWidth = Math.max(3, R * 0.1);
+    for (const ex of [exL, exR]) { ctx.beginPath(); ctx.moveTo(ex - R * 0.15, ey + R * 0.02); ctx.quadraticCurveTo(ex, ey - R * 0.07, ex + R * 0.15, ey + R * 0.02); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ex + R * 0.02, ey + R * 0.05, R * 0.05, 0, TAU); ctx.fill(); }
+    ctx.lineWidth = Math.max(2.4, R * 0.075);
+    if (face === 'curious') { ctx.beginPath(); ctx.moveTo(exR - R * 0.16, ey - R * 0.24); ctx.quadraticCurveTo(exR, ey - R * 0.36, exR + R * 0.18, ey - R * 0.26); ctx.stroke();
+      ctx.beginPath(); ctx.arc(R * 0.02, my + R * 0.06, R * 0.07, 0, TAU); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.moveTo(exL - R * 0.16, ey - R * 0.22); ctx.lineTo(exL + R * 0.14, ey - R * 0.2); ctx.moveTo(exR - R * 0.14, ey - R * 0.2); ctx.lineTo(exR + R * 0.16, ey - R * 0.22); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-R * 0.16, my + R * 0.06); ctx.quadraticCurveTo(0, my + R * 0.13, R * 0.16, my + R * 0.06); ctx.stroke(); }
   } else {
     // proud / delight
     ctx.lineWidth = Math.max(3, R * 0.1);
@@ -289,7 +307,8 @@ function drawFace(ctx, face, R, dir = 1, sweat = false) {
   ctx.restore();
 }
 
-function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', dir = 1, sweat = false, beard = '#ea580c' }) {
+function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', dir = 1, sweat = false, beard = '#ea580c', hatCol = null }) {
+  const opts2 = { hatCol };
   globalThis.EMPIRE_HEAD_LOG && globalThis.EMPIRE_HEAD_LOG(ctx, x, y, R);
   ctx.save();
   ctx.translate(x, y);
@@ -375,6 +394,24 @@ function drawHead(ctx, { x = 0, y = 0, R = 27, role = 'king', face = 'delight', 
     ctx.beginPath(); ctx.ellipse(0, -R * 1.32, R * 0.62, R * 0.2, 0, 0, TAU); ctx.fill(); ctx.stroke();
   } else if ((role === 'napoleon' || role === 'tsar' || role === 'marshal' || role === 'davout') && !globalThis.__NP_NOHAT) {
     drawBicorne(ctx, R, role);
+  } else if (role === 'mongol') {   // steppe rider: drooping moustache, conical felt hat with a thick fur brim and a red tassel
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2.6, R * 0.08);
+    ctx.beginPath(); ctx.moveTo(dir * R * 0.1 - R * 0.06, R * 0.18); ctx.quadraticCurveTo(dir * R * 0.1 - R * 0.3, R * 0.2, dir * R * 0.1 - R * 0.36, R * 0.46); ctx.moveTo(dir * R * 0.1 + R * 0.06, R * 0.18); ctx.quadraticCurveTo(dir * R * 0.1 + R * 0.3, R * 0.2, dir * R * 0.1 + R * 0.36, R * 0.46); ctx.stroke();
+    ctx.lineWidth = Math.max(3.2, R * 0.095);
+    ctx.fillStyle = opts2.hatCol || '#1e40af'; ctx.beginPath(); ctx.moveTo(-R * 0.86, -R * 0.6); ctx.quadraticCurveTo(-R * 0.3, -R * 1.5, 0, -R * 1.66); ctx.quadraticCurveTo(R * 0.3, -R * 1.5, R * 0.86, -R * 0.6); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(0, -R * 1.68, R * 0.15, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#78350f'; rRect(ctx, -R * 1.12, -R * 0.84, R * 2.24, R * 0.4, R * 0.2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(42,26,31,0.45)'; ctx.lineWidth = 2; for (let i = -4; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * R * 0.24, -R * 0.8); ctx.lineTo(i * R * 0.24 + 3, -R * 0.5); ctx.stroke(); }
+  } else if (role === 'subutai') {   // Subutai: long thin beard + moustache, tall pointed fur hat (dark blue, gold trim)
+    ctx.strokeStyle = '#3f3f46'; ctx.lineWidth = Math.max(3, R * 0.09); const bx = dir * R * 0.1;
+    ctx.beginPath(); ctx.moveTo(bx - R * 0.08, R * 0.2); ctx.quadraticCurveTo(bx - R * 0.36, R * 0.24, bx - R * 0.42, R * 0.56); ctx.moveTo(bx + R * 0.08, R * 0.2); ctx.quadraticCurveTo(bx + R * 0.36, R * 0.24, bx + R * 0.42, R * 0.56); ctx.stroke();
+    ctx.lineWidth = Math.max(4, R * 0.13); ctx.beginPath(); ctx.moveTo(bx - R * 0.06, R * 0.58); ctx.quadraticCurveTo(bx - R * 0.14, R * 1.3, bx + R * 0.02, R * 2.0); ctx.moveTo(bx + R * 0.08, R * 0.58); ctx.quadraticCurveTo(bx + R * 0.18, R * 1.2, bx + R * 0.14, R * 1.85); ctx.stroke();
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3.2, R * 0.095);
+    ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.moveTo(-R * 0.84, -R * 0.62); ctx.quadraticCurveTo(-R * 0.4, -R * 1.6, dir * R * 0.12, -R * 2.05); ctx.quadraticCurveTo(R * 0.4, -R * 1.6, R * 0.84, -R * 0.62); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#facc15'; ctx.lineWidth = Math.max(3, R * 0.09); ctx.beginPath(); ctx.moveTo(-R * 0.5, -R * 1.02); ctx.quadraticCurveTo(0, -R * 1.2, R * 0.5, -R * 1.02); ctx.stroke();
+    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3.2, R * 0.095);
+    ctx.fillStyle = '#57381c'; rRect(ctx, -R * 1.16, -R * 0.86, R * 2.32, R * 0.44, R * 0.22); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 2; for (let i = -4; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(i * R * 0.24, -R * 0.82); ctx.lineTo(i * R * 0.24 + 3, -R * 0.5); ctx.stroke(); }
   }
   ctx.restore();
 }
@@ -493,6 +530,18 @@ function drawChar(ctx, opts = {}) {
   } else if (pose === 'throw') {
     lean = 0.14 * dir;
     armAng = -2.2 + phase * 1.9;
+  } else if (pose === 'flail') {   // falling: arms and legs windmilling
+    armAng = -2.4 + Math.sin(cyc * 3) * 1.0; legA = Math.sin(cyc * 3.2) * 0.9; legB = -Math.sin(cyc * 3.2 + 0.6) * 0.9;
+  } else if (pose === 'push') {   // both arms straight forward, leaning in, legs braced
+    lean = 0.3 * dir; legA = 0.5; legB = -0.45; armAng = -0.25 + Math.sin(cyc * 2) * 0.08;
+  } else if (pose === 'grapple') {
+    lean = 0.34 * dir + Math.sin(cyc) * 0.08 * dir; legA = 0.55; legB = -0.5; armAng = -0.7 + Math.sin(cyc * 2) * 0.15;
+  } else if (pose === 'hug') {
+    lean = 0.12 * dir; armAng = -0.6; bob = Math.sin(cyc) * -2;
+  } else if (pose === 'write') {
+    armAng = 0.35 + Math.sin(cyc * 4) * 0.12;
+  } else if (pose === 'carry') {   // lifting something overhead
+    armAng = -2.0; legA = 0.3; legB = -0.3; bob = Math.sin(cyc * 2) * -2;
   } else {
     bob = Math.sin(cyc) * -2;
   }
@@ -541,6 +590,8 @@ function drawChar(ctx, opts = {}) {
   else if (role === 'french' || role === 'napoleon' || role === 'marshal' || role === 'davout') { col = tunicCol || '#dc2626'; shade = role === 'french' && tunicCol ? '#172554' : '#7f1d1d'; }
   else if (role === 'russian' || role === 'tsar') { col = tunicCol || '#166534'; shade = '#14532d'; }
   else if (role === 'cossack') { col = tunicCol || '#14532d'; shade = '#052e16'; }
+  else if (role === 'mongol') { col = tunicCol || '#8b5a2b'; shade = '#5c3a1a'; }
+  else if (role === 'subutai') { col = tunicCol || '#1e3a8a'; shade = '#172554'; }
 
   const tg = ctx.createLinearGradient(-torsoW, 0, torsoW, 0);
   tg.addColorStop(0, col); tg.addColorStop(0.65, col); tg.addColorStop(1, shade);
@@ -585,6 +636,16 @@ function drawChar(ctx, opts = {}) {
     // gold epaulettes
     ctx.fillStyle = '#facc15'; ctx.strokeStyle = INK; ctx.lineWidth = 2.6;
     for (const s2 of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s2 * torsoW * 0.72, -torsoH * 0.9, 11, 6, s2 * 0.3, 0, TAU); ctx.fill(); ctx.stroke(); }
+  } else if (role === 'mongol' || role === 'subutai') {   // deel: lapel crossing to one side with a coloured trim, wide sash
+    const trim = role === 'subutai' ? '#facc15' : (opts.trimCol || '#2563eb');
+    ctx.strokeStyle = trim; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-dir * torsoW * 0.45, -torsoH * 0.98); ctx.quadraticCurveTo(dir * torsoW * 0.2, -torsoH * 0.7, dir * torsoW * 0.62, -torsoH * 0.36); ctx.stroke();
+    ctx.fillStyle = role === 'subutai' ? '#facc15' : '#f59e0b'; ctx.strokeStyle = INK; ctx.lineWidth = 2.6; rRect(ctx, -torsoW * 0.86, -torsoH * 0.34, torsoW * 1.72, 10, 3); ctx.fill(); ctx.stroke();
+    if (role === 'mongol' && opts.quiver !== false) {   // quiver of arrows on the back hip
+      ctx.save(); ctx.translate(-dir * torsoW * 0.95, -torsoH * 0.3); ctx.rotate(-dir * 0.5);
+      ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 3; rRect(ctx, -7, -30, 14, 34, 4); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2.2; for (const ax of [-3, 1, 5]) { ctx.beginPath(); ctx.moveTo(ax, -30); ctx.lineTo(ax, -42); ctx.stroke(); }
+      ctx.fillStyle = '#dc2626'; for (const ax of [-3, 1, 5]) { ctx.beginPath(); ctx.moveTo(ax, -42); ctx.lineTo(ax - 3, -48); ctx.lineTo(ax + 3, -48); ctx.closePath(); ctx.fill(); }
+      ctx.restore(); }
   } else if (role === 'viking') {
     ctx.fillStyle = '#475569';
     ctx.fillRect(-torsoW * 0.82, -torsoH * 0.34, torsoW * 1.64, 10);
@@ -593,7 +654,7 @@ function drawChar(ctx, opts = {}) {
   }
 
   globalThis.__NP_GLASSES = !!opts.glasses;
-  drawHead(ctx, { x: 0, y: headY - hipY, R: headR, role, face, dir, sweat, beard });
+  drawHead(ctx, { x: 0, y: headY - hipY, R: headR, role, face, dir, sweat, beard, hatCol: opts.hatCol || null });
   globalThis.__NP_GLASSES = false;
 
   // Front Arm + Weapon
@@ -665,6 +726,26 @@ function drawChar(ctx, opts = {}) {
     ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 3.2;
     rRect(ctx, -12, -4, 24, 22, 4); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#38bdf8'; ctx.fillRect(-9, -2, 18, 6);
+    ctx.restore();
+  } else if (weapon === 'bow') {   // short curved composite bow, held upright
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(opts.weaponRot !== undefined ? opts.weaponRot : 0);
+    ctx.strokeStyle = '#78350f'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-dir * 6, -40); ctx.quadraticCurveTo(dir * 2, -44, dir * 4, -30); ctx.quadraticCurveTo(dir * 20, 0, dir * 4, 30); ctx.quadraticCurveTo(dir * 2, 44, -dir * 6, 40); ctx.stroke();
+    const pull = opts.draw ? -dir * 22 * opts.draw : 0;
+    ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-dir * 5, -38); ctx.lineTo(pull, 0); ctx.lineTo(-dir * 5, 38); ctx.stroke();
+    if (opts.draw) { ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(pull, 0); ctx.lineTo(dir * 46, 0); ctx.stroke(); ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.moveTo(dir * 46, -5); ctx.lineTo(dir * 58, 0); ctx.lineTo(dir * 46, 5); ctx.fill(); }
+    ctx.restore();
+  } else if (weapon === 'notebook') {   // small leather notebook (Subutai's notes)
+    ctx.save(); ctx.translate(hx, hy - 4); ctx.rotate(-0.15 * dir);
+    ctx.fillStyle = '#7c2d12'; ctx.strokeStyle = INK; ctx.lineWidth = 3; rRect(ctx, -16, -20, 32, 38, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fef3c7'; rRect(ctx, -12, -16, 24, 30, 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(42,26,31,0.5)'; ctx.lineWidth = 1.6; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-8, -10 + i * 7); ctx.lineTo(8, -10 + i * 7); ctx.stroke(); }
+    ctx.restore();
+  } else if (weapon === 'dagger') {
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(opts.weaponRot !== undefined ? opts.weaponRot : -0.6 * dir);
+    ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.moveTo(dir * 6, -4); ctx.lineTo(dir * 38, 0); ctx.lineTo(dir * 6, 4); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#78350f'; rRect(ctx, -dir * 8, -4, dir * 14, 8, 2); ctx.fill(); ctx.stroke();
     ctx.restore();
   } else if (weapon === 'shovel') {
     ctx.save(); ctx.translate(hx, hy); ctx.rotate((armAng + 0.4) * dir);
@@ -2068,6 +2149,7 @@ function render_siege_ladders(ctx, t, p, dur) {
   drawStamp(ctx, p.stamp_text, W / 2, 230, popEase(clamp((t - 3.4) / 0.3, 0, 1)), '#166534', '#ffffff', -0.05);
 }
 globalThis.EMPIRE_SIEGE_PHASE = (ctx, t, p, dur) => p.phase === 'warcry' ? render_siege_warcry(ctx, t, p, dur) : p.phase === 'charge' ? render_siege_charge(ctx, t, p, dur) : render_siege_ladders(ctx, t, p, dur);
+globalThis.EMPIRE_NP = { drawChar, drawHead, drawHorse, drawBubble, drawBurst, drawStamp, drawTag, drawFlame, drawSmoke, rRect, tentCast, tentFace: f => tentFace(f), popEase, smooth, clamp, lerp, hash01 };   // the rig for Claude-drawn packs (mongol_pack)
 globalThis.EMPIRE_DRAW_BUBBLE = (ctx, x, y, text, pop, tail, maxW) => drawBubble(ctx, x, y, text, pop, tail, maxW);
 
 // =========================================================================

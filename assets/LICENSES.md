@@ -16,6 +16,9 @@ gửi phản đối kèm link trang Freesound bên dưới.
 | warcry.mp3 (4,6 s) | đám đông hô xung phong, mạnh ngay từ đầu, không nhạc | "CRWDBatl_Crowd Yells Charge, Continues" – ShangusBurger – https://freesound.org/people/ShangusBurger/sounds/763823/ (0,45–5,05 s) + "People screaming in agony when charging into battle" – florianreichelt – https://freesound.org/people/florianreichelt/sounds/563011/ (0,5–5,1 s, nhỏ hơn) |
 | charge.mp3 (5,5 s) | quân đông chạy rầm rập trên tuyết + tiếng súng hoả mai | "Running on snow" – AudioPapkin – https://freesound.org/people/AudioPapkin/sounds/712022/ (4 đoạn chồng lên, lệch giờ và cao độ để thành nhiều người) + "S21-03 Musket volley" – craigsmith – https://freesound.org/people/craigsmith/sounds/675623/ + "CRWDBatl_Crowd Yells Charge, Continues" – ShangusBurger – https://freesound.org/people/ShangusBurger/sounds/763823/ (6–12 s, nền nhỏ) |
 | wind.mp3 (6,5 s) | gió bão tuyết rít mạnh, không nhạc | "Howling winter storm ambient sounds" – DBlover – https://freesound.org/people/DBlover/sounds/505999/ (78–84,5 s, tải 2026-12-13) |
+| arrows.mp3 (3,4 s) | mưa tên bay vút + tên cắm | "volley of arrows01" – mcaseydesign – https://freesound.org/people/mcaseydesign/sounds/474121/ + "Arrow strike.mp3" – plantmonkey – https://freesound.org/people/plantmonkey/sounds/410751/ (chồng lệch 0,7 s, nhỏ hơn) (tải 2026-12-15) |
+| hit.mp3 (0,7 s) | cú đấm / trúng đòn | "Punch_02.wav" – thefsoundman – https://freesound.org/people/thefsoundman/sounds/118513/ (tải 2026-12-15) |
+| fall.mp3 (1,7 s) | người ngã phịch xuống đất | "BODY FALL - V HVY - DIRT" – leonelmail – https://freesound.org/people/leonelmail/sounds/504626/ (tải 2026-12-15) |
 
 ## assets/music/
 

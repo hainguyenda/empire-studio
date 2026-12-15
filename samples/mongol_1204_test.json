@@ -1,0 +1,535 @@
+{
+ "meta": {
+  "episode_id": "byz1204_mongols_test",
+  "title": "Byzantium 1204 vs the Mongols (scene test)",
+  "era_year": 1204,
+  "empire_name": "Byzantium"
+ },
+ "cast": {
+  "king": {
+   "role": "king",
+   "name": "You (the Emperor)",
+   "form": "standard",
+   "size": "standard",
+   "outfit": "emperor",
+   "outfit_alt": "officeShirt",
+   "hair": "sidePart",
+   "hat": "crown"
+  },
+  "olaf": {
+   "role": "general",
+   "name": "Olaf the Varangian"
+  },
+  "subutai": {
+   "role": "envoy",
+   "name": "Subutai"
+  }
+ },
+ "map": {
+  "regions": {
+   "home": {
+    "label": "VALORIA (YOU)",
+    "color": "#c8553d",
+    "poly": [
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.35,
+      0.48
+     ]
+    ]
+   },
+   "north": {
+    "label": "NORTHERN KHANATE",
+    "color": "#3d5a80",
+    "poly": [
+     [
+      0.22,
+      0.08
+     ],
+     [
+      0.78,
+      0.06
+     ],
+     [
+      0.8,
+      0.28
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.25,
+      0.3
+     ]
+    ]
+   },
+   "west": {
+    "label": "WESTERN KINGDOM",
+    "color": "#4a8c6f",
+    "poly": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.25,
+      0.3
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.35,
+      0.48
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.3,
+      0.78
+     ],
+     [
+      0.08,
+      0.72
+     ]
+    ]
+   },
+   "south": {
+    "label": "SOUTHERN PORTS",
+    "color": "#d9a441",
+    "poly": [
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.74,
+      0.62
+     ],
+     [
+      0.8,
+      0.86
+     ],
+     [
+      0.42,
+      0.92
+     ],
+     [
+      0.3,
+      0.78
+     ]
+    ]
+   }
+  },
+  "capitals": {
+   "home": [
+    0.49,
+    0.5
+   ],
+   "north": [
+    0.52,
+    0.18
+   ],
+   "west": [
+    0.18,
+    0.52
+   ],
+   "south": [
+    0.58,
+    0.78
+   ]
+  },
+  "home": "home"
+ },
+ "initial_stats": {
+  "gold": 120,
+  "food": 21,
+  "army": 800,
+  "morale": 35
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "The Mongols",
+   "music": "tense"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "mongol_wall_assault",
+   "params": {
+    "phase": "charge",
+    "fallen_counter": false
+   },
+   "text": "Test line for the wall assault, phase charge, the Mongols keep coming at the walls.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "mongol_wall_assault",
+   "params": {
+    "phase": "arrows",
+    "fallen_counter": true
+   },
+   "text": "Test line for the wall assault, phase arrows, the Mongols keep coming at the walls.",
+   "tone": "dramatic",
+   "anchors": [
+    {
+     "at": [
+      "walls.",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "mongol_wall_assault",
+   "params": {
+    "phase": "ladders",
+    "fallen_counter": false
+   },
+   "text": "Test line for the wall assault, phase ladders, the Mongols keep coming at the walls.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "mongol_wall_assault",
+   "params": {
+    "phase": "push",
+    "fallen_counter": true
+   },
+   "text": "Test line for the wall assault, phase push, the Mongols keep coming at the walls.",
+   "tone": "dramatic",
+   "anchors": [
+    {
+     "at": [
+      "walls.",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "mongol_wall_assault",
+   "params": {
+    "phase": "fire",
+    "fallen_counter": true
+   },
+   "text": "Test line for the wall assault, phase fire, the Mongols keep coming at the walls.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "mongol_wall_assault",
+   "params": {
+    "phase": "melee",
+    "fallen_counter": true,
+    "bubble": "HOLD THE WALL, BOYS!"
+   },
+   "text": "Test line for the wall assault, phase melee, the Mongols keep coming at the walls.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "mongol_wall_assault",
+   "params": {
+    "phase": "corridor",
+    "fallen_counter": true
+   },
+   "text": "Test line for the wall assault, phase corridor, the Mongols keep coming at the walls.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "horde_horizon",
+   "params": {
+    "phase": "arrive"
+   },
+   "text": "Test line for the horde on the horizon, phase arrive.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "horde_horizon",
+   "params": {
+    "phase": "lineup",
+    "label": "TWENTY THOUSAND RIDERS"
+   },
+   "text": "Test line for the horde on the horizon, phase lineup.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "horde_horizon",
+   "params": {
+    "phase": "second_wave"
+   },
+   "text": "Test line for the horde on the horizon, phase second_wave.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "theodosian_walls",
+   "params": {
+    "phase": "calm",
+    "citizens_buckets": true
+   },
+   "text": "Test line for the Theodosian walls, phase calm.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "theodosian_walls",
+   "params": {
+    "phase": "pitch",
+    "citizens_buckets": false
+   },
+   "text": "Test line for the Theodosian walls, phase pitch.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "theodosian_walls",
+   "params": {
+    "phase": "corridor",
+    "citizens_buckets": false
+   },
+   "text": "Test line for the Theodosian walls, phase corridor.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "feigned_retreat",
+   "params": {
+    "phase": "chase",
+    "fallen_counter": false
+   },
+   "text": "Test line for the fake retreat, phase chase.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "feigned_retreat",
+   "params": {
+    "phase": "turn",
+    "fallen_counter": false
+   },
+   "text": "Test line for the fake retreat, phase turn.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "feigned_retreat",
+   "params": {
+    "phase": "ambush",
+    "fallen_counter": true
+   },
+   "text": "Test line for the fake retreat, phase ambush.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "refugees_gate",
+   "params": {
+    "counter": 40000
+   },
+   "text": "Forty thousand refugees pour through the gate with their chickens.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "aqueduct_cut",
+   "params": {},
+   "text": "The Mongols cut the aqueduct and the water stops.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "basilica_cistern",
+   "params": {
+    "bubble": "We have a backup plan."
+   },
+   "text": "But under the city there is a lake of water.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "subutai_hill",
+   "params": {
+    "notes_text": "Three walls. Corridor is a trap. Water underground. Come back with patience."
+   },
+   "text": "Subutai watches from the hill and takes notes.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "mongol_ger",
+   "params": {
+    "bubble": "So, you eat horse?",
+    "bubble_from": "left"
+   },
+   "text": "Inside the Mongol tent, the king tries small talk.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "bokh_wrestling",
+   "params": {
+    "phase": "grapple"
+   },
+   "text": "Olaf wrestles the Mongol champion, phase grapple.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "bokh_wrestling",
+   "params": {
+    "phase": "throw"
+   },
+   "text": "Olaf wrestles the Mongol champion, phase throw.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "bokh_wrestling",
+   "params": {
+    "phase": "hug"
+   },
+   "text": "Olaf wrestles the Mongol champion, phase hug.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "golden_gate_table",
+   "params": {
+    "phase": "signing",
+    "bubble": "Sign here. And here."
+   },
+   "text": "At the Golden Gate the treaty table, phase signing.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "golden_gate_table",
+   "params": {
+    "phase": "dagger"
+   },
+   "text": "At the Golden Gate the treaty table, phase dagger.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "golden_gate_table",
+   "params": {
+    "phase": "standoff"
+   },
+   "text": "At the Golden Gate the treaty table, phase standoff.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "battle_clash",
+   "params": {
+    "ally_look": "byzantine",
+    "enemy_look": "mongol",
+    "fallen_counter": true,
+    "clash_text": "CLASH!"
+   },
+   "text": "The lines crash together and the Mongols go down one by one.",
+   "tone": "dramatic",
+   "anchors": [
+    {
+     "at": [
+      "crash",
+      1
+     ],
+     "event": "shake"
+    },
+    {
+     "at": [
+      "down",
+      1
+     ],
+     "event": "punch"
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "retreat_stampede",
+   "params": {
+    "ally_look": "byzantine",
+    "enemy_look": "mongol",
+    "fallen_counter": true,
+    "enemy_label": "MONGOLS"
+   },
+   "text": "The Mongols break and run for the hills.",
+   "tone": "dramatic"
+  },
+  {
+   "chapter": "ch01",
+   "scene": "army_faceoff",
+   "params": {
+    "phase": "clash",
+    "left_count": 1200,
+    "right_count": 20000,
+    "left_label": "YOU",
+    "right_label": "MONGOLS",
+    "left_look": "byzantine",
+    "right_look": "mongol",
+    "loser": "right",
+    "fallen_counter": true
+   },
+   "text": "Twelve hundred guards hit twenty thousand Mongols.",
+   "tone": "dramatic"
+  }
+ ]
+}

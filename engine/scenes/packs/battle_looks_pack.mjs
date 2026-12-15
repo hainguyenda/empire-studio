@@ -9,6 +9,7 @@ const W = 1920, H = 1080;
 const INK = '#2a1a1f';
 const FONT = '"DejaVu Sans", Arial, sans-serif';
 const TAU = Math.PI * 2;
+import { fallTimes, fallenCount, lastFall, topple, drawFalling, fallCounter, downLabel } from './fall_fx.mjs';
 
 function clamp(v, a = 0, b = 1) { return v < a ? a : v > b ? b : v; }
 function lerp(a, b, u) { return a + (b - a) * u; }
@@ -73,8 +74,8 @@ const LOOKS = {
     shield: 'crescent_round', weapon: 'scimitar',
     bannerBg: '#047857', bannerEmblem: 'crescent', tagCol: '#047857',
   },
-  mongol: {
-    tunic: '#9a3412', shade: '#7c2d12', trim: '#f97316',
+  mongol: {   // steppe rider: brown deel with a blue trim (same as the mongol_pack rig)
+    tunic: '#8b5a2b', shade: '#5c3a1a', trim: '#2563eb',
     armor: 'lamellar', helmet: 'mongol', beard: '#1f2937',
     shield: 'leather_round', weapon: 'bow',
     bannerBg: '#c2410c', bannerEmblem: 'sun', tagCol: '#c2410c',
@@ -487,7 +488,7 @@ function drawHelmet(ctx, type, R, dir = 1) {
     ctx.beginPath(); ctx.arc(0, -R * 0.7, R * 0.16, 0, TAU); ctx.fill(); ctx.stroke();
   } else if (type === 'mongol') {
     // Conical fur-trimmed steppe hat + red top tassel
-    ctx.fillStyle = '#b45309';
+    ctx.fillStyle = '#1e40af';
     ctx.beginPath();
     ctx.moveTo(-R * 0.92, -R * 0.62); ctx.lineTo(0, -R * 1.62); ctx.lineTo(R * 0.92, -R * 0.62);
     ctx.closePath(); ctx.fill(); ctx.stroke();
@@ -1253,9 +1254,13 @@ const CLASH_DEFAULTS = {
   king_after: 'YOU: PERFECT!',
 };
 
-function render_battle_clash(ctx, t, p) {
+function render_battle_clash(ctx, t, p, info) {
   const cfg = Object.assign({}, CLASH_DEFAULTS, p || {});
   const lt = clamp(t, 0, 4.8);
+  // losers go down one by one after the clash (fall_fx): one wave per punch/shake anchor, else 3 waves; falls: false turns it off
+  const loseAlly = cfg.loser === 'ally', NF = cfg.falls === false ? 0 : Math.max(0, Math.min(12, +cfg.fall_count || 8));
+  const order = []; for (let i = 3; i >= 0; i--) for (const row of [2, 1, 0]) order.push(row * 4 + i);   // front of the line first
+  const fo = fallTimes(12, info, { after: 1.45, waves: [1.6, 2.4, 3.2], count: NF, seed: 4 }), FT = new Array(12).fill(Infinity); order.forEach((k, j) => { FT[k] = fo[j]; });
   const allyLook = getLook(cfg.ally_look, 'roman');
   const enemyLook = getLook(cfg.enemy_look, 'gaul');
 
@@ -1294,9 +1299,16 @@ function render_battle_clash(ctx, t, p) {
     const sc = 1.18 + row * 0.34;
     for (let i = 0; i < 4; i++) {
       const jitter = hit ? Math.sin(mt * 12 + i + row) * 14 : 0;
-      const ax = lerp(-80 + i * 115, 420 + i * 140, chargeP) + pushShift + jitter;
-      const ex = lerp(W + 80 - i * 115, 1500 - i * 140, chargeP) + pushShift - jitter;
-      drawSoldier(ctx, {
+      const ft = FT[row * 4 + i], down = lt >= ft;
+      const atT = tt => { const cp = smooth(0, clashT, tt), ps = tt >= clashT ? smooth(clashT, 4.6, tt) * 155 : 0; return [lerp(-80 + i * 115, 420 + i * 140, cp) + ps, lerp(W + 80 - i * 115, 1500 - i * 140, cp) + ps]; };
+      let ax = lerp(-80 + i * 115, 420 + i * 140, chargeP) + pushShift + jitter;
+      let ex = lerp(W + 80 - i * 115, 1500 - i * 140, chargeP) + pushShift - jitter;
+      if (down) {   // the loser at this slot is hit: recoil, X_X, topple backwards, stays on the ground
+        const [fa, fe] = atT(ft), st = topple(lt - ft, loseAlly ? -1 : 1), sc0 = sc;
+        const body = (x, y, s2) => drawSoldier(ctx, { x, y, scale: sc0, dir: loseAlly ? 1 : -1, lookName: loseAlly ? cfg.ally_look : cfg.enemy_look, fallback: loseAlly ? 'roman' : 'gaul', face: 'ko', pose: s2 && s2.pose === 'flail' ? 'hop' : 'idle', phase: lt * 4, hasShield: false, hasWeapon: !(s2 && s2.landed), shadow: false });
+        if (loseAlly) { drawFalling(ctx, fa, ry, sc, st, body, lt); ax = null; } else { drawFalling(ctx, fe, ry, sc, st, body, lt); ex = null; }
+      }
+      if (ax !== null) drawSoldier(ctx, {
         x: ax, y: ry, scale: sc, dir: 1,
         lookName: cfg.ally_look, fallback: 'roman',
         face: hit ? 'rage' : 'angry',
@@ -1304,7 +1316,7 @@ function render_battle_clash(ctx, t, p) {
         phase: lt * 2.6 + i * 0.3 + row * 0.2,
         cape: row === 2 && i === 3
       });
-      drawSoldier(ctx, {
+      if (ex !== null) drawSoldier(ctx, {
         x: ex, y: ry, scale: sc, dir: -1,
         lookName: cfg.enemy_look, fallback: 'gaul',
         face: lt > 2.6 && i === 3 ? 'terrified' : 'rage',
@@ -1342,6 +1354,7 @@ function render_battle_clash(ctx, t, p) {
   // Optional Faction Tags (placed cleanly clear of top-right King circle)
   if (cfg.ally_label) drawTag(ctx, cfg.ally_label, 330, 88, allyLook.tagCol, '#fef08a', 30);
   if (cfg.enemy_label) drawTag(ctx, cfg.enemy_label, 1210, 88, enemyLook.tagCol, '#ffffff', 30);
+  if (cfg.fallen_counter) { const ft = FT.filter(isFinite), lf = lastFall(ft, lt); fallCounter(ctx, 1690, 500, downLabel(loseAlly ? cfg.ally_look : cfg.enemy_look, cfg), (+cfg.fallen_start || 0) + fallenCount(ft, lt) * Math.max(1, +cfg.fallen_per || 1), lf < 0 ? 9 : lt - lf); }
 
   // Top-Right Corner King Reaction Circle (cx=1690, cy=200, r=132)
   const isAfter = lt >= 2.4;
@@ -1389,9 +1402,14 @@ const STAMPEDE_DEFAULTS = {
   stamp_text: 'TOTAL STAMPEDE!',
 };
 
-function render_retreat_stampede(ctx, t, p) {
+function render_retreat_stampede(ctx, t, p, info) {
   const cfg = Object.assign({}, STAMPEDE_DEFAULTS, p || {});
   const lt = clamp(t, 0, 4.8);
+  // the rearmost runners are caught and go down one by one (fall_fx); falls: false turns it off
+  const runX = (i, tt) => { const row = i % 3, ex = 690 + (i * 128) + tt * (165 + row * 28); return ((ex - 550) % 1560) + 550; };
+  const NF = cfg.falls === false ? 0 : Math.max(0, Math.min(9, +cfg.fall_count || 4));
+  const rorder = [...Array(9).keys()].sort((a, b) => runX(a, 2) - runX(b, 2)), rf = fallTimes(9, info, { waves: [1.2, 2.2, 3.2], count: NF, seed: 6 }), RT = new Array(9).fill(Infinity);
+  rorder.forEach((k, j) => { RT[k] = rf[j]; });
   const allyLook = getLook(cfg.ally_look, 'roman');
   const enemyLook = getLook(cfg.enemy_look, 'gaul');
 
@@ -1464,6 +1482,10 @@ function render_retreat_stampede(ctx, t, p) {
     const row = i % 3;
     const ex = 690 + (i * 128) + lt * (165 + row * 28);
     const ey = 720 + row * 88;
+    if (lt >= RT[i]) {   // caught: trips forward, X_X, stays down while the rest run on
+      const sc0 = 1.42 + row * 0.2; drawFalling(ctx, runX(i, RT[i]), ey, sc0, topple(lt - RT[i], 1), (x, y, s2) => drawSoldier(ctx, { x, y, scale: sc0, dir: 1, lookName: cfg.enemy_look, fallback: 'gaul', face: 'ko', pose: s2 && s2.pose === 'flail' ? 'hop' : 'idle', phase: lt * 4, hasShield: false, hasWeapon: false, shadow: false }), lt);
+      continue;
+    }
     drawSoldier(ctx, {
       x: ((ex - 550) % 1560) + 550,
       y: ey,
@@ -1504,6 +1526,7 @@ function render_retreat_stampede(ctx, t, p) {
   // Optional Faction Tags
   if (cfg.ally_label) drawTag(ctx, cfg.ally_label, 330, 92, allyLook.tagCol, '#fef08a', 30);
   if (cfg.enemy_label) drawTag(ctx, cfg.enemy_label, 1520, 92, enemyLook.tagCol, '#ffffff', 30);
+  if (cfg.fallen_counter) { const ft = RT.filter(isFinite), lf = lastFall(ft, lt); fallCounter(ctx, 1700, 330, downLabel(cfg.enemy_look, cfg), (+cfg.fallen_start || 0) + fallenCount(ft, lt) * Math.max(1, +cfg.fallen_per || 1), lf < 0 ? 9 : lt - lf); }
 
   // Huge Comic Stamp at 2.6s+
   if (lt >= 2.6) {

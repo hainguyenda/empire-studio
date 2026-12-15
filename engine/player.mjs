@@ -12,7 +12,7 @@ import { PACKS } from './scenes/packs/index.mjs';
 import { makeShort, SW, SH } from './short.mjs';
 import { isDialogue, speakerName } from '../core/speakers.mjs';
 
-// scene packs (GEMINI_PACKET.md): render(ctx, t, params, info) on 1920x1080, t = 0..dur seconds stretched over the beat;
+// scene packs (CLAUDE_PACKET.md): render(ctx, t, params, info) on 1920x1080, t = 0..dur seconds stretched over the beat;
 // params = the scene's defaults + the beat's params; params.texts swaps any text the scene writes
 // faction looks for battle scenes: beat params > chapter (chapters[].ally_look / enemy_look) > meta.ally_look / meta.enemy_look
 // the episode's era: meta.era, or "napoleonic" when the king wears the bicorne or the general's cast wears one

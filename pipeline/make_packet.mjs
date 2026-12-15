@@ -1,4 +1,4 @@
-// Builds GEMINI_PACKET.md from docs/packet_template.md + the live code (script prompt, scene lists).
+// Builds CLAUDE_PACKET.md from docs/packet_template.md + the live code (script prompt, scene lists).
 // Run after every change to the app: node pipeline/make_packet.mjs
 import fs from 'fs';
 import { buildChatPrompt } from '../core/gemini.mjs';
@@ -19,5 +19,5 @@ const out = read('docs/packet_template.md')
   .replace('{{SCRIPT_PROMPT}}', () => buildChatPrompt('<<ĐỀ TÀI>>', CH, assets, sample))
   .replace('{{SHOWN}}', () => SCENES.map(s => `| \`${s}\` | ${name(s)} |`).join('\n'))
   .replace('{{HIDDEN_BLOCK}}', () => HIDDEN_SCENES.length ? `Hidden (${HIDDEN_SCENES.length}): they render if a script uses them, but are simple shared templates — good candidates to redraw:\n` + HIDDEN_SCENES.map(s => '`' + s + '`').join(', ') : 'No hidden scenes left: every scene has its own drawing and is in the list above.');
-fs.writeFileSync(root + 'GEMINI_PACKET.md', out);
-console.log('GEMINI_PACKET.md', out.length, 'chars,', SCENES.length, 'scenes +', HIDDEN_SCENES.length, 'hidden');
+fs.writeFileSync(root + 'CLAUDE_PACKET.md', out);
+console.log('CLAUDE_PACKET.md', out.length, 'chars,', SCENES.length, 'scenes +', HIDDEN_SCENES.length, 'hidden');

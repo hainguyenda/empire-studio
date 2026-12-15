@@ -1,8 +1,8 @@
-# EMPIRE STUDIO — GEMINI PACKET
+# EMPIRE STUDIO — CLAUDE PACKET
 
-> **Cách dùng (cho bạn):** tải file này, đính kèm vào chat Gemini, rồi nhắn một trong các câu:
-> - *"Đọc packet. Làm PHẦN C: viết kịch bản tập mới, đề tài: … , 6 chương."* → Gemini trả JSON, dán vào app bằng **Dán JSON**.
-> - *"Đọc packet. Làm PHẦN D: vẽ 10 cảnh mới theo chuẩn scene pack: …"* → Gemini trả file `.mjs`, gửi Claude để gắn vào app.
+> **Cách dùng (cho bạn):** tải file này, đính kèm vào một chat Claude khác (tab riêng), rồi nhắn một trong các câu:
+> - *"Đọc packet. Làm PHẦN C: viết kịch bản tập mới, đề tài: … , 6 chương."* → Claude (tab đó) trả JSON, dán vào app bằng **Dán JSON**.
+> - *"Đọc packet. Làm PHẦN D: vẽ 10 cảnh mới theo chuẩn scene pack: …"* → Claude (tab đó) trả file `.mjs`, gửi Claude Code để gắn vào app.
 > - *"Đọc packet. Góp ý / gợi ý 10 đề tài tập mới cho kênh."*
 >
 > File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-15.
@@ -287,11 +287,11 @@ VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
 ## PHẦN 0 — Cách làm việc (đọc trước) / How we work
 
 **Quy trình 3 bên (tiết kiệm credit):**
-1. **Gemini** vẽ cảnh mới theo PHẦN D, gửi code (file `.mjs` theo hợp đồng pack, hoặc file HTML có các cảnh). Ghi rõ **mã + id cảnh** ở đầu (vd `#154 desert_ambush`). Cảnh mới dùng **id mới, số từ #154 trở đi** (không trùng PHẦN E; #147–#153 là 7 cảnh Napoleon 1812). Muốn nâng cấp cảnh cũ thì giữ đúng id cũ.
+1. **Claude (tab chat khác)** vẽ cảnh mới theo PHẦN D, gửi code (file `.mjs` theo hợp đồng pack, hoặc file HTML có các cảnh). Ghi rõ **mã + id cảnh** ở đầu (vd `#154 desert_ambush`). Cảnh mới dùng **id mới, số từ #154 trở đi** (không trùng PHẦN E; #147–#153 là 7 cảnh Napoleon 1812). Muốn nâng cấp cảnh cũ thì giữ đúng id cũ.
 2. **Người dùng** gửi file cho Claude (hội thoại mới cũng được) với câu: *"Cảnh mới #…, chỉ check bug rồi gộp, không cần chụp ảnh."*
-3. **Claude** chỉ đọc phần code cảnh mới, sửa lỗi rõ ràng, đóng gói vào `engine/scenes/packs/`, chạy thử 1 lần, commit, gộp main (Vercel tự cập nhật app), cập nhật packet này trên Drive. Cảnh nào người dùng xem thấy xấu thì báo đúng cảnh đó để sửa riêng.
+3. **Claude Code** chỉ đọc phần code cảnh mới, sửa lỗi rõ ràng, đóng gói vào `engine/scenes/packs/`, chạy thử 1 lần, commit, gộp main (Vercel tự cập nhật app), cập nhật packet này trên Drive. Cảnh nào người dùng xem thấy xấu thì báo đúng cảnh đó để sửa riêng.
 
-**Chữ trên cảnh:** người dùng tự sửa trong app bằng nút **✏️ Chữ** trên thẻ câu (lưu vào `params.texts`). Gemini cứ viết chữ tiếng Anh trong code như bình thường.
+**Chữ trên cảnh:** người dùng tự sửa trong app bằng nút **✏️ Chữ** trên thẻ câu (lưu vào `params.texts`). Claude (tab vẽ cảnh) cứ viết chữ tiếng Anh trong code như bình thường.
 
 **Bảng phân giọng (multi-voice):** trong JSON mỗi câu có thể ghi `"speaker"`. Bỏ trống = người kể chuyện. Nhân vật chính nói thành tiếng thì dùng mã dưới đây; đa số câu vẫn là người kể.
 
@@ -310,7 +310,7 @@ VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
 
 Quy tắc: câu thoại nhân vật ngắn (1 câu), khoảng 1–2 câu thoại mỗi chương cho mỗi vai; `"tone"` tùy chọn: excited, deadpan, sarcastic, dramatic, panic, whisper, proud. Đổi giọng một vai cho cả tập: ô 3 trong app (lưu vào `meta.voices`).
 
-**Workflow for Gemini (English):** draw only NEW scenes (new ids, #154+) or improved versions that keep an existing id; follow PHẦN D exactly; put a header listing `#number id — name_vi` for each scene; no need to send the whole HTML page if a `.mjs` pack works.
+**Workflow for the scene-drawing Claude chat (English):** draw only NEW scenes (new ids, #154+) or improved versions that keep an existing id; follow PHẦN D exactly; put a header listing `#number id — name_vi` for each scene; no need to send the whole HTML page if a `.mjs` pack works.
 
 ## PHẦN D — Prompt: draw NEW scenes for the app
 
@@ -544,6 +544,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-15** — Không dùng Gemini nữa: packet đổi tên thành CLAUDE_PACKET.md, viết cho một chat Claude khác (tab riêng) đọc để viết kịch bản / vẽ cảnh mới.
 - **2026-12-15** — Tập 1 Phần 2 "Byzantium 1204 vs Mông Cổ": 11 cảnh mới (mongol_pack, mongol_pack2): mongol_wall_assault (charge / arrows / ladders / push / fire / melee / corridor), horde_horizon (arrive / lineup / second_wave), theodosian_walls (calm + citizens_buckets / pitch / corridor "TRAP"), feigned_retreat (chase / turn / ambush), refugees_gate (counter), aqueduct_cut, basilica_cistern, subutai_hill (notes_text, bubble), mongol_ger (như throne_hall: center / left / right), bokh_wrestling (grapple / throw / hug), golden_gate_table (signing / dagger / standoff). Quy tắc đánh nhau mới (fall_fx): kẻ địch NGÃ TỪNG NGƯỜI (giật lùi, mặt X_X / mắt xoáy, ngã ngửa, bụi "poof", nằm lại; kỵ binh văng khỏi ngựa, ngựa chạy mất; người trèo thang rơi ngửa kêu "AAA!"), cách nhau 80–150 ms, mỗi anchor punch/shake một đợt; params.fallen_counter = bảng gỗ "MONGOLS DOWN" đếm từng người (fallen_label, fallen_per, fallen_start, count). Áp dụng luôn cho battle_clash, retreat_stampede, army_faceoff phase clash (falls: false để tắt; battle_clash loser "ally" để phe mình ngã). Look "mongol" (áo deel nâu viền xanh lam, mũ lông viền, cung ngắn, ống tên) cho army_faceoff / battle_clash / retreat_stampede / ambush / bridge; nhân vật Subutai (râu dài mỏng, mũ lông nhọn, deel xanh đậm viền vàng, mặt bình thản / tò mò, cầm sổ). Âm thanh mới (Freesound CC0): arrows, hit, fall. Mẫu thử samples/mongol_1204_test.json.
 - **2026-12-13** — army_faceoff: terrain "snow" (đồng tuyết trắng xám, trời xám chì, thông phủ tuyết, chân lính lún tuyết); param weather "snow" (tuyết rơi nhẹ) | "blizzard" (bão tuyết xiên mạnh, mù trắng mép khung, gió cuốn tuyết, phe trái run rẩy co cụm mặt hoảng); left_look/right_look "french" (cảnh này: áo xanh dương, dây chéo trắng, cổ đỏ, mũ shako; các cảnh khác giữ áo đỏ phe mình) và "russian" (áo xanh lá đậm, mũ lông), thêm tên gọi khác france / grande_armee / napoleon / russia / tsar; nhãn dài (vd "YOU + OFFICE SKILLS", "RUSSIA + WINTER") xuống 2 dòng, không bị cắt trong khung 9:16. Âm thanh mới assets/sfx/wind.mp3 (gió bão rít, Freesound CC0) dùng sfx "wind". Mẫu thử samples/short_test_nap600.json.
 - **2026-12-12** — Sửa lỗi Short lấy nhầm phụ đề của dự án khác (cache chia cụm phụ đề khóa theo mã câu + vị trí → giờ theo chính danh sách chữ của câu). Giọng đọc lưu theo dự án + nội dung câu + giọng điệu + giọng + tốc độ; Short cùng episode_id nhưng khác tiêu đề là 2 dự án riêng. Giọng nào không còn khớp câu thì không bao giờ dùng cho thời gian, phụ đề hay âm thanh. Dán JSON hoặc sửa chữ một câu thì app tự đọc lại những câu đã đổi.

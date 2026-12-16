@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {PACKS} from '../engine/scenes/packs/catalog.mjs';
+import {PACKS as original} from '../engine/scenes/packs/index.mjs';
+import {prepareScenes} from '../engine/scenes/packs/lazy.mjs';
+import {mp4Parts} from '../core/exporter.mjs';
+import {loudness} from '../core/mix.mjs';
+assert.equal(JSON.stringify(PACKS),JSON.stringify(original),'Regenerate the scene catalog');
+for(const [i,p] of PACKS.entries())assert.equal((await p.load()).default,original[i]);
+await prepareScenes(original.flatMap(p=>p.scenes.map(s=>({scene:s.id}))));
+const parts=mp4Parts();
+for(const [offset,bytes] of [[3,[1,2,3]], [0,[8,9,10]], [1,[4,5,6]], [7,[10]]])parts.onData(Uint8Array.from(bytes),offset);
+assert.deepEqual([...new Uint8Array(await parts.finish().arrayBuffer())],[8,4,5,6,2,3,0,10]);
+assert.equal(loudness(new Float32Array(48000),48000),-70);
+console.log('PASS',PACKS.length,'packs,',PACKS.flatMap(p=>p.scenes).length,'scenes, MP4 offsets, silence');

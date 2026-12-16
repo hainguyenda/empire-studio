@@ -25,7 +25,14 @@ function specOf(c, outfit) {
   return s;
 }
 
+let lastCast;
 export function makeCast(castJson) {
+  const next=JSON.stringify([castJson,globalThis.EMPIRE_KING_HAT]);
+  if(next!==lastCast){
+    cache.clear();
+    for(const k of Object.keys(castIndex))delete castIndex[k];
+    lastCast=next;
+  }
   for (const [who, c] of Object.entries(castJson)) {
     castIndex[who] = specOf(c, c.outfit);
     if (c.outfit_alt) castIndex[who + '@alt'] = specOf({ ...c, hat: null, gear: null, pieces: [] }, c.outfit_alt);

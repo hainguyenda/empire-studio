@@ -1,3 +1,4 @@
+import { prepareScenes } from './engine/scenes/packs/lazy.mjs';
 import { audition } from './core/audition.mjs';
 // Empire Studio: one page like Kai 3D Studio. Script cards (left) | preview, voice, export (right).
 import { buildSrt } from './core/srt.mjs';
@@ -34,7 +35,7 @@ function timeline() {
   if (!TL) { const words = FULL ? FULL.words : layout(EP.beats, okBufs(), { v2: V2(), short: SHORT() }).words; TL = bake(EP, { words }); }
   return TL;
 }
-function changed({ voice = false } = {}) { TL = null; if (voice) { trackDirty = true; } refresh(); }
+function changed({ voice = false } = {}) { TL = null; if (voice) { trackDirty = true; TRACK=RAW=null; MIXKEY=''; } refresh(); }
 let RAW = null, MIXKEY = '', MUSIC = null;
 // sound v2 (per-line sfx, tone pacing, character voice colour, chapter music): on for Napoleonic episodes or meta.sound "v2"; meta.sound "classic" turns it off
 // YouTube Short (meta.format "short"): 9:16 layout (engine/short.mjs), 0.15 s between lines, narrator x1.1, no chapter card, end card
@@ -77,6 +78,7 @@ async function finish(raw) {
     musics = (await Promise.all((EP.chapters || []).filter(c => c.music).map(async c => { const bs = tl.beats.filter(b => b.chapter === c.id); if (!bs.length) return null;
       const last = tl.beats.indexOf(bs[bs.length - 1]); return { buf: await audioAsset('music', c.music), t: bs[0].f0 / fps, end: (tl.beats[last + 1] ? tl.beats[last + 1].f0 : tl.frames) / fps }; }))).filter(Boolean);
   }
+  TRACK = null;
   TRACK = await finalMix(raw, { events, cuts, speech, music, sfx: S.sfx !== false, musicDb: -(S.musicDb || 12), v2, beds, musics }); TRACK._raw = raw; MIXKEY = key;
   return TRACK;
 }
@@ -100,7 +102,7 @@ function setEpisode(ep, { keepVoices = false } = {}) {
  try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {}
   if (!keepVoices) { FULL = null; }
   for (const id of Object.keys(BUFS)) if (!EP.beats.some(b => b.id === id && b._voiceText === BUFS[id]._text)) delete BUFS[id];
-  TL = null; trackDirty = true; renderCards(); renderSpeakerVoices(); refresh(); if ($('tab-long')) updateTabs();
+  TL = null; trackDirty = true; TRACK=RAW=null; MIXKEY=''; renderCards(); renderSpeakerVoices(); refresh(); if ($('tab-long')) updateTabs();
  const sel=$('chapter5'),old=sel.dataset.project===projKey(ep)?sel.value:'';
  sel.dataset.project=projKey(ep);sel.replaceChildren(new Option('Cả tập',''));
  if(!SHORT())for(const c of ep.chapters)if(ep.beats.some(b=>b.chapter===c.id))sel.add(new Option(c.title_vi||c.title||c.id,c.id,false,c.id===old));
@@ -166,7 +168,22 @@ $('proj').onchange = e => { const P = loadProjects(), ep = P[e.target.value]; if
 
 const COLLAPSED = new Set(JSON.parse(LS.getItem('empire_collapsed') || '[]'));
 const saveCollapsed = () => LS.setItem('empire_collapsed', JSON.stringify([...COLLAPSED]));
+// Only the active picker needs a full list. Keep the current label in every other row.
+function bindScenes(select,b){
+  function expand(){
+    if(select.options.length>1)return;
+    const frag=document.createDocumentFragment();
+    for(const id of SCENES)frag.append(new Option(sceneName(id),id,false,id===b.scene));
+    if(!SCENES.includes(b.scene))frag.append(new Option(sceneName(b.scene),b.scene,false,true));
+    select.replaceChildren(frag);
+    select.value=b.scene;
+  }
+  select.onfocus=select.onpointerdown=select.onkeydown=expand;
+  select.onblur=()=>select.replaceChildren(new Option(sceneName(select.value),select.value,true,true));
+}
+let highlighted=null;
 function renderCards() {
+  highlighted=null;
   $('ep-title').textContent = EP.meta.title + (EP.meta.title_vi ? ' — ' + EP.meta.title_vi : '');
   const box = $('cards'), keepScroll = box.scrollTop; box.innerHTML = ''; let body = null;
   for (const c of EP.chapters) {
@@ -189,7 +206,7 @@ function renderCards() {
     for (const [b, i] of beats) {
       const el = document.createElement('div'); el.className = 'card' + (b.speaker && b.speaker !== 'narrator' ? ' dlg' : ''); el.dataset.i = i;
       el.innerHTML = `<div class="top"><button class="go">#${String(i + 1).padStart(2, '0')} ▶ xem</button>
-        <select>${(SCENES.includes(b.scene) ? SCENES : [...SCENES, b.scene]).map(s => `<option value="${s}" ${s === b.scene ? 'selected' : ''}>${sceneName(s)}</option>`).join('')}</select>
+        <select><option value="${esc(b.scene)}" selected>${esc(sceneName(b.scene))}</option></select>
         <select class="spk" title="Ai nói câu này">${Object.entries(SPEAKERS).map(([k, s]) => `<option value="${k}" ${k === (b.speaker || 'narrator') ? 'selected' : ''}>🗣 ${speaker75(k)}</option>`).join('')}</select>
         <select class="tone" title="Giọng điệu câu này (Edge · nhấn nhá)">${Object.entries(TONES).map(([k, t]) => `<option value="${k}" ${k === (b.tone || 'auto') ? 'selected' : ''}>🎭 ${t.vi}</option>`).join('')}</select>
         <span class="vstat"></span><span class="acts"><button class="edtx" title="Sửa chữ hiện trong cảnh">✏️ Chữ</button><button class="listen" title="Nghe câu này">🔊</button><button class="regen" title="Đọc lại câu này">↻</button></span></div>
@@ -197,6 +214,7 @@ function renderCards() {
       el.querySelector('.go').onclick = () => seekBeat(i);
       el.querySelector('.spk').onchange = e => { b.speaker = e.target.value === 'narrator' ? undefined : e.target.value; el.classList.toggle('dlg', !!b.speaker); delete b.take5; delete BUFS[b.id]; delVoice(vk(b.id)); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
       el.querySelector('.tone').onchange = e => { b.tone = e.target.value === 'auto' ? undefined : e.target.value; if(b.take5){persist();changed({voice:true});return} delete BUFS[b.id]; delVoice(vk(b.id)); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
+      bindScenes(el.querySelector('select'),b);
       el.querySelector('select').onchange = e => { b.scene = e.target.value; if (b.params) delete b.params.texts; el.querySelector('.edtx').classList.remove('on'); el.querySelector('.txed').hidden = true; repair(EP, assets); persist(); changed(); };
       el.querySelector('textarea').onchange = e => { b.text = e.target.value.trim(); repair(EP, assets); delete b.take5; delete BUFS[b.id]; delVoice(vk(b.id)); FULL = null; persist(); changed({ voice: true }); autoVoice(); };
       el.querySelector('.edtx').onclick = () => { const box = el.querySelector('.txed'); box.hidden = !box.hidden; if (!box.hidden) textEditor(b, box, i); };
@@ -210,7 +228,10 @@ function renderCards() {
 }
 // "✏️ Chữ": every text the scene draws, with a box to replace it (saved in beat.params.texts, same as the JSON way)
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-function textEditor(b, box, i) {
+async function textEditor(b, box, i) {
+  const id=b.scene;
+  try{await prepareScenes([b])}catch(e){box.textContent='Không tải được cảnh. Hãy thử lại.';return}
+  if(b.scene!==id||!box.isConnected)return;
   const tb = (timeline().beats || []).find(x => x.id === b.id) || b, map = (b.params && b.params.texts) || {};
   const found = sceneTexts(b.scene, tb, timeline()), list = [...found, ...Object.keys(map).filter(k => !found.includes(k))];
   if (!list.length) { box.innerHTML = `<p class="hint">Cảnh này không có chữ cố định để sửa.</p>`; return; }
@@ -490,10 +511,14 @@ $('voice-file').onchange = async e => { const f = e.target.files[0]; if (!f) ret
   catch (er) { vmsg('Lỗi: ' + er.message); } e.target.value = ''; };
 
 // ---------------- preview ----------------
-async function loadPlayer() { const tl = timeline(); if (player.timeline !== tl) { $('loading').textContent = 'Đang vẽ nhân vật…'; await player.load(tl, (d, n) => $('loading').textContent = `Đang vẽ nhân vật ${d}/${n}…`); $('loading').textContent = ''; $('seek').max = tl.frames - 1; } }
+async function loadPlayer() { const tl = timeline(); if (player.timeline !== tl) { $('loading').textContent = 'Đang vẽ nhân vật…'; try{await player.load(tl, (d, n) => $('loading').textContent = `Đang vẽ nhân vật ${d}/${n}…`)}catch(e){$('loading').textContent='Không tải được cảnh. Kiểm tra mạng rồi bấm Phát để thử lại.';throw e}
+if(tl!==player.timeline)return; $('loading').textContent = ''; $('seek').max = tl.frames - 1; } }
 function draw(f) { if (!player.timeline) return; f = Math.min(f, player.timeline.frames - 1); player.render(f); $('seek').value = f;
-  const tl = player.timeline, bi = player.beatAt(f), b = tl.beats[bi]; $('time').textContent = `${fmt(f / tl.fps)} / ${fmt(tl.frames / tl.fps)}`;
+  const tl = player.timeline, bi = player.beatAt(f), b = tl.beats[bi]; const time = `${fmt(f / tl.fps)} / ${fmt(tl.frames / tl.fps)}`;
+  if($('time').textContent!==time)$('time').textContent=time;
+  if(highlighted===b)return;
   $('beat-label').textContent = `Câu ${bi + 1}/${tl.beats.length} · ${sceneName(b.scene)} · ${b.text_vi || b.text}`;
+  highlighted=b;
   const prev = document.querySelector('.card.on'), cur = document.querySelector(`.card[data-i="${bi}"]`);
   if (prev !== cur) { prev && prev.classList.remove('on'); if (cur) { cur.classList.add('on'); if (playing) { const box = $('cards'), r = cur.offsetTop - box.offsetTop; if (cur.offsetParent && (r < box.scrollTop || r > box.scrollTop + box.clientHeight - 80)) box.scrollTo({ top: r - 40, behavior: 'smooth' }); } } }
   document.querySelectorAll('.chap').forEach(h => h.classList.toggle('on', h.dataset.ch === b.chapter)); }
@@ -518,6 +543,7 @@ const askNotify = () => { try { if (window.Notification && Notification.permissi
 let job = null;
 $('exp-go').onclick = async () => {
   askNotify(); stop();
+  const previous=$('exp-link');if(previous.href.startsWith('blob:')){URL.revokeObjectURL(previous.href);previous.removeAttribute('href')}
   $('exp-go').disabled = true; $('exp-stop').hidden = false; $('exp-link').hidden = true; const t0 = performance.now();
   try {
     const tl=timeline(),ch=$('chapter5').value,fps=+$('hz5').value,range=exportRange(tl,ch,fps);

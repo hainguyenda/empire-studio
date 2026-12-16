@@ -114,7 +114,26 @@ const tx = async (mode, fn) => { const d = await db(); return new Promise((ok, n
 export const putVoice = (id, v) => tx('readwrite', s => s.put(v, id)).then(()=>true,()=>false);
 export const delVoice = id => tx('readwrite', s => s.delete(id)).catch(() => {});
 export const clearVoices = () => tx('readwrite', s => s.clear()).catch(() => {});
-export async function loadVoices(prefix = null) {
-  try { const d = await db(); return await new Promise(ok => { const out = {}, r = d.transaction(STORE).objectStore(STORE).openCursor();
-    r.onsuccess = () => { const c = r.result; if (c) { if (!prefix || String(c.key).startsWith(prefix) || /^ch[0-9]+_s[0-9]+$/.test(c.key)) out[c.key] = c.value; c.continue(); } else ok(out); }; r.onerror = () => ok(out); }); } catch (e) { return {}; }
+export async function loadVoices(prefix=null){
+  let d;
+  try {
+    d=await db();
+    return await new Promise(ok=>{
+      const out={}, tx=d.transaction(STORE), store=tx.objectStore(STORE);
+      const scan=(range,legacy=false)=>{
+        const r=store.openCursor(range);
+        r.onsuccess=()=>{
+          const c=r.result;if(!c)return;
+          if(!legacy||/^ch[0-9]+_s[0-9]+$/.test(c.key))out[c.key]=c.value;
+          c.continue();
+        };
+      };
+      if(!prefix)scan(null);
+      else{
+        scan(IDBKeyRange.bound(prefix,prefix+'\uffff'));
+        if(prefix.startsWith('long:'))scan(IDBKeyRange.bound('ch','ci',false,true),true);
+      }
+      tx.oncomplete=tx.onabort=()=>ok(out);
+    });
+  }catch{return {}}finally{d?.close()}
 }

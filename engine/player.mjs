@@ -8,7 +8,8 @@ import { render14 } from './scenes/gemini14.mjs';
 import * as OS7 from './scenes/oversimplified7.mjs';
 import * as S2228 from './scenes/scenes22_28.mjs';
 import { META as HUB_META, renderHub } from './scenes/hub130.mjs';
-import { PACKS } from './scenes/packs/index.mjs';
+import { PACKS } from './scenes/packs/catalog.mjs';
+import { prepareScenes, renderPack } from './scenes/packs/lazy.mjs';
 import { makeShort, SW, SH } from './short.mjs';
 import { isDialogue, speakerName } from '../core/speakers.mjs';
 
@@ -33,7 +34,7 @@ function packScene(sc) {
     // A ruler can hand off the crown within a shot sequence. Never leak the override to another frame.
     const bare = bp.king_bareheaded === true, oldHat = globalThis.EMPIRE_KING_HAT, oldDraw = globalThis.EMPIRE_DRAW_BICORNE;
     if (bare) { globalThis.EMPIRE_KING_HAT = 'bicorne'; globalThis.EMPIRE_DRAW_BICORNE = () => {}; }
-    try { sc.render(ctx, Math.min(0.999, S.u) * (sc.dur || 4), p, { line:S.beat.text, chapter:S.beat.chapter, u: S.u, frame: S.f, fps: S.fps, meta: S.tl.meta, map: S.tl.map, cast: S.tl.cast, characters: S.beat.characters || [], prev_params: S.prev && S.prev.scene === S.beat.scene ? S.prev.params || {} : null, events: (S.beat.events || []).map(e => ({ ...e, t: (e.f - S.beat.f0) / S.len * (sc.dur || 4) })) }); }
+    try { renderPack(sc.id,ctx, Math.min(0.999, S.u) * (sc.dur || 4), p, { line:S.beat.text, chapter:S.beat.chapter, u: S.u, frame: S.f, fps: S.fps, meta: S.tl.meta, map: S.tl.map, cast: S.tl.cast, characters: S.beat.characters || [], prev_params: S.prev && S.prev.scene === S.beat.scene ? S.prev.params || {} : null, events: (S.beat.events || []).map(e => ({ ...e, t: (e.f - S.beat.f0) / S.len * (sc.dur || 4) })) }); }
     finally {
       if (bare) { globalThis.EMPIRE_KING_HAT = oldHat; globalThis.EMPIRE_DRAW_BICORNE = oldDraw; }
       ctx.restore(); globalThis.EMPIRE_TEXT_SWAP = null; if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
@@ -148,22 +149,36 @@ const keyOf = (who, st) => who + '|' + JSON.stringify(st);
 
 export function createPlayer(canvas, opts = {}) {
   canvas.width = W; canvas.height = H; const ctx = canvas.getContext('2d'), IMG = new Map(); let TL = null;
+  let generation=0, castKey, lastBeat=0;
   const P = {
     get timeline() { return TL; },
     subtitles: opts.subtitles ?? true,
     async load(tl, onProgress) {
-      TL = tl; globalThis.EMPIRE_KING_HAT = (tl.meta && tl.meta.king_hat) || (tl.cast && tl.cast.king && tl.cast.king.hat === 'bicorne' ? 'bicorne' : null) || (eraOf(tl) === 'napoleonic' ? 'bicorne' : null);
+      const gen=++generation;
+      await prepareScenes(tl.beats);
+      if(gen!==generation)return;
+      TL = tl;lastBeat=0; globalThis.EMPIRE_KING_HAT = (tl.meta && tl.meta.king_hat) || (tl.cast && tl.cast.king && tl.cast.king.hat === 'bicorne' ? 'bicorne' : null) || (eraOf(tl) === 'napoleonic' ? 'bicorne' : null);
       // meta.king_hat = "bicorne": the king's own puppet wears Napoleon's hat too (episodes without it keep the crown)
       const cast = globalThis.EMPIRE_KING_HAT && tl.cast && tl.cast.king ? { ...tl.cast, king: { ...tl.cast.king, hat: globalThis.EMPIRE_KING_HAT, gear: null } } : tl.cast;
-      makeCast(cast); const jobs = []; let done = 0;
+      const key=JSON.stringify([cast,globalThis.EMPIRE_KING_HAT]);
+      if(key!==castKey){IMG.clear();castKey=key}
+      makeCast(cast); const jobs = [], active=new Set(); let done = 0;
       for (const b of tl.beats) for (const c of b.characters || []) {
         const st = stateOf(c), k = keyOf(c.who, st);
-        if (!IMG.has(k)) { IMG.set(k, null); jobs.push(charImage(c.who, st).then(im => IMG.set(k, im)).catch(e => console.error('char', k, e)).finally(() => onProgress && onProgress(++done, jobs.length))); }
+        if(active.has(k))continue;
+        active.add(k);
+        if (!IMG.get(k)) { IMG.set(k, null); jobs.push(charImage(c.who, st).then(im => {if(gen===generation)IMG.set(k, im)}).catch(e => console.error('char', k, e)).finally(() => onProgress && onProgress(++done, jobs.length))); }
       }
+      for(const k of IMG.keys())if(!active.has(k))IMG.delete(k);
       await Promise.all(jobs); if (document.fonts) await document.fonts.ready;
       return { beats: tl.beats.length, frames: tl.frames, images: IMG.size, missing: [...IMG.values()].filter(v => !v).length };
     },
-    beatAt(f) { const i = TL.beats.findIndex(b => f >= b.f0 && f < b.f1); return i < 0 ? TL.beats.length - 1 : i; },
+    beatAt(f) {
+      const b=TL.beats[lastBeat];
+      if(b && f>=b.f0 && f<b.f1)return lastBeat;
+      const i=TL.beats.findIndex(b => f>=b.f0 && f<b.f1);
+      return lastBeat=i<0?TL.beats.length-1:i;
+    },
     // meta.format "short": the normal 16:9 frame (land) laid out on a 1080x1920 canvas by engine/short.mjs
     render(f, c2 = ctx, noSubs = false) {
       if (c2 !== ctx) return P.land(f,c2,noSubs);

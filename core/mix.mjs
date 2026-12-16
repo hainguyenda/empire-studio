@@ -8,9 +8,21 @@ const TARGET_LUFS = -14, CEIL = Math.pow(10, -1.5 / 20);
 export function loudness(x, sr) {
   const blk = Math.round(sr * 0.4), hop = Math.round(sr * 0.1), ms = [];
   // one-pole high-pass ~100 Hz as a cheap stand-in for the K-weighting filter
-  const a = Math.exp(-2 * Math.PI * 100 / sr); let px = 0, py = 0; const y = new Float32Array(x.length);
-  for (let i = 0; i < x.length; i++) { py = a * (py + x[i] - px); px = x[i]; y[i] = py; }
-  for (let s = 0; s + blk <= y.length; s += hop) { let e = 0; for (let i = s; i < s + blk; i++) e += y[i] * y[i]; ms.push(e / blk); }
+  const a = Math.exp(-2 * Math.PI * 100 / sr); let px = 0, py = 0; const y = new Float32Array(blk);
+  // Keep only the overlapping 400 ms. Preserve the old Float32 rounding
+  // and summation order, including non-integral sample rates per hop.
+  let cursor=0;
+  for(let start=0;start+blk<=x.length;start+=hop){
+    while(cursor<start+blk){
+      py=a*(py+x[cursor]-px); px=x[cursor];
+      y[cursor%blk]=py;cursor++;
+    }
+    let e=0;
+    const head=start%blk;
+    for(let j=head;j<blk;j++)e+=y[j]*y[j];
+    for(let j=0;j<head;j++)e+=y[j]*y[j];
+    ms.push(e/blk);
+  }
   const L = m => -0.691 + 10 * Math.log10(m + 1e-12);
   let g = ms.filter(m => L(m) > -70); if (!g.length) return -70;
   const rel = L(g.reduce((p, q) => p + q, 0) / g.length) - 10; g = g.filter(m => L(m) > rel);
@@ -104,9 +116,20 @@ export async function finalMix(voice, { events = [], cuts = [], speech = [], mus
 }
 
 function limit(x, sr, gain) {
-  const len = x.length; let env2 = 1; const rel = Math.exp(-1 / (0.08 * sr)), look = Math.round(0.003 * sr), pk = new Float32Array(len), hold = new Float32Array(len);
-  for (let i = 0; i < len; i++) pk[i] = Math.abs(x[i] * gain);
-  { const dq = new Int32Array(len); let h = 0, t = 0;              // sliding max of pk[i .. i+look] (monotonic deque)
-    for (let j = len - 1; j >= 0; j--) { while (t > h && pk[dq[t - 1]] <= pk[j]) t--; dq[t++] = j; while (dq[h] > j + look) h++; hold[j] = pk[dq[h]]; } }
-  for (let i = 0; i < len; i++) { const need = hold[i] > CEIL ? CEIL / hold[i] : 1; env2 = need < env2 ? need : need + (env2 - need) * rel; x[i] = Math.max(-CEIL, Math.min(CEIL, x[i] * gain * env2)); }
+  // A monotone queue needs at most look+1 peaks. Read future samples
+  // before writing the limited output back into the same array.
+  const rel=Math.exp(-1/(.08*sr)), look=Math.round(.003*sr);
+  const cap=look+2, indices=new Int32Array(cap), peaks=new Float32Array(cap);
+  let h=0,t=0,next=0,env2=1;
+  for(let i=0;i<x.length;i++){
+    while(h!==t && indices[h]<i)h=(h+1)%cap;
+    while(next<x.length && next<=i+look){
+      const peak=Math.fround(Math.abs(x[next]*gain));
+      while(t!==h && peaks[(t+cap-1)%cap]<=peak)t=(t+cap-1)%cap;
+      indices[t]=next++;peaks[t]=peak;t=(t+1)%cap;
+    }
+    const need=peaks[h]>CEIL?CEIL/peaks[h]:1;
+    env2=need<env2?need:need+(env2-need)*rel;
+    x[i]=Math.max(-CEIL,Math.min(CEIL,x[i]*gain*env2));
+  }
 }

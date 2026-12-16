@@ -1,7 +1,7 @@
 import { ALL_SCENES, HIDDEN_SCENES } from './validate.mjs';
 import { TONES } from './prosody.mjs';
 import { SPEAKER_IDS } from './speakers.mjs';
-import { PACKS } from '../engine/scenes/packs/index.mjs';
+import { PACKS } from '../engine/scenes/packs/catalog.mjs';
 // one line per scene id: when several packs draw the same id the later pack wins (same rule as the player), so list it once
 const PACK_BY_ID = new Map(); for (const sc of PACKS.flatMap(pk => pk.scenes)) PACK_BY_ID.set(sc.id, sc);
 const PACK_DOC = [...PACK_BY_ID.values()].map(sc => `- ${sc.id}: ${sc.doc || ''} params ${JSON.stringify(sc.params || {})} (defaults; replace the texts for the episode).`).join('\n');

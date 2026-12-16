@@ -155,6 +155,7 @@ Offered in the scene picker and the AI prompt ({{N_SHOWN}}):
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-16** — Overtime V4. Thêm 28 cảnh ở cổng thành, bến phà, cầu đá và trận cuối. Dùng params.king_bareheaded = true trong cảnh pack dùng nhân vật vua của EMPIRE_NP khi vua đã trao vương miện.
 - **2026-12-16** — Tập 1 phần 2, Tăng ca ở Constantinople. Bổ sung 107 cảnh ot_ trong overtime.mjs cho tuyến truyện giả tưởng năm 1204. Dùng sáu chương Overtime-C1 đến C6 theo thứ tự trong dự án mới.
 
 - **2026-12-15** — OutOfTime: so giọng Kokoro, cấu hình 1,05×, ngắt trước câu chốt và 15 cảnh cho tuyến Venice năm 1204.

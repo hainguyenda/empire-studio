@@ -1,5 +1,33 @@
 // 1204 episode. Each entry draws its own action with the Empire character rig.
 const titles={
+"east": "Bạn phái một nghìn bốn trăm cựu binh về phía đông. Họ tìm thấy đúng một con dê đang run.",
+ "copy": "Có kẻ làm giả báo cáo. Sáu nhân chứng. Tất cả đều tên Bjorn.",
+ "climb": "Thang đập vào tường. Olaf liếc xem giờ.",
+ "breach": "Cận vệ chặn được đợt đầu. Đợt thứ hai tràn qua ngay trên đầu họ.",
+ "bar": "Olaf đóng sầm cổng. Một kẻ kịp lách qua ngay sau lưng bạn.",
+ "steam": "Trong hơi nước, hai Bjorn nữa đang cài thẻ.",
+ "whisper": "Một tên ghé sát lại. Nghe kỹ nhé. Hắn đang hướng dẫn nhân viên mới.",
+ "march": "Lính gác cảng đi ngang qua bạn, thẳng về phía cung điện.",
+ "dispatch": "Bạn phái một kỵ sĩ về phía đông gọi cựu binh trở về.",
+ "delay": "Sớm nhất cũng phải bình minh họ mới về. Bến cảng chỉ còn vài phút.",
+ "bribe": "Trong bóng tối, một người Venice trả tiền cho kẻ đã mở cổng thành.",
+ "choiceboat": "Tàu của bạn có thể đi ngay. Hoặc quay lại cứu chiếc phà.",
+ "crossing": "Tàu ngự chắn ngang khoảng trống. Tên dội xuống mặt boong.",
+ "cover": "Một lính gác ngã xuống. Người khác thế chỗ trước khi cậu bé kịp ngẩng đầu.",
+ "adrift": "Tàu ngự trôi ra trước, trống trơn. Cột buồm gãy đôi.",
+ "plank": "Quân Thập tự đã tràn lên bến khi đứa trẻ cuối cùng còn đang qua cầu ván.",
+ "dryarch": "Cầu dẫn nước đã cạn. Lửa chỉ còn cách tiệm bánh của Anna hai con phố.",
+ "span": "Cây cầu rung lên. Vẫn còn một gia đình ở bên kia.",
+ "volley": "Cung thủ của bạn đồng loạt bắn. Ba lính Thập tự rơi xuống sông.",
+ "carry": "Người cuối cùng qua cầu đang cõng chính người lính vừa cứu mình.",
+ "clock": "Olaf nghe tiếng chuông tan ca. Lần này anh ở lại.",
+ "charge": "Quân Thập tự xông tới. Hàng đầu bên bạn chìm dưới cả một bức tường trắng.",
+ "break": "Một chiếc khiên vỡ đôi. Rồi cả hàng quân oằn xuống.",
+ "bjornfall": "Một kỵ sĩ vượt qua Bjorn. Người thứ hai hất anh ngã sóng soài.",
+ "returning": "Tiếng vó ngựa sau lưng. Một nghìn bốn trăm cựu binh. Và một con dê rất quen.",
+ "relief": "Cờ đỏ ào lên. Quân Thập tự tan vỡ từng hàng một.",
+ "ultimatum": "Đề nghị cuối cùng. Đổi các cổng thành lấy một chỗ trên tàu ta. Chỉ mình ngươi.",
+ "contract": "Bạn tìm trang chín mươi chín. Hợp đồng của Anna chỉ dài đúng một trang.",
   "toss": "Olaf vừa quẳng một lính Thập tự khỏi tường thành.",
   "bell": "Và tiếng chuông ấy báo anh hết ca.",
   "leave": "Rất vui được làm việc cùng sếp. Hẹn thứ Hai nhé.",
@@ -173,7 +201,7 @@ function draw(c,h,u,t){
  let shake=h==='toss'?max(0,1-Math.abs(u-.27)*10):0;c.translate(12*shake*sin(u*240),16*shake*cos(u*199));
  bricks(-50,833,h==='toss'?1325:2050,420);
  if(h==='toss'){
- let q=cl((u-.25)/.68);guy('king',195,817,3.2,1,'terrified','flail');guy('viking',635+177*sm(u,0,.27),829,4,1,'rage',u<.25?'run':'throw');
+ let q=cl((u-.25)/.68);guy('king',258,817,3.2,1,'terrified','flail');guy('viking',635+177*sm(u,0,.27),829,4,1,'rage',u<.25?'run':'throw');
  guy('crusader',1194-132*sm(u,0,.25)+q*956,826-2210*q+2760*q*q,3.41,-1,q?'panic':'angry',q?'flail':'run',q*6);burst(984,559,(u-.25)*5);
  }else if(h==='bell'||h==='quiet'){
  bell(964,355,2.05);guy('viking',300,927,4.68,1,h==='quiet'?'terrified':'delight','pointup');if(h==='bell')guy('king',1660,917,4.68,-1,'panic','flail');else guy('general',1660,917,4.68,-1,'panic','flail');if(h==='quiet')box(0,0,1920,1080,'#1a1b452f')
@@ -259,7 +287,150 @@ return;
  function chain(x,y,n){each(n,i=>oval(x+61*i,y+9*sin(i*.6+t),39,i%2?9:21,'#758aa0',9))}
  function zoom(x,y,z){c.translate(x,y);c.scale(z,z);c.translate(-x,-y)}
  c.save();c.lineJoin='round';c.lineCap='round';
+ function hills(){grad('#593757','#f8c067');dot(1438,284,163,cream);shape('M-12 641L417 380L1114 564L1558 419L1945 522V1120H-12Z','#b17253');paving(667,'#cd925d')}
+ function mount(x,y,z,d){
+  const phase=t*1.8+x*.0002;
+  N.drawChar(c,{x:x-6*d*z,y:y-(56+9*Math.abs(sin(phase*6.283)))*z,scale:z*.95,dir:d,role:d===1?'byzantine':'crusader',pose:'ride',phase,face:'angry',shield:true,shadow:false});
+  N.drawHorse(c,{x,y,scale:z,dir:d,cloth:d===1?red:cream,col:d===1?'#995436':'#675369',phase,gait:'gallop'})
+ }
+ function goat(x,y,z){group(x,y,z,.04*osc,()=>{if(h==="returning")c.scale(-1,1);
+  for(let j of [-1,1]){line(62*j,-66,64*j,0,ink,16);line(-91+25*j,-141,-87+42*j,-187,ink,13)}
+  oval(0,-83,94,55,cream,7);oval(-91,-119,53,58,cream,6);oval(-104,-91,41,21,'#db9267',5);
+  for(let j of [-1,1])dot(-101+19*j,-138,8,ink);shape('M-111 -70L-87 -32L-72 -76Z',cream)
+ })}
+ function dial(x,y,z){group(x,y,z,0,()=>{dot(0,0,169,amber,9);dot(0,0,146,paper,7);each(12,i=>dot(124*cos(i*.5236),124*sin(i*.5236),7,ink));line(0,0,-61,27);line(0,0,101*sin(6.28*u),-101*cos(6.28*u),red,14)})}
+ function topBoat(x,y,z,r,k){group(x,y,z,r,()=>{shape('M0 -192Q153 -51 64 148H-64Q-153 -51 0 -192Z',wood,10);box(-113,-46,226,99,k,9,19);each(5,i=>line(-37+19*i,161,-63+31*i,197+31*sin(i+t*5),cream,6))})}
+ function dart(x,y,r){group(x,y,1,r,()=>{line(-123,0,0,0,ink,10);shape('M-19 -17L30 0L-19 17Z',cream,5);box(-124,-6,28,12,red)})}
+ function spray(x,q){each(12,i=>dot(x+(i-6)*33*q,827-(177+141*hash(i))*sin(q*3.14),14-11*q,cream))}
+ function crest(x,y,z){group(x,y,z,0,()=>{shape('M-102 -95Q0 -146 102 -95Q111 56 0 134Q-111 56 -102 -95Z',cream,9);box(-17,-88,34,173,red);box(-74,-48,148,29,red)})}
  switch(h){
+ case 'east':
+  hills();each(13,i=>mount(80+i*103+117*u,605+62*(i%2),1.15,1));
+  mount(530+193*f,873,2.98,1);goat(1460+7*sin(69*u),851,1.25);break;
+ case 'copy':
+  woodwork();each(6,i=>{let x=392+i%3*556,y=285+387*Math.floor(i/3);
+   group(x,y+1080*(1-sm(u,.046*i,.32+.046*i)),1,(i%3-1)*.05,()=>{
+    scroll(0,0,1.1,0,'50,000','BJORN'); if(u>.55+.05*i)badge(170,76,.54,-.4)
+   })});break;
+ case 'climb':
+  sky();tower(1420,372,red);bricks(0,587,958,556);
+  group(1524,1150,1,-.76*sm(u,.02,.33),()=>{
+   for(let x of [-75,75])box(x,-841,23,878,wood,6);
+   each(10,i=>box(-75,-812+i*83,167,18,'#eaac63',4));
+  });
+  actor('X',1441-361*b,1104-385*b,2.4,-1,'angry','run');burst(962,566,(u-.32)*6);
+  actor('O',585,575,3.31,1,'deadInside','pointup');dial(755,371,.52);break;
+ case 'breach':
+  dusk();bricks(0,0,1920,954);arch(1120,849,1.44,paper,navy);paving(822);
+  each(5,i=>{let x=1183+i*190-740*sm(u,.28,.96);actor('X',x,725,2,-1,'angry','run')});
+  each(3,i=>{let r=sm(u,.23+.18*i,.49+.18*i),x=861+302*i-124*f;
+   actor('X',x+182*r,868-123*sin(r*3.14),2.54,-1,r?'dizzy':'angry',r?'flail':'fight',1.56*r);
+   burst(x-81,684,(u-.23-.18*i)*5)});
+  each(4,i=>actor('R',284+852*u-i*223,867+14*i,2.74,1,'rage','fight'));break;
+ case 'bar':
+  daylight();skyline(806);paving(800);for(let side of [-1,1])group(960+side*716*(1-b),0,1,0,()=>{
+   c.scale(side,1);box(0,-20,1012,867,wood,14);each(6,i=>box(i*168,0,151,838,'#bd7452',6));each(3,i=>box(0,128+241*i,1033,51,navy,6))
+  });
+  hood(1371-1610*f,792,1.29);actor('O',1184+511*(1-b),855,3.89,-1,'rage','push');
+  actor('K',570,979,3.3,-1,'terrified','flail');burst(966,459,(u-.7)*6);break;
+ case 'steam':
+  hall(teal);water(819);each(2,i=>{let x=524+820*i;actor('B',x,861,3.96,i?-1:1,'smug','cheer');badge(x+83,1221-534*sm(u,i*.25,.38+i*.25),.64)});
+  each(19,i=>dot((i*422+620*u)%2280-130,841-412*hash(i)-257*u,136,'#e2ffff4d'));break;
+ case 'whisper':
+  grad(navy,teal);actor('B',433+251*f,1110,6.08,1,'smug','pointup');actor('B',1269,1098,5.98,-1,'curious');
+  each(3,i=>{const q=(u*2+i/3)%1;line(822+204*q,618+i*31,881+204*q,603+45*i,cream,7)});break;
+ case 'march':
+  waves();dome(1583,587,1.27);woodwork(753);actor('K',744,749,3.15,1,'panic','flail');
+  each(13,i=>actor('R',-1630+i*271+1607*u,918+39*(i%2),2.48,1,'deadInside','march'));break;
+ case 'dispatch':
+  dusk();skyline(717);paving(719);actor('K',297,851,3.64,1,'angry','pointup');
+  mount(644+1619*u*u,842,3.02,1);scroll(737+1619*u*u,547,.46,-.13,'RETURN');fire();break;
+ case 'delay':
+  waves();each(5,i=>ship(1200+194*i-359*u,733+44*(i%2),1.05));dial(437,481,1.88);break;
+ case 'bribe':
+  grad('#171729',teal);each(4,i=>arch(233+i*481,756,1.19,'#574761','#17182c'));water(760);paving(797);
+  actor('E',493,819,3.89,1,'smug','throw');hood(1437,808,1.65);
+  group(720+520*a,575-201*sin(a*3.14),.72,osc*.25,()=>{sack(0,0,1);dot(0,-113,68,amber,7);label('$',0,-112,94,ink)});
+  torch(97,807,1.49);break;
+ case 'choiceboat':
+  water(0);each(3,i=>topBoat(248+i*495,143+107*i+196*u,1.12,2.45,cream));
+  topBoat(403+494*u,817-86*u,.87,1.43,red);topBoat(1559-317*a,647-218*b,1.35,1.52-2.57*a,amber);break;
+ case 'crossing':
+  waves();ship(393,728,1.21,true);group(274+900*a,795+9*osc,1,0,()=>{
+   each(4,i=>actor('R',-364+i*207,4,1.88,1,'angry','push'));
+   shape('M-601 -70Q-41 16 579 -81L403 135H-447Z',wood,11);flag(-440,-172,red);
+   each(9,i=>{let q=sm(u,i*.077,i*.077+.29);if(q>0){let x=-408+i*101;dart(x+989*(1-q),-43-633*(1-q),2.57);burst(x,-45,(u-i*.077-.29)*9)}})
+  });break;
+ case 'cover':
+  dusk();water(427);woodwork(851);actor('A',368,823,3,1,'panic','hug');actor('D',519,837,1.88,1,u<.81?'terrified':'curious');
+  actor('R',166+790*sm(u,.31,.72),766,3.32,1,'angry',u<.68?'run':'push');
+  actor('R',977+134*b,864,3.4,1,b?'dizzy':'angry',b?'flail':'push',-1.51*b);
+  dart(2081-986*f,264+317*f,2.83);burst(1075,572,(u-.4)*6);dart(2170-1071*sm(u,.6,.9),400+215*sm(u,.6,.9),2.94);break;
+ case 'adrift':
+  dusk();water(598);each(28,i=>dot(2181*hash(i)-196+119*u,140+449*hash(i+7),181,'#54415b'));
+  group(774+310*u,786,1,.06*osc,()=>{
+   shape('M-650 -84Q-40 7 701 -105L540 95H-536Z',wood,12);box(-20,-241,40,233,ink);
+   group(0,-235,1,1.94*sm(u,.3,.81),()=>{box(-18,-381,36,385,wood,6);flag(0,-263,red)});
+   burst(0,-235,(u-.32)*6);each(4,i=>torch(-444+i*107,-46,.8+hash(i)))
+  });fire();break;
+ case 'plank':
+  daylight();water(445);bricks(0,746,1080,390);beam(1428,739,879,-.06);
+  actor('D',1826-1022*u,711+57*u,1.64,-1,'terrified','run');
+  each(4,i=>actor('X',-85+i*227+439*u,894,2.53,1,'angry','run'));
+  actor('O',1329-254*f,909,3.45,-1,'rage','fight');burst(954,713,(u-.57)*6);break;
+ case 'dryarch':
+  grad(wine,'#ffc072');skyline(756);each(8,i=>{arch(134+i*262,885,.67,paper,'#824451');torch(82+i*107,833,1.62)});
+  box(0,375,1921,85,wood,7);box(0,357,1921,32,paper,6);each(3,i=>dot(1653,468+411*sm(u,.19*i,.21+.19*i),9,sea));fire();break;
+ case 'span':
+  dusk();skyline(586);water(609);group(0,9*sin(53*u),1,0,()=>{each(4,i=>arch(244+i*486,901,1.25,wood,navy));bricks(0,579,1920,98);
+   each(3,i=>actor(['C','D','U'][i],1153+i*141-677*u,579,i===1?1.19:1.74,-1,'panic','run'));
+   each(6,i=>actor('X',1625+i*159-366*u,586,1.76,-1,'angry','run'))
+  });each(14,i=>dot(1920*hash(i),656+355*((u+hash(i))%1),7+12*hash(i+1),wood));break;
+ case 'volley':
+  daylight();water(549);bricks(0,639,563,493);beam(1261,701,1450,0);
+  each(3,i=>{let start=.1+.16*i,q=sm(u,start,start+.22),r=sm(u,start+.22,start+.48),x=1053+301*i;
+   N.drawChar(c,{role:'byzantine',x:123+148*i,y:628,scale:1.86,dir:1,phase:t,pose:'push',weapon:'bow',draw:q?0:1,face:'angry'});
+   actor('X',x+134*r,687+664*r*r,2.25,-1,r?'panic':'angry',r?'flail':'run',1.95*r);
+   if(q>0&&q<1)dart(218+i*148+(x-218-i*148)*q,501+48*q-142*sin(q*3.14),.49*(q*2-1));
+   burst(x,547,(u-start-.22)*7);if(r>.54)spray(x+97,(r-.54)*2.17)
+  });break;
+ case 'carry':
+  dusk();water(440);skyline(510);bricks(0,854,1920,374);group(1461-987*u,850-14*Math.abs(sin(t*6)),1,0,()=>{
+   actor('R',256,-103,2.62,-1,'dizzy','flail',-.49);actor('C',0,0,3.12,-1,'angry','push')
+  });fire();break;
+ case 'clock':
+  daylight();skyline(689);paving(710);bell(389,349,1.46);each(4,i=>actor('R',1528+143*i,753,1.99,-1,'terrified'));
+  actor('O',865+210*f,886,4.4,1,u<.43?'deadInside':'rage',u<.43?'idle':'fight');crown(865+210*f,324,.94,.25);break;
+ case 'charge':
+  hills();each(8,i=>actor('R',196+128*i,731,1.91,1,'panic','push'));
+  each(9,i=>{let x=1634+253*i-1874*u;actor('X',x,870+38*(i%2),3,-1,'rage','run');crest(x-124,684+38*(i%2)+11*sin(i+t*8),.9)});
+  fire();break;
+ case 'break':
+  grad('#3c2645','#ffbb73');paving(706);each(5,i=>{let q=sm(u,.17+i*.115,.42+i*.115);
+   actor('R',896-157*i-367*q,738+i*43,2.62,1,q?'dizzy':'angry',q?'flail':'push',-1.47*q);
+   actor('X',1292+i*184-643*a,737+i*45,2.82,-1,'rage','fight')});
+  for(let j of [-1,1])group(922+318*j*b,614-228*sin(b*3.14)+599*b*b,1,j*b*3,()=>{
+   c.scale(j,1);shape('M0 -155L121 -119V-4Q98 106 0 161L23 44L-4 -19L38 -72Z',red,10)
+  });burst(921,545,(u-.31)*4);break;
+ case 'bjornfall':
+  hills();mount(1331-1955*u,628,2.15,-1);let fall=sm(u,.49,.78);
+  actor('B',933-297*fall,853-172*sin(fall*3.14),3.57,1,fall?'dizzy':'rage',fall?'flail':'fight',-1.51*fall);
+  mount(2238-2264*u,944,3.27,-1);burst(951,624,(u-.48)*6);break;
+ case 'returning':
+  hills();each(14,i=>mount(-987+162*i+990*u,561+54*(i%2),1.28,1));flag(433+851*u,497,red);
+  each(4,i=>mount(-293-442*i+2030*u,849,2.84,1));goat(659+1001*u,933-38*Math.abs(sin(29*u)),.81);break;
+ case 'relief':
+  daylight();skyline(557);paving(566);each(6,i=>{let q=sm(u,.09+.113*i,.32+.113*i),x=531+207*i;
+   actor('X',x+228*q,829-146*sin(q*3.14),2.69,-1,q?'dizzy':'angry',q?'flail':'fight',1.56*q);
+   burst(x-56,641,(u-.09-.113*i)*7)});
+  each(7,i=>{let x=156+1661*u-264*i;mount(x,758+143*(i%2),i%2?2.36:1.94,1);if(i%3===0)flag(x-88,472,red)});break;
+ case 'ultimatum':
+  dusk();water(576);ship(1009,587,1.13);woodwork(875);actor('K',315,864,3.87,1,'deadInside');
+  actor('E',1578,874,3.97,-1,'smug','pointup');scroll(1221-368*f,711,1.02,.06,'PASSAGE','ONE SEAT');break;
+ case 'contract':
+  woodwork();scroll(925,455,2.54,.02,'UNTIL SUNRISE','BREAD FOR PASSAGE');loaf(318,755,1.38);
+  group(1221,485,.6+.46*(1-b),-.1,()=>{box(-244,-75,488,131,teal,9,15);label('1 / 1',0,0,86,cream)});break;
+
  case 'runner':
  street();zoom(950,600,1.13);actor('B',-50+1270*u,837,3,1,'angry','run');hood(691+1234*u,810,1.45);badge(712+886*min(.65,u),537+246*sm(u,.29,.6),.53,t*3);break;
  case 'token':

@@ -4,6 +4,15 @@
 
 // tone of a line (beat.tone): offsets added to every phrase. rate/vol in %, pitch in Hz.
 export const TONES = {
+  shout:     { vi:'Hét gọi', rate:0, pitch:8, vol:18, gap:0.65 },
+  command:   { vi:'Ra lệnh', rate:-4, pitch:-5, vol:16, gap:0.72 },
+  furious:   { vi:'Giận dữ', rate:5, pitch:-8, vol:17, gap:0.85 },
+  terrified: { vi:'Hoảng sợ', rate:11, pitch:14, vol:6, gap:1.45 },
+  sad:       { vi:'Buồn', rate:-18, pitch:-9, vol:-13, gap:1.7 },
+  exhausted: { vi:'Kiệt sức', rate:-15, pitch:-6, vol:-16, gap:2 },
+  suspicious:{ vi:'Nghi ngờ', rate:-9, pitch:-3, vol:-5, gap:1.5 },
+  laughing:  { vi:'Vui cười', rate:7, pitch:9, vol:4, gap:1.12 },
+  shocked:   { vi:'Sững sờ', rate:-13, pitch:8, vol:6, gap:1.9 },
   auto:      { vi: 'Tự động',         rate: 0,   pitch: 0,   vol: 0,   gap: 1 },
   excited:   { vi: 'Hào hứng',        rate: 8,   pitch: 6,   vol: 10,  gap: 0.8 },
   deadpan:   { vi: 'Tỉnh bơ',         rate: -6,  pitch: -7,  vol: 0,   gap: 1.3 },

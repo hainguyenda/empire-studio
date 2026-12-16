@@ -19,7 +19,7 @@ const ink='#231e2c',gold='#ffd368',paper='#fff1c9',blue='#244c93',red='#bc303b';
 const cast={
  you:['napoleon','#203f82'],general:['marshal',red],chancellor:['citizen','#e8cf9f'],soldier:['french',blue],
  ney:['davout','#a43820'],well:['napoleon','#196366'],bl:['davout','#343044'],brit:['french','#c72936'],
- pr:['french','#243449'],guard:['russian',blue],kid:['french','#629ac9'],clerk:['citizen','#eaf4f9'],boss:['citizen','#385073'],cook:['citizen','#fff']
+ pr:['french','#292338'],guard:['russian',blue],kid:['french','#629ac9'],clerk:['citizen','#eaf4f9'],boss:['citizen','#385073'],cook:['citizen','#fff']
 };
 const {sin,cos,PI}=Math,cl=x=>Math.min(1,Math.max(0,x)),ease=x=>cl(x)**2*(3-2*cl(x)),rand=i=>((i*9973+17)%101)/101;
 function frame(c,id,t,p,{u}){
@@ -33,10 +33,16 @@ function frame(c,id,t,p,{u}){
  const card=(x,y,w,h,k=paper)=>{box(x-6,y-6,w+12,h+12,ink,24);box(x,y,w,h,k,19)};
  const tag=(s,x,y,w=510,k=ink)=>{box(x-w/2,y-41,w,82,k,16);txt(s,x,y,44,'white',w-32)};
  function bucket(x,y,z,a=0){at(x,y,z,a,()=>{oval(0,-10,40,44,ink);oval(0,-10,35,39,'#99a8af');poly(ink,-49,-30,49,-30,36,44,-36,44);poly('#b7cbd1',-44,-26,44,-26,32,39,-32,39);box(-49,-32,98,10,'#526776',4);box(-18,-21,10,52,'#effbff');box(-37,23,74,6,'#698394')})}
- function man(k,x,y,z=3,d=1,pose='idle',face='calm',a=0,ph=0){
+ // Limit the 1812 costume props to battle shots. Never inherit them in a portrait or a rescue.
+ const battlefield=!p.portrait&&is('storm retreat garden gate ranks bird impact rush gallop hooves collision flag empty fall save ride horizon glass arrival lane duel guard last rout');
+ function man(k,x,y,z=3,d=1,pose='idle',face='calm',a=0,ph=0,clash=null){
+  const combatant=battlefield&&['soldier','guard','pr','brit','ney','bl'].includes(k);
+  const mounted=pose==='ride';
+  const weapon=clash?'saber':!combatant||((mounted||k==='ney')&&is('fall save ride'))?'none':mounted||k==='ney'?'saber':'musket';
+  const weaponRot=clash?clash.angle*d:weapon==='saber'?d*(-.67+.13*sin(8*t+ph)):d*(-1.11+.11*sin(t*7+ph));
   const [role,tunicCol]=cast[k]||cast.soldier,phase=t*(pose==='run'?1.7:1)+ph;
   at(x,y,z,a,()=>{
-   drawChar(c,{role,tunicCol,dir:d,phase,pose,face:({sad:'deadInside',dizzy:'ko'})[face]||face,glasses:k==='chancellor',cape:k==='you',shadow:!a&&pose!=='ride'});
+   drawChar(c,{role,tunicCol,weapon,weaponRot,dir:d,phase,pose,face:({sad:'deadInside',dizzy:'ko'})[face]||face,glasses:k==='chancellor',cape:k==='you',shadow:!a&&pose!=='ride'});
    const h=-101-(['run','cheer'].includes(pose)?16*Math.abs(sin(phase*2*PI)):pose==='march'?7*Math.abs(sin(phase*2*PI)):pose==='idle'?2*sin(phase*2*PI):0);
    if(k==='guard'){box(-26,h-61,52,44,'#1a1b26',10);box(-25,h-25,50,4,gold);oval(19,h-57,5,14,red)}
    if(k==='bl'){for(let d of [-1,1])poly('#aaa8a7',0,h+6,22*d,h+9,28*d,h+20,4*d,h+13)}
@@ -51,7 +57,7 @@ function frame(c,id,t,p,{u}){
  function horse(x,y,z,d,k,ph=0,fast=true,pair=0){
   const phase=t*(fast?1.72:.67)+ph, Y=y-z*(58+Math.abs(sin(phase*PI*2))*(fast?10:2));
   if(pair>0)man('ney',x-d*z*(45+45*(1-pair)),Y+z*(1-pair)*60,z*.91,d,pair<.8?'cheer':'ride','panic',-d*.48*(1-pair));
-  if(k)man(k,x+d*z*(pair?14:-5),Y,z*.95,d,'ride',p.face||'angry',0,phase-t);
+  if(k)man(k,x+d*z*(pair?14:-5),Y,z*.95,d,'ride',(battlefield&&k==='soldier')?'angry':p.face||'angry',0,phase-t);
   drawHorse(c,{x,y,dir:d,scale:z,phase,gait:fast?'gallop':'walk',col:['#9e5633','#d69b63','#e5dfcf','#64362d'][Math.floor(ph*10)%4],cloth:k==='bl'?'#30303a':blue})
  }
  function troops(k,d,n,y,z,spread=1940,offset=0,step=140,mode='march'){
@@ -62,6 +68,36 @@ function frame(c,id,t,p,{u}){
   if(v<.16)oval(x,y,260*s*v*6,240*s*v*6,'#fff2be');
   for(let i=0;i<9;i++){const f=rand(i),h=cl(v*(1+f));drawSmoke(c,x+s*(f-.5)*580*h,y-300*s*h*(.36+f),s*(24+h*150),(.66-.55*h),'77,68,67')}
   if(v<.7)for(let i=0;i<23;i++)oval(x+s*(rand(i)-.5)*v*1350,y-s*(v*1650*(.31+rand(i+8))-v*v*1700),s*8,s*9,'#503627')
+ }
+ // Stagger the airborne blocks and retain a heap after the dust clears.
+ function masonry(){
+  for(let row=0;row<5;row++)for(let j=0;j<9;j++){
+   const i=9*row+j, r=rand(i),v=cl((u-.025-.085*r-.014*row)/.255);
+   const x=960+(j-4)*82+row%2*36;
+   const y=408+53*row;
+   const end=712+54*rand(i+4)-76*(1-Math.abs(j-4)/4);
+   at(x+(r-.5)*825*v,y+(end-y)*v*v-102*sin(PI*v)*r,1,(r-.5)*5*v,()=>{
+    box(-42,-27,84,54,'#513432',4);box(-39,-24,78,48,['#aa5543','#ba6c4b','#8d473a'][i%3],4);box(-38,-24,76,6,'#daa37f')
+   })
+  }
+  const dust=cl((u-.15)*3.8);
+  if(dust>0)for(let i=0;i<11;i++)drawSmoke(c,960+(rand(i)-.5)*(660+dust*730),711-dust*228*rand(i+4),20+109*dust,.53*sin(PI*dust),'213,185,152')
+ }
+ function foreground(yard){
+  const v=cl((u-(yard ? .02 : .20))/(yard ? .94 : .78));
+  const approach=ease(v/.34),jump=ease((v-.38)/.12)-ease((v-.50)/.17);
+  const recoil=ease((v-.69)/.31),contact=1-Math.min(1,Math.min(Math.abs(v-.36),Math.abs(v-.677))/.054);
+  const x=yard?890:960,y=866,z=2.37;
+  for(const d of [1,-1]){
+   const distance=480-313*approach+74*jump+recoil*(d===1?-13:210);
+   const tilt=d*(.065*approach-.18*jump-(d<0?.44:0)*recoil);
+   const angle=-1.02+.77*approach-.51*jump+.21*recoil;
+   man(d===1?'soldier':yard?'brit':'pr',x-d*distance,y,z,d,v<.26?'run':'idle',d<0&&recoil>.55?'panic':'rage',tilt,d*.12,{angle})
+  }
+  if(contact>0)at(x,y-181,contact,.24,()=>{
+    for(let i=0;i<10;i++){const a=i*PI/5;line(29*cos(a),29*sin(a),(86+i%2*42)*cos(a),(86+i%2*42)*sin(a),gold,9)}
+    oval(0,0,34,34,'#fff9ce')
+  })
  }
  function building(x,y,s,church=false){
   at(x,y,s,0,()=>{box(-191,-268,382,268,'#cfac86');box(-181,-249,362,245,'#e6cba6');poly('#583b39',-222,-252,-131,-371,132,-371,221,-252);
@@ -172,18 +208,25 @@ function frame(c,id,t,p,{u}){
   if(id==='save'&&a<1){man('ney',x-278+150*a,886-163*a,2.59,1,'cheer','panic',-.94*(1-a));line(x-269+143*a,721-176*a,x,548,ink,23)}
   horse(x,898,2.77,1,'general',.45,id==='ride',id==='ride'||a===1?1:0);break}
  case 'lane':case 'duel':case 'bell':{
-  if(p.yard){building(925,593,1.18);for(let d of [-1,1])troops(d===1?'soldier':'brit',d,8,810,1.9,1110,d===1?-60:862,235,'run');break}
+  if(p.yard){building(925,593,1.18);for(let d of [-1,1])troops(d===1?'soldier':'brit',d,5,724,1.43,804,d===1?-64:1170,181,'run');foreground(true);break}
   for(let i=0;i<5;i++){drawSmoke(c,i*476,237-55*sin(i+t),201,.65,'67,59,66');drawFlame(c,144+i*396,522,2.3,t,i)}
   building(338,668,1.05);building(1574,645,1.1);
   const f=id==='bell'?ease((u-.37)*2):0;
   at(967,673,1,-f*.91,()=>building(0,0,.9,true));
   if(id==='bell')burst(927,655,1.69,u-.34);
-  else{for(let d of [-1,1])troops(d===1?'soldier':'pr',d,8,806,1.85,1090,d===1?-78:917,215,'run');
+  else{
+   if(id==='duel')masonry();
+   for(let d of [-1,1])troops(d===1?'soldier':'pr',d,5,727,1.49,796,d===1?-61:1185,155,'run');
    if(id==='lane'){at(966,591,1.6,0,()=>{line(0,0,0,-238,ink,7);box(0,-231,132,79,u<.5?blue:'#262232');if(u<.5){box(44,-231,44,79,'white');box(88,-231,44,79,red)}else txt('✚',66,-190,56,'white')})}
-   if(id==='duel')for(let d of [-1,1]){const hit=ease((u-.55)*4);
-    man(d===1?'soldier':'pr',960-d*(245-177*sin(u*PI)),875,2.55,d,u<.25?'run':'fight',d<0&&hit?'dizzy':'rage',d*(.23-(d<0?1.67:.43)*hit));
-    if(d<0&&hit)burst(1187,913,.53,hit)
-   };}
+   if(id==='duel')foreground(false);
+   else {
+    const advance=p.label ? q : 1-q;
+    for(const d of [1,-1]){
+     const x=820+advance*285-d*(154+34*cos(4*PI*u));
+     man(d>0?'soldier':'pr',x,874,2.28,d,'march','angry',.03*d,d*.21,{angle:-.59+.31*sin(4*PI*u)});
+    }
+   }
+  }
   break}
  case 'blast':case 'roll':
   if(id==='blast'){if(u<.58)solo('general');burst(968,873,2.51,(u-.24)*1.76);if(u>.58)bucket(962+535*(u-.58),734-275*sin((u-.58)*7),1.18,u*20)}

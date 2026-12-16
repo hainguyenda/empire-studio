@@ -1,4 +1,5 @@
 import { ALL_SCENES, HIDDEN_SCENES } from './validate.mjs';
+import { TONES } from './prosody.mjs';
 import { SPEAKER_IDS } from './speakers.mjs';
 import { PACKS } from '../engine/scenes/packs/index.mjs';
 // one line per scene id: when several packs draw the same id the later pack wins (same rule as the player), so list it once
@@ -133,7 +134,7 @@ export function repair(ep, assets) {
   for (const b of ep.beats) {
     if (!SC.includes(b.scene)) b.scene = 'throne_hall';
     if (b.speaker && (b.speaker === 'narrator' || !SPEAKER_IDS.includes(b.speaker))) delete b.speaker;
-    if (b.tone && !['excited', 'deadpan', 'sarcastic', 'dramatic', 'panic', 'whisper', 'proud'].includes(b.tone)) delete b.tone;
+    if (b.tone && !Object.hasOwn(TONES,b.tone)) delete b.tone;
     b.params = b.params || {}; b.characters = (b.characters || []).filter(c => c && (ep.cast[(c.who || '').replace('@alt', '')]));
     for (const c of b.characters) { if (c.face && !faces.has(c.face)) c.face = 'standard'; if (c.pose && !poses.has(c.pose)) c.pose = 'stand'; }
     if (b.scene === 'throne_hall' && !b.characters.some(c => c.slot === 'throne') && ep.cast.king) b.characters.unshift({ who: 'king', slot: 'throne', pose: 'sit_chair', face: 'standard' });

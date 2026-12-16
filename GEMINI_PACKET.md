@@ -272,6 +272,34 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - venice_oven: 1204 oven. left/right: king, envoy, general, chancellor, olaf, bjorn, anna, clerk, buyer, citizen, boss or empty. focus/walk: actor id. prop: paper, bread, key, coffee, coins, palace, silk, flour, payment. close: boolean, loaves: 0..3, sail: boolean, fleet: 0..4. copies: other/second for right document. Set return:true for white transition. params {"title":"VENICE","line":"APRIL 1204","stamp":"","left":"king","right":"","face":"curious","reaction":"deadInside","prop":""} (defaults; replace the texts for the episode).
 - venice_key: 1204 key. left/right: king, envoy, general, chancellor, olaf, bjorn, anna, clerk, buyer, citizen, boss or empty. focus/walk: actor id. prop: paper, bread, key, coffee, coins, palace, silk, flour, payment. close: boolean, loaves: 0..3, sail: boolean, fleet: 0..4. copies: other/second for right document. Set return:true for white transition. params {"title":"VENICE","line":"APRIL 1204","stamp":"","left":"king","right":"","face":"curious","reaction":"deadInside","prop":""} (defaults; replace the texts for the episode).
 - venice_council: 1204 council. left/right: king, envoy, general, chancellor, olaf, bjorn, anna, clerk, buyer, citizen, boss or empty. focus/walk: actor id. prop: paper, bread, key, coffee, coins, palace, silk, flour, payment. close: boolean, loaves: 0..3, sail: boolean, fleet: 0..4. copies: other/second for right document. Set return:true for white transition. params {"title":"VENICE","line":"APRIL 1204","stamp":"","left":"king","right":"","face":"curious","reaction":"deadInside","prop":""} (defaults; replace the texts for the episode).
+- ot_east: Bạn phái một nghìn bốn trăm cựu binh về phía đông. Họ tìm thấy đúng một con dê đang run. params {}.
+- ot_copy: Có kẻ làm giả báo cáo. Sáu nhân chứng. Tất cả đều tên Bjorn. params {}.
+- ot_climb: Thang đập vào tường. Olaf liếc xem giờ. params {}.
+- ot_breach: Cận vệ chặn được đợt đầu. Đợt thứ hai tràn qua ngay trên đầu họ. params {}.
+- ot_bar: Olaf đóng sầm cổng. Một kẻ kịp lách qua ngay sau lưng bạn. params {}.
+- ot_steam: Trong hơi nước, hai Bjorn nữa đang cài thẻ. params {}.
+- ot_whisper: Một tên ghé sát lại. Nghe kỹ nhé. Hắn đang hướng dẫn nhân viên mới. params {}.
+- ot_march: Lính gác cảng đi ngang qua bạn, thẳng về phía cung điện. params {}.
+- ot_dispatch: Bạn phái một kỵ sĩ về phía đông gọi cựu binh trở về. params {}.
+- ot_delay: Sớm nhất cũng phải bình minh họ mới về. Bến cảng chỉ còn vài phút. params {}.
+- ot_bribe: Trong bóng tối, một người Venice trả tiền cho kẻ đã mở cổng thành. params {}.
+- ot_choiceboat: Tàu của bạn có thể đi ngay. Hoặc quay lại cứu chiếc phà. params {}.
+- ot_crossing: Tàu ngự chắn ngang khoảng trống. Tên dội xuống mặt boong. params {}.
+- ot_cover: Một lính gác ngã xuống. Người khác thế chỗ trước khi cậu bé kịp ngẩng đầu. params {}.
+- ot_adrift: Tàu ngự trôi ra trước, trống trơn. Cột buồm gãy đôi. params {}.
+- ot_plank: Quân Thập tự đã tràn lên bến khi đứa trẻ cuối cùng còn đang qua cầu ván. params {}.
+- ot_dryarch: Cầu dẫn nước đã cạn. Lửa chỉ còn cách tiệm bánh của Anna hai con phố. params {}.
+- ot_span: Cây cầu rung lên. Vẫn còn một gia đình ở bên kia. params {}.
+- ot_volley: Cung thủ của bạn đồng loạt bắn. Ba lính Thập tự rơi xuống sông. params {}.
+- ot_carry: Người cuối cùng qua cầu đang cõng chính người lính vừa cứu mình. params {}.
+- ot_clock: Olaf nghe tiếng chuông tan ca. Lần này anh ở lại. params {}.
+- ot_charge: Quân Thập tự xông tới. Hàng đầu bên bạn chìm dưới cả một bức tường trắng. params {}.
+- ot_break: Một chiếc khiên vỡ đôi. Rồi cả hàng quân oằn xuống. params {}.
+- ot_bjornfall: Một kỵ sĩ vượt qua Bjorn. Người thứ hai hất anh ngã sóng soài. params {}.
+- ot_returning: Tiếng vó ngựa sau lưng. Một nghìn bốn trăm cựu binh. Và một con dê rất quen. params {}.
+- ot_relief: Cờ đỏ ào lên. Quân Thập tự tan vỡ từng hàng một. params {}.
+- ot_ultimatum: Đề nghị cuối cùng. Đổi các cổng thành lấy một chỗ trên tàu ta. Chỉ mình ngươi. params {}.
+- ot_contract: Bạn tìm trang chín mươi chín. Hợp đồng của Anna chỉ dài đúng một trang. params {}.
 - ot_toss: Olaf vừa quẳng một lính Thập tự khỏi tường thành. params {} (defaults; replace the texts for the episode).
 - ot_bell: Và tiếng chuông ấy báo anh hết ca. params {} (defaults; replace the texts for the episode).
 - ot_leave: Rất vui được làm việc cùng sếp. Hẹn thứ Hai nhé. params {} (defaults; replace the texts for the episode).
@@ -486,7 +514,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (293):
+Offered in the scene picker and the AI prompt (321):
 
 | id | Tên |
 |---|---|
@@ -676,6 +704,34 @@ Offered in the scene picker and the AI prompt (293):
 | `venice_oven` | Bánh và biên lai |
 | `venice_key` | Chìa khóa bàn giao |
 | `venice_council` | Phòng hội đồng |
+| `ot_east` | Bạn phái một nghìn bốn trăm cựu binh về phía đông. Họ tìm thấy đúng một con dê đang run. |
+| `ot_copy` | Có kẻ làm giả báo cáo. Sáu nhân chứng. Tất cả đều tên Bjorn. |
+| `ot_climb` | Thang đập vào tường. Olaf liếc xem giờ. |
+| `ot_breach` | Cận vệ chặn được đợt đầu. Đợt thứ hai tràn qua ngay trên đầu họ. |
+| `ot_bar` | Olaf đóng sầm cổng. Một kẻ kịp lách qua ngay sau lưng bạn. |
+| `ot_steam` | Trong hơi nước, hai Bjorn nữa đang cài thẻ. |
+| `ot_whisper` | Một tên ghé sát lại. Nghe kỹ nhé. Hắn đang hướng dẫn nhân viên mới. |
+| `ot_march` | Lính gác cảng đi ngang qua bạn, thẳng về phía cung điện. |
+| `ot_dispatch` | Bạn phái một kỵ sĩ về phía đông gọi cựu binh trở về. |
+| `ot_delay` | Sớm nhất cũng phải bình minh họ mới về. Bến cảng chỉ còn vài phút. |
+| `ot_bribe` | Trong bóng tối, một người Venice trả tiền cho kẻ đã mở cổng thành. |
+| `ot_choiceboat` | Tàu của bạn có thể đi ngay. Hoặc quay lại cứu chiếc phà. |
+| `ot_crossing` | Tàu ngự chắn ngang khoảng trống. Tên dội xuống mặt boong. |
+| `ot_cover` | Một lính gác ngã xuống. Người khác thế chỗ trước khi cậu bé kịp ngẩng đầu. |
+| `ot_adrift` | Tàu ngự trôi ra trước, trống trơn. Cột buồm gãy đôi. |
+| `ot_plank` | Quân Thập tự đã tràn lên bến khi đứa trẻ cuối cùng còn đang qua cầu ván. |
+| `ot_dryarch` | Cầu dẫn nước đã cạn. Lửa chỉ còn cách tiệm bánh của Anna hai con phố. |
+| `ot_span` | Cây cầu rung lên. Vẫn còn một gia đình ở bên kia. |
+| `ot_volley` | Cung thủ của bạn đồng loạt bắn. Ba lính Thập tự rơi xuống sông. |
+| `ot_carry` | Người cuối cùng qua cầu đang cõng chính người lính vừa cứu mình. |
+| `ot_clock` | Olaf nghe tiếng chuông tan ca. Lần này anh ở lại. |
+| `ot_charge` | Quân Thập tự xông tới. Hàng đầu bên bạn chìm dưới cả một bức tường trắng. |
+| `ot_break` | Một chiếc khiên vỡ đôi. Rồi cả hàng quân oằn xuống. |
+| `ot_bjornfall` | Một kỵ sĩ vượt qua Bjorn. Người thứ hai hất anh ngã sóng soài. |
+| `ot_returning` | Tiếng vó ngựa sau lưng. Một nghìn bốn trăm cựu binh. Và một con dê rất quen. |
+| `ot_relief` | Cờ đỏ ào lên. Quân Thập tự tan vỡ từng hàng một. |
+| `ot_ultimatum` | Đề nghị cuối cùng. Đổi các cổng thành lấy một chỗ trên tàu ta. Chỉ mình ngươi. |
+| `ot_contract` | Bạn tìm trang chín mươi chín. Hợp đồng của Anna chỉ dài đúng một trang. |
 | `ot_toss` | Olaf vừa quẳng một lính Thập tự khỏi tường thành |
 | `ot_bell` | Và tiếng chuông ấy báo anh hết ca |
 | `ot_leave` | Rất vui được làm việc cùng sếp |
@@ -790,6 +846,7 @@ No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
 
+- **2026-12-16** — Overtime V4. Thêm 28 cảnh ở cổng thành, bến phà, cầu đá và trận cuối. Dùng params.king_bareheaded = true trong cảnh pack dùng nhân vật vua của EMPIRE_NP khi vua đã trao vương miện.
 - **2026-12-16** — Tập 1 phần 2, Tăng ca ở Constantinople. Bổ sung 107 cảnh ot_ trong overtime.mjs cho tuyến truyện giả tưởng năm 1204. Dùng sáu chương Overtime-C1 đến C6 theo thứ tự trong dự án mới.
 
 - **2026-12-15** — OutOfTime: so giọng Kokoro, cấu hình 1,05×, ngắt trước câu chốt và 15 cảnh cho tuyến Venice năm 1204.

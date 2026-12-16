@@ -29,25 +29,30 @@ export function exportVideo({ canvas, render, frames, fps = 30, track = null, bi
     if (track) {
       aenc = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: e => { err = e; } }); aenc.configure(acfg);
       // resample the track to 48 kHz stereo, as long as the video
-      const len = Math.ceil(frames / fps * SR), oc = new OfflineAudioContext(2, len, SR), n = oc.createBufferSource(); n.buffer = track; n.connect(oc.destination); n.start(0);
-      const mix = await oc.startRendering(), L = mix.getChannelData(0), R = mix.getChannelData(1);
+      const len = Math.ceil(frames / fps * SR);
+      let mix = track;
+      if (track.sampleRate !== SR) {
+        const oc = new OfflineAudioContext(2,len,SR), n = oc.createBufferSource();
+        n.buffer = track; n.connect(oc.destination); n.start(0); mix = await oc.startRendering();
+      }
+      const L = mix.getChannelData(0), R = mix.numberOfChannels>1 ? mix.getChannelData(1) : L;
       for (let s = 0; s < len && !cancelled; s += 1024) {
         const k = Math.min(1024, len - s), data = new Float32Array(k * 2); data.set(L.subarray(s, s + k), 0); data.set(R.subarray(s, s + k), k);
         const ad = new AudioData({ format: 'f32-planar', sampleRate: SR, numberOfFrames: k, numberOfChannels: 2, timestamp: Math.round(s / SR * 1e6), data });
-        aenc.encode(ad); ad.close(); if (aenc.encodeQueueSize > 64) await yieldTask();
+        aenc.encode(ad); ad.close(); while (aenc.encodeQueueSize > 48 && !cancelled && !err) await yieldTask(); if (err) throw err;
       }
     }
-    const dur = Math.round(1e6 / fps);
+    const stamp = i => Math.round(i * 1e6 / fps);
     for (let i = 0; i < frames && !cancelled; i++) {
       if (err) throw err;
       render(i);
-      const vf = new VideoFrame(canvas, { timestamp: i * dur, duration: dur }); venc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
-      while (venc.encodeQueueSize > 6) await yieldTask();
+      const vf = new VideoFrame(canvas, { timestamp: stamp(i), duration: stamp(i+1)-stamp(i) }); venc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close();
+      while (!cancelled && !err && venc.encodeQueueSize > 5) await yieldTask();
       if (i % 5 === 0) { onProgress(i / frames); await yieldTask(); }
     }
     if (cancelled) { venc.close(); aenc && aenc.close(); return null; }
     await venc.flush(); aenc && await aenc.flush(); if (err) throw err;
-    muxer.finalize(); onProgress(1);
+    venc.close(); aenc?.close(); muxer.finalize(); onProgress(1);
     return new Blob([muxer.target.buffer], { type: 'video/mp4' });
   };
   // a held Web Lock keeps Chrome from freezing the tab while exporting

@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "episode_id": "oot_mongol_v5_pilot",
+    "title": "V5 | The Day Olaf Took Off",
+    "title_vi": "V5 | Ngày Olaf xin nghỉ",
+    "era_year": 1204,
+    "empire_name": "Byzantium",
+    "ally_look": "byzantine",
+    "enemy_look": "mongol",
+    "king_hat": "crown",
+    "sound": "v2",
+    "fps": 30,
+    "chapter_card": "corner",
+    "voices": {
+      "you": {
+        "kokoro": "am_puck"
+      }
+    },
+    "voice_fx": {
+      "soldier": "none"
+    },
+    "studio5": true
+  },
+  "initial_stats": {
+    "gold": 650,
+    "food": 90,
+    "army": 2200,
+    "morale": 98
+  },
+  "map": {
+    "regions": {
+      "home": {
+        "label": "BYZANTIUM (YOU)",
+        "color": "#c0262d"
+      },
+      "north": {
+        "label": "BULGARIA (CLIENT)",
+        "color": "#3d5a80"
+      },
+      "west": {
+        "label": "VENICE",
+        "color": "#c8553d"
+      }
+    }
+  },
+  "cast": {
+    "king": {
+      "role": "king",
+      "name": "You (the Emperor)",
+      "form": "standard",
+      "size": "standard",
+      "outfit": "byzantine",
+      "outfit_alt": "officeShirt",
+      "hair": "sidePart",
+      "hat": "crown",
+      "outfit_pal": {
+        "a": "#c0262d",
+        "b": "#e2b13c",
+        "c": "#ffffff"
+      }
+    },
+    "chancellor": {
+      "role": "minister",
+      "name": "Chancellor Niketas",
+      "office_analog": "CFO",
+      "form": "elder",
+      "size": "thin",
+      "outfit": "byzantine",
+      "hair": "elderGrey",
+      "hat": "fez",
+      "outfit_pal": {
+        "a": "#7a2434",
+        "b": "#e2b13c",
+        "c": "#ffffff"
+      }
+    },
+    "general": {
+      "role": "general",
+      "name": "General Theodoros",
+      "office_analog": "Head of Ops",
+      "form": "chad",
+      "size": "fat",
+      "outfit": "knight",
+      "hair": "topknot",
+      "gear": "spartan",
+      "outfit_pal": {
+        "a": "#c0262d",
+        "b": "#e2b13c",
+        "c": "#7a2434"
+      }
+    },
+    "envoy": {
+      "role": "envoy",
+      "name": "Envoy Enrico",
+      "office_analog": "Debt collector",
+      "form": "noodle",
+      "size": "thin",
+      "outfit": "merchant",
+      "hair": "slickBack",
+      "hat": "beret"
+    },
+    "olaf": {
+      "role": "soldier",
+      "name": "Captain Olaf",
+      "office_analog": "Senior engineer",
+      "form": "brute",
+      "size": "fat",
+      "outfit": "viking",
+      "hair": "vikingBraids",
+      "gear": "viking"
+    },
+    "bjorn": {
+      "role": "soldier",
+      "name": "Bjorn",
+      "office_analog": "Senior engineer",
+      "form": "brute",
+      "size": "fat",
+      "outfit": "viking",
+      "hair": "vikingBraids",
+      "gear": "viking"
+    },
+    "anna": {
+      "role": "citizen",
+      "name": "Anna",
+      "form": "standard",
+      "size": "standard",
+      "hair": "sidePart",
+      "outfit": "peasant"
+    },
+    "buyer": {
+      "role": "citizen",
+      "name": "Buyer",
+      "form": "standard",
+      "size": "standard",
+      "hair": "sidePart",
+      "outfit": "peasant"
+    },
+    "clerk": {
+      "role": "citizen",
+      "name": "Clerk",
+      "form": "standard",
+      "size": "standard",
+      "hair": "sidePart",
+      "outfit": "peasant"
+    },
+    "citizen": {
+      "role": "citizen",
+      "name": "Citizen",
+      "form": "standard",
+      "size": "standard",
+      "hair": "sidePart",
+      "outfit": "peasant"
+    },
+    "boss": {
+      "role": "citizen",
+      "name": "Boss",
+      "form": "standard",
+      "size": "standard",
+      "hair": "sidePart",
+      "outfit": "peasant"
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "Paid Leave",
+      "title_vi": "Nghỉ có lương",
+      "music": "epic"
+    }
+  ],
+  "beats": [
+    {
+      "scene": "v5_watch",
+      "text": "You're the emperor. You've got two thousand two hundred men.",
+      "text_vi": "Bạn là hoàng đế. Trong tay bạn có hai nghìn hai trăm quân.",
+      "tone": "dramatic",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [
+        {
+          "who": "king",
+          "slot": "left",
+          "pose": "stand",
+          "face": "standard"
+        }
+      ],
+      "anchors": [],
+      "pause": 0.18
+    },
+    {
+      "scene": "horde_horizon",
+      "text": "Outside your walls? Fifty thousand Mongols. And here comes your best man.",
+      "text_vi": "Bên ngoài tường thành ư? Năm vạn quân Mông Cổ. Và đây là chiến binh giỏi nhất của bạn.",
+      "tone": "shocked",
+      "chapter": "ch01",
+      "params": {
+        "phase": "second_wave"
+      },
+      "characters": [],
+      "anchors": [],
+      "pause": 0.18
+    },
+    {
+      "scene": "v5_request",
+      "text": "Your Majesty, you approved my vacation.",
+      "text_vi": "Bệ hạ, chính ngài đã duyệt đơn nghỉ phép của thần.",
+      "tone": "deadpan",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.35,
+      "office_metaphor": true,
+      "speaker": "olaf"
+    },
+    {
+      "scene": "v5_reply",
+      "text": "Olaf, we're under siege!",
+      "text_vi": "Olaf, chúng ta đang bị bao vây!",
+      "tone": "panic",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.18,
+      "speaker": "you"
+    },
+    {
+      "scene": "v5_hotel",
+      "text": "And the hotel is nonrefundable.",
+      "text_vi": "Còn khách sạn thì không hoàn tiền.",
+      "tone": "deadpan",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.62,
+      "speaker": "olaf"
+    },
+    {
+      "scene": "v5_signal",
+      "text": "Across the valley, Subutai raises one hand.",
+      "text_vi": "Bên kia thung lũng, Subutai giơ một tay lên.",
+      "tone": "dramatic",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.18
+    },
+    {
+      "scene": "v5_alarm",
+      "text": "They're coming this way!",
+      "text_vi": "Chúng đang tiến về phía này!",
+      "tone": "shout",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.1,
+      "gain": 1.18,
+      "speaker": "general"
+    },
+    {
+      "scene": "v5_toast",
+      "text": "Olaf, if I die, tell my wife I was brave.",
+      "text_vi": "Olaf, nếu tôi chết, nhớ bảo vợ tôi là tôi đã rất dũng cảm.",
+      "tone": "whisper",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.29,
+      "speaker": "bjorn"
+    },
+    {
+      "scene": "v5_quip",
+      "text": "You don't have a wife.",
+      "text_vi": "Cậu làm gì có vợ.",
+      "tone": "deadpan",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.45,
+      "speaker": "olaf"
+    },
+    {
+      "scene": "v5_fear",
+      "text": "I know! I'm very nervous!",
+      "text_vi": "Tôi biết! Tôi đang hoảng quá!",
+      "tone": "terrified",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.18,
+      "speaker": "bjorn"
+    },
+    {
+      "scene": "v5_call",
+      "text": "Everybody, get down now!",
+      "text_vi": "Tất cả nằm xuống ngay!",
+      "tone": "command",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.06,
+      "gain": 1.24,
+      "speaker": "general"
+    },
+    {
+      "scene": "mongol_wall_assault",
+      "text": "The walls shake. The gates give way.",
+      "text_vi": "Tường thành rung chuyển. Cổng thành vỡ tung.",
+      "tone": "excited",
+      "chapter": "ch01",
+      "params": {
+        "phase": "melee",
+        "sfx": "charge"
+      },
+      "characters": [],
+      "anchors": [
+        {
+          "at": [
+            "shake",
+            1
+          ],
+          "event": "shake"
+        }
+      ],
+      "pause": 0.18,
+      "stats_delta": {
+        "army": -120
+      }
+    },
+    {
+      "scene": "v5_market",
+      "text": "A rider knocks Bjorn flat in the market.",
+      "text_vi": "Một kỵ binh hất Bjorn ngã giữa chợ.",
+      "tone": "panic",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [
+        {
+          "at": [
+            "flat",
+            1
+          ],
+          "event": "shake"
+        }
+      ],
+      "pause": 0.18
+    },
+    {
+      "scene": "v5_cry",
+      "text": "Bjorn! Stay with me!",
+      "text_vi": "Bjorn! Tỉnh lại đi!",
+      "tone": "shout",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.2,
+      "gain": 1.28,
+      "rate": 0.84,
+      "speaker": "olaf"
+    },
+    {
+      "scene": "v5_rescue",
+      "text": "Everyone runs for the harbor. Olaf runs the other way and drags Bjorn out of the street.",
+      "text_vi": "Ai cũng chạy về bến cảng. Olaf chạy ngược lại, kéo Bjorn ra khỏi đường.",
+      "tone": "dramatic",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.33
+    },
+    {
+      "scene": "v5_choice",
+      "text": "Your Majesty, the last boat leaves now!",
+      "text_vi": "Bệ hạ, chuyến thuyền cuối cùng sắp rời bến!",
+      "tone": "panic",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.18,
+      "speaker": "general"
+    },
+    {
+      "scene": "v5_stand",
+      "text": "Then let it go. I'm staying.",
+      "text_vi": "Vậy cứ để nó đi. Ta ở lại.",
+      "tone": "deadpan",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.52,
+      "speaker": "you"
+    },
+    {
+      "scene": "v5_rally",
+      "text": "Nobody gets left behind!",
+      "text_vi": "Không được bỏ ai lại phía sau!",
+      "tone": "shout",
+      "chapter": "ch01",
+      "params": {
+        "sfx": "warcry"
+      },
+      "characters": [],
+      "anchors": [],
+      "pause": 0.4,
+      "gain": 1.18,
+      "speaker": "you"
+    },
+    {
+      "scene": "v5_overtime",
+      "text": "So, technically, I'm on vacation. Does this count as overtime?",
+      "text_vi": "Vậy, theo giấy tờ thì thần đang nghỉ phép. Vụ này có được tính tăng ca không?",
+      "tone": "sarcastic",
+      "chapter": "ch01",
+      "params": {},
+      "characters": [],
+      "anchors": [],
+      "pause": 0.6,
+      "office_metaphor": true,
+      "speaker": "olaf"
+    }
+  ]
+}

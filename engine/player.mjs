@@ -166,9 +166,20 @@ export function createPlayer(canvas, opts = {}) {
     beatAt(f) { const i = TL.beats.findIndex(b => f >= b.f0 && f < b.f1); return i < 0 ? TL.beats.length - 1 : i; },
     // meta.format "short": the normal 16:9 frame (land) laid out on a 1080x1920 canvas by engine/short.mjs
     render(f, c2 = ctx, noSubs = false) {
-      if (TL && TL.meta && TL.meta.format === 'short' && c2 === ctx) { if (canvas.width !== SW) { canvas.width = SW; canvas.height = SH; } (P._short || (P._short = makeShort((g, c, n) => P.land(g, c, n))))(ctx, f, P, TL); return; }
-      if (c2 === ctx && canvas.width !== W) { canvas.width = W; canvas.height = H; }
-      return P.land(f, c2, noSubs);
+      if (c2 !== ctx) return P.land(f,c2,noSubs);
+      const vertical = TL?.meta?.format === 'short', k = P.previewScale || 1;
+      const width=Math.round((vertical?SW:W)*k), height=Math.round((vertical?SH:H)*k);
+      if(canvas.width!==width || canvas.height!==height){canvas.width=width;canvas.height=height}
+      // All pack coordinates and any absolute resets remain in logical pixels.
+      const base = ctx.setTransform;
+      if(k!==1) ctx.setTransform = function(a,b,c,d,e,f) {
+        if (typeof a==='object') return base.call(this,k*a.a,k*a.b,k*a.c,k*a.d,k*a.e,k*a.f);
+        return base.call(this,k*a,k*b,k*c,k*d,k*e,k*f);
+      };
+      try {
+        if(vertical) return (P._short || (P._short = makeShort((g,c,n)=>P.land(g,c,n))))(ctx,f,P,TL);
+        return P.land(f,ctx,noSubs);
+      } finally { if(k!==1) ctx.setTransform=base; }
     },
     land(f, c2 = ctx, noSubs = false) {
       globalThis.EMPIRE_ERA = eraOf(TL); globalThis.EMPIRE_KING_HAT = (TL.meta && TL.meta.king_hat) || (TL.cast && TL.cast.king && TL.cast.king.hat === 'bicorne' ? 'bicorne' : null) || (globalThis.EMPIRE_ERA === 'napoleonic' && TL.meta?.era !== 'classic' ? 'bicorne' : null); globalThis.EMPIRE_ERA = eraOf(TL); globalThis.EMPIRE_CAST = TL.cast || {};

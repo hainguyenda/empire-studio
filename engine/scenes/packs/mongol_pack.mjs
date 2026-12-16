@@ -235,13 +235,13 @@ function render_horde_horizon(ctx, t, p) {
   rows.forEach(([y, s, n, r]) => { for (let i = 0; i < n; i++) { const k = r * 100 + i, x = (i + 0.5) * W / n + (hash(k) - 0.5) * 30;
     const rise = phase === 'arrive' ? smooth(0.2 + (x / W) * 1.8 + r * 0.3, 0.8 + (x / W) * 1.8 + r * 0.3, t) : 1; if (rise <= 0) continue;
     ctx.save(); ctx.beginPath(); ctx.rect(-40, -40, W + 80, y + 2 + 40); ctx.clip();
-    if (r < 2) tinyRider(ctx, x, y + (1 - rise) * 140 * s, s, t, k, r ? '#4a2e17' : '#5c3d22');
+    if (r < 2 || ctx.canvas?.width <= 1280) tinyRider(ctx, x, y + (1 - rise) * 140 * s, s, t, k, r ? '#4a2e17' : '#5c3d22');
     else rider(ctx, { x, y: y + (1 - rise) * 90, s, dir: -1, phase: t * 0.6 + hash(k) * 3, gait: 'stand', who: 'mongol', face: 'angry', weapon: 'bow' });
     ctx.restore();
     if (r === 1 && i % 6 === 2 && rise > 0.6) tug(ctx, x + 10, y - 20, 190 * s * 2.2, t + i, 0.55);
   } });
   if (phase === 'second_wave') {   // a denser, faster second wave sweeps in behind the first
-    for (let i = 0; i < 40; i++) { const k = 500 + i, x = W + 200 - ((t * 700 + i * 70) % (W + 600)) + 300, y = HY + 75 + (i % 4) * 20; tinyRider(ctx, x, y, 0.42, t * 1.8, k, '#2b1a0e'); if (i % 5 === 0) dust(ctx, x + 60, y - 20, 50, 0.3, '205,170,120'); }
+    for (let i = 0; i < 40; i++) { const k = 500 + i, x = W + 200 - ((t * 700 + i * 70) % (W + 600)) + 300, y = HY + 75 + (i % 4) * 20; if (x < -120 || x > W+120) continue; tinyRider(ctx, x, y, 0.42, t * 1.8, k, '#2b1a0e'); if (i % 5 === 0) dust(ctx, x + 60, y - 20, 50, 0.3, '205,170,120'); }
   }
   // front row: big riders facing the city (left)
   for (let i = 0; i < 5; i++) { const k = 900 + i, x0 = 230 + i * 370 + hash(k) * 40, y = 935 - (i % 2) * 45;

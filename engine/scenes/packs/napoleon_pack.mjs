@@ -2510,3 +2510,6 @@ export default {
       params: { phase: 'release' }, render: render_rabbit_stampede },
   ],
 };
+
+// Shared 1812 rig for the Waterloo pack.
+export {drawChar,drawHorse,drawEagleFlag,drawSmoke,drawFlame,drawWagon,rabbit};

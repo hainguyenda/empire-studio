@@ -1176,7 +1176,7 @@ function render_grande_armee_march(ctx, t, p) {
     for (const lane of [-1, 0, 1]) {
       const lx = x + lane * w * 0.2, ly = y + lane * w * 0.3;
       if (ly > 950) continue;
-      drawChar(ctx, { x: lx, y: ly, scale: s, dir: home ? -1 : 1, role: 'french', weapon: 'musket', face: home ? 'delight' : (lane === 0 ? 'deadInside' : 'proud'), pose: 'march', phase: t * 1.5 + i * 0.31 + lane * 0.2, shadow: s > 0.3 });
+      drawChar(ctx, { x: lx, y: ly, scale: s, dir: home ? -1 : 1, role: 'french', tunicCol:p.waterloo?'#244c93':null, weapon: 'musket', face: home ? 'delight' : (lane === 0 ? 'deadInside' : 'proud'), pose: 'march', phase: t * 1.5 + i * 0.31 + lane * 0.2, shadow: s > 0.3 });
     }
     if (i % 10 === 5 && s > 0.2) drawEagleFlag(ctx, x + 10 * s, y - 40 * s, t + i, { scale: s * 0.8, dir: home ? -1 : 1 });
   }
@@ -1300,9 +1300,9 @@ function render_supply_depot_wagons(ctx, t, p) {
     ctx.save(); ctx.globalAlpha = fade; drawWagon(ctx, { x, y, scale: sc, dir: 1, phase: t * 1.6 + i * 0.3, cargo: cargos[i] }); ctx.restore(); });
   // unloading crew + guard
   const carry = (t * 0.55) % 1;
-  drawChar(ctx, { x: lerp(1480, 1700, carry), y: 900, scale: 1.55, dir: 1, role: 'french', face: 'delight', pose: 'hop', phase: t * 2.2 });
+  drawChar(ctx, { x: lerp(1480, 1700, carry), y: 900, scale: 1.55, dir: 1, role: 'french', tunicCol:p.waterloo?'#244c93':null, face: 'delight', pose: 'hop', phase: t * 2.2 });
   ctx.fillStyle = '#b45309'; ctx.strokeStyle = INK; ctx.lineWidth = 4; rRect(ctx, lerp(1480, 1700, carry) - 26, 900 - 262, 52, 58, 12); ctx.fill(); ctx.stroke();
-  drawChar(ctx, { x: 1830, y: 945, scale: 1.85, dir: -1, role: 'french', weapon: 'musket', face: 'proud', pose: 'idle', phase: t });
+  drawChar(ctx, { x: 1830, y: 945, scale: 1.85, dir: -1, role: 'french', tunicCol:p.waterloo?'#244c93':null, weapon: 'musket', face: 'proud', pose: 'idle', phase: t });
   const from = +(p.count_from ?? 24), to = +(p.count_to ?? 45), max = +(p.count_max ?? 60), k = smooth(0.6, 4.0, t), v = Math.round(lerp(from, to, k));
   counterPanel(ctx, 70, 70, p.count_label || 'FOOD SUPPLY', v, v / max, p.count_unit ?? ' DAYS');
   drawStamp(ctx, p.stamp_text || 'SUPPLY CHAIN: ONLINE', 860, 290, popEase(clamp((t - 3.3) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
@@ -1434,7 +1434,7 @@ function render_river_raft_summit(ctx, t, p) {
     drawEagleFlag(ctx, side < 0 ? 300 : W - 300, 520, t, { scale: 1.0, dir: side < 0 ? 1 : -1, col: side < 0 ? '#dc2626' : '#166534', emblem: side < 0 ? 'cross' : 'saltire' });
     for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
       const s = 0.85 + r * 0.22, x = side < 0 ? 50 + c * 90 + r * 10 : W - 50 - c * 90 - r * 10, y = 530 + r * 150;
-      drawChar(ctx, { x, y, scale: s, dir: side < 0 ? 1 : -1, role: side < 0 ? 'french' : 'russian', weapon: 'musket', face: deal ? 'delight' : 'deadInside', pose: deal ? 'cheer' : 'idle', phase: t * 2 + r + c * 0.3 }); }
+      drawChar(ctx, { x, y, scale: s, dir: side < 0 ? 1 : -1, tunicCol:p.waterloo&&side<0?'#244c93':null,role: side < 0 ? 'french' : 'russian', weapon: 'musket', face: deal ? 'delight' : 'deadInside', pose: deal ? 'cheer' : 'idle', phase: t * 2 + r + c * 0.3 }); }
   }
   // the raft with a striped pavilion
   const bob = Math.sin(t * 2.2) * 6;
@@ -1458,7 +1458,7 @@ function render_river_raft_summit(ctx, t, p) {
   // Napoleon and the Tsar walk in and shake hands
   const meet = smooth(0.6, 1.8, t), pump = t > 1.8 ? Math.sin((t - 1.8) * 14) * 8 : 0;
   const nx = lerp(640, 850, meet), tx = lerp(1280, 1070, meet), fy = 846 + bob;
-  drawChar(ctx, { x: nx, y: fy, scale: 2.1, dir: 1, role: 'napoleon', face: deal ? 'troll' : 'smug', pose: meet < 1 ? 'hop' : 'idle', phase: t * 2 });
+  drawChar(ctx, { x: nx, y: fy, scale: 2.1, dir: 1, role:'napoleon',tunicCol:p.waterloo?'#203f82':null, face: deal ? 'troll' : 'smug', pose: meet < 1 ? 'hop' : 'idle', phase: t * 2 });
   drawChar(ctx, { x: tx, y: fy, scale: 2.1, dir: -1, role: 'tsar', face: deal ? 'delight' : 'angry', pose: meet < 1 ? 'hop' : 'idle', phase: t * 2 + 0.5 });
   if (meet > 0.95) { const hy = fy - 118 + pump; ctx.strokeStyle = INK; ctx.lineWidth = 14; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(nx + 22, fy - 148); ctx.lineTo(960, hy); ctx.lineTo(tx - 22, fy - 148); ctx.stroke();
@@ -1574,10 +1574,16 @@ function render_command_tent(ctx, t, p) {
   ctx.strokeStyle = 'rgba(42,26,31,0.35)'; ctx.lineWidth = 3; for (const y of [820, 890]) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
   ctx.fillStyle = '#991b1b'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(960, 880, 560, 70, 0, 0, TAU); ctx.fill(); ctx.stroke();
   ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-40, 760); ctx.lineTo(W + 40, 760); ctx.stroke();
+  if(p.waterloo){
+    ctx.save();ctx.translate(1540,309);
+    for(let i=0;i<24;i++){ctx.fillStyle=['#244c93','#fff','#bc303b'][Math.floor(i/8)];ctx.fillRect(i*5,7*Math.sin(t*3+i*.21)-5,5.5,118)}
+    ctx.restore();
+    if(p.backgroundOnly){ctx.restore();return}
+  }
   // the king behind the map table
   const kface = tentFace(p.king_face || 'sus');
   const gift = p.gift === 'bucket_medal' && (p.gift_to === 'left' || p.gift_to === 'right');   // the king steps over and pins a golden bucket medal on that person
-  if (!gift) drawChar(ctx, { x: 960, y: 800, scale: 2.1, dir: 1, role: 'king', cape: true, face: kface, sweat: kface === 'terrified' || kface === 'panic', phase: t * 0.6, pose: 'idle' });
+  if (!gift) drawChar(ctx, { x: 960, y: 800, scale: 2.1, dir: 1, role: p.waterloo?'napoleon':'king', tunicCol:p.waterloo?'#203f82':null, cape: true, face: kface, sweat: kface === 'terrified' || kface === 'panic', phase: t * 0.6, pose: 'idle' });
   // map table with candles
   ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
   for (const lx of [720, 1200]) { ctx.fillRect(lx - 12, 740, 24, 140); ctx.strokeRect(lx - 12, 740, 24, 140); }
@@ -1595,7 +1601,7 @@ function render_command_tent(ctx, t, p) {
   // the two cast members (default: chancellor left, general right) — enter walks in, door bursts in through the flap
   const side = (k, x0, dir, def) => {
     const who = p[k] === undefined ? def : p[k]; if (!who || who === 'none') return null;
-    const C = tentCast(who), viaDoor = door === k, DX = k === 'left' ? 150 : W - 150;
+    const C = p.waterloo&&who==='chancellor'?{...tentCast(who),glasses:true,tunicCol:'#e8cf9f'}:tentCast(who), viaDoor = door === k, DX = k === 'left' ? 150 : W - 150;
     const ent = viaDoor ? smooth(KT + 0.1, KT + 1.0, t) : p.enter === k ? smooth(0, 1.4, t) : 1;
     if (viaDoor && t < KT + 0.06) return x0;
     const x = viaDoor ? lerp(DX, x0, ent) : p.enter === k ? lerp(k === 'left' ? -200 : W + 200, x0, ent) : x0;
@@ -1616,7 +1622,7 @@ function render_command_tent(ctx, t, p) {
   const lx = side('left', 430, 1, 'chancellor'), rx = side('right', 1490, -1, 'general');
   if (gift) { const tx = p.gift_to === 'left' ? lx : rx;
     if (tx !== null) { const go = smooth(0.2, 1.3, t), kx = lerp(960, tx + (p.gift_to === 'left' ? 190 : -190), go);
-      drawChar(ctx, { x: kx, y: 915, scale: 2.1, dir: p.gift_to === 'left' ? -1 : 1, role: 'king', cape: true, face: t > 1.6 ? 'delight' : kface, phase: t * (go < 1 ? 1.6 : 0.6), pose: go < 1 ? 'run' : 'idle' });
+      drawChar(ctx, { x: kx, y: 915, scale: 2.1, dir: p.gift_to === 'left' ? -1 : 1, role: p.waterloo?'napoleon':'king', tunicCol:p.waterloo?'#203f82':null, cape: true, face: t > 1.6 ? 'delight' : kface, phase: t * (go < 1 ? 1.6 : 0.6), pose: go < 1 ? 'run' : 'idle' });
       const pin = smooth(1.3, 1.8, t), mx = lerp(kx, tx, pin), my = lerp(760, 790, pin); if (t > 1.0) bucketMedal(ctx, mx + (p.gift_to === 'left' ? 10 : -10), my, 1.3, t); } }
   if (door && kick >= 0 && kick < 0.8) {   // SWOOSH!
     const DX = door === 'left' ? 150 : W - 150;
@@ -1715,15 +1721,15 @@ function render_fortified_hill_battle(ctx, t, p) {
   // enemy gun line + soldiers behind the earth redoubt
   const guns = [1420, 1570, 1720];
   guns.forEach((x, k) => { const a = shots[k * 2 + 1] ?? 99; drawCannon(ctx, { x, y: 448, scale: 1.0, dir: -1, recoil: a < 0.3 ? 1 - a / 0.3 : 0, team: 'green' }); });
-  for (let i = 0; i < 8; i++) drawChar(ctx, { x: 1360 + i * 64, y: 430, scale: 0.9, dir: -1, role: eRole, weapon: 'musket', face: phase === 'assault' ? 'rage' : 'angry', pose: 'aim', phase: t + i * 0.3, shadow: false });
+  for (let i = 0; i < 8; i++) drawChar(ctx, { x: 1360 + i * 64, y: 430, scale: 0.9, dir: -1, role: p.waterloo?'french':eRole, tunicCol:p.waterloo?'#c72936':null, weapon: 'musket', face: phase === 'assault' ? 'rage' : 'angry', pose: 'aim', phase: t + i * 0.3, shadow: false });
   ctx.fillStyle = '#78350f'; ctx.strokeStyle = INK; ctx.lineWidth = 5;
   ctx.beginPath(); ctx.moveTo(1320, 470); ctx.lineTo(1360, 405); ctx.lineTo(W + 20, 405); ctx.lineTo(W + 20, 470); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#92400e'; for (let x = 1370; x < W; x += 46) { ctx.fillRect(x, 392, 30, 18); ctx.strokeRect(x, 392, 30, 18); }
-  drawEagleFlag(ctx, 1840, 330, t, { scale: 0.9, dir: -1, col: '#166534', emblem: 'saltire' });
+  drawEagleFlag(ctx, 1840, 330, t, { scale: 0.9, dir: -1, col:p.waterloo?'#b7202d':'#166534', emblem: 'saltire' });
   // your guns on the plain (they fire in the barrage)
   const myGuns = [260, 520, 780];
   myGuns.forEach((x, k) => { const a = shots[k * 2] ?? 99; drawCannon(ctx, { x, y: 900, scale: 1.25, dir: 1, recoil: a < 0.3 ? 1 - a / 0.3 : 0 });
-    if (phase !== 'assault') drawChar(ctx, { x: x - 120, y: 905, scale: 1.2, dir: 1, role: aRole, weapon: 'torch', face: 'angry', pose: 'idle', phase: t + k }); });
+    if (phase !== 'assault') drawChar(ctx, { x: x - 120, y: 905, scale: 1.2, dir: 1, role: aRole, tunicCol:p.waterloo?'#244c93':null, weapon: 'torch', face: 'angry', pose: 'idle', phase: t + k }); });
   if (phase === 'barrage') shots.forEach((a, k) => {   // muzzle smoke + balls in flight + impacts
     const mine = k % 2 === 0, gx = mine ? myGuns[k / 2] + 110 : guns[(k - 1) / 2] - 90, gy2 = mine ? 830 : 400;
     if (a < 1.1) drawSmoke(ctx, gx + (mine ? 1 : -1) * a * 120, gy2 - a * 90, 34 + a * 60, 0.85 * (1 - a / 1.1));
@@ -1738,7 +1744,7 @@ function render_fortified_hill_battle(ctx, t, p) {
     if (phase === 'assault') { x = 300 + i * 120 + row * 70 + smooth(0, 4.5, t) * 520; y = hillY(x) + 10 + row * 34; pose = 'march'; if (x > 1340) continue; }
     else { x = 120 + i * 70 + row * 26; y = 960 + row * 30; if (phase === 'barrage') pose = 'idle'; }
     if (phase === 'assault' && blasts.some(b => t > b.t && Math.abs(x - b.x) < 60 + row * 10)) continue;   // the gap the shell made
-    drawChar(ctx, { x, y, scale: phase === 'assault' ? 1.0 : 0.95, dir: 1, role: aRole, weapon: 'musket', face: phase === 'assault' ? 'rage' : 'angry', pose, phase: t * 1.4 + i * 0.2 + row });
+    drawChar(ctx, { x, y, scale: phase === 'assault' ? 1.0 : 0.95, dir: 1, role: aRole, tunicCol:p.waterloo?'#244c93':null, weapon: 'musket', face: phase === 'assault' ? 'rage' : 'angry', pose, phase: t * 1.4 + i * 0.2 + row });
   }
   if (phase === 'assault') blasts.forEach(b => { const a = t - b.t; if (a < 0 || a > 1.2) return; const y = hillY(b.x) - 30;
     if (a < 0.18) drawBurst(ctx, b.x, y, 'BOOM!', popEase(clamp(a / 0.1, 0, 1)) * 0.8, '#fde047', '#dc2626'); drawSmoke(ctx, b.x, y - a * 60, 30 + a * 70, 0.8 * (1 - a / 1.2), '87,83,78'); });
@@ -1747,7 +1753,7 @@ function render_fortified_hill_battle(ctx, t, p) {
   if (p.banner_text) { ctx.fillStyle = 'rgba(17,24,39,0.88)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 5; rRect(ctx, 520, 26, 880, 78, 16); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fef08a'; ctx.font = `900 40px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(p.banner_text), W / 2, 66, 840); }
   const to = +p.counter_to || (phase === 'assault' ? 70000 : phase === 'barrage' ? 1000 : 400), u = phase === 'dug_in' ? smooth(0.3, 3.6, t) : smooth(0.2, 3.6, t);
-  counterPanel(ctx, 70, 140, String(p.counter_label || (phase === 'assault' ? 'FELL IN ONE DAY' : 'CANNONS')).toUpperCase(), Math.round(to * u).toLocaleString('en-US'), u, '');
+  if(!p.waterloo)counterPanel(ctx, 70, 140, String(p.counter_label || (phase === 'assault' ? 'FELL IN ONE DAY' : 'CANNONS')).toUpperCase(), Math.round(to * u).toLocaleString('en-US'), u, '');
   drawStamp(ctx, p.stamp_text, W / 2 - 80, 250, popEase(clamp((t - 3.2) / 0.3, 0, 1)), '#dc2626', '#fef08a', -0.05);
 }
 
@@ -2403,7 +2409,7 @@ function render_rabbit_stampede(ctx, t, p) {
       globalThis.__NP_NOHAT = false;
       const sw = Math.sin(t * 14 + ox), hx = ox + 30 + sw * 50, hy = 880 - 250 + Math.abs(sw) * 10; ctx.save(); ctx.translate(hx, hy); ctx.rotate(sw * 0.7); drawBicorne(ctx, 40, who); ctx.restore(); }
     if (!inside) {
-      drawChar(ctx, { x: kx, y: 900, scale: 2.1, dir: 1, role: 'king', cape: true, weapon: 'none', face: 'panic', sweat: true, pose: 'run', phase: t * 2.4 });
+      drawChar(ctx, { x: kx, y: 900, scale: 2.1, dir: 1, role:p.waterloo?'napoleon':'king',tunicCol:p.waterloo?'#203f82':null, cape: true, weapon: 'none', face: 'panic', sweat: true, pose: 'run', phase: t * 2.4 });
       const S = 2.1, CL = [[-12, -10, 1], [14, -22, -1], [-22, -62, 1], [18, -72, -1], [-34, -92, 1], [26, -40, 1], [-6, -100, -1], [4, -126, 1]];   // rabbits hanging on legs, coat, cape and the hat
       CL.forEach(([dx, dy, d], k) => { if (t < 0.15 + k * 0.12) return; rabbit(ctx, kx + dx * S, 900 + dy * S + Math.sin(t * 10 + k) * 5, k === CL.length - 1 ? 0.95 : 0.85, d, t * 2 + k, true, BUN_COL[(k + 2) % BUN_COL.length]); });
     } else if (t < SLAM + 0.5) drawBurst(ctx, COACH_X - 40, 560, 'SLAM!', popEase(clamp((t - SLAM) / 0.2, 0, 1)), '#fde047', '#dc2626');

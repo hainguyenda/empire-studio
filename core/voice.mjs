@@ -81,7 +81,7 @@ export function layout(beats, bufs, opt = {}) {
     const dur = bufs[b.id] ? bufs[b.id].duration : estDur(b.text); starts.push(t);
     const ws = b.text.split(/\s+/).filter(Boolean), wt = ws.map(w => w.length + 2 + (/[,;:]$/.test(w) ? 3 : /[.?!]$/.test(w) ? 4 : 0)), sw = wt.reduce((p, q) => p + q, 0) || 1;
     let s = t; ws.forEach((w, k) => { const d = dur * wt[k] / sw; words.push({ word: w, start: +s.toFixed(3), end: +(s + d * .9).toFixed(3) }); s += d; });
-    t += dur + (opt.short ? 0.15 : opt.v2 ? tonePause(b) : PAUSE);   // Shorts: tight 0.15 s between lines
+    t += dur + (Number.isFinite(b.pause) ? Math.max(0,Math.min(4,b.pause)) : opt.short ? 0.15 : opt.v2 ? tonePause(b) : PAUSE);   // Shorts: tight 0.15 s between lines
   });
   return { starts, words, total: t + 0.5 };
 }
@@ -95,8 +95,8 @@ export async function mixTrack(beats, bufs, lay, opt = {}) {
   const len = Math.ceil(lay.total * SR), oc = new OfflineAudioContext(1, len, SR);
   beats.forEach((b, i) => { const buf = bufs[b.id]; if (!buf) return; const n = oc.createBufferSource(); n.buffer = buf;
     const fx = b.speaker && b.speaker !== 'narrator' ? fxOf(b.speaker, opt) : 'none';
-    if (!opt.v2 && fx === 'none') { n.connect(oc.destination); n.start(lay.starts[i]); return; }
-    const g = oc.createGain(); g.gain.value = opt.v2 && (!b.speaker || b.speaker === 'narrator') ? (TONE_GAIN[b.tone] || 1) : 1; n.connect(g);
+    if (!opt.v2 && fx === 'none' && b.gain == null) { n.connect(oc.destination); n.start(lay.starts[i]); return; }
+    const g = oc.createGain(); g.gain.value = opt.v2 && (!b.speaker || b.speaker === 'narrator') ? (TONE_GAIN[b.tone] || 1) : 1; if (Number.isFinite(b.gain)) g.gain.value *= Math.min(2,Math.max(0,b.gain)); n.connect(g);
     if (fx === 'radio') { const hp = oc.createBiquadFilter(), lp = oc.createBiquadFilter(), ws = oc.createWaveShaper(), cv = new Float32Array(256);
       hp.type = 'highpass'; hp.frequency.value = 450; lp.type = 'lowpass'; lp.frequency.value = 2800; for (let k = 0; k < 256; k++) { const xx = k / 128 - 1; cv[k] = Math.tanh(xx * 2.2) * 0.9; } ws.curve = cv;
       g.connect(hp); hp.connect(lp); lp.connect(ws); ws.connect(oc.destination); }
@@ -111,10 +111,10 @@ export async function mixTrack(beats, bufs, lay, opt = {}) {
 const DB = 'empire_voice', STORE = 'beats';
 const db = () => new Promise((ok, no) => { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(STORE); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
 const tx = async (mode, fn) => { const d = await db(); return new Promise((ok, no) => { const t = d.transaction(STORE, mode), s = t.objectStore(STORE), r = fn(s); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); };
-export const putVoice = (id, v) => tx('readwrite', s => s.put(v, id)).catch(() => {});
+export const putVoice = (id, v) => tx('readwrite', s => s.put(v, id)).then(()=>true,()=>false);
 export const delVoice = id => tx('readwrite', s => s.delete(id)).catch(() => {});
 export const clearVoices = () => tx('readwrite', s => s.clear()).catch(() => {});
-export async function loadVoices() {
+export async function loadVoices(prefix = null) {
   try { const d = await db(); return await new Promise(ok => { const out = {}, r = d.transaction(STORE).objectStore(STORE).openCursor();
-    r.onsuccess = () => { const c = r.result; if (c) { out[c.key] = c.value; c.continue(); } else ok(out); }; r.onerror = () => ok(out); }); } catch (e) { return {}; }
+    r.onsuccess = () => { const c = r.result; if (c) { if (!prefix || String(c.key).startsWith(prefix) || /^ch[0-9]+_s[0-9]+$/.test(c.key)) out[c.key] = c.value; c.continue(); } else ok(out); }; r.onerror = () => ok(out); }); } catch (e) { return {}; }
 }

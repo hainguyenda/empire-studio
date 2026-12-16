@@ -1,6 +1,10 @@
 // Who says a line (beat.speaker). Lines without a speaker are the narrator, read with the voice picked in panel 3.
 // Every other speaker has its own voice; an episode can override it in meta.voices = { soldier: { edge, kokoro } }.
 export const SPEAKERS = {
+  olaf: {name:'Olaf',vi:'Olaf',edge:'en-GB-RyanNeural',kokoro:'bm_george'},
+  bjorn: {name:'Bjorn',vi:'Bjorn',edge:'en-US-EricNeural',kokoro:'am_eric'},
+  subutai: {name:'Subutai',vi:'Subutai',edge:'en-US-SteffanNeural',kokoro:'am_onyx'},
+  enrico: {name:'Enrico',vi:'Enrico',edge:'en-AU-WilliamNeural',kokoro:'bm_fable'},
   narrator:   { name: 'Narrator',   vi: 'Người kể',   edge: null,                     kokoro: null },
   you:        { name: 'You',        vi: 'Bạn (vua)',  edge: 'en-US-AndrewMultilingualNeural', kokoro: 'am_michael' },
   soldier:    { name: 'Soldier',    vi: 'Lính',       edge: 'en-GB-RyanNeural',        kokoro: 'bm_george' },

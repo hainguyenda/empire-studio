@@ -43,7 +43,7 @@ const SHORT = () => !!EP && EP.meta.format === 'short';
 const slug = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
 const shortId = ep => ep.meta.short_id || `${ep.meta.episode_id || 'short'}~${slug(ep.meta.title)}`;
 const voicePrefix=()=>SHORT()?'short:'+shortId(EP)+':':'long:'+encodeURIComponent(projKey(EP))+':';
-const vk=id=>voicePrefix()+id;
+const vk=id=>voicePrefix()+(on6()?'v64-'+S.local6+':':'')+id;
 async function restore5(){
  const ep=EP,prefix=voicePrefix(),saved=await loadVoices(prefix);let n=0;
  for(const b of ep.beats){
@@ -374,15 +374,15 @@ if (LS.getItem('empire_guide') === '0') $('guide').hidden = true;
 
 // ---------------- voice ----------------
 const vmsg = m => $('voice-msg').textContent = m;
-function setEngine(e) { S.engine = e; saveCfg(); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.eng === e));
+function setEngine(e) { S.engine = e; saveCfg();status6(); document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.eng === e));
   $('eng-ai').hidden = e === 'file'; $('eng-file').hidden = e !== 'file'; $('expressive-wrap').hidden = e === 'file'; $('dlg-edge-wrap').hidden = e !== 'kokoro';
   const list = e === 'kokoro' ? KOKORO_VOICES : EDGE_VOICES; $('voice').innerHTML = list.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
   $('voice').value = e === 'kokoro' ? S.kokoroVoice : S.edgeVoice; renderSpeakerVoices();
   $('eng-note').textContent = e === 'kokoro' ? 'Kokoro chạy ngay trên máy bạn: lần đầu tải ~90 MB, sau đó dùng mãi miễn phí. Chậm hơn Edge.' : e === 'edge' ? 'Giọng Microsoft Edge miễn phí, tạo rất nhanh, không cần tải gì.' : ''; }
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setEngine(b.dataset.eng));
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {S.local6='';setEngine(b.dataset.eng);changed({voice:true})});
 $('voice').onchange = e => { if (S.engine === 'kokoro') S.kokoroVoice = e.target.value; else S.edgeVoice = e.target.value; saveCfg(); };
 $('expressive').checked = S.expressive !== false; $('expressive').onchange = e => { S.expressive = e.target.checked; saveCfg(); dropStaleVoices(); };
-$('dlg-edge').checked = S.dialogEdge !== false; $('dlg-edge').onchange = e => { S.dialogEdge = e.target.checked; saveCfg(); renderSpeakerVoices(); dropStaleVoices(); };
+$('dlg-edge').checked = S.dialogEdge !== false; $('dlg-edge').onchange = e => { S.dialogEdge = e.target.checked;status6(); saveCfg(); renderSpeakerVoices(); dropStaleVoices(); };
 // voices made with the other delivery mode (or before 'nhấn nhá' existed) are dropped so they get made again
 function dropStaleVoices() { if (S.engine === 'file' || !EP) return; let n = 0;
   for (const b of EP.beats) if (BUFS[b.id] && BUFS[b.id]._text !== sigOf(b)) { delete BUFS[b.id]; delVoice(vk(b.id)); n++; }
@@ -417,10 +417,15 @@ const expressiveOn = () => S.engine !== 'file' && S.expressive !== false;
 const dialogEdge = () => S.engine === 'kokoro' && S.dialogEdge !== false;
 // cache key: text + tone + delivery mode (+ 'k' when Kokoro reads it), so switching engine or mode re-reads the line
 const voiceOf = b => (engineOf(b) === 'kokoro' ? speakerVoice(EP, b, 'kokoro') || S.kokoroVoice : speakerVoice(EP, b, 'edge') || S.edgeVoice);
-const sigOf = b => b.take5 ? "take:"+b.take5 : (b.rate?"rate:"+b.rate+"|":"")+voiceSig(b, expressiveOn()) + `|t:${b.tone || 'auto'}|v:${voiceOf(b)}|s:${S.speed}` + (engineOf(b) === 'kokoro' ? '|k' + (V2() && !b.speaker ? '|v3' + (b.tone || '') : '') : '') + (SHORT() && (!b.speaker || b.speaker === 'narrator') ? '|short' : '');
+const role6=b=>on6()&&b.speaker&&b.speaker!=='narrator';
+const sigOf = b => b.take5 ? "take:"+b.take5 : (role6(b)?S.local6+'|'+(S.level6??85)+'|':'')+ (b.rate?"rate:"+b.rate+"|":"")+voiceSig(b, expressiveOn()) + `|t:${b.tone || 'auto'}|v:${voiceOf(b)}|s:${S.speed}` + (engineOf(b) === 'kokoro' ? '|k' + (V2() && !b.speaker ? '|v3' + (b.tone || '') : '') : '') + (SHORT() && (!b.speaker || b.speaker === 'narrator') ? '|short' : '');
 // which engine reads this line: Kokoro narrator + Edge characters when "dialogEdge" is on
 const engineOf = b => S.engine === 'kokoro' && !(dialogEdge() && speakerVoice(EP, b, 'edge')) ? 'kokoro' : 'edge';
 async function synth(b) {
+  if(role6(b)){
+   try{return await sound6(b,S.local6,S.expressive===false?0:S.level6??85,voiceOf(b),S.speed*(b.rate||1))}
+   catch(e){msg6('Local · '+e.message+' · Kiểm tra Start.cmd và kết nối lại.');throw e}
+  }
   const opt = { tone: b.tone || 'auto', expressive: S.expressive !== false };
   if (engineOf(b) === 'kokoro') { const narr = !b.speaker || b.speaker === 'narrator', pace = V2() && narr && !EP.meta.studio5 && (!b.tone||b.tone in TONE_SPEED);   // v2: the narrator's speed follows the tone, sentence pauses
     return kokoroVoice(b.text, speakerVoice(EP, b, 'kokoro') || S.kokoroVoice, S.speed * (b.rate||1) * (pace ? TONE_SPEED[b.tone] || 1 : 1) * (narr && SHORT() ? 1.1 : 1), vmsg, { ...opt, paced: pace }); }
@@ -439,7 +444,7 @@ async function listen(b) { try { const buf = await genBeat(b); lctx && lctx.clos
   catch (e) { vmsg('Lỗi: ' + e.message); } }
 audition($('audition'), voice => {
   if (busy) return vmsg('Chờ tác vụ hiện tại hoàn tất trước khi đổi giọng.');
-  Object.assign(S, { kokoroVoice:voice, speed:1.05, expressive:true, dialogEdge:false });
+  S.local6='';Object.assign(S, { kokoroVoice:voice, speed:1.05, expressive:true, dialogEdge:false });
   $('expressive').checked = true;
   $('dlg-edge').checked = false;
   $('speed').value = '1.05'; $('speed-v').textContent = '1.05';
@@ -450,22 +455,26 @@ audition($('audition'), voice => {
 });
 let genStop = false;
 $('gen-all').onclick = async () => {
-  if (busy) return; busy = true; genStop = false; askNotify(); $('gen-all').disabled = true; $('gen-stop').hidden = false; const t0 = performance.now();
+  if (busy||testing6) return;
+  if(on6()&&EP.beats.some(b=>role6(b)&&BUFS[b.id]?._text!==sigOf(b))){
+   try{if(await probe6()!==S.local6)throw Error('Chọn lại Dùng cho hội thoại')}catch(e){msg6(e.message);vmsg(e.message);return}
+  }
+  if(busy)return;busy = true; genStop = false; askNotify(); $('gen-all').disabled = true; $('gen-stop').hidden = false; const t0 = performance.now();
   const todo = EP.beats.filter(b => !(BUFS[b.id] && BUFS[b.id]._text === sigOf(b))); let done = 0, fails = 0;
   try {
     if (!todo.length) vmsg('Tất cả câu đã có giọng. Muốn đọc lại một câu: bấm ↻ trên thẻ câu đó, hoặc "Xoá hết giọng" rồi tạo lại.');
     // 3 at a time with Edge (fast server), 1 at a time with Kokoro (runs on this computer)
     const par = S.engine === 'kokoro' ? 1 : 3, queue = [...todo];
     await Promise.all([...Array(par)].map(async () => { while (queue.length && !genStop) { const b = queue.shift();
-      for (let k = 0; k < 3; k++) { try { await genBeat(b); break; } catch (e) { if (k === 2) { fails++; vmsg('Lỗi câu ' + b.id + ': ' + e.message); } else await new Promise(r => setTimeout(r, 1200)); } }
+      for (let k = 0; k < 3; k++) { try { await genBeat(b); break; } catch (e) { if(role6(b)){genStop=true;fails++;break}if (k === 2) { fails++; vmsg('Lỗi câu ' + b.id + ': ' + e.message); } else await new Promise(r => setTimeout(r, 1200)); } }
       done++; $('gen-bar').style.width = (100 * done / todo.length) + '%'; const eta = (performance.now() - t0) / 1000 / done * (todo.length - done);
       vmsg(`Đang đọc ${done}/${todo.length} câu… còn khoảng ${fmt(eta)} (có thể chuyển tab)`); document.title = `${Math.round(100 * done / todo.length)}% giọng đọc · Empire Studio`; } }));
     document.title = todo.length && !genStop ? '✓ Giọng xong · Empire Studio' : BASE_TITLE0; if (todo.length && !genStop) notify('Empire Studio: giọng đọc đã xong', `${todo.length} câu`);
-    if (todo.length) vmsg(genStop ? 'Đã dừng.' : fails ? `Xong, nhưng ${fails} câu bị lỗi: bấm "Tạo toàn bộ" lần nữa để thử lại.` : `✓ Xong ${todo.length} câu. Bấm ▶ ở ô 2 để xem có tiếng.`);
+    if (todo.length) vmsg(genStop ? (fails?'Lỗi local. Xem ô V6.4, kết nối lại rồi bấm tạo tiếp.':'Đã dừng.') : fails ? `Xong, nhưng ${fails} câu bị lỗi: bấm "Tạo toàn bộ" lần nữa để thử lại.` : `✓ Xong ${todo.length} câu. Bấm ▶ ở ô 2 để xem có tiếng.`);
   } finally { busy = false; $('gen-all').disabled = false; $('gen-stop').hidden = true; }
 };
 $('gen-stop').onclick = () => genStop = true;
-$('clear-voice').onclick = async () => { if (!confirm('Xoá giọng của tất cả các câu?')) return; BUFS = {}; FULL = null; for (const b of EP.beats){if(b.take5)await delVoice(vk('take:'+b.take5));delete b.take5;await delVoice(vk(b.id));if(!SHORT())await delVoice(b.id)}persist(); vmsg('Đã xoá giọng.'); changed({ voice: true }); };
+$('clear-voice').onclick = async () => { if (!confirm('Xoá giọng của tất cả các câu?')) return; BUFS = {}; FULL = null; for (const b of EP.beats){if(b.take5)await delVoice(voicePrefix()+'take:'+b.take5);delete b.take5;await delVoice(vk(b.id));if(!SHORT())await delVoice(b.id)}persist(); vmsg('Đã xoá giọng.'); changed({ voice: true }); };
 $('dl-voice').onclick = async () => { const t = await track(); if (!t) return vmsg('Chưa có giọng nào.'); const a = document.createElement('a'); a.href = URL.createObjectURL(toWav(t.getChannelData(0), t.sampleRate)); a.download = (EP.meta.episode_id || 'empire') + '_voice.wav'; a.click(); };
 $('copy-text').onclick = async () => { await navigator.clipboard.writeText(EP.beats.map(b => b.text).join('\n\n')); vmsg('✓ Đã copy lời đọc. Mỗi câu một đoạn.'); };
 $('voice-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; vmsg('Đang khớp giọng với kịch bản…');
@@ -549,6 +558,76 @@ top5.innerHTML=`<div class="row wrap"><strong style="color:#ffd06c">OutOfTime ·
 <button id="keep5">Lưu giọng cho series</button><button id="recall5">Áp dụng bộ đã lưu</button></div>
 <div id="portraits5" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div><div class="hint" id="audit5"></div></details>`;
 document.querySelector('.tabs').after(top5);
+import {speak} from './core/tts.mjs';
+const endpoint6='http://127.0.0.1:7864',refs6=new Map();
+const local6=document.createElement('details');
+local6.className='panel';local6.open=true;
+local6.innerHTML=`<summary style="cursor:pointer;color:#ffd06c;font-weight:700">V6.4 · Giọng trên máy · Thử nghiệm tiếng Anh</summary>
+<div class="row wrap" style="margin:10px 0"><button id="get6">Tải bộ chạy Windows</button><button id="check6">Kết nối máy này</button><button id="use6" class="primary">Dùng cho hội thoại</button><button id="off6">Tắt local</button></div>
+<div class="hint">Python 3.11 · Giải nén, mở Start.cmd một lần mỗi phiên, chờ READY. Lần đầu tải nhiều GB. Người kể dùng Kokoro. Xem README nếu dùng CosyVoice.</div>
+<div class="row wrap" style="margin:10px 0"><select id="line6" aria-label="Câu thử"><option>Olaf · Gọi Bjorn</option><option>Tướng · Hô lệnh</option><option>Bjorn · Hoảng loạn</option><option>Vua · Giận dữ</option></select><label>Cường độ <input id="level6" type="range" min="0" max="100" step="5"><span id="value6"></span></label><button id="normal6">Nghe A · Bình thường</button><button id="hot6">Nghe B · Cao trào</button></div>
+<div id="state6" class="hint" role="status"></div><div id="msg6" role="status" class="hint"></div>`;
+top5.after(local6);
+const msg6=x=>$('msg6').textContent=x;
+const on6=()=>S.engine==='kokoro'&&!dialogEdge()&&S.local6;
+function status6(){$('state6').textContent=on6()?'Hội thoại · '+S.local6+' | Kể chuyện · Kokoro':'Local đang tắt · A/B dùng bộ chạy local độc lập.'}
+$('get6').onclick=()=>{const a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='Empire-Local-V6.4.zip';a.click()};
+$('level6').value=S.level6??85;
+$('value6').textContent=$('level6').value+'%';
+$('level6').oninput=()=>{$('value6').textContent=$('level6').value+'%'};
+$('level6').onchange=()=>{S.level6=+$('level6').value;saveCfg();if(on6())changed({voice:true})};
+async function probe6(){
+ const r=await fetch(endpoint6+'/status',{signal:AbortSignal.timeout(5000)}).catch(()=>null);
+ if(!r?.ok)throw Error('Chưa kết nối. Chờ READY và cho phép trình duyệt truy cập máy này.');
+ const x=await r.json();if(x.version!==64||!['chat','cosy'].includes(x.engine))throw Error('Cần bộ chạy V6.4');
+ msg6((x.engine==='chat'?'Chatterbox':'CosyVoice')+' · '+x.device.toUpperCase()+' · Đã kết nối');return x.engine
+}
+const samples6=[['olaf','Bjorn! Stay with me!','shout'],['general','Everybody, get down now!','command'],['bjorn',"I know! I'm very nervous!",'terrified'],['you','Nobody gets left behind!','furious']];
+const styles6={shout:'Shout desperately to reach a friend far away, voice cracking',command:'Shout a sharp urgent warning over a roaring crowd',terrified:'Speak in breathless panic, with a trembling voice',panic:'Speak fast, scared and out of breath',furious:'Roar in anger, with strong stress',whisper:'Whisper very softly',sad:'Speak softly with grief',exhausted:'Sound tired and out of breath',deadpan:'Speak dryly with no emotion',sarcastic:'Use dry sarcasm',excited:'Sound thrilled and energetic',dramatic:'Speak dramatically',proud:'Sound proud',suspicious:'Sound suspicious',laughing:'Speak with laughter',shocked:'Sound stunned'};
+function delivery6(tone,level){
+ const t=level/100,hot=['shout','command','furious','panic','terrified'].includes(tone);
+ return {style:!level||!styles6[tone]?'Speak naturally in English.':styles6[tone]+', intensity '+level+' percent. Speak in English.',power:!level||!styles6[tone]?0.45:hot ? .45+.94*t:['deadpan','whisper','sad','exhausted'].includes(tone) ? .45-.22*t:.45+.35*t}
+}
+async function sound6(b,engine,level,voice,speed){
+ if(!refs6.has(voice)){
+   const p=speak('I remember the morning we came to this city. The sun was rising and the streets were still quiet.',{voice}).then(({x,sr})=>toWav(x,sr)).catch(e=>{refs6.delete(voice);throw e});
+   refs6.set(voice,p)
+ }
+ const ref=await refs6.get(voice),head={engine,text:b.text,...delivery6(b.tone,level)};
+ const r=await fetch(endpoint6+'/speech',{method:'POST',body:new Blob([JSON.stringify(head)+'\n',ref],{type:'application/octet-stream'}),signal:AbortSignal.timeout(300000)});
+ if(!r.ok)throw Error((await r.text())||'Kiểm tra bộ chạy V6.4');
+ const bytes=await r.arrayBuffer();
+ if(speed===1)return bytes;
+ const buf=await decode(bytes),ctx=new OfflineAudioContext(1,Math.ceil(buf.length/speed),buf.sampleRate),s=ctx.createBufferSource();
+ s.buffer=buf;s.playbackRate.value=speed;s.connect(ctx.destination);s.start();
+ return toWav((await ctx.startRendering()).getChannelData(0),buf.sampleRate).arrayBuffer()
+}
+let testing6=false;
+async function act6(action){
+ if(busy||testing6)return msg6('Chờ tác vụ giọng hiện tại.');
+ testing6=true;
+ try{
+  if(action==='off'){S.local6='';saveCfg();status6();changed({voice:true});msg6('Đã tắt. Chọn lại bộ giọng V5 nếu cần.');return}
+  const engine=await probe6();
+  if(action==='check')return;
+  if(action==='use'){
+    if(!EP)return;
+    S.local6=engine;S.dialogEdge=false;S.expressive=true;
+    $('dlg-edge').checked=false;$('expressive').checked=true;
+    setEngine('kokoro');status6();changed({voice:true});msg6('Đã bật. Bấm Tạo toàn bộ giọng đọc ở ô 3.');return
+  }
+  const [speaker,text,tone]=samples6[$('line6').selectedIndex],b={speaker,text,tone};
+  const voice=speakerVoice(EP,b,'kokoro'),level=action==='hot'?+$('level6').value:0;
+  stop();await lctx?.close();lctx=new AudioContext();await lctx.resume();const ctx=lctx;
+  msg6('Đang tạo mẫu '+voice+' trên máy…');
+  const buf=await decode(await sound6(b,engine,level,voice,1));
+  const node=ctx.createBufferSource();node.buffer=buf;node.connect(ctx.destination);node.start();
+  msg6(voice+' · '+level+'% · '+buf.duration.toFixed(1)+' giây')
+ }catch(e){msg6(e.message)}finally{testing6=false}
+}
+for(const key of ['check','use','normal','hot','off'])$(key+'6').onclick=()=>act6(key);
+status6();
+
 const prev5=document.createElement('div');prev5.className='row wrap';
 prev5.innerHTML='<label>Xem thử <select id="quality5"><option value="540">540p</option><option value="720">720p</option><option value="1080">1080p</option></select></label><span class="hint" id="fps5">FPS khi phát</span>';
 $('screen').before(prev5);
@@ -593,7 +672,7 @@ $('cast5').ontoggle=$('faces5').onchange=audit5;
 function configure5(engine,profile){
  if(busy||!EP)return;
  const settings=profile?.settings||{speed:1.05,expressive:true,dialogEdge:false,kokoroVoice:'am_michael',edgeVoice:'en-US-ChristopherNeural'};
- Object.assign(S,settings);
+ S.local6='';Object.assign(S,settings);
  if(profile)EP.meta.voices=structuredClone(profile.voices);
  else {
   EP.meta.voices={...EP.meta.voices};

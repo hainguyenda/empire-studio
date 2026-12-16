@@ -11,7 +11,7 @@ let ttsP = null;
 export function loadTTS(onProgress = () => {}) {
   if (!ttsP) ttsP = (async () => {
     const { KokoroTTS } = await import(CDN);
-    const gpu = !!(navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null));
+    const gpu = !JSON.parse(localStorage.getItem('empire_voice_cfg')||'{}').local6 && !!(navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null));
     const files = {};
     const tts = await KokoroTTS.from_pretrained(MODEL, { dtype: gpu ? 'fp32' : 'q8', device: gpu ? 'webgpu' : 'wasm',
       progress_callback: p => { if (p.status === 'progress' && p.total) { files[p.file] = [p.loaded, p.total];

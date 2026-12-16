@@ -30,8 +30,13 @@ function packScene(sc) {
     const sw = s => (map && Object.prototype.hasOwnProperty.call(map, s) ? String(map[s]) : s), f = ctx.fillText, st = ctx.strokeText, mt = ctx.measureText;
     if (map) { globalThis.EMPIRE_SWAP_INSTALL(ctx, sw, f, st, mt); } globalThis.EMPIRE_TEXT_SWAP = map ? sw : null;
     ctx.save();
+    // A ruler can hand off the crown within a shot sequence. Never leak the override to another frame.
+    const bare = bp.king_bareheaded === true, oldHat = globalThis.EMPIRE_KING_HAT, oldDraw = globalThis.EMPIRE_DRAW_BICORNE;
+    if (bare) { globalThis.EMPIRE_KING_HAT = 'bicorne'; globalThis.EMPIRE_DRAW_BICORNE = () => {}; }
     try { sc.render(ctx, Math.min(0.999, S.u) * (sc.dur || 4), p, { u: S.u, frame: S.f, fps: S.fps, meta: S.tl.meta, map: S.tl.map, cast: S.tl.cast, characters: S.beat.characters || [], prev_params: S.prev && S.prev.scene === S.beat.scene ? S.prev.params || {} : null, events: (S.beat.events || []).map(e => ({ ...e, t: (e.f - S.beat.f0) / S.len * (sc.dur || 4) })) }); }
-    finally { ctx.restore(); globalThis.EMPIRE_TEXT_SWAP = null; if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
+    finally {
+      if (bare) { globalThis.EMPIRE_KING_HAT = oldHat; globalThis.EMPIRE_DRAW_BICORNE = oldDraw; }
+      ctx.restore(); globalThis.EMPIRE_TEXT_SWAP = null; if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
   };
 }
 const PACK_SCENES = Object.fromEntries(PACKS.flatMap(pk => pk.scenes).map(sc => [sc.id, packScene(sc)]));

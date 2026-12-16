@@ -113,7 +113,7 @@ async function openTab(kind) {
 $('tab-long').onclick = () => openTab('long');
 $('tab-short').onclick = () => openTab('short');
 $('short-apply').onclick = () => { try {
-    const r = mergePasted($('short-in').value, EP, assets, '', '');
+    const r = mergePasted(JSON.stringify(readScript($('short-in').value)), EP, assets, '', '');
     if (r.kind !== 'new') throw new Error('JSON Short cần có "meta" và "beats" (cả Short trong một khối).');
     const ep = r.ep; ep.meta.format = 'short'; ep.meta.episode_id = ep.meta.episode_id || 'short_' + Date.now().toString(36);
     if (!ep.chapters || !ep.chapters.length) ep.chapters = [{ id: 'ch01', title: ep.meta.title || 'Short' }];
@@ -253,12 +253,12 @@ $('mode-json').onclick = () => { $('box-json').hidden = !$('box-json').hidden; $
 $('json-cancel').onclick = () => $('box-json').hidden = true;
 $('json-apply').onclick = () => { try { const target = $('json-target').value;
     if (target && target !== NEW_CHAPTER && EP.beats.some(b => b.chapter === target) && !confirm(`Thay toàn bộ câu của ${chapName(EP.chapters.find(c => c.id === target))} bằng JSON vừa dán?`)) return;
-    const isShort = /"format"\s*:\s*"short"/.test($('json-in').value);
-    if (isShort || SHORT()) { const r0 = mergePasted($('json-in').value, EP, assets, '', $('json-title').value);   // Short <-> long: never overwrite the other project
+    const parsed = readScript($('json-in').value), scriptText = JSON.stringify(parsed);
+    if (!target && (parsed.meta || parsed.cast)) { const r0 = mergePasted(scriptText, EP, assets, '', $('json-title').value);   // Short <-> long: never overwrite the other project
       if (r0.kind === 'new' && projKey(r0.ep) !== projKey(EP)) { switchProject(r0.ep).then(autoVoice); $('json-log').textContent = `✓ Đã mở ${projName(r0.ep)} thành dự án riêng (${r0.ep.beats.length} câu). Tập trước vẫn còn trong ô "Dự án".`; $('json-in').value = ''; $('json-title').value = ''; return; } }
-    const r = mergePasted($('json-in').value, EP, assets, target, $('json-title').value); setEpisode(r.ep, { keepVoices: r.kind === 'chapter' }); autoVoice(); if (r.kind === 'chapter') { EP.chapters.forEach(c => c.id !== r.chapter && COLLAPSED.add(c.id)); COLLAPSED.delete(r.chapter); saveCollapsed(); renderCards(); }
+    const r = mergePasted(scriptText, EP, assets, target, $('json-title').value); setEpisode(r.ep, { keepVoices: r.kind === 'chapter' }); autoVoice(); if (r.kind === 'chapter') { EP.chapters.forEach(c => c.id !== r.chapter && COLLAPSED.add(c.id)); COLLAPSED.delete(r.chapter); saveCollapsed(); renderCards(); }
     $('json-log').textContent = r.kind === 'new' ? `✓ Đã nạp tập mới: ${r.ep.beats.length} câu.` : `✓ Đã ${r.replaced ? 'thay' : 'thêm'} ${chapName(r.ep.chapters.find(c => c.id === r.chapter))} (${r.chapter}): ${r.ep.beats.filter(b => b.chapter === r.chapter).length} câu. Tổng ${r.ep.beats.length} câu.`; $('json-in').value = ''; $('json-title').value = ''; }
-  catch (e) { $('json-log').textContent = 'JSON lỗi: ' + e.message + '\nHãy copy đúng khối ```json mà AI trả lời (đủ từ { đến }).'; } };
+  catch (e) { $('json-log').textContent = 'JSON lỗi: ' + e.message; } };
 $('copy-prompt').onclick = async () => { await navigator.clipboard.writeText(buildChatPrompt($('ai-topic').value.trim(), +$('ai-chapters').value || 5, assets, sample));
   $('ai-log').textContent = '✓ Đã copy. Mở Claude hoặc Gemini chat → dán (Ctrl+V) → gửi. Khi nó trả lời, copy khối JSON → bấm "Dán JSON" ở trên → dán → Áp dụng. Muốn chương tiếp theo: nhắn "tiếp".'; };
 $('ai-key').value = LS.getItem('empire_gkey') || ''; $('ai-key').onchange = e => LS.setItem('empire_gkey', e.target.value.trim());
@@ -269,7 +269,86 @@ $('ai-go').onclick = async () => {
   try { const ep = await writeEpisode({ key, model: $('ai-model').value, topic, chapters: +$('ai-chapters').value || 5, assets, sample, log });
     setEpisode(normalizeEpisode(ep, assets)); log(`✓ Xong: ${EP.beats.length} câu. Tiếp theo: bấm "Tạo toàn bộ giọng đọc" ở ô 3.`); }
   catch (e) { log('Lỗi: ' + e.message); } finally { $('ai-go').disabled = false; } };
-$('open-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { setEpisode(normalizeEpisode(JSON.parse(await f.text()), assets)); } catch (er) { alert('File không đúng định dạng: ' + er.message); } e.target.value = ''; };
+// Only accept complete scripts. A preview can add a filename and/or a line-number gutter.
+function readScript(input) {
+  const clean = input.replace(/[\u200B\uFEFF]/g, '').trim();
+  const fence = [...clean.matchAll(/\x60{3}(?:json)?\s*([\s\S]*?)\x60{3}/gi)];
+  if (fence.length > 1) throw Error('Mỗi lần dán một khối JSON. Để nhập nhiều chương, chọn Mở JSON.');
+  const body = (fence[0]?.[1] ?? clean).trim();
+  let data;
+  try { data = JSON.parse(body); }
+  catch {
+    const lines = body.split(/\r?\n/);
+    const numbered = lines.map((line,i) => line.replace(/^\s*(\d+)\s*(?:[|│:]\s*)?/, (all,n) => +n === i+1 ? '' : all)).join('\n');
+    let next = 1;
+    const gutter = lines.filter(line => {
+      if (line.trim() === String(next)) { next++; return false; }
+      return true;
+    }).join('\n');
+    const candidates = [body, numbered, gutter];
+    for (const s of candidates) {
+      const start = s.search(/[[{]/), end = Math.max(s.lastIndexOf('}'),s.lastIndexOf(']'));
+      if (start < 0 || end <= start) continue;
+      try { data = JSON.parse(s.slice(start,end+1)); break; } catch {}
+    }
+    if (!data) throw Error('Đoạn dán bị thiếu hoặc lẫn chữ. Chọn Mở JSON để đọc thẳng file gốc. Không cần bôi đen nội dung.');
+  }
+  const beats = Array.isArray(data) ? data : data?.beats;
+  if (!Array.isArray(beats) || !beats.length || beats.some(b => typeof b?.text !== 'string' || !b.text.trim()))
+    throw Error('Thiếu danh sách beats hoặc lời thoại. Hãy chọn file JSON đầy đủ.');
+  return data;
+}
+function prepareFiles(parts, current, assets) {
+  const roots = parts.filter(x => x.meta || x.cast);
+  if (roots.length > 1) throw Error('Chỉ chọn một tập mỗi lần. Mở riêng file Short.');
+  const root = roots[0];
+  if (parts.length > 1 && root?.meta?.format === 'short') throw Error('Mở riêng file Short.');
+  if (!root && (!current || current.meta.format === 'short')) throw Error('Chọn thêm chương 1 của video dài.');
+  let ep = root ? normalizeEpisode(root, assets) : current;
+  const seen = new Set(root ? ep.beats.map(b => b.chapter) : []);
+  const rest = parts.filter(x=>x!==root).map(x=>{
+    const rows = x.beats || x, id = x.chapter || rows[0].chapter;
+    if (!id || rows.some(b => b.chapter && b.chapter !== id)) throw Error('Mã chương thiếu hoặc không thống nhất.');
+    if (seen.has(id)) throw Error('Chương trùng: '+id+'. Chỉ chọn một bản mỗi chương.');
+    if (!root && !ep.chapters.some(c => c.id === id)) throw Error('Chưa tìm thấy '+id+' trong tập đang mở. Chọn thêm chương 1 hoặc dùng Dán JSON để thêm chương mới.');
+    seen.add(id); return {x,id};
+  });
+  rest.sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true}));
+  for (const {x} of rest) ep = mergePasted(JSON.stringify(x),ep,assets).ep;
+  return {ep,root};
+}
+const picker = $('open-file');
+picker.multiple = true;
+picker.parentElement.firstChild.textContent = 'Mở JSON';
+picker.parentElement.title = 'Chọn một file hoặc nhiều chương cùng lúc. Mở Short riêng.';
+const fileNote = document.createElement('div');
+fileNote.className = 'hint';
+fileNote.setAttribute('role','status');
+fileNote.textContent = 'Mở JSON · Chọn cùng lúc các chương video dài, kể cả chương 1. Mở Short riêng.';
+picker.closest('.ptitle').after(fileNote);
+picker.onchange = async e => {
+  const files = [...e.target.files]; picker.value = '';
+  if (!files.length) return;
+  if (busy) return alert('Hãy đợi tạo giọng xong rồi mở JSON.');
+  picker.disabled = true;
+  try {
+    const parts = await Promise.all(files.map(async file => {
+      try { return readScript(await file.text()); }
+      catch (err) { throw Error(file.name+' — '+err.message); }
+    }));
+    const {ep,root} = prepareFiles(parts,EP,assets);
+    const same = projKey(ep) === projKey(EP);
+    const old = same ? EP : loadProjects()[projKey(ep)];
+    if ((old && root || !root) && !confirm(root ? 'Thay kịch bản đã lưu của '+projName(ep)+' bằng các file đã chọn?' : 'Cập nhật các chương đã chọn vào '+projName(EP)+'? Các chương khác được giữ nguyên.')) return;
+    if (same) { setEpisode(ep,{keepVoices:!root}); renderProjects(); }
+    else await switchProject(ep);
+    $('box-json').hidden = true;
+    $('json-log').textContent = '';
+    fileNote.textContent = '✓ Đã mở '+(SHORT()?'Short':'video dài')+' · '+new Set(ep.beats.map(b=>b.chapter)).size+' chương · '+ep.beats.length+' câu.';
+    if (SHORT()) $('short-log').textContent = fileNote.textContent;
+  } catch (err) { fileNote.textContent = err.message; alert(err.message); }
+  finally { picker.disabled = false; }
+};
 $('save-file').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(EP, null, 1)], { type: 'application/json' })); a.download = (EP.meta.episode_id || 'episode') + '.json'; a.click(); };
 $('reset-sample').onclick = async () => { if (!confirm('Thay kịch bản hiện tại bằng tập mẫu?')) return; BUFS = {}; FULL = null; await clearVoices(); setEpisode(normalizeEpisode(sample, assets)); };
 const guideShown = v => { $('guide').hidden = !v; LS.setItem('empire_guide', v ? '1' : '0'); };

@@ -5,7 +5,7 @@
 > - *"Đọc packet. Làm PHẦN D: vẽ 10 cảnh mới theo chuẩn scene pack: …"* → Gemini trả file `.mjs`, gửi Claude để gắn vào app.
 > - *"Đọc packet. Góp ý / gợi ý 10 đề tài tập mới cho kênh."*
 >
-> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-15.
+> File này được Claude sinh lại từ code app sau mỗi lần sửa app (`node pipeline/make_packet.mjs`). Cập nhật: 2026-12-16.
 
 ---
 
@@ -29,7 +29,7 @@
 
 **Visual style:** OverSimplified-like flat cartoon: thick ink outlines `#2a1a1f`, round white heads with meme faces, bright flat colors, comic stamps ("CLASH!", "REJECTED!"), maps and office UI parodies.
 
-**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 186 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
+**Faction colors (fixed for every episode):** the player's side is **RED** everywhere — the king (red robe, gold sash, dark red cape, gold crown), generals, soldiers, ships, banners and the player's region on the map. Never draw the player's side in purple. Enemies use their own look. Battle scenes take `ally_look` ("roman" | "byzantine" | "viking") and `enemy_look` ("gaul" | "seljuk" | "mongol" | "crusader" | "bulgar"); a script sets them once in `meta.ally_look` / `meta.enemy_look`, per chapter in `chapters[].enemy_look`, or per line in params. Cast colors: `cast.<who>.outfit_pal` = {a, b, c} (main, second, accent color) overrides the outfit's colors (the king's outfit_pal must be red). 293 scenes in the scene picker + 0 hidden template scenes (full list in PHẦN E).
 
 ---
 
@@ -272,6 +272,113 @@ SCENES (use only these ids; params exactly as listed; every text param is SHORT 
 - venice_oven: 1204 oven. left/right: king, envoy, general, chancellor, olaf, bjorn, anna, clerk, buyer, citizen, boss or empty. focus/walk: actor id. prop: paper, bread, key, coffee, coins, palace, silk, flour, payment. close: boolean, loaves: 0..3, sail: boolean, fleet: 0..4. copies: other/second for right document. Set return:true for white transition. params {"title":"VENICE","line":"APRIL 1204","stamp":"","left":"king","right":"","face":"curious","reaction":"deadInside","prop":""} (defaults; replace the texts for the episode).
 - venice_key: 1204 key. left/right: king, envoy, general, chancellor, olaf, bjorn, anna, clerk, buyer, citizen, boss or empty. focus/walk: actor id. prop: paper, bread, key, coffee, coins, palace, silk, flour, payment. close: boolean, loaves: 0..3, sail: boolean, fleet: 0..4. copies: other/second for right document. Set return:true for white transition. params {"title":"VENICE","line":"APRIL 1204","stamp":"","left":"king","right":"","face":"curious","reaction":"deadInside","prop":""} (defaults; replace the texts for the episode).
 - venice_council: 1204 council. left/right: king, envoy, general, chancellor, olaf, bjorn, anna, clerk, buyer, citizen, boss or empty. focus/walk: actor id. prop: paper, bread, key, coffee, coins, palace, silk, flour, payment. close: boolean, loaves: 0..3, sail: boolean, fleet: 0..4. copies: other/second for right document. Set return:true for white transition. params {"title":"VENICE","line":"APRIL 1204","stamp":"","left":"king","right":"","face":"curious","reaction":"deadInside","prop":""} (defaults; replace the texts for the episode).
+- ot_toss: Olaf vừa quẳng một lính Thập tự khỏi tường thành. params {} (defaults; replace the texts for the episode).
+- ot_bell: Và tiếng chuông ấy báo anh hết ca. params {} (defaults; replace the texts for the episode).
+- ot_leave: Rất vui được làm việc cùng sếp. Hẹn thứ Hai nhé. params {} (defaults; replace the texts for the episode).
+- ot_rush: Olaf! Chúng vẫn đang tràn lên kìa! params {} (defaults; replace the texts for the episode).
+- ot_reverse: Thế thì ngài nên duyệt đơn tăng ca của tôi chứ. params {} (defaults; replace the texts for the episode).
+- ot_deny: Đúng là bạn đã từ chối. Công bằng mà nói, bạn tưởng anh ấy đùa. params {} (defaults; replace the texts for the episode).
+- ot_wide: Tháng Tư năm 1204. Constantinople chỉ còn tính bằng giờ. params {} (defaults; replace the texts for the episode).
+- ot_fall: Tháp thứ nhất thất thủ. Rồi đến tháp thứ hai. params {} (defaults; replace the texts for the episode).
+- ot_trap: Bệ hạ! Con tàu cuối cùng sắp rời bến! params {} (defaults; replace the texts for the episode).
+- ot_choice: Có chỗ cho bạn. Còn họ thì không. params {} (defaults; replace the texts for the episode).
+- ot_crown: Bạn tháo vương miện. params {} (defaults; replace the texts for the episode).
+- ot_deal: Olaf. Cái này mua được bao nhiêu giờ tăng ca? params {} (defaults; replace the texts for the episode).
+- ot_grin: Chừng đó à? Tôi làm luôn Chủ nhật. params {} (defaults; replace the texts for the episode).
+- ot_push: Lần đầu tiên hôm nay, quân địch bị đẩy lùi. params {} (defaults; replace the texts for the episode).
+- ot_quiet: Rồi bạn nghe tiếng chuông thứ hai. params {} (defaults; replace the texts for the episode).
+- ot_gate: Có người đang mở cổng! params {} (defaults; replace the texts for the episode).
+- ot_inside: Từ bên trong. params {} (defaults; replace the texts for the episode).
+- ot_runner: Bjorn đuổi theo kẻ trùm mũ. Hắn đánh rơi một vật. params {} (defaults; replace the texts for the episode).
+- ot_token: Một thẻ đồng. Vết lõm nhỏ bên rìa trông rất quen. params {} (defaults; replace the texts for the episode).
+- ot_bite: Của tôi đấy. Hôm qua tôi cắn thử xem có phải vàng không. params {} (defaults; replace the texts for the episode).
+- ot_twin: Bjorn thò tay vào áo. Giờ trước mắt bạn có hai tấm thẻ giống hệt nhau. params {} (defaults; replace the texts for the episode).
+- ot_line: Bên kia thành phố, sáu Bjorn nữa đang đến nhận ca đêm. params {} (defaults; replace the texts for the episode).
+- ot_seal: Ai cũng cầm lệnh điều chuyển có chữ ký của cựu tể tướng. params {} (defaults; replace the texts for the episode).
+- ot_ink: Ngài biết một người thất nghiệp viết được bao nhiêu thư không? params {} (defaults; replace the texts for the episode).
+- ot_pigeon: Một con bồ câu lách qua song sắt, chân buộc thêm một tờ lệnh. params {} (defaults; replace the texts for the episode).
+- ot_roof: Bạn lần theo nó qua những mái nhà đến nhà tắm công cộng. params {} (defaults; replace the texts for the episode).
+- ot_laundry: Bên trong, một người lạ mặc quân phục của Bjorn rồi đi ngang mặt anh. params {} (defaults; replace the texts for the episode).
+- ot_mirror: Trông tôi cao hơn hẳn trong trí nhớ đấy nhỉ? params {} (defaults; replace the texts for the episode).
+- ot_ropes: Một hồi chuông báo hết ca. Hai hồi lệnh cho mọi lính gác về cung. params {} (defaults; replace the texts for the episode).
+- ot_empty: Bờ cảng chẳng còn ai canh. Bù lại, bên cung điện điểm danh đủ cả. params {} (defaults; replace the texts for the episode).
+- ot_tray: Sáu người ăn sáng ghi chung một tài khoản. Ai đó nợ tôi năm suất. params {} (defaults; replace the texts for the episode).
+- ot_flour: Cô chỉ xuống sàn. Sáu hàng dấu chân trắng dẫn ra ngoài. params {} (defaults; replace the texts for the episode).
+- ot_stairs: Dấu chân dẫn xuống cầu thang bên dưới những nhà kho cũ. params {} (defaults; replace the texts for the episode).
+- ot_shadow: Mũ trùm tuột xuống. Đó là thư lại từng mang cà phê cho bạn. params {} (defaults; replace the texts for the episode).
+- ot_cup: Ta đã giao thứ duy nhất giúp mình sống sót cho hắn đấy. params {} (defaults; replace the texts for the episode).
+- ot_lookout: Bệ hạ, mọi cánh buồm ngoài chân trời đang quay về phía ta! params {} (defaults; replace the texts for the episode).
+- ot_fleet: Venice mang theo đủ tàu để dựng thành phố thứ hai trên mặt nước. params {} (defaults; replace the texts for the episode).
+- ot_captain: Cựu tể tướng của ngài hứa giao một bến cảng trống. Tôi thích đúng giờ lắm. params {} (defaults; replace the texts for the episode).
+- ot_pierboy: Một phu cảng vẫn còn đây. Bjorn chưa nhận được lệnh rời đi. params {} (defaults; replace the texts for the episode).
+- ot_card: Nói cho đúng thì họ gửi cho sáu tôi còn lại. params {} (defaults; replace the texts for the episode).
+- ot_ferry: Anna bế một cậu bé lên trên đám đông để cha nó nhìn thấy. params {} (defaults; replace the texts for the episode).
+- ot_dad: Lần đầu tiên trong ngày, vị tướng của bạn thôi ra lệnh. params {} (defaults; replace the texts for the episode).
+- ot_boatorder: Ưu tiên chiếc phà. Những ai còn lại cứ khiếu nại thẳng với ta. params {} (defaults; replace the texts for the episode).
+- ot_row: Cả kế toán cũng cầm mái chèo. Họ lập tức đếm thành tiếng. params {} (defaults; replace the texts for the episode).
+- ot_wheel: Enrico nhìn tàu dẫn đầu quay ngang. Phía sau ông chẳng còn khoảng trống. params {} (defaults; replace the texts for the episode).
+- ot_jam: Xin chúc mừng. Bến cảng tấp nập này giờ đã có phòng điều phối giao thông. params {} (defaults; replace the texts for the episode).
+- ot_fog: Khói phủ kín bến. Rồi một giọng nhỏ cất lên từ bên trong. params {} (defaults; replace the texts for the episode).
+- ot_shore: Chúng tôi đây! Ai giúp tôi đưa bọn trẻ lên bờ với! params {} (defaults; replace the texts for the episode).
+- ot_hug: Theodoros đón lấy con trai. Cả hai đều không chịu buông tay. params {} (defaults; replace the texts for the episode).
+- ot_plunge: Thưa quý vị, phòng khiếu nại ở ngay kia. Coi chừng hụt chân! params {} (defaults; replace the texts for the episode).
+- ot_splash: Hóa ra phòng khiếu nại nằm dưới mặt nước chừng hai mét. params {} (defaults; replace the texts for the episode).
+- ot_embers: Bạn vừa định ăn mừng thì tro rơi xuống tay áo. params {} (defaults; replace the texts for the episode).
+- ot_inferno: Tro bay tới từ phía sau lưng bạn. Thành phố đang cháy. params {} (defaults; replace the texts for the episode).
+- ot_dry: Xô cuối cùng đến nơi thì rỗng không. Một bé gái đưa bạn chiếc quai vừa rơi ra. params {} (defaults; replace the texts for the episode).
+- ot_well: Tôi biết có nước ở đâu! Đi nào, ngài từng theo dấu bột đến tận nơi rồi đấy! params {} (defaults; replace the texts for the episode).
+- ot_bucket: Sợi dây thả xuống bể ngầm. Một xô đầy nước đung đưa đi lên. params {} (defaults; replace the texts for the episode).
+- ot_relay: Thợ bánh, thủy thủ và nghị sĩ đứng chung một hàng. Cuối cùng cũng có hợp tác liên phòng ban. params {} (defaults; replace the texts for the episode).
+- ot_smother: Vị nghị sĩ đầu tiên chịu làm việc sau bao năm lập tức được cả đám đông vỗ tay. params {} (defaults; replace the texts for the episode).
+- ot_pass: Đây. Một giấy thông hành cho tất cả. Ghi hết là người phụ thuộc của ta. params {} (defaults; replace the texts for the episode).
+- ot_stream: Cổng mở toang. Người đầu tiên vào đang cõng bà của một người khác. params {} (defaults; replace the texts for the episode).
+- ot_dogs: Người thứ hai là một con chó. Chúc mừng, về pháp lý bạn phải nuôi cả nó. params {} (defaults; replace the texts for the episode).
+- ot_lane: Bên kia khu phố, lính Thập tự tràn qua lỗ thủng vào phố chợ. params {} (defaults; replace the texts for the episode).
+- ot_cart: Bjorn lao xuống dốc trên xe bánh mì và nhận ra hơi muộn rằng xe không có phanh. params {} (defaults; replace the texts for the episode).
+- ot_crash: Ai có hỏi thì cứ bảo tôi định đỗ xe đúng chỗ ấy nhé. params {} (defaults; replace the texts for the episode).
+- ot_door: Bạn về đến cung. Chính lính của bạn đóng sầm cửa trước mặt bạn. params {} (defaults; replace the texts for the episode).
+- ot_locks: Trong ngục, viên thư lại xoay chìa khóa. Niketas mỉm cười bước ra ngoài. params {} (defaults; replace the texts for the episode).
+- ot_letter: Hoàng đế bỏ nhiệm sở. Tôi có lệnh sơ tán của ngài ngay đây. params {} (defaults; replace the texts for the episode).
+- ot_throne: Niketas ngồi lên ngai của bạn. Chỉ có một trục trặc nhỏ trong buổi lễ. params {} (defaults; replace the texts for the episode).
+- ot_cushion: Vương miện đã biến mất. Một nhà thầu phụ rất hạnh phúc đang đội nó. params {} (defaults; replace the texts for the episode).
+- ot_poster: Đến tối, mặt bạn dán đầy tường, kèm khoản tiền thưởng cho ai bắt được bạn. params {} (defaults; replace the texts for the episode).
+- ot_bag: Sếp này, ngài thấy sao nếu chính chúng ta đi lĩnh khoản thưởng ấy? params {} (defaults; replace the texts for the episode).
+- ot_sack: Bạn chưa kịp trả lời thì Olaf đã nhét bạn vào bao. Đánh giá cuối kỳ sẽ ghi nhận việc này. params {} (defaults; replace the texts for the episode).
+- ot_barrow: Bjorn đẩy bao qua trạm gác. Lần đầu tiên chẳng ai kiểm tra thẻ anh. params {} (defaults; replace the texts for the episode).
+- ot_hood: Một cựu hoàng đã qua sử dụng. Tôi nộp đơn thanh toán chi phí ở đâu? params {} (defaults; replace the texts for the episode).
+- ot_scale: Thủ quỹ cân cái bao. Có vẻ bạn còn rẻ hơn chiếc xe. params {} (defaults; replace the texts for the episode).
+- ot_chest: Qua lỗ thủng trên bao, bạn thấy một hòm hàng đề tên Venice. params {} (defaults; replace the texts for the episode).
+- ot_dogsave: Một sinh vật nhỏ xíu, hoàn toàn thất nghiệp, tha đi trang giấy cuối cùng còn nguyên. params {} (defaults; replace the texts for the episode).
+- ot_paw: Người phụ thuộc mới nhất của bạn vừa giành khoản thưởng hiệu suất đầu tiên. params {} (defaults; replace the texts for the episode).
+- ot_tear: Ghép hai mép giấy rách lại. Cả hai văn bản từng nằm trên cùng một tờ giấy. params {} (defaults; replace the texts for the episode).
+- ot_receipt: Hắn giả đơn từ chức của ta ngay nửa dưới hóa đơn do chính hắn viết. params {} (defaults; replace the texts for the episode).
+- ot_alarm: Viên thư lại giật dây báo động. Mọi cánh cửa hành lang bật mở tung. params {} (defaults; replace the texts for the episode).
+- ot_hall: Lính cung điện ùa vào và thấy sáu Bjorn giống hệt nhau đã đứng sẵn. params {} (defaults; replace the texts for the episode).
+- ot_count: Thật ra là bảy. Mọi người cứ quên đếm bản gốc. params {} (defaults; replace the texts for the episode).
+- ot_brawl: Đám giả mạo chạy tán loạn. Một tên đâm vào Olaf. Hai tên nữa vấp cùng cái bao. params {} (defaults; replace the texts for the episode).
+- ot_swing: Bạn lăn ra, trượt qua nền gạch và kéo viên thư lại ngã theo. params {} (defaults; replace the texts for the episode).
+- ot_steps: Trên đầu bạn, Niketas đã cầm diễn văn đi được nửa đường ra ban công. params {} (defaults; replace the texts for the episode).
+- ot_speech: Hỡi dân chúng, hoàng đế đã bỏ mặc mọi người để cứu bản thân và tài sản! params {} (defaults; replace the texts for the episode).
+- ot_crowd: Lạ nhỉ. Cả chiều tôi chuyền xô cho ngài trong đám khói mà. params {} (defaults; replace the texts for the episode).
+- ot_hands: Một tay giơ lên. Rồi thêm một tay. Rồi cả con phố tình nguyện ra làm chứng. params {} (defaults; replace the texts for the episode).
+- ot_horizon: Rạng đông, bạn mới nhìn rõ toàn thành phố. Bạn vẫn chỉ kiểm soát một nửa. params {} (defaults; replace the texts for the episode).
+- ot_dust: Hai hàng quân va vào nhau trong mây bụi. Đến cờ cũng biến mất. params {} (defaults; replace the texts for the episode).
+- ot_save: Bjorn ngã xuống. Theodoros quay lại kéo anh dậy. params {} (defaults; replace the texts for the episode).
+- ot_retreat: Tiếng tù và vọng khắp bãi đất. Cả hai bên dừng lại lấy hơi. params {} (defaults; replace the texts for the episode).
+- ot_flag: Cờ trắng hiện ra trong khói. Enrico đang đứng bên dưới. params {} (defaults; replace the texts for the episode).
+- ot_chair: Trước khi trả lời, có một người nữa cần được ngồi vào cuộc họp này. params {} (defaults; replace the texts for the episode).
+- ot_bread: Lò nhà tôi vẫn nóng. Thủy thủ của ông bao lâu rồi chưa được ăn bánh mới? params {} (defaults; replace the texts for the episode).
+- ot_plates: Enrico nhìn xuống bữa tối. Bữa tối đã bắt đầu có cá tính riêng. params {} (defaults; replace the texts for the episode).
+- ot_rats: Cá tính ấy tha mất cái bánh quy cuối cùng trên đĩa rồi chạy biến. params {} (defaults; replace the texts for the episode).
+- ot_offer: Cho chúng tôi một ngày đưa dân ra ngoài. Chúng tôi sẽ lo ăn cho cả hai bên. params {} (defaults; replace the texts for the episode).
+- ot_tentvote: Enrico mang đề nghị tới các chỉ huy khác. Lần này bạn phải chờ đợi. params {} (defaults; replace the texts for the episode).
+- ot_hourglass: Cát chảy hết. Một cậu bé mang từ doanh trại về đúng hai chữ. params {} (defaults; replace the texts for the episode).
+- ot_accord: Đến bình minh. Sau đó tôi không thể hứa thêm một phút nào. params {} (defaults; replace the texts for the episode).
+- ot_boats: Suốt đêm, từng chuyến thuyền nhỏ chật kín chở các gia đình qua mặt nước. params {} (defaults; replace the texts for the episode).
+- ot_loaves: Trên bến, Anna chia ổ bánh cho hai người hôm qua vừa đánh nhau. params {} (defaults; replace the texts for the episode).
+- ot_refund: Sếp lấy lại đi. Cái này cứ tuột xuống che mắt tôi mãi. params {} (defaults; replace the texts for the episode).
+- ot_sunrise: Lịch sử ghi lại một thành phố thất thủ. Trong câu chuyện của bạn, thêm hàng nghìn người đã thoát. params {} (defaults; replace the texts for the episode).
+- ot_decline: Xin lỗi, tôi bận rồi. Tôi biết chính xác một cuối tuần có giá bao nhiêu. params {} (defaults; replace the texts for the episode).
 Battle scenes (war_camp, army_march, battle_clash, battle_topdown): at most 2-3 per chapter, never more than 2 in a row. characters may stay [] in every scene except stats_dashboard.
 EVENTS (anchors): {"at":[word, n], "event": "punch"|"shake"|"flash"|"stamp"|"tick"|"reveal"|"pulse"|"arrow", "target"?: stat, "value"?: text}. word = a word exactly as written in text (case-insensitive, without punctuation), n = which occurrence (usually 1). 1-2 anchors per beat.
 
@@ -379,7 +486,7 @@ Rules (please follow exactly):
 
 ## PHẦN E — Scene list
 
-Offered in the scene picker and the AI prompt (186):
+Offered in the scene picker and the AI prompt (293):
 
 | id | Tên |
 |---|---|
@@ -569,12 +676,121 @@ Offered in the scene picker and the AI prompt (186):
 | `venice_oven` | Bánh và biên lai |
 | `venice_key` | Chìa khóa bàn giao |
 | `venice_council` | Phòng hội đồng |
+| `ot_toss` | Olaf vừa quẳng một lính Thập tự khỏi tường thành |
+| `ot_bell` | Và tiếng chuông ấy báo anh hết ca |
+| `ot_leave` | Rất vui được làm việc cùng sếp |
+| `ot_rush` | Olaf |
+| `ot_reverse` | Thế thì ngài nên duyệt đơn tăng ca của tôi chứ |
+| `ot_deny` | Đúng là bạn đã từ chối |
+| `ot_wide` | Tháng Tư năm 1204 |
+| `ot_fall` | Tháp thứ nhất thất thủ |
+| `ot_trap` | Bệ hạ |
+| `ot_choice` | Có chỗ cho bạn |
+| `ot_crown` | Bạn tháo vương miện |
+| `ot_deal` | Olaf |
+| `ot_grin` | Chừng đó à |
+| `ot_push` | Lần đầu tiên hôm nay, quân địch bị đẩy lùi |
+| `ot_quiet` | Rồi bạn nghe tiếng chuông thứ hai |
+| `ot_gate` | Có người đang mở cổng |
+| `ot_inside` | Từ bên trong |
+| `ot_runner` | Bjorn đuổi theo kẻ trùm mũ |
+| `ot_token` | Một thẻ đồng |
+| `ot_bite` | Của tôi đấy |
+| `ot_twin` | Bjorn thò tay vào áo |
+| `ot_line` | Bên kia thành phố, sáu Bjorn nữa đang đến nhận ca đêm |
+| `ot_seal` | Ai cũng cầm lệnh điều chuyển có chữ ký của cựu tể tướng |
+| `ot_ink` | Ngài biết một người thất nghiệp viết được bao nhiêu thư không |
+| `ot_pigeon` | Một con bồ câu lách qua song sắt, chân buộc thêm một tờ lệnh |
+| `ot_roof` | Bạn lần theo nó qua những mái nhà đến nhà tắm công cộng |
+| `ot_laundry` | Bên trong, một người lạ mặc quân phục của Bjorn rồi đi ngang mặt anh |
+| `ot_mirror` | Trông tôi cao hơn hẳn trong trí nhớ đấy nhỉ |
+| `ot_ropes` | Một hồi chuông báo hết ca |
+| `ot_empty` | Bờ cảng chẳng còn ai canh |
+| `ot_tray` | Sáu người ăn sáng ghi chung một tài khoản |
+| `ot_flour` | Cô chỉ xuống sàn |
+| `ot_stairs` | Dấu chân dẫn xuống cầu thang bên dưới những nhà kho cũ |
+| `ot_shadow` | Mũ trùm tuột xuống |
+| `ot_cup` | Ta đã giao thứ duy nhất giúp mình sống sót cho hắn đấy |
+| `ot_lookout` | Bệ hạ, mọi cánh buồm ngoài chân trời đang quay về phía ta |
+| `ot_fleet` | Venice mang theo đủ tàu để dựng thành phố thứ hai trên mặt nước |
+| `ot_captain` | Cựu tể tướng của ngài hứa giao một bến cảng trống |
+| `ot_pierboy` | Một phu cảng vẫn còn đây |
+| `ot_card` | Nói cho đúng thì họ gửi cho sáu tôi còn lại |
+| `ot_ferry` | Anna bế một cậu bé lên trên đám đông để cha nó nhìn thấy |
+| `ot_dad` | Lần đầu tiên trong ngày, vị tướng của bạn thôi ra lệnh |
+| `ot_boatorder` | Ưu tiên chiếc phà |
+| `ot_row` | Cả kế toán cũng cầm mái chèo |
+| `ot_wheel` | Enrico nhìn tàu dẫn đầu quay ngang |
+| `ot_jam` | Xin chúc mừng |
+| `ot_fog` | Khói phủ kín bến |
+| `ot_shore` | Chúng tôi đây |
+| `ot_hug` | Theodoros đón lấy con trai |
+| `ot_plunge` | Thưa quý vị, phòng khiếu nại ở ngay kia |
+| `ot_splash` | Hóa ra phòng khiếu nại nằm dưới mặt nước chừng hai mét |
+| `ot_embers` | Bạn vừa định ăn mừng thì tro rơi xuống tay áo |
+| `ot_inferno` | Tro bay tới từ phía sau lưng bạn |
+| `ot_dry` | Xô cuối cùng đến nơi thì rỗng không |
+| `ot_well` | Tôi biết có nước ở đâu |
+| `ot_bucket` | Sợi dây thả xuống bể ngầm |
+| `ot_relay` | Thợ bánh, thủy thủ và nghị sĩ đứng chung một hàng |
+| `ot_smother` | Vị nghị sĩ đầu tiên chịu làm việc sau bao năm lập tức được cả đám đông vỗ tay |
+| `ot_pass` | Đây |
+| `ot_stream` | Cổng mở toang |
+| `ot_dogs` | Người thứ hai là một con chó |
+| `ot_lane` | Bên kia khu phố, lính Thập tự tràn qua lỗ thủng vào phố chợ |
+| `ot_cart` | Bjorn lao xuống dốc trên xe bánh mì và nhận ra hơi muộn rằng xe không có phanh |
+| `ot_crash` | Ai có hỏi thì cứ bảo tôi định đỗ xe đúng chỗ ấy nhé |
+| `ot_door` | Bạn về đến cung |
+| `ot_locks` | Trong ngục, viên thư lại xoay chìa khóa |
+| `ot_letter` | Hoàng đế bỏ nhiệm sở |
+| `ot_throne` | Niketas ngồi lên ngai của bạn |
+| `ot_cushion` | Vương miện đã biến mất |
+| `ot_poster` | Đến tối, mặt bạn dán đầy tường, kèm khoản tiền thưởng cho ai bắt được bạn |
+| `ot_bag` | Sếp này, ngài thấy sao nếu chính chúng ta đi lĩnh khoản thưởng ấy |
+| `ot_sack` | Bạn chưa kịp trả lời thì Olaf đã nhét bạn vào bao |
+| `ot_barrow` | Bjorn đẩy bao qua trạm gác |
+| `ot_hood` | Một cựu hoàng đã qua sử dụng |
+| `ot_scale` | Thủ quỹ cân cái bao |
+| `ot_chest` | Qua lỗ thủng trên bao, bạn thấy một hòm hàng đề tên Venice |
+| `ot_dogsave` | Một sinh vật nhỏ xíu, hoàn toàn thất nghiệp, tha đi trang giấy cuối cùng còn nguyên |
+| `ot_paw` | Người phụ thuộc mới nhất của bạn vừa giành khoản thưởng hiệu suất đầu tiên |
+| `ot_tear` | Ghép hai mép giấy rách lại |
+| `ot_receipt` | Hắn giả đơn từ chức của ta ngay nửa dưới hóa đơn do chính hắn viết |
+| `ot_alarm` | Viên thư lại giật dây báo động |
+| `ot_hall` | Lính cung điện ùa vào và thấy sáu Bjorn giống hệt nhau đã đứng sẵn |
+| `ot_count` | Thật ra là bảy |
+| `ot_brawl` | Đám giả mạo chạy tán loạn |
+| `ot_swing` | Bạn lăn ra, trượt qua nền gạch và kéo viên thư lại ngã theo |
+| `ot_steps` | Trên đầu bạn, Niketas đã cầm diễn văn đi được nửa đường ra ban công |
+| `ot_speech` | Hỡi dân chúng, hoàng đế đã bỏ mặc mọi người để cứu bản thân và tài sản |
+| `ot_crowd` | Lạ nhỉ |
+| `ot_hands` | Một tay giơ lên |
+| `ot_horizon` | Rạng đông, bạn mới nhìn rõ toàn thành phố |
+| `ot_dust` | Hai hàng quân va vào nhau trong mây bụi |
+| `ot_save` | Bjorn ngã xuống |
+| `ot_retreat` | Tiếng tù và vọng khắp bãi đất |
+| `ot_flag` | Cờ trắng hiện ra trong khói |
+| `ot_chair` | Trước khi trả lời, có một người nữa cần được ngồi vào cuộc họp này |
+| `ot_bread` | Lò nhà tôi vẫn nóng |
+| `ot_plates` | Enrico nhìn xuống bữa tối |
+| `ot_rats` | Cá tính ấy tha mất cái bánh quy cuối cùng trên đĩa rồi chạy biến |
+| `ot_offer` | Cho chúng tôi một ngày đưa dân ra ngoài |
+| `ot_tentvote` | Enrico mang đề nghị tới các chỉ huy khác |
+| `ot_hourglass` | Cát chảy hết |
+| `ot_accord` | Đến bình minh |
+| `ot_boats` | Suốt đêm, từng chuyến thuyền nhỏ chật kín chở các gia đình qua mặt nước |
+| `ot_loaves` | Trên bến, Anna chia ổ bánh cho hai người hôm qua vừa đánh nhau |
+| `ot_refund` | Sếp lấy lại đi |
+| `ot_sunrise` | Lịch sử ghi lại một thành phố thất thủ |
+| `ot_decline` | Xin lỗi, tôi bận rồi |
 
 No hidden scenes left: every scene has its own drawing and is in the list above.
 
 ---
 
 ## PHẦN F — Nhật ký thay đổi app (changelog)
+
+- **2026-12-16** — Tập 1 phần 2, Tăng ca ở Constantinople. Bổ sung 107 cảnh ot_ trong overtime.mjs cho tuyến truyện giả tưởng năm 1204. Dùng sáu chương Overtime-C1 đến C6 theo thứ tự trong dự án mới.
 
 - **2026-12-15** — OutOfTime: so giọng Kokoro, cấu hình 1,05×, ngắt trước câu chốt và 15 cảnh cho tuyến Venice năm 1204.
 

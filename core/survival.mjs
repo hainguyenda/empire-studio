@@ -38,3 +38,10 @@ export function applySurvival(config, before, input){
  const at=Number.isFinite(input?.at)?limit(input.at,.08,.9):.38;
  return {before,after:{stats,items},at,warnings};
 }
+
+// The prop and HUD consult the same state boundary, including non-default cues.
+export function clockDisplay(frame,progress,fallback='00:00'){
+ const stats=(progress>=(frame?.at??.38)?frame?.after:frame?.before)?.stats;
+ const time=stats?.time;
+ return Number.isFinite(time)?String(time).padStart(2,'0')+':00':fallback;
+}

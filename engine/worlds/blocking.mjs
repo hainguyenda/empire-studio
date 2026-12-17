@@ -1,3 +1,4 @@
+import {clockDisplay} from '../../core/survival.mjs';
 import {drawStoryDressing} from "./story-dressing.mjs";
 import {actor} from './actor.mjs';
 import {paintBlockingSet,itemCard,repairBell,seat} from './blocking-sets.mjs';
@@ -124,7 +125,7 @@ export function drawBlocking(g,world,p,t,info){
  }else if(k==='show_alarm'||k==='show_clear'){
   repairBell(g,t,true);focus('landmark',682,92,112,92);
   if(k==='show_alarm')hero(231,440,.91,'point');
-  if(k==='show_clear')prop('clock',467,333,.85,0,{clockText:'00:00'});
+  if(k==='show_clear')prop('clock',467,333,.85,0,{clockText:clockDisplay(info.survivalFrame,u,p.clockText||'00:00')});
  }else if(k==='flip_letter'){
   H(331,446,1.45,440,331,'calm');letter(473,343,.95);
   const q=hcue(.18,.65),ang=mix(-1.42,.08,q);
@@ -133,7 +134,7 @@ export function drawBlocking(g,world,p,t,info){
   rect(734,233,148,113,'#282739',13,ink,4);rect(758,270,101,11,'#090f21',3);
   txt('DROP SLOT',808,300,16,white,130);focus('landmark',808,287,145,115);
   if(k!=='show_timer')for(let i=0;i<3;i++)actor(g,{outfit:world,variant:i},t+i*.5,u,148+51*i,421,.65,1,'civilian');
-  if(k==='show_timer'){H(421,438,1.24,537,322,'panic');prop('clock',604,317,.96,0,{clockText:info.survivalFrame&&Number.isFinite(info.survivalFrame.before.stats.time)?String(info.survivalFrame.before.stats.time).padStart(2,'0')+':00':p.clockText||'06:00'});}
+  if(k==='show_timer'){H(421,438,1.24,537,322,'panic');prop('clock',604,317,.96,0,{clockText:clockDisplay(info.survivalFrame,u,p.clockText||'00:00')});}
   else{
    const q=hcue(.22,.72),x=k==='choose_crowd'?mix(500,362,q):482;
    hero(x,441,1.34,k==='choose_crowd'&&q>.55?'point':'look',{},q>.6?-1:1);
@@ -146,8 +147,7 @@ export function drawBlocking(g,world,p,t,info){
   prop('badge',481,377,.46,.14);
  }else if(k==='flip_clock'){
   const q=hcue(.48,.87);H(342,434,1.37,mix(490,559,q),315-37*sin(PI*q),'calm');
-  const sf=info.survivalFrame,before=sf?.before?.stats?.time??0,after=sf?.after?.stats?.time??30;
-  prop('clock',550,316,1.22,-.48*sin(PI*q),{clockText:String(u<(sf?.at??.27)?before:after).padStart(2,'0')+':00',faceDown:q>.66});
+  prop('clock',550,316,1.22,-.48*sin(PI*q),{clockText:clockDisplay(info.survivalFrame,u,p.clockText||'00:00'),faceDown:q>.66});
  }
  return true;
 }

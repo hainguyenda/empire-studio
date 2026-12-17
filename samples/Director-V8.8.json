@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "language": "en",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "preview_subtitles": true,
+    "title": "I Woke Up as the Harbour Courier",
+    "episode_id": "worlds_88_preflight",
+    "title_vi": "Mẫu cố ý có lỗi: Tỉnh dậy thành người giao thư",
+    "chapter_card": "none",
+    "sound": "classic",
+    "era": "classic",
+    "story": {
+      "protagonist": "harbour courier"
+    }
+  },
+  "initial_stats": {
+    "gold": 0,
+    "food": 1,
+    "army": 0,
+    "morale": 100
+  },
+  "map": {
+    "regions": {
+      "home": {
+        "label": "HOME",
+        "color": "#888",
+        "poly": [
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.35,
+            0.48
+          ]
+        ]
+      },
+      "north": {
+        "label": "NORTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.22,
+            0.08
+          ],
+          [
+            0.78,
+            0.06
+          ],
+          [
+            0.8,
+            0.28
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.25,
+            0.3
+          ]
+        ]
+      },
+      "west": {
+        "label": "WEST",
+        "color": "#888",
+        "poly": [
+          [
+            0.06,
+            0.3
+          ],
+          [
+            0.25,
+            0.3
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.35,
+            0.48
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.08,
+            0.72
+          ]
+        ]
+      },
+      "south": {
+        "label": "SOUTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.74,
+            0.62
+          ],
+          [
+            0.8,
+            0.86
+          ],
+          [
+            0.42,
+            0.92
+          ],
+          [
+            0.3,
+            0.78
+          ]
+        ]
+      }
+    },
+    "home": "home",
+    "capitals": {
+      "home": [
+        0.49,
+        0.5
+      ],
+      "north": [
+        0.52,
+        0.18
+      ],
+      "west": [
+        0.18,
+        0.52
+      ],
+      "south": [
+        0.58,
+        0.78
+      ]
+    }
+  },
+  "cast": {},
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "Neon Coast",
+      "title_vi": "Thành phố biển"
+    }
+  ],
+  "beats": [
+    {
+      "id": "ch01_n1",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "You wake up wearing the harbour courier’s badge.",
+      "text_vi": "Bạn tỉnh dậy với phù hiệu của người giao thư cảng.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "idle",
+        "sign": "You have until sunset.",
+        "prop": "none",
+        "light": "gold"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "continuity": {
+        "protagonist": "harbour courier",
+        "expectedSpeaker": "narrator",
+        "props": []
+      }
+    },
+    {
+      "id": "ch01_n2",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "The guard asks for your dispatch note.",
+      "text_vi": "Người gác cổng đòi xem giấy giao nhận.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "idle",
+        "sign": "",
+        "prop": "none",
+        "light": "gold"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "continuity": {
+        "protagonist": "harbour courier",
+        "expectedSpeaker": "narrator",
+        "props": [
+          "note"
+        ]
+      }
+    },
+    {
+      "id": "ch02_n3",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "The guard says the next delivery has your name on it.",
+      "text_vi": "Người gác nói món đồ tiếp theo mang tên bạn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "idle",
+        "sign": "",
+        "prop": "none",
+        "light": "gold"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "continuity": {
+        "protagonist": "harbour courier",
+        "expectedSpeaker": "general",
+        "props": []
+      }
+    },
+    {
+      "id": "ch02_n4",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "You take the delivery. The note inside is from you.",
+      "text_vi": "Bạn nhận món đồ. Lá thư bên trong là do chính bạn viết.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "close",
+        "action": "idle",
+        "sign": "",
+        "prop": "none",
+        "light": "gold"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "continuity": {
+        "protagonist": "shop owner",
+        "expectedSpeaker": "narrator",
+        "props": []
+      }
+    }
+  ]
+}

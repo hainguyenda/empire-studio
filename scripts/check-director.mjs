@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {bake} from '../core/bake.mjs';
+import {reviewCut} from '../core/director.mjs';
+const ep=JSON.parse(readFileSync(new URL('../samples/Director-V8.8.json',import.meta.url)));
+const t=bake(ep), issues=reviewCut(ep,t,{voiced:new Set()});
+assert.equal(issues.filter(x=>x.code==='voice').length,4);
+for(const [i,code] of [[1,'prop'],[2,'speaker'],[2,'repeat'],[3,'identity']])assert.ok(issues.some(x=>x.i===i&&x.code===code));
+assert.ok(!reviewCut(ep,t,{voiced:new Set(),fullAudio:true}).some(x=>x.code==='voice'));
+ep.beats[1].params.prop='note';ep.beats[2].speaker='general';ep.beats[2].params.shot='wide';ep.beats[3].continuity.protagonist='harbour courier';
+assert.deepEqual(reviewCut(ep,bake(ep),{fullAudio:true}),[]);
+console.log('PASS • identity, speaker, missing prop, repeated shot, and narration • fixes clear the flags');

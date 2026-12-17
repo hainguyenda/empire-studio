@@ -1,3 +1,4 @@
+import {reviewCut} from './core/director.mjs';
 import { prepareScenes } from './engine/scenes/packs/lazy.mjs';
 import { audition } from './core/audition.mjs';
 // Empire Studio: one page like Kai 3D Studio. Script cards (left) | preview, voice, export (right).
@@ -106,7 +107,7 @@ function setEpisode(ep, { keepVoices = false } = {}) {
  const sel=$('chapter5'),old=sel.dataset.project===projKey(ep)?sel.value:'';
  sel.dataset.project=projKey(ep);sel.replaceChildren(new Option('Cả tập',''));
  if(!SHORT())for(const c of ep.chapters)if(ep.beats.some(b=>b.chapter===c.id))sel.add(new Option(c.title_vi||c.title||c.id,c.id,false,c.id===old));
- audit5();updateSurvivalToggle();
+ audit5();updateSurvivalToggle();if(preflight?.open)renderCutReview();
 }
 const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {} };
 // projects: the episode being edited lives in empire_ep; the others (e.g. a Short next to the long episode) in empire_projects
@@ -647,6 +648,31 @@ const demo84=worldsDemo('V8.4','🌍 V8.4 · Giao pizza qua 3 thế giới','sam
 const demo85=worldsDemo('V8.5','👥 V8.5 · NPC phản ứng qua 3 thế giới','samples/NPC-V8.5.json','Bấm 🌍 dưới từng câu → Phản ứng NPC. Chọn Tắt để so cùng cảnh. Mẫu chưa tạo giọng.');
 const demo86=worldsDemo('V8.6','❤️ V8.6 · Giữ chỉ số qua cảnh','samples/Survival-V8.6.json','Mở 🌍 để sửa mức thay đổi. Mẫu: mất 30 HP, sang La Mã vẫn 70, dùng thuốc lên 95.');
 const demo87=worldsDemo('V8.7','🎥 V8.7 · Một cảnh, nhiều góc máy','samples/Camera-V8.7.json','Mở 🌍 để đổi góc máy và không khí của từng câu. Ba câu đầu dùng cùng một bối cảnh.');
+const demo88=worldsDemo('V8.8','✅ V8.8 · Kịch bản mẫu có lỗi','samples/Director-V8.8.json','Mẫu cố ý gán nhầm vai/giọng và làm thiếu đạo cụ. Bấm Soát trước khi xuất để xem.');
+const preflight=document.createElement('details');
+preflight.className='panel';
+preflight.innerHTML='<summary style="cursor:pointer">✅ V8.8 · Soát trước khi xuất</summary><p class="hint">Tìm lỗi có dữ liệu để đối chiếu: vai, người nói, đạo cụ, cảnh lặp và giọng chưa tạo. Không tự sửa kịch bản.</p><button type="button" id="cut-review" disabled>Kiểm tra tập hiện tại</button><p role="status" id="cut-status"></p><div id="cut-issues"></div>';
+panel75.before(preflight);
+function renderCutReview(){
+ const out=$('cut-issues');out.replaceChildren();
+ if(!EP?.beats?.length){$('cut-status').textContent='Chưa có kịch bản để kiểm tra.';return;}
+ const ready=new Set(Object.keys(okBufs()));
+ const issues=reviewCut(EP,timeline(),{voiced:ready,fullAudio:!!FULL});
+ $('cut-status').textContent=issues.length?issues.length+' điểm cần xem lại.':'Không thấy lỗi theo các quy tắc đang bật; vẫn nên xem bản dựng.';
+ for(const item of issues.slice(0,100)){
+   const line=document.createElement('p'),btn=document.createElement('button'),note=document.createElement('span');
+   btn.type='button';btn.textContent='Câu '+(item.i+1)+' →';note.textContent=' '+item.msg;
+   btn.onclick=()=>{
+    const b=EP.beats[item.i];if(!b)return;
+    if(COLLAPSED.delete(b.chapter)){saveCollapsed();renderCards();}
+    seekBeat(item.i);document.querySelector('.card[data-i="'+item.i+'"]')?.scrollIntoView({block:'center'});
+   };
+   line.append(btn,note);out.append(line);
+ }
+ if(issues.length>100){const line=document.createElement('p');line.textContent='Hiện 100 điểm đầu. Sửa xong rồi soát lại.';out.append(line);}
+}
+$('cut-review').onclick=renderCutReview;
+preflight.ontoggle=()=>{if(preflight.open&&EP)renderCutReview();};
 const survivalToggle=document.createElement('button');
 survivalToggle.disabled=true;
 panel75.before(survivalToggle);
@@ -965,5 +991,5 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=survivalToggle.disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

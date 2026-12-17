@@ -373,7 +373,8 @@
         "label": "",
         "npcEvent": "off",
         "npcCount": 3,
-        "atmosphere": "off"
+        "atmosphere": "off",
+        "propLabel": "DISPATCH"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -462,7 +463,8 @@
         "label": "",
         "npcEvent": "off",
         "npcCount": 3,
-        "atmosphere": "rain"
+        "atmosphere": "rain",
+        "propLabel": "DISPATCH"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -554,7 +556,8 @@
         "label": "",
         "npcEvent": "off",
         "npcCount": 3,
-        "atmosphere": "off"
+        "atmosphere": "off",
+        "propLabel": "DISPATCH"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -614,7 +617,8 @@
         "label": "",
         "npcEvent": "off",
         "npcCount": 3,
-        "atmosphere": "off"
+        "atmosphere": "off",
+        "propLabel": "DISPATCH"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -645,7 +649,8 @@
         "label": "",
         "npcEvent": "off",
         "npcCount": 3,
-        "atmosphere": "off"
+        "atmosphere": "off",
+        "propLabel": "DISPATCH"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -767,7 +772,8 @@
         "label": "",
         "npcEvent": "off",
         "npcCount": 3,
-        "atmosphere": "off"
+        "atmosphere": "off",
+        "propLabel": "DISPATCH"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -858,7 +864,8 @@
         "label": "",
         "npcEvent": "off",
         "npcCount": 3,
-        "atmosphere": "off"
+        "atmosphere": "off",
+        "propLabel": "DISPATCH"
       },
       "continuity": {
         "protagonist": "night courier",

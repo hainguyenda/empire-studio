@@ -86,7 +86,7 @@ function stage(id,background,c,t,p,info){
  const opts={...p,grip:pass?Math.max(25,Math.min(99,Math.abs(x-boxX)/z-28)):0,action:p.chase&&u>.62?'pant':p.action,prop:pass?'none':p.prop,outfit:!p.outfit||p.outfit==='auto'?id:p.outfit};
  if(p.portal==='in'){x-=d*115*(1-smooth(u*3));z*=.07+.93*smooth(u*3)}
  actor(g,opts,t,u,x,y,z,d);
- if(pass)item(g,p.prop,boxX,349,0,1.48);
+ if(pass)item(g,p.prop,boxX,349,0,1.48,p.propLabel);
  if(p.extra==='loaf')item(g,'bread',d===1?673:287,426,-.13,2);
  if(p.portal==='out'||p.portal==='in'){const flash=p.portal==='in'?1-u*8:8*u-7;rect(0,0,960,540,'rgba(255,245,254,'+clamp(flash)+')')}
  if(p.atmosphere&&p.atmosphere!=='off')paintWeather(g,p.atmosphere,t,1);

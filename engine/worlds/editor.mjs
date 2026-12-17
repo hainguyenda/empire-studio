@@ -40,7 +40,7 @@ export function editor(panel,b,update,mode){
        el.value=d[key]??0;update()};
    }
  }
- for(const [key,label] of [['label','Nhãn địa điểm'],['sign','Lời trên hình']]){
+ for(const [key,label] of [['label','Nhãn địa điểm'],['sign','Lời trên hình'],['propLabel','Chữ trên giấy']]){
    const input=document.createElement('input');input.maxLength=42;input.value=p[key]||'';
    field(label,input);input.onchange=()=>{p[key]=input.value.trim();update()}
  }

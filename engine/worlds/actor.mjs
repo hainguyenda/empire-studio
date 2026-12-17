@@ -1,5 +1,5 @@
 import {sin,cos,abs,PI,smooth,clamp,ink,white,sun} from './tools.mjs';
-export function item(g,id,x,y,r=0,s=1){
+export function item(g,id,x,y,r=0,s=1,propLabel){
  const {rect,oval,at,poly,path,line,txt}=g;
  at(x,y,s,r,()=>{
  switch(id){
@@ -11,7 +11,7 @@ export function item(g,id,x,y,r=0,s=1){
  else rect(-7,-31,14,30,'#ffe694');break}
  case 'slice':path(sun,ink,3,-25,-28,26,-32,7,2);line('#b06437',7,-24,-30,25,-34);oval(1,-20,6,5,'#bb303b');break;
  case 'coin':oval(0,-16,16,16,sun,ink,3);oval(0,-16,12,12,null,'#c17c30',2);txt('$',0,-15,17,ink);break;
- case 'note':rect(-23,-60,46,60,'#fffbdd',3,ink);txt('TO',0,-50,8,ink);txt('ROME',0,-34,13,ink);for(let i=0;i<3;i++)line('#b09b85',2,-15,-23+i*6,13,-23+i*6);break;
+ case 'note':rect(-23,-60,46,60,'#fffbdd',3,ink);txt(propLabel?'':'TO',0,-50,8,ink);txt(propLabel||'ROME',0,-34,propLabel?7:13,ink,40);for(let i=0;i<3;i++)line('#b09b85',2,-15,-23+i*6,13,-23+i*6);break;
  case 'bottle':rect(-6,-52,12,22,'#66ccd4',2,ink);rect(-11,-40,22,40,'#30aaba',7,ink);rect(-11,-26,22,14,white);break;
  case 'bread':rect(-34,-20,68,20,'#ed9a46',10,ink);for(let i=-21;i<22;i+=14)line('#ffe38c',4,i,-16,i+6,-9);break
  }
@@ -142,14 +142,14 @@ export function actor(g,p,t,u,x,y,z,d=1,role='hero'){
  if(a==='drop'){py+=74*v*v;rot=.1*sin(PI*v)}
  if(a==='throw'){px+=440*clamp((v-.5)*2);py-=99*sin(clamp((v-.5)*2)*PI)}
  if(a==='catch'){px+=350*(1-v);py-=80*sin(v*PI)}
- at(px,py,1,rot,()=>item(g,prop,0,0,0,prop==='pizza' ? .84 : 1),d)
+ at(px,py,1,rot,()=>item(g,prop,0,0,0,prop==='pizza' ? .84 : 1,p.propLabel),d)
  }
  },1)
  if(is('ride brake')){
  for(let k of [-47,54]){oval(k,-18,20,20,ink);oval(k,-18,11,11,white);at(k,-18,1,t*12,()=>line(ink,3,-9,0,9,0))}
  rect(-70,-51,76,28,'#f55745',11,ink);rect(-55,-64,62,12,ink,6);line(ink,14,-16,-26,33,-26,54,-84,45,-84);line('#ef5141',8,-16,-26,34,-26,55,-84);
  oval(58,-85,11,10,sun,ink);line(ink,5,45,-84,47,-106);oval(47,-106,9,6,'#ccefff',ink);
- if(prop&&prop!=='none')at(-51,-66,1,0,()=>item(g,prop,0,0,0,.63),d)
+ if(prop&&prop!=='none')at(-51,-66,1,0,()=>item(g,prop,0,0,0,.63,p.propLabel),d)
  }
  },d)
 }

@@ -1,3 +1,6 @@
+import coast from '../../worlds/coast.mjs';
+import rome from '../../worlds/rome.mjs';
+import ruins from '../../worlds/ruins.mjs';
 import waterloo from "./waterloo.mjs";
 import outoftime5 from './outoftime5.mjs';
 import overtime from './overtime.mjs';
@@ -26,4 +29,4 @@ import mongol_pack from './mongol_pack.mjs';
 import mongol_pack2 from './mongol_pack2.mjs';
 
 // a pack scene with the id of a hidden template scene replaces it (and moves it into the scene picker)
-export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack, court_trade_pack, map_court_pack, culture_unrest_pack, crisis_voyage_pack, world_tour_pack, explainer_pack, harbor_battle_pack, battle_looks_pack, court_seizure_pack, napoleon_pack, faceoff_pack, mongol_pack, mongol_pack2, venice, overtime, outoftime5, waterloo];
+export const PACKS = [chapter_cards, naval_siege_pack, strategy_finale_pack, office_ui_pack, office_hr_pack, war_trade_pack, economy_court_pack, court_trade_pack, map_court_pack, culture_unrest_pack, crisis_voyage_pack, world_tour_pack, explainer_pack, harbor_battle_pack, battle_looks_pack, court_seizure_pack, napoleon_pack, faceoff_pack, mongol_pack, mongol_pack2, venice, overtime, outoftime5, waterloo, coast, rome, ruins];

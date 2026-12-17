@@ -1,0 +1,34 @@
+import {choices,worlds} from './choices.mjs';
+export function editor(panel,b,update){
+ const fields=document.createElement('div');
+ fields.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;padding:8px 0';
+ panel.append(fields);
+ const [,world,layout]=b.scene.split('_'),p=b.params||={};
+ function field(label,el){
+   const l=document.createElement('label');
+   l.append(label,el);fields.append(l);
+   el.style.cssText='width:100%;display:block;margin-top:3px;min-width:0';
+ }
+ const options={world:['Thế giới',...Object.entries(worlds).map(([id,title])=>id+'|'+title)],...choices,response:['Động tác vai phụ',...choices.action.slice(1)]};
+ for(const [key,[name,...values]] of Object.entries(options)){
+   const el=document.createElement('select');field(name,el);
+   for(const value of values){const [code,text]=value.split('|');el.append(new Option(text,code))}
+   const current=key==='world'?world:key==='layout'?layout:p[key];
+   if(current!=null)el.value=current;
+   el.onchange=()=>{
+     if(key==='world'||key==='layout'){
+       const [,w,l]=b.scene.split('_');
+       b.scene='world_'+(key==='world'?el.value:w)+'_'+(key==='layout'?el.value:l);
+       delete p.texts;
+     }else{
+       p[key]=el.value;
+       if(key==='action'||key==='guest'||key==='prop'||key==='response'){delete p.chase;delete p.handoff}
+     }
+     update()
+   }
+ }
+ for(const [key,label] of [['label','Nhãn địa điểm'],['sign','Lời trên hình']]){
+   const input=document.createElement('input');input.maxLength=42;input.value=p[key]||'';
+   field(label,input);input.onchange=()=>{p[key]=input.value.trim();update()}
+ }
+}

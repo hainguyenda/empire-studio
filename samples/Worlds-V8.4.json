@@ -1,0 +1,638 @@
+{
+  "meta": {
+    "language": "en",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "preview_subtitles": true,
+    "title": "Thirty Minutes or Free",
+    "episode_id": "worlds_84_pizza",
+    "title_vi": "Giao pizza xuyên thời gian",
+    "chapter_card": "none",
+    "sound": "classic",
+    "era": "classic"
+  },
+  "initial_stats": {
+    "gold": 0,
+    "food": 1,
+    "army": 0,
+    "morale": 100
+  },
+  "map": {
+    "regions": {
+      "home": {
+        "label": "HOME",
+        "color": "#888",
+        "poly": [
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.35,
+            0.48
+          ]
+        ]
+      },
+      "north": {
+        "label": "NORTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.22,
+            0.08
+          ],
+          [
+            0.78,
+            0.06
+          ],
+          [
+            0.8,
+            0.28
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.25,
+            0.3
+          ]
+        ]
+      },
+      "west": {
+        "label": "WEST",
+        "color": "#888",
+        "poly": [
+          [
+            0.06,
+            0.3
+          ],
+          [
+            0.25,
+            0.3
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.35,
+            0.48
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.08,
+            0.72
+          ]
+        ]
+      },
+      "south": {
+        "label": "SOUTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.74,
+            0.62
+          ],
+          [
+            0.8,
+            0.86
+          ],
+          [
+            0.42,
+            0.92
+          ],
+          [
+            0.3,
+            0.78
+          ]
+        ]
+      }
+    },
+    "home": "home",
+    "capitals": {
+      "home": [
+        0.49,
+        0.5
+      ],
+      "north": [
+        0.52,
+        0.18
+      ],
+      "west": [
+        0.18,
+        0.52
+      ],
+      "south": [
+        0.58,
+        0.78
+      ]
+    }
+  },
+  "cast": {},
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "Neon Coast",
+      "title_vi": "Thành phố biển"
+    },
+    {
+      "id": "ch02",
+      "index": 2,
+      "title": "Rome",
+      "title_vi": "La Mã"
+    },
+    {
+      "id": "ch03",
+      "index": 3,
+      "title": "Sector 13",
+      "title_vi": "Khu 13"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "Your first delivery. Thirty minutes or it's free.",
+      "text_vi": "Đơn đầu tiên. Quá ba mươi phút là miễn phí.",
+      "tone": "deadpan",
+      "params": {
+        "action": "take",
+        "face": "happy",
+        "prop": "pizza",
+        "framing": "pair",
+        "guest": "cook",
+        "label": "NEON COAST    /    1986",
+        "response": "give",
+        "sign": "30 MIN OR FREE"
+      },
+      "anchors": [
+        {
+          "at": [
+            "minutes",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 0.864,
+      "id": "ch01_s001"
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "The address? Rome. You check the zip code.",
+      "text_vi": "Địa chỉ ở Rome. Bạn kiểm tra lại mã bưu chính.",
+      "tone": "deadpan",
+      "params": {
+        "action": "inspect",
+        "face": "blank",
+        "prop": "note",
+        "framing": "close",
+        "guest": "none",
+        "sign": "ROME?!"
+      },
+      "anchors": [
+        {
+          "at": [
+            "check",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 0.971,
+      "id": "ch01_s002"
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_coast_vista",
+      "text": "Good news. Your scooter has a shortcut button.",
+      "text_vi": "Tin vui. Xe có nút đi đường tắt.",
+      "tone": "deadpan",
+      "params": {
+        "action": "ride",
+        "face": "happy",
+        "prop": "pizza",
+        "framing": "wide",
+        "guest": "none",
+        "sign": "SHORTCUT"
+      },
+      "anchors": [
+        {
+          "at": [
+            "has",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 0.964,
+      "id": "ch01_s003"
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "Bad news. You pressed it.",
+      "text_vi": "Tin buồn. Bạn vừa bấm rồi.",
+      "tone": "deadpan",
+      "params": {
+        "action": "warp",
+        "face": "panic",
+        "prop": "pizza",
+        "framing": "full",
+        "guest": "none",
+        "portal": "out"
+      },
+      "anchors": [
+        {
+          "at": [
+            "pressed",
+            1
+          ],
+          "event": "stamp"
+        }
+      ],
+      "characters": [],
+      "pause": 2.125,
+      "id": "ch01_s004"
+    },
+    {
+      "chapter": "ch02",
+      "scene": "world_rome_vista",
+      "text": "Right city. Slight problem with the year.",
+      "text_vi": "Đúng thành phố. Chỉ hơi lệch năm thôi.",
+      "tone": "deadpan",
+      "params": {
+        "action": "land",
+        "face": "panic",
+        "prop": "pizza",
+        "framing": "full",
+        "guest": "none",
+        "label": "ROME    /    AD 86",
+        "portal": "in"
+      },
+      "anchors": [
+        {
+          "at": [
+            "with",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 1.284,
+      "id": "ch02_s001"
+    },
+    {
+      "chapter": "ch02",
+      "scene": "world_rome_street",
+      "text": "You ask a soldier for directions.",
+      "text_vi": "Bạn hỏi đường một anh lính.",
+      "tone": "deadpan",
+      "params": {
+        "action": "shrug",
+        "face": "calm",
+        "prop": "pizza",
+        "framing": "pair",
+        "guest": "guard",
+        "response": "point",
+        "sign": "THE FORUM?"
+      },
+      "anchors": [
+        {
+          "at": [
+            "soldier",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 1.885,
+      "id": "ch02_s002"
+    },
+    {
+      "chapter": "ch02",
+      "scene": "world_rome_shop",
+      "text": "He offers one coin for the whole scooter.",
+      "text_vi": "Anh ta trả một đồng cho cả chiếc xe.",
+      "tone": "deadpan",
+      "params": {
+        "action": "stare",
+        "face": "blank",
+        "prop": "pizza",
+        "framing": "pair",
+        "guest": "guard",
+        "response": "give",
+        "guestProp": "coin",
+        "reaction": "happy",
+        "sign": "BEST OFFER."
+      },
+      "anchors": [
+        {
+          "at": [
+            "for",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 1.458,
+      "id": "ch02_s003"
+    },
+    {
+      "chapter": "ch02",
+      "scene": "world_rome_vista",
+      "text": "He rides. You walk. Rome has traffic now.",
+      "text_vi": "Bạn đi bộ. Anh ta lái xe. Rome bắt đầu tắc đường.",
+      "tone": "deadpan",
+      "params": {
+        "action": "carry",
+        "face": "mad",
+        "prop": "pizza",
+        "framing": "wide",
+        "guest": "guard",
+        "response": "ride",
+        "reaction": "happy",
+        "light": "gold"
+      },
+      "anchors": [
+        {
+          "at": [
+            "rome",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 1.018,
+      "id": "ch02_s004"
+    },
+    {
+      "chapter": "ch02",
+      "scene": "world_rome_lane",
+      "text": "You find another shortcut behind the market.",
+      "text_vi": "Bạn tìm thấy lối tắt khác sau khu chợ.",
+      "tone": "deadpan",
+      "params": {
+        "action": "warp",
+        "face": "panic",
+        "prop": "pizza",
+        "framing": "full",
+        "guest": "none",
+        "portal": "out",
+        "light": "gold"
+      },
+      "anchors": [
+        {
+          "at": [
+            "shortcut",
+            1
+          ],
+          "event": "stamp"
+        }
+      ],
+      "characters": [],
+      "pause": 1.364,
+      "id": "ch02_s005"
+    },
+    {
+      "chapter": "ch03",
+      "scene": "world_ruins_street",
+      "text": "Finally. Number thirteen. The lights are on.",
+      "text_vi": "Cuối cùng cũng tới số 13. Đèn vẫn sáng.",
+      "tone": "deadpan",
+      "params": {
+        "action": "land",
+        "face": "calm",
+        "prop": "pizza",
+        "framing": "full",
+        "guest": "none",
+        "portal": "in",
+        "label": "SECTOR 13    /    2086"
+      },
+      "anchors": [
+        {
+          "at": [
+            "lights",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 0.924,
+      "id": "ch03_s001"
+    },
+    {
+      "chapter": "ch03",
+      "scene": "world_ruins_vista",
+      "text": "So are the former residents.",
+      "text_vi": "Cả những cư dân đã khuất cũng dậy rồi.",
+      "tone": "deadpan",
+      "params": {
+        "action": "back",
+        "face": "panic",
+        "prop": "pizza",
+        "framing": "full",
+        "guest": "crowd"
+      },
+      "anchors": [
+        {
+          "at": [
+            "former",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 2.205,
+      "id": "ch03_s002"
+    },
+    {
+      "chapter": "ch03",
+      "scene": "world_ruins_lane",
+      "text": "You run. They follow. You stop. They stop.",
+      "text_vi": "Bạn chạy, họ đuổi. Bạn dừng, họ cũng dừng.",
+      "tone": "deadpan",
+      "params": {
+        "action": "run",
+        "face": "panic",
+        "prop": "pizza",
+        "framing": "wide",
+        "guest": "crowd",
+        "dir": "left",
+        "chase": true
+      },
+      "anchors": [
+        {
+          "at": [
+            "you",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 0.751,
+      "id": "ch03_s003"
+    },
+    {
+      "chapter": "ch03",
+      "scene": "world_ruins_street",
+      "text": "Wait. Who ordered the large pepperoni?",
+      "text_vi": "Khoan. Ai đặt pizza xúc xích cỡ lớn?",
+      "tone": "deadpan",
+      "params": {
+        "action": "lift",
+        "face": "mad",
+        "prop": "pizza",
+        "framing": "pair",
+        "guest": "zombie",
+        "response": "wave",
+        "sign": "ME!"
+      },
+      "anchors": [
+        {
+          "at": [
+            "the",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 1.471,
+      "id": "ch03_s004"
+    },
+    {
+      "chapter": "ch03",
+      "scene": "world_ruins_shop",
+      "text": "Delivery time? Just twenty nine minutes.",
+      "text_vi": "Thời gian giao hàng? Vừa tròn 29 phút.",
+      "tone": "deadpan",
+      "params": {
+        "action": "give",
+        "face": "happy",
+        "prop": "pizza",
+        "framing": "pair",
+        "guest": "zombie",
+        "response": "take",
+        "sign": "29:00",
+        "handoff": true
+      },
+      "anchors": [
+        {
+          "at": [
+            "minutes",
+            1
+          ],
+          "event": "stamp"
+        }
+      ],
+      "characters": [],
+      "pause": 1.378,
+      "id": "ch03_s005"
+    },
+    {
+      "chapter": "ch03",
+      "scene": "world_ruins_street",
+      "text": "One star. You forgot the garlic bread.",
+      "text_vi": "Một sao. Bạn quên bánh mì bơ tỏi.",
+      "tone": "deadpan",
+      "params": {
+        "action": "facepalm",
+        "face": "sad",
+        "prop": "none",
+        "framing": "pair",
+        "guest": "zombie",
+        "response": "eat",
+        "guestProp": "slice",
+        "sign": "1 / 5   NO BREAD"
+      },
+      "anchors": [
+        {
+          "at": [
+            "the",
+            1
+          ],
+          "event": "punch",
+          "auto": true
+        }
+      ],
+      "characters": [],
+      "pause": 0.4,
+      "id": "ch03_s006"
+    }
+  ]
+}

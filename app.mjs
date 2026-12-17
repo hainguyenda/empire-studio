@@ -221,6 +221,34 @@ function renderCards() {
       if ((b.params?.texts && Object.keys(b.params.texts).length)) el.querySelector('.edtx').classList.add('on');
       el.querySelector('.listen').onclick = () => listen(b);
       el.querySelector('.regen').onclick = () => genBeat(b, true).then(() => listen(b)).catch(e => vmsg('Lỗi: ' + e.message));
+      function worldControls(){
+        el.querySelector('.world84')?.remove();
+        if(!b.scene.startsWith('world_'))return;
+        const panel=document.createElement('details');
+        panel.className='world84 hint';
+        panel.innerHTML='<summary style="cursor:pointer;color:#70e5d9">🌍 Thế giới · Trang phục · Hành động</summary>';
+        panel.ontoggle=async()=>{
+          if(!panel.open||panel.dataset.ready)return;
+          panel.dataset.ready='1';
+          try{
+            const {editor}=await import('./engine/worlds/editor.mjs');
+            if(!panel.isConnected)return;
+            editor(panel,b,async()=>{
+              stop();
+              const menu=el.querySelector('.top select');
+              menu.replaceChildren(new Option(sceneName(b.scene),b.scene,true,true));
+              el.querySelector('.txed').hidden=true;
+              el.querySelector('.edtx').classList.toggle('on',!!b.params.texts);
+              persist();changed();
+              const tl=timeline();
+              await loadPlayer();
+              if(player.timeline===tl&&el.isConnected)draw(tl.beats[i].f0+Math.floor((tl.beats[i].f1-tl.beats[i].f0)*.55))
+            })
+          }catch(e){delete panel.dataset.ready;vmsg('Không mở được bảng thế giới · '+e.message)}
+        };
+        el.append(panel)
+      }
+      worldControls();el.querySelector('.top select').addEventListener('change',worldControls);
       controls5(el,b);body.appendChild(el);
     }
   }
@@ -597,6 +625,25 @@ const panel75=document.createElement('section');
 panel75.className='panel';
 panel75.innerHTML='<div class="row wrap"><strong style="color:#ffd06c">Waterloo · V7.5</strong><button data-w="Long" disabled>6 chương · 16:9</button><button data-w="Short1" disabled>Short 1 · Chiếc xô</button><button data-w="Short2" disabled>Short 2 · Trang 100</button></div><div class="hint" id="waterStatus" role="status"></div>';
 top5.before(panel75);
+const demo84=document.createElement('button');
+demo84.textContent='🌍 V8.4 · Giao pizza qua 3 thế giới';
+demo84.disabled=true;
+panel75.before(demo84);
+demo84.onclick=async()=>{
+ if(busy||job||testing6||liveMic)return alert('Đợi tác vụ hiện tại hoàn tất.');
+ demo84.disabled=true;
+ try{
+   const r=await fetch('samples/Worlds-V8.4.json');
+   if(!r.ok)throw Error('HTTP '+r.status);
+   const ep=normalizeEpisode(await r.json(),assets),key=projKey(ep);
+   if(busy||job||testing6||liveMic)throw Error('Đang bận');
+   if(projKey(EP)!==key)await switchProject(loadProjects()[key]||ep);
+   stop();$('seek').value=0;
+   await loadPlayer();draw(0);
+   vmsg('Mở 🌍 dưới mỗi câu để đổi thế giới và hành động. Mẫu chưa tạo giọng.')
+ }catch(e){vmsg('Không mở được mẫu V8.4 · '+e.message)}
+ finally{demo84.disabled=false}
+};
 const buttons75=panel75.querySelectorAll('button');
 for(const btn of buttons75)btn.onclick=async()=>{
  if(busy||job||testing6||liveMic)return alert('Đợi tác vụ hiện tại hoàn tất.');
@@ -901,5 +948,5 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

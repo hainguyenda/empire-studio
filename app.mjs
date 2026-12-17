@@ -20,6 +20,7 @@ const $ = id => document.getElementById(id), LS = localStorage, BASE_TITLE0 = do
 const SCENE_VI = { office_isekai: 'Văn phòng (mở đầu)', throne_hall: 'Điện chầu', empire_map: 'Bản đồ', stats_dashboard: 'Bảng chỉ số', king_meme_closeup: 'Cận mặt vua', council_office_split: 'So sánh công sở', army_march: 'Hành quân', battle_clash: 'Giáp chiến', battle_topdown: 'Trận từ trên cao', village_market: 'Phố chợ', war_camp: 'Doanh trại đêm', diplomacy_envoy: 'Ngoại giao / tối hậu thư', crisis_decree: 'Chọn quyết sách A/B/C', time_transition: 'Chuyển cảnh thời gian',
   map_dialogue: 'Bản đồ đối thoại', newspaper_spin: 'Báo xoay vù', siege_wall: 'Công thành', sea_fleet: 'Thủy chiến', senate_chaos: 'Nghị viện hỗn loạn', org_chart: 'Sơ đồ phe phái', gag_cutaway: 'Cắt cảnh hài',
   royal_group_chat: 'Nhóm chat hoàng đế', treasury_vault: 'Hầm kho bạc', spy_alley: 'Hẻm mật mưu', dungeon_exile: 'Ngục tối / lưu đày', tech_blueprint: 'Bản vẽ cải cách', disaster_crisis: 'Thiên tai / dịch bệnh', victory_triumph: 'Diễu hành khải hoàn' };
+const escapedHtml = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sceneName = s => SCENE_VI[s] || HUB_NAMES[s] || s;
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 let EP = null, BUFS = {}, FULL = null, TL = null, TRACK = null, trackDirty = true, assets, keys, sample, busy = false;
@@ -118,7 +119,7 @@ const loadProjects = () => { try { return JSON.parse(LS.getItem('empire_projects
 function saveProjects(P) { try { LS.setItem('empire_projects', JSON.stringify(P)); } catch (e) { vmsg('⚠ Bộ nhớ trình duyệt đầy, không lưu được danh sách dự án.'); } }
 function renderProjects() {   // only the projects of the open tab (long videos / Shorts)
   const P = loadProjects(), cur = projKey(EP), kind = cur.split(':')[0] + ':'; delete P[cur];
-  $('proj').innerHTML = `<option value="${cur}" selected>${projName(EP)}</option>` + Object.entries(P).filter(([k]) => k.startsWith(kind)).map(([k, e]) => `<option value="${k}">${projName(e)}</option>`).join('');
+  $('proj').replaceChildren(new Option(projName(EP),cur,true,true),...Object.entries(P).filter(([k]) => k.startsWith(kind)).map(([k,e])=>new Option(projName(e),k)));
   updateTabs();
 }
 // tabs: "Video dài" and "Short" each open their own last project; the Short tab has its own JSON box
@@ -191,7 +192,7 @@ function renderCards() {
   for (const c of EP.chapters) {
     const beats = EP.beats.map((b, i) => [b, i]).filter(([b]) => b.chapter === c.id), ci = EP.chapters.indexOf(c);
     const head = document.createElement('div'); head.className = 'chap' + (beats.length ? '' : ' empty'); head.dataset.ch = c.id;
-    head.innerHTML = `<span class="tw">${COLLAPSED.has(c.id) ? '▸' : '▾'}</span><span class="ct">Chương ${c.index || ''}: ${c.title || c.id}${c.title_vi ? ' · ' + c.title_vi : ''}</span><span class="cm" data-ch="${c.id}">${beats.length ? beats.length + ' câu' : 'chưa có câu'}</span><span class="cid">${c.id}</span>`
+    head.innerHTML = `<span class="tw">${COLLAPSED.has(c.id) ? '▸' : '▾'}</span><span class="ct">Chương ${c.index || ''}: ${escapedHtml(c.title || c.id)}${c.title_vi ? ' · ' + escapedHtml(c.title_vi) : ''}</span><span class="cm" data-ch="${c.id}">${beats.length ? beats.length + ' câu' : 'chưa có câu'}</span><span class="cid">${c.id}</span>`
       + `<button class="mv" data-d="-1" title="Đưa chương này lên trước" ${ci === 0 ? 'disabled' : ''}>▲</button><button class="mv" data-d="1" title="Đưa chương này xuống sau" ${ci === EP.chapters.length - 1 ? 'disabled' : ''}>▼</button><button class="del" title="Xoá chương này">🗑</button>`;
     head.querySelector('.del').onclick = e => { e.stopPropagation(); removeChapter(c); };
     head.querySelectorAll('.mv').forEach(btn => btn.onclick = e => { e.stopPropagation();

@@ -1,4 +1,4 @@
-import {makeShortProject,shortCandidates} from './core/short-cuts.mjs';
+import {makeShortProject,shortCandidates,shortCandidatesReport,manualShortCandidate} from './core/short-cuts.mjs';
 import {reviewCut} from './core/director.mjs';
 import { prepareScenes } from './engine/scenes/packs/lazy.mjs';
 import { audition } from './core/audition.mjs';
@@ -681,11 +681,23 @@ shortWorkshop.className='panel';
 shortWorkshop.innerHTML='<summary style="cursor:pointer">Tách Short từ tập dài</summary><p class="hint">Tạo dự án dọc riêng. Câu thoại gốc được giữ; hook và câu chốt dưới đây là chữ trên hình, không tự viết lời đọc mới.</p><div id="cut-options"></div><p id="short-maker-status" role="status"></p>';
 panel75.before(shortWorkshop);
 let makingShort=false;
-function renderShortWorkshop(){
+function renderShortWorkshop(manual=null){
  const host=$('cut-options');host.replaceChildren();
  if(!EP?.beats?.length||SHORT()){$('short-maker-status').textContent='Mở tập dài để tách đoạn.';return;}
- const source=EP,t=timeline(),cuts=shortCandidates(source,t);
- $('short-maker-status').textContent=cuts.length?'Kiểm tra hook và câu chốt của từng Short trước khi mở.':'Chưa tìm được đoạn từ 5 đến 9 câu, dưới 60 giây.';
+ const source=EP,t=timeline(),report=shortCandidatesReport(source,t),cuts=[...report.cuts];
+ if(manual&&!cuts.some(c=>c.key===manual.key))cuts.push(manual);
+ $('short-maker-status').textContent=report.message||'Kiểm tra hook và câu chốt của từng Short trước khi mở.';
+ const picker=document.createElement('div');picker.className='row wrap';
+ const rangeInputs=['Câu đầu','Câu cuối'].map((label,i)=>{
+  const l=document.createElement('label'),a=document.createElement('input');a.type='number';a.min=1;a.max=source.beats.length;a.step=1;
+  a.value=manual?[manual.a+1,manual.b+1][i]:i===0?1:Math.min(6,source.beats.length);
+  l.append(label,a);picker.append(l);return a;
+ });
+ const add=document.createElement('button');add.textContent='Xem đoạn đã chọn';picker.append(add);host.append(picker);
+ add.onclick=()=>{const manualCut=manualShortCandidate(source,t,...rangeInputs.map(x=>x.valueAsNumber));
+  if(!manualCut){$('short-maker-status').textContent='Chọn từ 5 đến 9 câu và dưới 60 giây.';return;}
+  renderShortWorkshop(manualCut);
+ };
  for(const cut of cuts){
    const panel=document.createElement('details');const sum=document.createElement('summary');
    sum.textContent=cut.title+' · câu '+(cut.a+1)+'–'+(cut.b+1)+(cut.marked?' · đã đánh dấu':' · gợi ý cần xem lại');
@@ -718,7 +730,15 @@ function renderShortWorkshop(){
        if(!src?.record||src.record.text!==src.sig||src.text!==beat.text)continue;
        try{
         const buf=await decode(src.record.bytes);if(EP!==target)break;
+        if(src.take){
+          // A per-line take is copied as a take, rather than being relabeled as new synthesis.
+          const take=src.sig.startsWith('take:')?src.sig.slice(5):''; if(!take)continue;
+          const sig='take:'+take;
+          if(!await putVoice(voicePrefix()+sig,{bytes:src.record.bytes,text:sig,voice:src.record.voice}))continue;
+          if(EP!==target)break;beat.take5=take;buf._text=beat._voiceText=sig;BUFS[beat.id]=buf;reused++;continue;
+        }
         const sig=sigOf(beat);
+        if(sig!==src.sig)continue; // Short narrator speed/voice mode differs: don't stamp stale audio as valid.
         if(!await putVoice(vk(beat.id),{bytes:src.record.bytes,text:sig,voice:src.record.voice}))continue;
         if(EP!==target)break;
         buf._text=beat._voiceText=sig;BUFS[beat.id]=buf;reused++;

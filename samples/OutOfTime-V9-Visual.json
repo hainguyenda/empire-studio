@@ -280,7 +280,11 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "setup",
+        "arc": "wake"
+      }
     },
     {
       "id": "v9s2",
@@ -352,7 +356,8 @@
       "narrativeEvent": {
         "kind": "outcome",
         "before": "unknown identity",
-        "after": "night courier badge confirms name"
+        "after": "night courier badge confirms name",
+        "arc": "wake"
       }
     },
     {
@@ -412,7 +417,8 @@
         "year": 1986,
         "noteHeading": "ROUTE CARD",
         "noteLine": "DUE IN 30 MIN",
-        "noteLine2": "NIGHT DELIVERY"
+        "noteLine2": "NIGHT DELIVERY",
+        "short_focus": "contact"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -450,7 +456,8 @@
         "originName": "HARBOR DINER",
         "year": 1986,
         "noteHeading": "DUE IN 30 MIN",
-        "noteLine": "SHIFT STARTED YESTERDAY"
+        "noteLine": "SHIFT STARTED YESTERDAY",
+        "short_focus": "contact"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -466,7 +473,9 @@
       "narrativeEvent": {
         "kind": "time",
         "before": "new shift",
-        "after": "shift started yesterday; delivery is overdue"
+        "after": "shift started yesterday; delivery is overdue",
+        "arc": "wake",
+        "phase": "payoff"
       }
     },
     {
@@ -577,7 +586,11 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "setup",
+        "arc": "warning"
+      }
     },
     {
       "id": "v9s10",
@@ -622,7 +635,8 @@
       "narrativeEvent": {
         "kind": "transfer",
         "before": "offer to mechanic",
-        "after": "mechanic refused and handed the unopened letter back"
+        "after": "mechanic refused and handed the unopened letter back",
+        "arc": "warning"
       }
     },
     {
@@ -700,7 +714,8 @@
       "narrativeEvent": {
         "kind": "warning",
         "before": "building dark",
-        "after": "red warning light activates"
+        "after": "red warning light activates",
+        "arc": "warning"
       }
     },
     {
@@ -727,7 +742,8 @@
         "year": 1986,
         "noteLine": "NO PACKAGE CODE",
         "noteLine2": "SEE WARNING",
-        "outerLabel": "RETURN ADDRESS"
+        "outerLabel": "RETURN ADDRESS",
+        "short_focus": "contact"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -768,7 +784,8 @@
         "noteHeading": "WARNING",
         "noteLine": "CLEAR THE BLOCK",
         "noteLine2": "BEFORE THE SIREN",
-        "noteSignature": "SAM P."
+        "noteSignature": "SAM P.",
+        "short_focus": "contact"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -786,7 +803,9 @@
       "narrativeEvent": {
         "kind": "warning",
         "before": "unknown dispatch",
-        "after": "evacuation warning revealed under sender’s name"
+        "after": "evacuation warning revealed under sender’s name",
+        "arc": "warning",
+        "phase": "payoff"
       }
     },
     {
@@ -883,7 +902,8 @@
         "actorName": "SAM P.",
         "originName": "HARBOR DINER",
         "year": 1986,
-        "clockText": "06:00"
+        "clockText": "06:00",
+        "short_focus": "contact"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -901,7 +921,8 @@
       "narrativeEvent": {
         "kind": "time",
         "before": 11,
-        "after": 6
+        "after": 6,
+        "arc": "evacuation"
       }
     },
     {
@@ -945,7 +966,8 @@
       "narrativeEvent": {
         "kind": "decision",
         "before": "delivery slot",
-        "after": "clear the block"
+        "after": "clear the block",
+        "arc": "evacuation"
       }
     },
     {
@@ -983,7 +1005,8 @@
       "narrativeEvent": {
         "kind": "evacuation",
         "before": "people in the street",
-        "after": "last people are directed out"
+        "after": "last people are directed out",
+        "arc": "evacuation"
       }
     },
     {
@@ -1024,7 +1047,8 @@
       "narrativeEvent": {
         "kind": "outcome",
         "before": "evacuation underway",
-        "after": "street empty before siren"
+        "after": "street empty before siren",
+        "arc": "evacuation"
       }
     },
     {
@@ -1073,7 +1097,8 @@
       "narrativeEvent": {
         "kind": "transfer",
         "before": "hero has the letter",
-        "after": "mechanic takes it and marks completed"
+        "after": "mechanic takes it and marks completed",
+        "arc": "evacuation"
       }
     },
     {
@@ -1115,7 +1140,9 @@
       "narrativeEvent": {
         "kind": "outcome",
         "before": "parcel task",
-        "after": "saving the block was the actual delivery"
+        "after": "saving the block was the actual delivery",
+        "arc": "evacuation",
+        "phase": "payoff"
       }
     },
     {
@@ -1191,7 +1218,8 @@
       "narrativeEvent": {
         "kind": "time",
         "before": 0,
-        "after": 30
+        "after": 30,
+        "reason": "The courier’s shift loops after the delivery; the same clock visibly returns from 00 to 30."
       }
     }
   ]

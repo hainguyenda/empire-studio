@@ -36,6 +36,10 @@ export function validate(ep, tl, keys = null) {
   let gap = 0; [0, ...hot, tl.frames / fps].forEach((t, i, a) => { if (i) gap = Math.max(gap, t - a[i - 1]); });
   gate('Có biến cố ít nhất mỗi 25 giây', gap <= 25, gap <= 32, `đoạn yên ắng dài nhất ${gap.toFixed(1)} giây`);
   const len = B.filter(b => (b.f1 - b.f0) / fps > 10 || (b.f1 - b.f0) / fps < 1.2); gate('Độ dài mỗi câu 1,2–10 giây', !len.length, len.length <= 3, len.map(b => `${b.id}: ${((b.f1 - b.f0) / fps).toFixed(1)}s`).join(', ') || 'đều ổn');
+  if(ep.meta?.survival){
+    const issues=B.flatMap(b=>b.survivalFrame?.warnings.map(x=>b.id+': '+x)||[]);
+    gate('Túi đồ sinh tồn',!issues.length,true,issues.join(', ')||'Hợp lệ');
+  }
   const neg = B.filter(b => Object.values(b.after).some(v => v < 0)); gate('Chỉ số không âm', !neg.length, false, neg.map(b => b.id).join(', ') || 'ổn');
   const met = B.filter(b => b.office_metaphor).length, chs = new Set(B.map(b => b.chapter)).size; if (!short&&!worlds) gate('Đủ phép so sánh công sở', met >= 2 * chs, met >= chs, `${met} phép so sánh / ${chs} chương`);
   return R;

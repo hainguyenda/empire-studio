@@ -1,0 +1,368 @@
+{
+  "meta": {
+    "language": "en",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "preview_subtitles": true,
+    "title": "Seventy HP from Rome",
+    "episode_id": "worlds_86_survival",
+    "title_vi": "Giữ máu xuyên ba thế giới",
+    "chapter_card": "none",
+    "sound": "classic",
+    "era": "classic",
+    "survival": {
+      "stats": {
+        "hp": {
+          "start": 100,
+          "max": 100
+        },
+        "stamina": {
+          "start": 80,
+          "max": 100
+        },
+        "water": {
+          "start": 50,
+          "max": 100
+        }
+      },
+      "items": {
+        "medkit": 1
+      }
+    }
+  },
+  "initial_stats": {
+    "gold": 0,
+    "food": 1,
+    "army": 0,
+    "morale": 100
+  },
+  "map": {
+    "regions": {
+      "home": {
+        "label": "HOME",
+        "color": "#888",
+        "poly": [
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.35,
+            0.48
+          ]
+        ]
+      },
+      "north": {
+        "label": "NORTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.22,
+            0.08
+          ],
+          [
+            0.78,
+            0.06
+          ],
+          [
+            0.8,
+            0.28
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.25,
+            0.3
+          ]
+        ]
+      },
+      "west": {
+        "label": "WEST",
+        "color": "#888",
+        "poly": [
+          [
+            0.06,
+            0.3
+          ],
+          [
+            0.25,
+            0.3
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.35,
+            0.48
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.08,
+            0.72
+          ]
+        ]
+      },
+      "south": {
+        "label": "SOUTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.74,
+            0.62
+          ],
+          [
+            0.8,
+            0.86
+          ],
+          [
+            0.42,
+            0.92
+          ],
+          [
+            0.3,
+            0.78
+          ]
+        ]
+      }
+    },
+    "home": "home",
+    "capitals": {
+      "home": [
+        0.49,
+        0.5
+      ],
+      "north": [
+        0.52,
+        0.18
+      ],
+      "west": [
+        0.18,
+        0.52
+      ],
+      "south": [
+        0.58,
+        0.78
+      ]
+    }
+  },
+  "cast": {},
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "Neon Coast",
+      "title_vi": "Thành phố biển"
+    },
+    {
+      "id": "ch02",
+      "index": 2,
+      "title": "Rome",
+      "title_vi": "La Mã"
+    },
+    {
+      "id": "ch03",
+      "index": 3,
+      "title": "Sector 13",
+      "title_vi": "Khu 13"
+    }
+  ],
+  "beats": [
+    {
+      "id": "ch01_n1",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "You crash. That costs thirty health.",
+      "text_vi": "Bạn ngã xe và mất 30 máu.",
+      "tone": "deadpan",
+      "params": {
+        "action": "fall",
+        "npcEvent": "off",
+        "label": "NEON COAST",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "prop": "none"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "survival": {
+        "delta": {
+          "hp": -30,
+          "stamina": -15
+        }
+      }
+    },
+    {
+      "id": "ch01_n2",
+      "chapter": "ch01",
+      "scene": "world_coast_vista",
+      "text": "A shortcut would save you some walking.",
+      "text_vi": "Một lối tắt sẽ đỡ tốn sức đi bộ.",
+      "tone": "deadpan",
+      "params": {
+        "action": "walk",
+        "npcEvent": "off",
+        "label": "NEON COAST",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "prop": "none"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "survival": {}
+    },
+    {
+      "id": "ch02_n3",
+      "chapter": "ch02",
+      "scene": "world_rome_street",
+      "text": "You land in Rome. The injury comes with you.",
+      "text_vi": "Bạn sang La Mã. Vết thương vẫn còn.",
+      "tone": "deadpan",
+      "params": {
+        "action": "idle",
+        "npcEvent": "off",
+        "label": "ROME",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "prop": "none"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "survival": {}
+    },
+    {
+      "id": "ch02_n4",
+      "chapter": "ch02",
+      "scene": "world_rome_vista",
+      "text": "You use your only medkit. Much better.",
+      "text_vi": "Bạn dùng hộp thuốc duy nhất. Đỡ hơn hẳn.",
+      "tone": "deadpan",
+      "params": {
+        "action": "inspect",
+        "npcEvent": "off",
+        "label": "ROME",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "prop": "none"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "survival": {
+        "use": [
+          {
+            "item": "medkit",
+            "delta": {
+              "hp": 25
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ch03_n5",
+      "chapter": "ch03",
+      "scene": "world_ruins_street",
+      "text": "At the diner, you finally find some water.",
+      "text_vi": "Ở quán ăn, cuối cùng bạn tìm được nước.",
+      "tone": "deadpan",
+      "params": {
+        "action": "drink",
+        "npcEvent": "off",
+        "label": "SECTOR 13",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "prop": "bottle"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "survival": {
+        "delta": {
+          "water": 25
+        }
+      }
+    },
+    {
+      "id": "ch03_n6",
+      "chapter": "ch03",
+      "scene": "world_ruins_lane",
+      "text": "New world. Same body. Still one delivery to go.",
+      "text_vi": "Thế giới mới. Vẫn là cơ thể đó. Còn một đơn giao nữa.",
+      "tone": "deadpan",
+      "params": {
+        "action": "walk",
+        "npcEvent": "off",
+        "label": "SECTOR 13",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "prop": "none"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45,
+      "survival": {}
+    }
+  ]
+}

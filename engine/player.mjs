@@ -1,3 +1,4 @@
+import {showSurvival} from './survival-hud.mjs';
 // Player: createPlayer(canvas) -> { load(timeline), render(f), timeline }. Also exposes window.setup / window.renderFrame for the node renderer.
 import './text_fit.mjs';
 import { makeCast, charImage } from './characters.mjs';
@@ -225,6 +226,7 @@ export function createPlayer(canvas, opts = {}) {
       if (pb > 0) { const fw = beat.words && beat.words.length ? beat.words[0].f0 : Math.round(beat.t0 * TL.fps), dd = S.f - fw;
         if (dd < 0) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.fillStyle = '#000'; c2.fillRect(0, 0, W, H); return; }
         if (dd < 10) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = `rgba(255,255,255,${(1 - dd / 10).toFixed(3)})`; c2.fillRect(0, 0, W, H); } }
+      if (beat.survivalFrame) showSurvival(c2, S);
       if (P.subtitles && !noSubs) subtitles(c2, S);
     },
   };

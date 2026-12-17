@@ -106,7 +106,7 @@ function setEpisode(ep, { keepVoices = false } = {}) {
  const sel=$('chapter5'),old=sel.dataset.project===projKey(ep)?sel.value:'';
  sel.dataset.project=projKey(ep);sel.replaceChildren(new Option('Cả tập',''));
  if(!SHORT())for(const c of ep.chapters)if(ep.beats.some(b=>b.chapter===c.id))sel.add(new Option(c.title_vi||c.title||c.id,c.id,false,c.id===old));
- audit5();
+ audit5();updateSurvivalToggle();
 }
 const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {} };
 // projects: the episode being edited lives in empire_ep; the others (e.g. a Short next to the long episode) in empire_projects
@@ -243,7 +243,7 @@ function renderCards() {
               const tl=timeline();
               await loadPlayer();
               if(player.timeline===tl&&el.isConnected)draw(tl.beats[i].f0+Math.floor((tl.beats[i].f1-tl.beats[i].f0)*.55))
-            })
+            },EP.meta.survival)
           }catch(e){delete panel.dataset.ready;vmsg('Không mở được bảng thế giới · '+e.message)}
         };
         el.append(panel)
@@ -645,6 +645,21 @@ function worldsDemo(version, label, file, hint){
 }
 const demo84=worldsDemo('V8.4','🌍 V8.4 · Giao pizza qua 3 thế giới','samples/Worlds-V8.4.json','Mở 🌍 dưới mỗi câu để đổi thế giới và hành động. Mẫu chưa tạo giọng.');
 const demo85=worldsDemo('V8.5','👥 V8.5 · NPC phản ứng qua 3 thế giới','samples/NPC-V8.5.json','Bấm 🌍 dưới từng câu → Phản ứng NPC. Chọn Tắt để so cùng cảnh. Mẫu chưa tạo giọng.');
+const demo86=worldsDemo('V8.6','❤️ V8.6 · Giữ chỉ số qua cảnh','samples/Survival-V8.6.json','Mở 🌍 để sửa mức thay đổi. Mẫu: mất 30 HP, sang La Mã vẫn 70, dùng thuốc lên 95.');
+const survivalToggle=document.createElement('button');
+survivalToggle.disabled=true;
+panel75.before(survivalToggle);
+function updateSurvivalToggle(){
+ survivalToggle.textContent=EP?.meta?.survival?'Tắt hiển thị chỉ số sinh tồn':'Bật hiển thị chỉ số sinh tồn';
+ if(EP?.meta?.survival?.hud===false)survivalToggle.textContent='Bật hiển thị chỉ số sinh tồn';
+}
+survivalToggle.onclick=()=>{
+ if(busy||job||testing6||liveMic||!EP)return;
+ const settings=EP.meta.survival;
+ if(!settings)EP.meta.survival={stats:{hp:{start:100,max:100},stamina:{start:80,max:100},water:{start:50,max:100}}};
+ else settings.hud=settings.hud===false;
+ persist();renderCards();changed();updateSurvivalToggle();
+};
 const buttons75=panel75.querySelectorAll('button');
 for(const btn of buttons75)btn.onclick=async()=>{
  if(busy||job||testing6||liveMic)return alert('Đợi tác vụ hiện tại hoàn tất.');
@@ -949,5 +964,5 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=survivalToggle.disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

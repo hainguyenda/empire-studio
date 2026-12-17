@@ -1,3 +1,4 @@
+import {applySurvival,initialSurvival,survivalConfig} from './survival.mjs';
 // episode.json (+ optional word timings) -> timeline the player draws. Pure: runs in the browser and in node.
 // words: [{word, start, end}] in seconds for the whole episode (or the chosen chapter), e.g. from align.mjs.
 export const WPS = 2.55, PAUSE = 0.3, LEAD = 3;      // LEAD: events fire 3 frames before their word
@@ -12,6 +13,12 @@ export function bake(ep, { words = null, chapter = null } = {}) {
   const fps = ep.meta.fps || 30, beats = ep.beats.filter(b => !chapter || b.chapter === chapter);
   let t = 0.4, wi = 0; const stats = { ...ep.initial_stats };
   if (chapter) for (const b of ep.beats) { if (b.chapter === chapter) break; for (const [k, v] of Object.entries(b.stats_delta || {})) stats[k] = (stats[k] || 0) + v; }
+  const config = survivalConfig(ep.meta?.survival);
+  let current = config && initialSurvival(config);
+  if(config && chapter) for(const b of ep.beats){
+    if(b.chapter===chapter)break;
+    current=applySurvival(config,current,b.survival).after;
+  }
   const out = [];
   for (const b of beats) {
     const ws = splitWords(b.text).map(w => ({ w, n: norm(w) }));
@@ -29,7 +36,9 @@ export function bake(ep, { words = null, chapter = null } = {}) {
     const before = { ...stats }; for (const [k, v] of Object.entries(b.stats_delta || {})) stats[k] = (stats[k] || 0) + v;
     const events = (b.anchors || []).map(a => { let k = 0; const hit = ws.find(x => x.n === norm(a.at[0]) && ++k === (a.at[1] || 1));
       return { ...a, f: Math.max(0, Math.round((hit ? hit.s : t0) * fps) - LEAD), missing: !hit }; });
-    out.push({ ...b, before, after: { ...stats }, t0, t1, words: ws.map(x => ({ w: x.w, f0: Math.round(x.s * fps), f1: Math.round(x.e * fps) })), events });
+    const survivalFrame=config ? applySurvival(config,current,b.survival) : null;
+    if(survivalFrame)current=survivalFrame.after;
+    out.push({ ...b, ...(survivalFrame ? {survivalFrame} : {}), before, after: { ...stats }, t0, t1, words: ws.map(x => ({ w: x.w, f0: Math.round(x.s * fps), f1: Math.round(x.e * fps) })), events });
   }
   out.forEach((b, i) => { b.f0 = i === 0 ? 0 : Math.round((b.t0 - (+(b.params && b.params.pre_black) || 0)) * fps) - 2; });   // a pre_black line starts with its black screen
   const short = ep.meta?.format === 'short', endF = out.length ? Math.round((out[out.length - 1].t1 + (short ? 0.4 : 0.9)) * fps) : fps;

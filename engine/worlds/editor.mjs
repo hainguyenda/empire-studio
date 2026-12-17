@@ -1,6 +1,7 @@
 import {choices,worlds} from './choices.mjs';
 import {npcModes} from './npc.mjs';
-export function editor(panel,b,update){
+import {survivalConfig,survivalLabels} from '../../core/survival.mjs';
+export function editor(panel,b,update,mode){
  const fields=document.createElement('div');
  fields.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;padding:8px 0';
  panel.append(fields);
@@ -26,6 +27,16 @@ export function editor(panel,b,update){
        if(key==='action'||key==='guest'||key==='prop'||key==='response'){delete p.chase;delete p.handoff}
      }
      update()
+   }
+ }
+ const config=survivalConfig(mode);
+ if(config){
+   for(const key of Object.keys(config.stats)){
+     const el=document.createElement('input');el.type='number';el.min=-9999;el.max=9999;el.step=1;
+     el.value=b.survival?.delta?.[key]??0;field('Đổi '+survivalLabels[key],el);
+     el.onchange=()=>{const s=b.survival||={};const d=s.delta||={};const n=el.valueAsNumber;
+       if(Number.isFinite(n)&&n!==0)d[key]=Math.max(-9999,Math.min(9999,Math.round(n)));else delete d[key];
+       el.value=d[key]??0;update()};
    }
  }
  for(const [key,label] of [['label','Nhãn địa điểm'],['sign','Lời trên hình']]){

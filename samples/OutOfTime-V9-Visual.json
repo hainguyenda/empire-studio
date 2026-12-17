@@ -909,7 +909,8 @@
         "hud": true,
         "delta": {
           "time": -5
-        }
+        },
+        "displayAtStart": true
       },
       "anchors": [],
       "characters": [],

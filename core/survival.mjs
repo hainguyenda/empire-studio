@@ -35,7 +35,7 @@ export function applySurvival(config, before, input){
   if(!(items[k]>0)){warnings.push('Không có '+k+' để dùng');continue;}
   items[k]--; delta(effect.delta);
  }
- const at=Number.isFinite(input?.at)?limit(input.at,.08,.9):.38;
+ const at=input?.displayAtStart===true?0:Number.isFinite(input?.at)?limit(input.at,.08,.9):.38;
  return {before,after:{stats,items},at,warnings};
 }
 

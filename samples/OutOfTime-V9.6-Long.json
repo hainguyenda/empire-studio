@@ -1736,7 +1736,8 @@
         "hud": false,
         "delta": {
           "time": -24
-        }
+        },
+        "displayAtStart": true
       },
       "anchors": [],
       "characters": [],

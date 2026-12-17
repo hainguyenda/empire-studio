@@ -19,7 +19,8 @@ assert.deepEqual([...new Set(e.beats.map(b=>b.speaker))].length,3);
 assert.ok(e.beats.filter(b=>b.params?.dressing).length>=40);
 for(const ep of [e,read('OutOfTime-V9-Visual')]){
  const b=bake(ep).beats.find(b=>b.params?.blocking==='show_timer'), timer=b.survivalFrame;
- assert.notEqual(clockDisplay(timer,timer.at-.001),'06:00');
+ assert.equal(timer.at,0); // speech describes a value already reached before the shot
+ assert.notEqual(clockDisplay(timer,-.001),'06:00');
  assert.equal(clockDisplay(timer,timer.at),'06:00');
  const c=bake(ep).beats.find(b=>b.params?.blocking==='flip_clock').survivalFrame;
  assert.equal(clockDisplay(c,c.at),'30:00');

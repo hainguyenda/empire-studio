@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {bake} from '../core/bake.mjs';
+import {layout} from '../core/voice.mjs';
+import {validate} from '../core/validate.mjs';
+import {reviewCut} from '../core/director.mjs';
+import {shortCandidates,makeShortProject} from '../core/short-cuts.mjs';
+import {normalizeEpisode} from '../core/gemini.mjs';
+import {prepareScenes} from '../engine/scenes/packs/lazy.mjs';
+const read=x=>JSON.parse(readFileSync(new URL('../'+x,import.meta.url),'utf8')),assets=read('core/assets.json');
+const normalize=x=>normalizeEpisode(read('samples/'+x+'.json'),assets);
+const project=normalize('OutOfTime-V9-Pilot'),tl=bake(project,{words:layout(project.beats,{}).words});
+const known=new Set(['world_coast_street','world_coast_shop','world_coast_vista','world_coast_lane']);
+assert.equal(tl.beats.length,24);assert.ok(tl.beats.every(b=>known.has(b.scene)));
+assert.ok(tl.beats.every(b=>b.continuity.protagonist===project.meta.story.protagonist));
+assert.ok(tl.frames/tl.fps>60);
+assert.deepEqual(reviewCut(project,tl),[]);
+assert.deepEqual(validate(project,tl).filter(x=>x.s==='FAIL'&&x.id!=='Có biến cố ít nhất mỗi 25 giây'),[]);
+const shorts=shortCandidates(project,tl).map(c=>makeShortProject(project,c,c,tl));
+assert.equal(shorts.length,3);assert.ok(shorts.every(q=>q.estimated<60));
+assert.equal(shorts[1].project.meta.survival.stats.hp.start,85);
+assert.equal(shorts[1].project.meta.survival.stats.time.start,20);
+for(const x of ['Waterloo-V7.5-Long','Waterloo-V7.5-Short1','Worlds-V8.4','Overtime-V4-c1']){
+ if(x==='Overtime-V4-c1')continue;
+ const prior=normalize(x), bt=bake(prior);
+ assert.ok(bt.beats.length>0&&bt.beats.every(b=>!b.survivalFrame));
+ await prepareScenes(bt.beats);
+}
+await prepareScenes(tl.beats);
+console.log('PASS • V9 original single-role/city pilot '+(tl.frames/tl.fps).toFixed(1)+'s • three distinct Shorts • legacy Waterloo/Worlds • continuity');

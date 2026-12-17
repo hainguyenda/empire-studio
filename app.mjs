@@ -92,7 +92,7 @@ async function track() {
   return finish(RAW);
 }
 let refreshT = 0;
-function refresh() { clearTimeout(refreshT); refreshT = setTimeout(async () => { renderGates(); audit5(); updVoiceInfo(); await loadPlayer(); draw(+$('seek').value || 0); updYT(); }, 60); }
+function refresh() { clearTimeout(refreshT); refreshT = setTimeout(async () => { renderGates(); audit5(); updVoiceInfo(); await loadPlayer(); draw(+$('seek').value || 0); updYT(); if(typeof updateProductionStatus==='function')updateProductionStatus(); }, 60); }
 
 // ---------------- episode ----------------
 function setEpisode(ep, { keepVoices = false } = {}) {
@@ -109,7 +109,7 @@ function setEpisode(ep, { keepVoices = false } = {}) {
  const sel=$('chapter5'),old=sel.dataset.project===projKey(ep)?sel.value:'';
  sel.dataset.project=projKey(ep);sel.replaceChildren(new Option('Cả tập',''));
  if(!SHORT())for(const c of ep.chapters)if(ep.beats.some(b=>b.chapter===c.id))sel.add(new Option(c.title_vi||c.title||c.id,c.id,false,c.id===old));
- audit5();updateSurvivalToggle();if(preflight?.open)renderCutReview();if(shortWorkshop?.open)renderShortWorkshop();
+ audit5();updateSurvivalToggle();if(preflight?.open)renderCutReview();if(shortWorkshop?.open)renderShortWorkshop();updateProductionStatus();
 }
 const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {} };
 // projects: the episode being edited lives in empire_ep; the others (e.g. a Short next to the long episode) in empire_projects
@@ -738,6 +738,31 @@ function renderShortWorkshop(){
  }
 }
 shortWorkshop.ontoggle=()=>{if(shortWorkshop.open)renderShortWorkshop();};
+const demo90=worldsDemo('V9.0','🎬 V9.0 · Tập mẫu tái sinh 1986','samples/OutOfTime-V9-Pilot.json','Tập mẫu thử quy trình, chưa có giọng. Mở Quy trình OutOfTime để kiểm tra từng bước.');
+const workflow=document.createElement('details');
+workflow.className='panel';
+workflow.innerHTML='<summary style="cursor:pointer">🎬 V9.0 · Quy trình OutOfTime</summary><p class="hint">Tỉnh dậy trong một thân phận → đặt mục tiêu → trả giá cho lựa chọn → chốt tập.</p><div id="production-steps" class="row wrap"></div><p id="production-state" role="status"></p>';
+panel75.before(workflow);
+function openProductionPart(tab){
+ if(!EP?.beats?.length)return;
+ if(tab==='story'){$('ep-title').scrollIntoView({block:'start'});return;}
+ if(tab==='voice'){$('gen-all').scrollIntoView({block:'center'});return;}
+ if(tab==='review'){preflight.open=true;renderCutReview();preflight.scrollIntoView({block:'start'});return;}
+ if(tab==='short'){shortWorkshop.open=true;renderShortWorkshop();shortWorkshop.scrollIntoView({block:'start'});return;}
+ if(tab==='export'){$('exp-go').scrollIntoView({block:'center'});}
+}
+for(const [key,label] of [['story','1. Xem kịch bản'],['voice','2. Nghe thử giọng'],['review','3. Soát tập'],['short','4. Tách Short'],['export','5. Tới nút xuất']]){
+ const btn=document.createElement('button');btn.type='button';btn.textContent=label;
+ btn.onclick=()=>openProductionPart(key);$('production-steps').append(btn);
+}
+function updateProductionStatus(){
+ if(!workflow.open||!EP?.beats?.length)return;
+ const t=timeline(), voiced=FULL?EP.beats.length:Object.keys(okBufs()).length;
+ const issues=reviewCut(EP,t).length;
+ $('production-state').textContent=(SHORT()?'Short 9:16':'Tập dài 16:9')+' · '+EP.beats.length+' câu · '+fmt(t.frames/t.fps)
+   +' · giọng '+voiced+'/'+EP.beats.length+' · '+issues+' cảnh báo dựng'+(SHORT()?'':' · '+shortCandidates(EP,t).length+' đoạn Short');
+}
+workflow.ontoggle=updateProductionStatus;
 const survivalToggle=document.createElement('button');
 survivalToggle.disabled=true;
 panel75.before(survivalToggle);
@@ -1056,5 +1081,5 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

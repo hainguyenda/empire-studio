@@ -1,3 +1,4 @@
+import {drawStoryDressing} from "./story-dressing.mjs";
 import {actor} from './actor.mjs';
 import {paintBlockingSet,itemCard,repairBell,seat} from './blocking-sets.mjs';
 import {WORLD_BLOCKING,isWorldBlocking} from '../../core/world-blocking.mjs';
@@ -43,6 +44,7 @@ export function drawBlocking(g,world,p,t,info){
  const note=(x,y,z=1,angle=0,more={})=>prop('route',x,y,z,angle,more);
  const backdrop={...p,doorOpen:k==='return_letter'?.56*hcue(.25,.44):k==='point_address'?.57:0};
  paintBlockingSet(g,loc,backdrop,t,u);
+ if(p.dressing)drawStoryDressing(g,world,p,t,u);
 
  if(k==='wake_bench'||k==='sit_bench'||k==='wear_jacket'){
   seat(g);

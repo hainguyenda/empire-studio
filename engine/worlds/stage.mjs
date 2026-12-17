@@ -1,3 +1,4 @@
+import {drawStoryDressing} from "./story-dressing.mjs";
 import {drawBlocking} from './blocking.mjs';
 import {actor,item} from './actor.mjs';
 import {paintNPCs} from './npc.mjs';
@@ -50,6 +51,7 @@ function stage(id,background,c,t,p,info){
  for(let j=0;j<26;j++)oval(j*281%960,379+j*83%132,4+j%19,1.7,'#30143039');
  if(id==='rome')for(const h of [392,421,499])line('#7e3f3355',3,0,h,960,h);
  if(p.layout==='lane')for(let k=0;k<3;k++){rect(790+k*45,354+k*12,84,69,'#995436',5,ink);line('#f3a661',6,801+k*45,362+k*12,859+k*45,408+k*12)}
+ if(p.dressing)drawStoryDressing(g,id,p,t,u);
  if(p.atmosphere&&p.atmosphere!=='off')paintWeather(g,p.atmosphere,t,0);
  const framing=shotFrame(p.shot,p.framing),close=framing==='close',guest=p.guest!=='none'&&p.guest,wide=framing==='wide';
  let z=close?2.94:wide?1.04:framing==='pair'?1.57:1.69;

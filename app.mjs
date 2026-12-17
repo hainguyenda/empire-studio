@@ -786,6 +786,7 @@ function updateProductionStatus(){
 }
 workflow.ontoggle=updateProductionStatus;
 const demo92=worldsDemo('V9.2','Tập mẫu tái sinh · Hành động thật','samples/OutOfTime-V9-Visual.json','Mẫu hành động thật: ghế, áo, thẻ, cửa, phong bì và đồng hồ. Mở 🌍 trên từng câu để đối chiếu.');
+const demo96=worldsDemo('V9.6','Tái Sinh 1986 · Bản dài 7 phút','samples/OutOfTime-V9.6-Long.json','Mẫu 96 câu: kiểm tra cảnh trước, sau đó tạo giọng Kokoro hoặc tách Short.');
 const survivalToggle=document.createElement('button');
 survivalToggle.disabled=true;
 panel75.before(survivalToggle);
@@ -833,7 +834,7 @@ const extras=document.createElement('details');
 extras.className='panel studio-drawer';
 extras.innerHTML='<summary>Mẫu cũ và cài đặt</summary><div class="studio-extra-buttons"></div>';
 const extrasButtons=extras.querySelector('.studio-extra-buttons');
-extrasButtons.append(demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
+extrasButtons.append(demo96,demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
 local6.querySelector('summary').textContent='Giọng đọc trên máy';
 extras.append(local6,panel75,top5);
 const studioPanels=[workflow,preflight,shortWorkshop,extras];
@@ -1141,5 +1142,5 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=demo92.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=demo92.disabled=demo96.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

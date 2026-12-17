@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {bake} from '../core/bake.mjs';
+import {reviewCut} from '../core/director.mjs';
+import {validate} from '../core/validate.mjs';
+import {shortCandidates,makeShortProject} from '../core/short-cuts.mjs';
+const read=name=>JSON.parse(readFileSync(new URL('../samples/'+name+'.json',import.meta.url),'utf8'));
+for(const name of ['OutOfTime-V9-Visual','OutOfTime-V9.6-Long']){
+  const e=read(name),t=bake(e);
+  assert.deepEqual(validate(e,t).filter(g=>g.s!=='PASS'),[]);
+  assert.deepEqual(reviewCut(e,t),[]);
+}
+const e=read('OutOfTime-V9.6-Long'), tl=bake(e);
+assert.equal(e.beats.length,96);
+assert.ok(tl.frames/tl.fps>=360&&tl.frames/tl.fps<=480);
+assert.deepEqual([...new Set(e.beats.map(b=>b.speaker))].length,3);
+assert.ok(e.beats.filter(b=>b.params?.dressing).length>=40);
+const cuts=shortCandidates(e,tl).slice(0,3);
+assert.deepEqual(cuts.map(c=>[c.a+1,c.b+1]),[[1,6],[33,41],[64,72]]);
+const before=JSON.stringify(e);
+for(const c of cuts){
+ const {project,estimated}=makeShortProject(e,c,{hook:c.hook,payoff:c.payoff},tl);
+ assert.equal(project.meta.format,'short');
+ assert.equal(project.meta.short_layout,'adaptive');
+ assert.ok(estimated<60);
+ assert.deepEqual(project.beats.map(b=>b.text),e.beats.slice(c.a,c.b+1).map(b=>b.text));
+}
+assert.equal(JSON.stringify(e),before);
+console.log('PASS • 96 bilingual beats, 3 free voices, 3 adaptive story cuts, 6–8 minute timing and no preflight findings');

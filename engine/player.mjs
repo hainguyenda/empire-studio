@@ -215,7 +215,7 @@ export function createPlayer(canvas, opts = {}) {
       }
       c2.save(); c2.translate(W / 2 + cam.dx, H / 2 + cam.dy); c2.rotate(cam.rot || 0); c2.scale(cam.z, cam.z); c2.translate(-W / 2, -H / 2);
       const snow = beat.params && beat.params.weather === 'snow' && SNOW_GROUND[beat.scene] && typeof CanvasRenderingContext2D !== 'undefined';
-      globalThis.EMPIRE_HEADS = []; globalThis.EMPIRE_FOCUS_BOUNDS=null; globalThis.__EMPIRE_IN_SCENE = true;   // heads drawn this frame (stamps avoid them, engine/text_fit.mjs)
+      globalThis.EMPIRE_HEADS = []; globalThis.__EMPIRE_IN_SCENE = true;   // heads drawn this frame (stamps avoid them, engine/text_fit.mjs)
       try { if (scene) { if (snow) withSnow(c2, beat.scene, () => scene(c2, S)); else scene(c2, S); } else throw new Error('missing scene ' + beat.scene); }
       catch (e) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#400'; c2.fillRect(0, 0, W, H); c2.fillStyle = '#fff'; c2.font = `bold 50px ${FONT}`; c2.fillText(beat.id + ': ' + e.message, 80, 200); }
       finally { globalThis.__EMPIRE_IN_SCENE = false; }

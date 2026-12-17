@@ -1,0 +1,3752 @@
+{
+  "meta": {
+    "language": "en",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "preview_subtitles": true,
+    "title": "Reborn as the Night Courier | Neon Coast, 1986",
+    "episode_id": "outoftime_v96_neon_coast_1986",
+    "title_vi": "Tái Sinh 1986: Người giao thư ca đêm",
+    "chapter_card": "none",
+    "sound": "classic",
+    "era": "classic",
+    "shortCuts": [
+      {
+        "from": 1,
+        "to": 6,
+        "title": "I Woke Up a Day Late | Neon Coast, 1986",
+        "hook": "I WOKE UP IN 1986. MY JOB WAS ALREADY LATE.",
+        "payoff": "My shift started yesterday."
+      },
+      {
+        "from": 33,
+        "to": 41,
+        "title": "I Signed My Own Warning | Neon Coast, 1986",
+        "hook": "THE COURIER FOUND A WARNING IN HIS OWN HANDWRITING",
+        "payoff": "I left the slot. The crowd came first."
+      },
+      {
+        "from": 64,
+        "to": 72,
+        "title": "The Empty Envelope | Neon Coast, 1986",
+        "hook": "WHY DID I CARRY AN EMPTY ENVELOPE THROUGH A FLOOD?",
+        "payoff": "I delivered the whole block."
+      }
+    ],
+    "story": {
+      "protagonist": "night courier",
+      "premise": "A modern courier wakes up in 1986 as the only person who can get a waterfront block above the tide.",
+      "world": "Neon Coast",
+      "year": 1986
+    },
+    "survival": {
+      "stats": {
+        "time": {
+          "start": 30,
+          "max": 30
+        },
+        "hp": {
+          "start": 100,
+          "max": 100
+        }
+      },
+      "items": {
+        "dispatch": 1
+      }
+    },
+    "speaker_names": {
+      "woman": "June",
+      "general": "Mick"
+    },
+    "voices": {
+      "woman": {
+        "kokoro": "af_bella"
+      },
+      "general": {
+        "kokoro": "bm_george"
+      }
+    },
+    "short_layout": "adaptive"
+  },
+  "initial_stats": {
+    "gold": 0,
+    "food": 1,
+    "army": 0,
+    "morale": 100
+  },
+  "map": {
+    "regions": {
+      "home": {
+        "label": "HOME",
+        "color": "#888",
+        "poly": [
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.35,
+            0.48
+          ]
+        ]
+      },
+      "north": {
+        "label": "NORTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.22,
+            0.08
+          ],
+          [
+            0.78,
+            0.06
+          ],
+          [
+            0.8,
+            0.28
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.25,
+            0.3
+          ]
+        ]
+      },
+      "west": {
+        "label": "WEST",
+        "color": "#888",
+        "poly": [
+          [
+            0.06,
+            0.3
+          ],
+          [
+            0.25,
+            0.3
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.35,
+            0.48
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.08,
+            0.72
+          ]
+        ]
+      },
+      "south": {
+        "label": "SOUTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.74,
+            0.62
+          ],
+          [
+            0.8,
+            0.86
+          ],
+          [
+            0.42,
+            0.92
+          ],
+          [
+            0.3,
+            0.78
+          ]
+        ]
+      }
+    },
+    "home": "home",
+    "capitals": {
+      "home": [
+        0.49,
+        0.5
+      ],
+      "north": [
+        0.52,
+        0.18
+      ],
+      "west": [
+        0.18,
+        0.52
+      ],
+      "south": [
+        0.58,
+        0.78
+      ]
+    }
+  },
+  "cast": {},
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "The Shift That Started Yesterday",
+      "title_vi": "Ca trực bắt đầu từ hôm qua"
+    },
+    {
+      "id": "ch02",
+      "index": 2,
+      "title": "The Wrong Address",
+      "title_vi": "Sai địa chỉ"
+    },
+    {
+      "id": "ch03",
+      "index": 3,
+      "title": "A Note in My Handwriting",
+      "title_vi": "Lời nhắn bằng nét chữ của tôi"
+    },
+    {
+      "id": "ch04",
+      "index": 4,
+      "title": "Get Them Moving",
+      "title_vi": "Đưa mọi người lên dốc"
+    },
+    {
+      "id": "ch05",
+      "index": 5,
+      "title": "What Was in the Envelope?",
+      "title_vi": "Trong phong thư có gì?"
+    },
+    {
+      "id": "ch06",
+      "index": 6,
+      "title": "The Next Shift",
+      "title_vi": "Ca trực tiếp theo"
+    }
+  ],
+  "beats": [
+    {
+      "id": "nc86_001",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "I woke on a diner bench. The wall calendar said nineteen eighty-six.",
+      "text_vi": "Tôi tỉnh dậy trên ghế dài trong quán ăn. Lịch treo tường ghi năm 1986.",
+      "tone": "dramatic",
+      "params": {
+        "location": "diner",
+        "blocking": "wake_bench",
+        "shot": "wide",
+        "action": "wake",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": "unconscious",
+        "after": "awake in 1986"
+      }
+    },
+    {
+      "id": "nc86_002",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "I pulled on the blue courier jacket folded beside me.",
+      "text_vi": "Tôi mặc chiếc áo khoác giao thư màu xanh được gấp bên cạnh.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "blocking": "wear_jacket",
+        "shot": "medium",
+        "action": "pick",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner",
+        "object": "jacket"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "jacket"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_003",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "The badge said NIGHT COURIER. The photograph was my face.",
+      "text_vi": "Thẻ ghi NGƯỜI GIAO THƯ CA ĐÊM. Ảnh trên đó là mặt tôi.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "blocking": "show_badge",
+        "shot": "close",
+        "action": "gasp",
+        "face": "panic",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner",
+        "object": "badge",
+        "noteHeading": "NIGHT COURIER"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "badge"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_004",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "I stepped outside. Even the taxi meters clicked instead of blinking.",
+      "text_vi": "Tôi bước ra ngoài. Đồng hồ tính tiền taxi kêu lách cách chứ không nhấp nháy.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "blocking": "exit_diner",
+        "shot": "wide",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_005",
+      "chapter": "ch01",
+      "scene": "world_coast_lane",
+      "text": "My route card gave me thirty minutes to deliver one envelope.",
+      "text_vi": "Thẻ lộ trình cho tôi ba mươi phút để giao một phong thư.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "blocking": "show_route",
+        "shot": "wide",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street",
+        "object": "route",
+        "noteHeading": "ROUTE CARD",
+        "noteLine": "DELIVER BEFORE 00:00"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "route",
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": "no route",
+        "after": "30-minute delivery deadline"
+      }
+    },
+    {
+      "id": "nc86_006",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "Under the deadline: SHIFT STARTED YESTERDAY. I'd just woken up.",
+      "text_vi": "Bên dưới hạn chót ghi: CA TRỰC BẮT ĐẦU TỪ HÔM QUA. Tôi vừa mới tỉnh dậy mà.",
+      "tone": "dramatic",
+      "params": {
+        "location": "street",
+        "blocking": "show_deadline",
+        "shot": "close",
+        "action": "stare",
+        "face": "calm",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street",
+        "object": "route",
+        "noteHeading": "DEADLINE",
+        "noteLine": "SHIFT STARTED YESTERDAY"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "route"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": "new shift",
+        "after": "shift already started yesterday"
+      }
+    },
+    {
+      "id": "nc86_007",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "I turned back. June was standing in the doorway, holding my coffee.",
+      "text_vi": "Tôi quay lại. June đứng ở cửa, tay cầm ly cà phê của tôi.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_008",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "No coffee until your hand stops shaking, Sam. What's on the card?",
+      "text_vi": "Tay cậu hết run rồi hẵng uống, Sam. Trên thẻ ghi gì?",
+      "tone": "deadpan",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "woman"
+    },
+    {
+      "id": "nc86_009",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "Sam. That was the name on the badge, not mine.",
+      "text_vi": "Sam. Đó là tên trên thẻ, đâu phải tên tôi.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_010",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "Mick's repair shop. Don't ask him to sign unless he takes it.",
+      "text_vi": "Xưởng sửa chữa của Mick. Đừng bảo ông ấy ký nếu chưa nhận thư.",
+      "tone": "dramatic",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "woman",
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "unknown recipient",
+        "after": "do not sign unless Mick takes the envelope"
+      }
+    },
+    {
+      "id": "nc86_011",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "Across the road, someone was teaching a kid to whistle.",
+      "text_vi": "Bên kia đường, có người đang dạy một đứa nhỏ huýt sáo.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "quay_low",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_012",
+      "chapter": "ch01",
+      "scene": "world_coast_lane",
+      "text": "In my old life, deliveries ended with a photograph on a phone.",
+      "text_vi": "Kiếp trước, giao xong một món hàng chỉ cần chụp ảnh bằng điện thoại.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_013",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "Here, the only proof I'd been anywhere was a stranger's word.",
+      "text_vi": "Ở đây, chỉ lời xác nhận của người lạ mới chứng minh được tôi đã đến.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "no proof of delivery",
+        "after": "must obtain a witness"
+      }
+    },
+    {
+      "id": "nc86_014",
+      "chapter": "ch01",
+      "scene": "world_coast_vista",
+      "text": "I found the repair shop's sign four streets down, past the quay.",
+      "text_vi": "Tôi thấy biển xưởng sửa chữa cách bốn con phố, qua bến tàu.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "quay_low",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_015",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "A ferry had just let out. I went straight into the crowd.",
+      "text_vi": "Phà vừa cập bến, khách ùa ra. Tôi lao thẳng vào đám đông.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "run",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "quay_low",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_016",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "The kid flattened himself against a newspaper stand as I passed.",
+      "text_vi": "Thằng bé nép sát quầy báo khi tôi chạy qua.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "blocking": "run_crowd",
+        "shot": "medium",
+        "action": "run",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "yield",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "newspaper_stand",
+        "actorName": "SAM",
+        "locationName": "Harbor Street",
+        "object": "letter"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "letter"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_017",
+      "chapter": "ch02",
+      "scene": "world_coast_lane",
+      "text": "My boot slipped off the curb. I caught the envelope, not myself.",
+      "text_vi": "Giày tôi trượt khỏi mép vỉa hè. Tôi chụp được phong thư, còn mình thì ngã.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "blocking": "slip_hold",
+        "shot": "medium",
+        "action": "fall",
+        "face": "panic",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane",
+        "object": "letter"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "letter",
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {
+          "hp": -8
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "upright, running",
+        "after": "fallen, with sealed letter still in hand"
+      }
+    },
+    {
+      "id": "nc86_018",
+      "chapter": "ch02",
+      "scene": "world_coast_lane",
+      "text": "I checked its wax seal before I checked my bleeding knee.",
+      "text_vi": "Tôi kiểm tra dấu sáp trên thư trước cả cái đầu gối rớm máu.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_019",
+      "chapter": "ch02",
+      "scene": "world_coast_street",
+      "text": "The kid I nearly knocked over matched my pace without saying anything.",
+      "text_vi": "Thằng bé suýt bị tôi đụng ngã lẳng lặng đi ngang nhịp với tôi.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "limp",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "newspaper_stand",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_020",
+      "chapter": "ch02",
+      "scene": "world_coast_vista",
+      "text": "He pointed me toward a side lane, then darted back to the quay.",
+      "text_vi": "Nó chỉ tôi sang ngõ bên, rồi chạy vụt về phía bến tàu.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "main street route",
+        "after": "shortcut into side lane"
+      }
+    },
+    {
+      "id": "nc86_021",
+      "chapter": "ch02",
+      "scene": "world_coast_lane",
+      "text": "I took his shortcut. The sea ran under the grates beside me.",
+      "text_vi": "Tôi đi đường tắt nó chỉ. Nước biển chảy dưới các song chắn bên đường.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "limp",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "quay_rising",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_022",
+      "chapter": "ch02",
+      "scene": "world_coast_lane",
+      "text": "I reached Mick's repair shop. The lights were out behind the shutter.",
+      "text_vi": "Tôi tới xưởng sửa chữa của Mick. Sau cửa cuốn, đèn đã tắt.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "blocking": "arrive_repair",
+        "shot": "medium",
+        "action": "knock",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop",
+        "object": "letter"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "letter",
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_023",
+      "chapter": "ch02",
+      "scene": "world_coast_shop",
+      "text": "I knocked low. Something scraped along the other side of the shutter.",
+      "text_vi": "Tôi gõ vào chân cửa. Bên kia có tiếng vật gì cọ trên nền.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "shot": "medium",
+        "action": "knock",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_024",
+      "chapter": "ch02",
+      "scene": "world_coast_shop",
+      "text": "Mick opened it a handspan and pushed my envelope straight back.",
+      "text_vi": "Mick hé cửa chừng một gang tay rồi đẩy trả ngay phong thư.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "blocking": "return_letter",
+        "shot": "medium",
+        "action": "give",
+        "face": "calm",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop",
+        "object": "letter",
+        "visitorName": "MICK",
+        "owner": "hero",
+        "contactCue": [
+          "pushed",
+          1
+        ]
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "letter",
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "transfer",
+        "before": "letter offered to Mick",
+        "after": "refused and returned to courier"
+      }
+    },
+    {
+      "id": "nc86_025",
+      "chapter": "ch02",
+      "scene": "world_coast_shop",
+      "text": "I'd have to open it to sign for it. That's not our deal.",
+      "text_vi": "Muốn ký nhận thì tôi phải bóc thư. Ta không thỏa thuận như thế.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "general"
+    },
+    {
+      "id": "nc86_026",
+      "chapter": "ch02",
+      "scene": "world_coast_lane",
+      "text": "I'd never made a deal with Mick. Apparently Sam had.",
+      "text_vi": "Tôi chưa từng thỏa thuận gì với Mick. Chắc Sam thì có.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_027",
+      "chapter": "ch02",
+      "scene": "world_coast_shop",
+      "text": "He reached under the shutter and tapped the return address: June's diner.",
+      "text_vi": "Ông luồn tay qua khe cửa và gõ vào địa chỉ người gửi: quán June.",
+      "tone": "dramatic",
+      "params": {
+        "location": "repair",
+        "blocking": "point_address",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop",
+        "object": "route",
+        "visitorName": "MICK",
+        "noteHeading": "RETURN ADDRESS",
+        "noteLine": "JUNE'S DINER"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "route"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "expected delivery address",
+        "after": "dispatch originated at June’s diner"
+      }
+    },
+    {
+      "id": "nc86_028",
+      "chapter": "ch02",
+      "scene": "world_coast_shop",
+      "text": "You told me to send you back if the lantern turned red.",
+      "text_vi": "Cậu dặn tôi bảo cậu quay lại nếu đèn chuyển đỏ.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "general"
+    },
+    {
+      "id": "nc86_029",
+      "chapter": "ch02",
+      "scene": "world_coast_street",
+      "text": "A red light blinked above the old porthouse at the end of the block.",
+      "text_vi": "Đèn đỏ nhấp nháy trên nhà điều hành cảng cũ cuối phố.",
+      "tone": "dramatic",
+      "params": {
+        "location": "alarm",
+        "blocking": "show_alarm",
+        "shot": "wide",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Old Porthouse"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "normal harbor light",
+        "after": "red flood warning"
+      }
+    },
+    {
+      "id": "nc86_030",
+      "chapter": "ch02",
+      "scene": "world_coast_lane",
+      "text": "Mick pointed at a brown line high on the shop wall.",
+      "text_vi": "Mick chỉ một vệt nâu cao trên tường xưởng.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "water_mark",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_031",
+      "chapter": "ch02",
+      "scene": "world_coast_shop",
+      "text": "That line's the last high tide. Tonight the harbor gate won't close.",
+      "text_vi": "Vệt đó là mực nước triều lần trước. Tối nay cửa chắn nước của cảng không đóng được.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "dressing": "water_mark",
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "general"
+    },
+    {
+      "id": "nc86_032",
+      "chapter": "ch02",
+      "scene": "world_coast_vista",
+      "text": "I could see water creeping over the bottom step of the quay.",
+      "text_vi": "Tôi thấy nước đang bò qua bậc thấp nhất của bến tàu.",
+      "tone": "dramatic",
+      "params": {
+        "location": "alarm",
+        "shot": "wide",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "quay_rising",
+        "actorName": "SAM",
+        "locationName": "Old Porthouse"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "dry quay steps",
+        "after": "water covers the lowest step"
+      }
+    },
+    {
+      "id": "nc86_033",
+      "chapter": "ch03",
+      "scene": "world_coast_lane",
+      "text": "I turned the route slip over, leaving the envelope sealed.",
+      "text_vi": "Tôi lật thẻ lộ trình lại, vẫn để nguyên niêm phong thư.",
+      "tone": "dramatic",
+      "params": {
+        "location": "lane",
+        "blocking": "flip_letter",
+        "shot": "medium",
+        "action": "take",
+        "face": "calm",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane",
+        "object": "route",
+        "noteHeading": "WARNING",
+        "noteLine": "CLEAR THE BLOCK BEFORE THE SIREN",
+        "noteSignature": "KAI"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "route",
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "route card face up",
+        "after": "route card reversed; wax untouched"
+      }
+    },
+    {
+      "id": "nc86_034",
+      "chapter": "ch03",
+      "scene": "world_coast_lane",
+      "text": "CLEAR THE BLOCK BEFORE THE SIREN. The signature was mine, not Sam's.",
+      "text_vi": "SƠ TÁN CẢ KHU PHỐ TRƯỚC KHI CÒI HÚ. Chữ ký là của tôi, không phải Sam.",
+      "tone": "dramatic",
+      "params": {
+        "location": "lane",
+        "blocking": "show_warning",
+        "shot": "close",
+        "action": "gasp",
+        "face": "panic",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane",
+        "object": "route",
+        "noteHeading": "WARNING",
+        "noteLine": "CLEAR THE BLOCK BEFORE THE SIREN",
+        "noteSignature": "KAI"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "route"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "dispatch instructions",
+        "after": "block must clear before siren"
+      }
+    },
+    {
+      "id": "nc86_035",
+      "chapter": "ch03",
+      "scene": "world_coast_shop",
+      "text": "I recognized the crooked loop I'd put on a thousand receipts.",
+      "text_vi": "Tôi nhận ra cái nét móc lệch từng ký trên cả nghìn biên nhận.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_036",
+      "chapter": "ch03",
+      "scene": "world_coast_shop",
+      "text": "Last night, you only had time to say, read the other side.",
+      "text_vi": "Đêm qua cậu chỉ kịp dặn tôi một câu: đọc mặt sau.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "general"
+    },
+    {
+      "id": "nc86_037",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "Whatever I'd done last night, I had let the crowd stay.",
+      "text_vi": "Dù đêm qua đã làm gì, tôi cũng đã để đám đông ở lại.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_038",
+      "chapter": "ch03",
+      "scene": "world_coast_vista",
+      "text": "Across the street was a delivery slot. Behind me, the ferry crowd.",
+      "text_vi": "Bên kia đường là khe nhận thư. Sau lưng tôi là đám khách xuống phà.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "blocking": "choose_path",
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "delivery_slot",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "one apparent destination",
+        "after": "slot versus ferry crowd"
+      }
+    },
+    {
+      "id": "nc86_039",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "I shouted over the jukebox. Only the kid from the quay turned.",
+      "text_vi": "Tôi hét át tiếng máy hát. Chỉ thằng bé ở bến tàu quay lại.",
+      "tone": "excited",
+      "params": {
+        "location": "street",
+        "blocking": "call_crowd",
+        "shot": "medium",
+        "action": "wave",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "stare",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "newspaper_stand",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_040",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "Six minutes remained. I could reach the slot in ten seconds.",
+      "text_vi": "Còn sáu phút. Tôi có thể chạy tới khe nhận thư trong mười giây.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "blocking": "show_timer",
+        "shot": "close",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "delivery_slot",
+        "actorName": "SAM",
+        "locationName": "Harbor Street",
+        "object": "clock"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "clock"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {
+          "time": -24
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": 30,
+        "after": 6
+      }
+    },
+    {
+      "id": "nc86_041",
+      "chapter": "ch03",
+      "scene": "world_coast_lane",
+      "text": "I put the envelope inside my jacket and stepped away from the slot.",
+      "text_vi": "Tôi cất thư vào trong áo rồi quay lưng lại với khe nhận.",
+      "tone": "dramatic",
+      "params": {
+        "location": "street",
+        "blocking": "choose_crowd",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "delivery_slot",
+        "actorName": "SAM",
+        "locationName": "Harbor Street",
+        "object": "route"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "route"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "headed for delivery slot",
+        "after": "chooses to warn the crowd"
+      }
+    },
+    {
+      "id": "nc86_042",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "I waved the kid over. He looked down at my scraped knee.",
+      "text_vi": "Tôi vẫy thằng bé lại. Nó nhìn xuống đầu gối trầy của tôi.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "wave",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_043",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "I pointed out the red lantern. He stopped grinning at my limp.",
+      "text_vi": "Tôi chỉ ngọn đèn đỏ. Nó thôi cười cái dáng đi cà nhắc của tôi.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "quay_rising",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_044",
+      "chapter": "ch03",
+      "scene": "world_coast_vista",
+      "text": "I showed him the high steps and sent him to find June.",
+      "text_vi": "Tôi chỉ lối bậc thang lên chỗ cao rồi bảo nó đi tìm June.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "evacuation",
+        "before": "kid at lower quay",
+        "after": "sent up the steps to June"
+      }
+    },
+    {
+      "id": "nc86_045",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "The ferry crowd was queuing for another boat. The timetable still promised one.",
+      "text_vi": "Đám đông đang xếp hàng chờ chuyến phà khác. Bảng giờ vẫn ghi còn một chuyến.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "quay_low",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_046",
+      "chapter": "ch03",
+      "scene": "world_coast_lane",
+      "text": "I couldn't argue with everybody. I needed to get somebody moving first.",
+      "text_vi": "Tôi không thể cãi với từng người. Phải khiến ai đó chịu đi trước.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "shout to whole crowd",
+        "after": "persuade someone to lead"
+      }
+    },
+    {
+      "id": "nc86_047",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "I caught the eye of a woman with a sleeping baby.",
+      "text_vi": "Tôi bắt gặp ánh mắt một phụ nữ đang ôm đứa bé ngủ.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "wave",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "quay_rising",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_048",
+      "chapter": "ch03",
+      "scene": "world_coast_vista",
+      "text": "When she saw the water at the quay, she took the first step uphill.",
+      "text_vi": "Thấy nước tràn lên bến, chị bước lên con dốc trước tiên.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "evacuation",
+        "before": "woman waiting by ferry",
+        "after": "woman moves uphill"
+      }
+    },
+    {
+      "id": "nc86_049",
+      "chapter": "ch04",
+      "scene": "world_coast_street",
+      "text": "The man behind her grabbed her bag and followed without asking why.",
+      "text_vi": "Người phía sau xách giúp túi rồi đi theo, không hỏi vì sao.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "wave",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_050",
+      "chapter": "ch04",
+      "scene": "world_coast_shop",
+      "text": "Mugs down, everyone. Front door to the steps. Don't go through the kitchen.",
+      "text_vi": "Đặt ly xuống nào. Ra cửa trước rồi lên bậc thang. Đừng đi qua bếp.",
+      "tone": "excited",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "woman"
+    },
+    {
+      "id": "nc86_051",
+      "chapter": "ch04",
+      "scene": "world_coast_shop",
+      "text": "June stood in the doorway, counting each person who came out.",
+      "text_vi": "June đứng ngay cửa, đếm từng người bước ra.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_052",
+      "chapter": "ch04",
+      "scene": "world_coast_street",
+      "text": "I ran the lower sidewalk, pointing stragglers toward her line.",
+      "text_vi": "Tôi chạy dọc vỉa hè thấp, chỉ những người tụt lại nhập vào hàng của June.",
+      "tone": "excited",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "run",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "evacuation",
+        "before": "stragglers below steps",
+        "after": "directed to June’s evacuation route"
+      }
+    },
+    {
+      "id": "nc86_053",
+      "chapter": "ch04",
+      "scene": "world_coast_street",
+      "text": "One man refused to leave his bike chained to the railing.",
+      "text_vi": "Một người nhất quyết không bỏ chiếc xe đạp đang khóa vào lan can.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "quay_rail",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_054",
+      "chapter": "ch04",
+      "scene": "world_coast_lane",
+      "text": "I pointed past him. The other end of the railing was underwater.",
+      "text_vi": "Tôi chỉ qua vai anh ta. Đầu bên kia của lan can đã chìm.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "quay_rail_high",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "man waiting beside bike",
+        "after": "shown rising water above railing"
+      }
+    },
+    {
+      "id": "nc86_055",
+      "chapter": "ch04",
+      "scene": "world_coast_street",
+      "text": "He left the bike and reached down to help a neighbor on the steps.",
+      "text_vi": "Anh ta bỏ xe, cúi xuống đỡ một người hàng xóm lên bậc thang.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "run",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_056",
+      "chapter": "ch04",
+      "scene": "world_coast_vista",
+      "text": "The red light blinked faster. There were two minutes left.",
+      "text_vi": "Đèn đỏ chớp nhanh hơn. Chỉ còn hai phút.",
+      "tone": "auto",
+      "params": {
+        "location": "alarm",
+        "shot": "wide",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Old Porthouse"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {
+          "time": -4
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": 6,
+        "after": 2
+      }
+    },
+    {
+      "id": "nc86_057",
+      "chapter": "ch04",
+      "scene": "world_coast_street",
+      "text": "Then I spotted the kid running down the hill, against the line.",
+      "text_vi": "Rồi tôi thấy thằng bé chạy từ trên dốc xuống, ngược dòng người.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "wave",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_058",
+      "chapter": "ch04",
+      "scene": "world_coast_lane",
+      "text": "He pointed to the shutter. Mick was still inside the shop.",
+      "text_vi": "Nó chỉ cửa cuốn. Mick vẫn còn trong xưởng.",
+      "tone": "dramatic",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "Mick thought safe",
+        "after": "Mick trapped behind shutter"
+      }
+    },
+    {
+      "id": "nc86_059",
+      "chapter": "ch04",
+      "scene": "world_coast_shop",
+      "text": "Mick lifted the shutter an inch before it jammed again.",
+      "text_vi": "Mick nhấc cửa lên được một chút thì nó lại kẹt.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "shot": "medium",
+        "action": "knock",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_060",
+      "chapter": "ch04",
+      "scene": "world_coast_shop",
+      "text": "Upstairs, Sam. Third window. I'll come out onto the landing.",
+      "text_vi": "Lên trên đi, Sam. Cửa sổ thứ ba. Tôi sẽ ra chiếu nghỉ.",
+      "tone": "auto",
+      "params": {
+        "location": "repair",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "dressing": "back_steps",
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "general"
+    },
+    {
+      "id": "nc86_061",
+      "chapter": "ch04",
+      "scene": "world_coast_lane",
+      "text": "I climbed the back steps and waited beside the third window.",
+      "text_vi": "Tôi leo cầu thang sau nhà và chờ bên cửa sổ thứ ba.",
+      "tone": "excited",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "run",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "back_steps",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "evacuation",
+        "before": "street below",
+        "after": "safe landing at third window"
+      }
+    },
+    {
+      "id": "nc86_062",
+      "chapter": "ch04",
+      "scene": "world_coast_shop",
+      "text": "Mick got a hand through. I took it and pulled.",
+      "text_vi": "Mick thò được một bàn tay qua. Tôi nắm lấy và kéo.",
+      "tone": "excited",
+      "params": {
+        "location": "repair",
+        "shot": "medium",
+        "action": "give",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "back_steps",
+        "actorName": "SAM",
+        "locationName": "Mick's Repair Shop"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "transfer",
+        "before": "Mick trapped inside",
+        "after": "courier pulls Mick through window"
+      }
+    },
+    {
+      "id": "nc86_063",
+      "chapter": "ch04",
+      "scene": "world_coast_vista",
+      "text": "The kid waved us uphill, copying me, except he didn't limp.",
+      "text_vi": "Thằng bé vẫy chúng tôi lên dốc, bắt chước tôi, chỉ khác là nó không cà nhắc.",
+      "tone": "excited",
+      "params": {
+        "location": "street",
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_064",
+      "chapter": "ch04",
+      "scene": "world_coast_street",
+      "text": "I made one last pass. Not a soul was left below us.",
+      "text_vi": "Tôi chạy kiểm tra lần cuối. Bên dưới không còn một bóng người.",
+      "tone": "excited",
+      "params": {
+        "location": "street",
+        "blocking": "clear_street",
+        "shot": "wide",
+        "action": "run",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "flee",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "evacuation",
+        "before": "last people still below",
+        "after": "no one left on lower street"
+      }
+    },
+    {
+      "id": "nc86_065",
+      "chapter": "ch05",
+      "scene": "world_coast_vista",
+      "text": "The siren finally sounded. It was loud enough to shake the shop signs.",
+      "text_vi": "Còi cuối cùng cũng hú. Tiếng còi làm cả mấy tấm biển cửa hàng rung lên.",
+      "tone": "auto",
+      "params": {
+        "location": "alarm",
+        "blocking": "show_clear",
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Old Porthouse",
+        "object": "clock"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "clock"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {
+          "time": -2
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "evacuation underway",
+        "after": "siren sounds after street clears"
+      }
+    },
+    {
+      "id": "nc86_066",
+      "chapter": "ch05",
+      "scene": "world_coast_street",
+      "text": "Water climbed the curb and carried the empty bike down the block.",
+      "text_vi": "Nước tràn qua lề, cuốn chiếc xe đạp không người dọc cả khu phố.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "flood_bike",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_067",
+      "chapter": "ch05",
+      "scene": "world_coast_vista",
+      "text": "Nobody cheered. For a few seconds we just listened to the water.",
+      "text_vi": "Không ai reo. Trong vài giây, tất cả chỉ nghe tiếng nước.",
+      "tone": "auto",
+      "params": {
+        "location": "alarm",
+        "shot": "wide",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "street_flood",
+        "actorName": "SAM",
+        "locationName": "Old Porthouse"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_068",
+      "chapter": "ch05",
+      "scene": "world_coast_shop",
+      "text": "Back at June's counter, Mick finally held out his hand for the envelope.",
+      "text_vi": "Về tới quầy của June, Mick cuối cùng cũng chìa tay nhận thư.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "blocking": "accept_letter",
+        "shot": "medium",
+        "action": "give",
+        "face": "calm",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner",
+        "object": "letter",
+        "visitorName": "MICK",
+        "owner": "hero",
+        "contactCue": [
+          "envelope",
+          1
+        ]
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "letter",
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "transfer",
+        "before": "sealed in courier’s possession",
+        "after": "Mick accepts sealed letter"
+      }
+    },
+    {
+      "id": "nc86_069",
+      "chapter": "ch05",
+      "scene": "world_coast_shop",
+      "text": "He stamped DELIVERED and cracked the wax. The envelope was empty.",
+      "text_vi": "Ông đóng dấu ĐÃ GIAO rồi bẻ sáp. Phong thư trống không.",
+      "tone": "dramatic",
+      "params": {
+        "location": "diner",
+        "blocking": "show_stamp",
+        "shot": "close",
+        "action": "give",
+        "face": "calm",
+        "prop": "note",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner",
+        "object": "stamp",
+        "visitorName": "MICK",
+        "noteLine": "DELIVERED"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "stamp"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "stamped envelope sealed",
+        "after": "empty envelope revealed"
+      }
+    },
+    {
+      "id": "nc86_070",
+      "chapter": "ch05",
+      "scene": "world_coast_shop",
+      "text": "It needed a deadline, not a letter. Last night you asked me for one.",
+      "text_vi": "Thứ cậu cần là hạn chót, không phải thư. Đêm qua cậu nhờ tôi đặt giờ.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "general"
+    },
+    {
+      "id": "nc86_071",
+      "chapter": "ch05",
+      "scene": "world_coast_lane",
+      "text": "I'd been carrying a receipt for a job I hadn't done yet.",
+      "text_vi": "Tôi đã mang theo biên nhận cho một việc mình còn chưa làm.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_072",
+      "chapter": "ch05",
+      "scene": "world_coast_shop",
+      "text": "You didn't deliver the envelope, Sam. You delivered the whole block.",
+      "text_vi": "Cậu đâu có giao thư, Sam. Cậu đưa cả khu phố đến chỗ an toàn.",
+      "tone": "dramatic",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "speaker": "general",
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "envelope thought to be delivery",
+        "after": "people were the delivery"
+      }
+    },
+    {
+      "id": "nc86_073",
+      "chapter": "ch05",
+      "scene": "world_coast_street",
+      "text": "I counted the people through the diner window, one face at a time.",
+      "text_vi": "Tôi đếm người qua cửa sổ quán, nhìn từng khuôn mặt một.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_074",
+      "chapter": "ch05",
+      "scene": "world_coast_shop",
+      "text": "Same number as last night? Don't tell me. Just count them again.",
+      "text_vi": "Bằng số người đêm qua à? Đừng nói. Cứ đếm lại đi.",
+      "tone": "deadpan",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "woman"
+    },
+    {
+      "id": "nc86_075",
+      "chapter": "ch05",
+      "scene": "world_coast_shop",
+      "text": "June held the door while the kid went out to count with me.",
+      "text_vi": "June giữ cửa cho thằng bé ra ngoài đếm cùng tôi.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "evacuation",
+        "before": "crowd presumed safe",
+        "after": "June helps send kid to check headcount"
+      }
+    },
+    {
+      "id": "nc86_076",
+      "chapter": "ch05",
+      "scene": "world_coast_vista",
+      "text": "He counted the man who'd lost his bike. Twice, to make him laugh.",
+      "text_vi": "Nó đếm cả anh mất xe đạp. Đếm hai lần để chọc anh cười.",
+      "tone": "auto",
+      "params": {
+        "location": "alarm",
+        "shot": "wide",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Old Porthouse"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_077",
+      "chapter": "ch05",
+      "scene": "world_coast_street",
+      "text": "Sam's name was still on my badge. It didn't feel borrowed now.",
+      "text_vi": "Trên thẻ vẫn là tên Sam. Giờ tôi không còn thấy như đang mượn tên ai.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_078",
+      "chapter": "ch05",
+      "scene": "world_coast_shop",
+      "text": "I sat on that same bench. My coffee had finally stopped steaming.",
+      "text_vi": "Tôi ngồi xuống chiếc ghế dài cũ. Ly cà phê cuối cùng đã hết bốc hơi.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "blocking": "sit_bench",
+        "shot": "wide",
+        "action": "sit",
+        "face": "calm",
+        "prop": "none",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_079",
+      "chapter": "ch05",
+      "scene": "world_coast_shop",
+      "text": "The clock flashed zero. Then the display jumped back to thirty minutes.",
+      "text_vi": "Đồng hồ chớp số không. Rồi màn hình nhảy lại ba mươi phút.",
+      "tone": "dramatic",
+      "params": {
+        "location": "diner",
+        "blocking": "flip_clock",
+        "shot": "close",
+        "action": "stare",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner",
+        "object": "clock"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "clock"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {
+          "time": 30
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": 0,
+        "after": 30,
+        "reason": "The same half-hour time loop restarts after the siren."
+      }
+    },
+    {
+      "id": "nc86_080",
+      "chapter": "ch05",
+      "scene": "world_coast_lane",
+      "text": "I turned it face down. The warning had worked once. What hadn't?",
+      "text_vi": "Tôi úp đồng hồ xuống. Lời cảnh báo đã cứu được người một lần. Còn sót chuyện gì?",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "clock face visible",
+        "after": "chooses to ignore clock and check unresolved risk"
+      }
+    },
+    {
+      "id": "nc86_081",
+      "chapter": "ch06",
+      "scene": "world_coast_shop",
+      "text": "June spread a street map on the bench and set my mug on one corner.",
+      "text_vi": "June trải bản đồ phố lên ghế dài, lấy ly của tôi chặn một góc.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_082",
+      "chapter": "ch06",
+      "scene": "world_coast_shop",
+      "text": "Start with the houses behind the laundromat. Nobody there can see the lantern.",
+      "text_vi": "Bắt đầu ở mấy nhà sau tiệm giặt. Từ đó chẳng ai thấy được đèn báo.",
+      "tone": "deadpan",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "dressing": "laundromat",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "woman"
+    },
+    {
+      "id": "nc86_083",
+      "chapter": "ch06",
+      "scene": "world_coast_lane",
+      "text": "The backs of those houses faced the tide, not the diner.",
+      "text_vi": "Mặt sau dãy nhà quay ra phía nước triều, không quay về quán ăn.",
+      "tone": "dramatic",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "tenement",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "lantern assumed visible across block",
+        "after": "rear houses cannot see lantern"
+      }
+    },
+    {
+      "id": "nc86_084",
+      "chapter": "ch06",
+      "scene": "world_coast_street",
+      "text": "I looked out. The water was gone. The bike stood back at the railing.",
+      "text_vi": "Tôi nhìn ra. Nước đã rút. Chiếc xe lại nằm cạnh lan can.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "quay_rail",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_085",
+      "chapter": "ch06",
+      "scene": "world_coast_vista",
+      "text": "The incoming ferry swung around the pier again, like film running backward.",
+      "text_vi": "Chuyến phà lại vòng qua cầu tàu, như một đoạn phim đang tua ngược.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "quay_low",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_086",
+      "chapter": "ch06",
+      "scene": "world_coast_street",
+      "text": "It was the same half hour. This time, the kid waved first.",
+      "text_vi": "Vẫn nửa tiếng ấy lặp lại. Lần này thằng bé vẫy tay trước.",
+      "tone": "dramatic",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": "flood aftermath",
+        "after": "same half hour begins again"
+      }
+    },
+    {
+      "id": "nc86_087",
+      "chapter": "ch06",
+      "scene": "world_coast_shop",
+      "text": "I checked the route slip. My old warning was still there.",
+      "text_vi": "Tôi xem thẻ lộ trình. Lời cảnh báo cũ vẫn còn đó.",
+      "tone": "auto",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_088",
+      "chapter": "ch06",
+      "scene": "world_coast_shop",
+      "text": "If I forget again, put my coffee under the lamp. I'll know.",
+      "text_vi": "Nếu tôi lại quên, đặt ly cà phê của tôi dưới đèn. Tôi sẽ hiểu.",
+      "tone": "deadpan",
+      "params": {
+        "location": "diner",
+        "shot": "medium",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "offscreen": true,
+        "actorName": "SAM",
+        "locationName": "June's Diner"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "speaker": "woman"
+    },
+    {
+      "id": "nc86_089",
+      "chapter": "ch06",
+      "scene": "world_coast_lane",
+      "text": "I wrote June's name next to mine. We needed more than one witness.",
+      "text_vi": "Tôi viết tên June cạnh tên mình. Chúng tôi cần nhiều hơn một người nhớ chuyện này.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "propLabel": "DISPATCH",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "dispatch"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "warning known by only courier",
+        "after": "June listed as another witness"
+      }
+    },
+    {
+      "id": "nc86_090",
+      "chapter": "ch06",
+      "scene": "world_coast_vista",
+      "text": "The kid pointed out a steep ramp the grownups never used.",
+      "text_vi": "Thằng bé chỉ một lối dốc mà người lớn chẳng bao giờ đi.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_091",
+      "chapter": "ch06",
+      "scene": "world_coast_street",
+      "text": "I crossed toward the laundromat while the pavement was still dry.",
+      "text_vi": "Tôi băng qua đường đến tiệm giặt khi mặt đường còn khô.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "run",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "laundromat",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_092",
+      "chapter": "ch06",
+      "scene": "world_coast_lane",
+      "text": "At the first house, I knocked before there was anything to see.",
+      "text_vi": "Tôi gõ cửa căn nhà đầu tiên, trước khi có dấu hiệu gì để họ nhìn thấy.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "knock",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "tenement",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27,
+      "narrativeEvent": {
+        "kind": "evacuation",
+        "before": "rear house unwarned",
+        "after": "courier knocks before water arrives"
+      }
+    },
+    {
+      "id": "nc86_093",
+      "chapter": "ch06",
+      "scene": "world_coast_lane",
+      "text": "No answer. The first time around, I would've gone to the next door.",
+      "text_vi": "Không ai đáp. Ở lần đầu, hẳn tôi đã bỏ sang nhà kế bên.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "tenement",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_094",
+      "chapter": "ch06",
+      "scene": "world_coast_street",
+      "text": "This time, the kid waited beside me, and I knocked again.",
+      "text_vi": "Lần này, thằng bé đứng chờ cạnh tôi, và tôi gõ thêm lần nữa.",
+      "tone": "auto",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "wave",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 4,
+        "atmosphere": "off",
+        "dressing": "tenement",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_095",
+      "chapter": "ch06",
+      "scene": "world_coast_lane",
+      "text": "A woman inside asked if the road to the ferry was safe.",
+      "text_vi": "Một phụ nữ bên trong hỏi đường ra phà có an toàn không.",
+      "tone": "auto",
+      "params": {
+        "location": "lane",
+        "shot": "medium",
+        "action": "knock",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "tenement",
+        "actorName": "SAM",
+        "locationName": "Quay Lane"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.27
+    },
+    {
+      "id": "nc86_096",
+      "chapter": "ch06",
+      "scene": "world_coast_street",
+      "text": "I told her we knew a better way. And this time, I did.",
+      "text_vi": "Tôi bảo chị rằng chúng tôi biết đường tốt hơn. Lần này, tôi thật sự biết.",
+      "tone": "dramatic",
+      "params": {
+        "location": "street",
+        "shot": "medium",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "dressing": "high_steps",
+        "actorName": "SAM",
+        "locationName": "Harbor Street"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.54,
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "resident expects to head for the ferry",
+        "after": "resident has a safer way uphill"
+      }
+    }
+  ]
+}

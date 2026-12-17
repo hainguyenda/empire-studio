@@ -655,15 +655,17 @@ const preflight=document.createElement('details');
 preflight.className='panel';
 preflight.innerHTML='<summary style="cursor:pointer">Soát trước khi xuất</summary><p class="hint">Tìm lỗi có dữ liệu để đối chiếu: vai, người nói, đạo cụ, cảnh lặp và giọng chưa tạo. Không tự sửa kịch bản.</p><button type="button" id="cut-review" disabled>Kiểm tra tập hiện tại</button><p role="status" id="cut-status"></p><div id="cut-issues"></div>';
 panel75.before(preflight);
+const visualCount=issues=>issues.filter(x=>['visual','continuity'].includes(x.category)&&x.level!=='suggestion').length;
 function renderCutReview(){
  const out=$('cut-issues');out.replaceChildren();
  if(!EP?.beats?.length){$('cut-status').textContent='Chưa có kịch bản để kiểm tra.';return;}
  const ready=new Set(Object.keys(okBufs()));
  const issues=reviewCut(EP,timeline(),{voiced:ready,fullAudio:!!FULL});
- $('cut-status').textContent=issues.length?issues.length+' điểm cần xem lại.':'Không thấy lỗi theo các quy tắc đang bật; vẫn nên xem bản dựng.';
+ const missing=issues.filter(x=>x.code==='voice').length, visual=visualCount(issues);
+ $('cut-status').textContent=visual+' vấn đề hình ảnh / nối cảnh · '+(issues.length-visual-missing)+' lưu ý khác · '+missing+' câu chưa có giọng. Vẫn nên xem lại bản dựng.';
  for(const item of issues.slice(0,100)){
    const line=document.createElement('p'),btn=document.createElement('button'),note=document.createElement('span');
-   btn.type='button';btn.textContent='Câu '+(item.i+1)+' →';note.textContent=' '+item.msg;
+   btn.type='button';btn.textContent='Câu '+(item.i+1)+' →';note.textContent=' '+item.msg+(item.advice?' Cách sửa: '+item.advice:'');
    btn.onclick=()=>{
     const b=EP.beats[item.i];if(!b)return;
     if(COLLAPSED.delete(b.chapter)){saveCollapsed();renderCards();}
@@ -778,7 +780,7 @@ for(const [key,label] of [['story','1. Xem kịch bản'],['voice','2. Nghe th�
 function updateProductionStatus(){
  if(!workflow.open||!EP?.beats?.length)return;
  const t=timeline(), voiced=FULL?EP.beats.length:Object.keys(okBufs()).length;
- const issues=reviewCut(EP,t).length;
+ const issues=visualCount(reviewCut(EP,t));
  $('production-state').textContent=(SHORT()?'Short 9:16':'Tập dài 16:9')+' · '+EP.beats.length+' câu · '+fmt(t.frames/t.fps)
    +' · giọng '+voiced+'/'+EP.beats.length+' · '+issues+' cảnh báo dựng'+(SHORT()?'':' · '+shortCandidates(EP,t).length+' đoạn Short');
 }

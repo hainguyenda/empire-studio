@@ -1,4 +1,6 @@
 import { PACKS } from '../engine/scenes/packs/catalog.mjs';
+import {longestEventGap} from './significant-events.mjs';
+import {shotRuns,usesBlocking} from './director.mjs';
 const PACK_LIST = PACKS.flatMap(pk => pk.scenes);
 // Gates on a baked timeline before rendering. Pure. keys: { outfits, hair, hats, gear, faces } sets of known asset keys (optional).
 export const SCENES = ['office_isekai', 'throne_hall', 'empire_map', 'stats_dashboard', 'king_meme_closeup', 'council_office_split', 'army_march', 'battle_clash', 'battle_topdown', 'village_market', 'war_camp', 'diplomacy_envoy', 'crisis_decree', 'time_transition', 'map_dialogue', 'newspaper_spin', 'siege_wall', 'sea_fleet', 'senate_chaos', 'org_chart', 'gag_cutaway', 'royal_group_chat', 'treasury_vault', 'spy_alley', 'dungeon_exile', 'tech_blueprint', 'disaster_crisis', 'victory_triumph',
@@ -13,8 +15,13 @@ export const HUB_NAMES = {royal_zoom_call: "Họp Zoom 4 Đế Chế", empire_st
 export function validate(ep, tl, keys = null) {
   const B = tl.beats, R = [], fps = tl.fps, gate = (id, ok, warn, msg) => R.push({ id, s: ok ? 'PASS' : warn ? 'WARN' : 'FAIL', msg });
   const bad = B.filter(b => !ALL_SCENES.includes(b.scene)); gate('Cảnh hợp lệ', !bad.length, false, bad.map(b => `${b.id}: ${b.scene}`).join(', ') || `${B.length} câu đều có cảnh`);
-  let run = 1, worst = 1, at = ''; B.forEach((b, i) => { run = i && b.scene === B[i - 1].scene ? run + 1 : 1; if (run > worst) { worst = run; at = b.id; } });
-  gate('Không lặp cảnh', worst <= 3, worst === 4, `dài nhất ${worst} câu liền (${at})`);
+  let run = 1, worst = 1, at = '';
+  const signatures=usesBlocking(ep,B)?shotRuns(B,{blocking:true}):null;
+  B.forEach((b,i)=>{
+    run=signatures?signatures[i]:i&&b.scene===B[i-1].scene?run+1:1;
+    if(run>worst){worst=run;at=b.id;}
+  });
+  gate('Không lặp cảnh', worst <= 3, worst === 4, `dài nhất ${worst} câu liền${at?' ('+at+')':''}`);
   const miss = B.flatMap(b => b.events.filter(e => e.missing).map(e => `${b.id}: "${e.at[0]}"`)); gate('Từ neo có trong câu', !miss.length, false, miss.join(', ') || 'đủ');
   const short = ep.meta && ep.meta.format === 'short';   // a Short: the scenes draw the king themselves, no office-metaphor quota
   const worlds=B.length>0&&B.every(b=>b.scene.startsWith('world_'));
@@ -32,9 +39,8 @@ export function validate(ep, tl, keys = null) {
       if (c.hair && !keys.hair.has(c.hair)) m.push(`${w}.hair=${c.hair}`); if (c.hat && !keys.hats.has(c.hat)) m.push(`${w}.hat=${c.hat}`); if (c.gear && !keys.gear.has(c.gear)) m.push(`${w}.gear=${c.gear}`); }
     for (const b of B) for (const c of b.characters || []) { if (c.face && c.face !== 'standard' && !keys.faces.has(c.face)) m.push(`${b.id} face=${c.face}`); const who = (c.who || '').replace('@alt', ''); if (!ep.cast[who]) m.push(`${b.id} who=${c.who}`); }
     gate('Nhân vật / trang phục có thật', !m.length, false, [...new Set(m)].slice(0, 8).join(', ') || 'đủ'); }
-  const hot = B.filter(b => b.stats_delta || b.office_metaphor || ['king_meme_closeup', 'empire_map', 'stats_dashboard'].includes(b.scene) || b.events.some(e => e.event === 'stamp')).map(b => b.f0 / fps);
-  let gap = 0; [0, ...hot, tl.frames / fps].forEach((t, i, a) => { if (i) gap = Math.max(gap, t - a[i - 1]); });
-  gate('Có biến cố ít nhất mỗi 25 giây', gap <= 25, gap <= 32, `đoạn yên ắng dài nhất ${gap.toFixed(1)} giây`);
+  const gap=longestEventGap(tl);
+  gate('Có biến cố ít nhất mỗi 25 giây', gap.status==='PASS', gap.status==='WARN', `đoạn yên ắng dài nhất ${gap.seconds.toFixed(1)} giây`);
   const len = B.filter(b => (b.f1 - b.f0) / fps > 10 || (b.f1 - b.f0) / fps < 1.2); gate('Độ dài mỗi câu 1,2–10 giây', !len.length, len.length <= 3, len.map(b => `${b.id}: ${((b.f1 - b.f0) / fps).toFixed(1)}s`).join(', ') || 'đều ổn');
   if(ep.meta?.survival){
     const issues=B.flatMap(b=>b.survivalFrame?.warnings.map(x=>b.id+': '+x)||[]);

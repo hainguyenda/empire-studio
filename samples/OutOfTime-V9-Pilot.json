@@ -327,7 +327,12 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "identity unknown",
+        "after": "courier badge shows the hero’s face"
+      }
     },
     {
       "id": "v9s4",
@@ -388,7 +393,12 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": "deadline unknown",
+        "after": "delivery has a thirty-minute deadline"
+      }
     },
     {
       "id": "v9s6",
@@ -417,7 +427,12 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": "assumed today’s shift",
+        "after": "the route card reveals the shift began yesterday"
+      }
     },
     {
       "id": "v9s7",
@@ -481,7 +496,13 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": 30,
+        "after": 20,
+        "evidence": "Fall on the wet curb costs ten minutes."
+      }
     },
     {
       "id": "v9s9",
@@ -539,7 +560,11 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "transfer",
+        "evidence": "The mechanic refuses to open the dispatch and returns it."
+      }
     },
     {
       "id": "v9s11",
@@ -600,7 +625,12 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "unnoticed alarm",
+        "after": "red warning light blinks above the end of the street"
+      }
     },
     {
       "id": "v9s13",
@@ -664,7 +694,12 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "ordinary envelope",
+        "after": "instruction to evacuate before the siren is revealed"
+      }
     },
     {
       "id": "v9s15",
@@ -755,7 +790,13 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": 11,
+        "after": 6,
+        "evidence": "Only six minutes remain to reach the delivery slot."
+      }
     },
     {
       "id": "v9s18",
@@ -816,7 +857,12 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "evacuation",
+        "before": "a few people still in the street",
+        "after": "courier guides the last people out"
+      }
     },
     {
       "id": "v9s20",
@@ -847,7 +893,12 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "evacuation in progress",
+        "after": "the street is empty before the siren sounds"
+      }
     },
     {
       "id": "v9s21",
@@ -879,7 +930,12 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "transfer",
+        "before": "courier holds dispatch",
+        "after": "mechanic accepts it and marks delivery complete"
+      }
     },
     {
       "id": "v9s22",
@@ -968,7 +1024,13 @@
       },
       "anchors": [],
       "characters": [],
-      "pause": 0.65
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": 0,
+        "after": 30,
+        "reason": "Intentional end-of-story time loop: after the delivery completes, the same shift clock resets; the courier turns it over."
+      }
     }
   ]
 }

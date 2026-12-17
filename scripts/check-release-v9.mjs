@@ -15,7 +15,8 @@ assert.equal(tl.beats.length,24);assert.ok(tl.beats.every(b=>known.has(b.scene))
 assert.ok(tl.beats.every(b=>b.continuity.protagonist===project.meta.story.protagonist));
 assert.ok(tl.frames/tl.fps>60);
 assert.deepEqual(reviewCut(project,tl),[]);
-assert.deepEqual(validate(project,tl).filter(x=>x.s==='FAIL'&&x.id!=='Có biến cố ít nhất mỗi 25 giây'),[]);
+assert.deepEqual(validate(project,tl).filter(x=>x.s==='FAIL'),[]);
+assert.equal(validate(project,tl).find(x=>x.id==='Có biến cố ít nhất mỗi 25 giây').s,'PASS');
 const shorts=shortCandidates(project,tl).map(c=>makeShortProject(project,c,c,tl));
 assert.equal(shorts.length,3);assert.ok(shorts.every(q=>q.estimated<60));
 assert.equal(shorts[1].project.meta.survival.stats.hp.start,85);

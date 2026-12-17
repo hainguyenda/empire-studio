@@ -130,6 +130,7 @@ function updateTabs() {
   try { LS.setItem(sh ? 'empire_last_short' : 'empire_last_long', projKey(EP)); } catch (e) {}
 }
 async function openTab(kind) {
+  if(job){vmsg('Đang xuất video. Dừng xuất hoặc đợi xong rồi đổi dự án.');return;}
   if ((kind === 'short') === SHORT()) return;
   const P = loadProjects(), last = LS.getItem(kind === 'short' ? 'empire_last_short' : 'empire_last_long'), pre = kind + ':';
   const key = last && P[last] && last.startsWith(pre) ? last : Object.keys(P).find(k => k.startsWith(pre));
@@ -162,10 +163,11 @@ Return ONLY one JSON block:
 Rules: 5-9 beats; beat 1 is the hook (the strangest fact first), the last beat is the punchline; numbers in words; punchline at the end of each line.`);
   $('short-log').textContent = '✓ Đã copy lệnh. Dán vào Claude hoặc Gemini chat (kèm packet nếu cần danh sách cảnh), copy khối JSON trả lời rồi dán vào ô trên → "Áp dụng Short".'; };
 async function switchProject(ep) {   // keep the current episode in the list, open another one with its own saved voices
+  if(job){$('proj').value=projKey(EP);vmsg('Đang xuất video. Dừng xuất hoặc đợi xong rồi đổi dự án.');return false;}
   stop(); const P = loadProjects(); P[projKey(EP)] = JSON.parse(JSON.stringify(EP)); delete P[projKey(ep)]; saveProjects(P);
   EP = normalizeEpisode(ep, assets); BUFS = {}; FULL = null;
   const n=await restore5();
-  setEpisode(EP, { keepVoices: true }); renderProjects(); vmsg(`Đã mở dự án ${projName(EP)}${n ? ` · nạp lại giọng ${n}/${EP.beats.length} câu` : ''}.`);
+  setEpisode(EP, { keepVoices: true }); renderProjects(); vmsg(`Đã mở dự án ${projName(EP)}${n ? ` · nạp lại giọng ${n}/${EP.beats.length} câu` : ''}.`); return true;
 }
 $('proj').onchange = e => { const P = loadProjects(), ep = P[e.target.value]; if (ep) switchProject(ep); };
 
@@ -577,23 +579,32 @@ function notify(title, body) { try { if (window.Notification && Notification.per
 const askNotify = () => { try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} };
 let job = null;
 $('exp-go').onclick = async () => {
+  if(job||busy)return;
+  let preparingCancelled=false;
+  job={stop:()=>{preparingCancelled=true;}};
+  const sourceId=EP.meta.episode_id||'empire', chapter=$('chapter5').value;
+  const fps=+$('hz5').value, bitrate=+$('bitrate').value, subtitles=$('exp-subs').checked, autoDownload=$('exp-auto').checked;
+  const controls=['proj','tab-long','tab-short','short-apply','json-apply','ai-go','reset-sample'].map(id=>[$(id),$(id)?.disabled]).filter(([el])=>el);
+  for(const [el] of controls)el.disabled=true;
   askNotify(); stop();
   const previous=$('exp-link');if(previous.href.startsWith('blob:')){URL.revokeObjectURL(previous.href);previous.removeAttribute('href')}
   $('exp-go').disabled = true; $('exp-stop').hidden = false; $('exp-link').hidden = true; const t0 = performance.now();
   try {
-    const tl=timeline(),ch=$('chapter5').value,fps=+$('hz5').value,range=exportRange(tl,ch,fps);
-    const canvas=document.createElement('canvas'),output=createPlayer(canvas,{subtitles:$('exp-subs').checked});
+    const tl=structuredClone(timeline()),range=exportRange(tl,chapter,fps);
+    const mix=await track(),t=chapter&&mix?sliceTrack(mix,range.start,range.end,tl.fps):mix;
+    if(preparingCancelled){$('exp-msg').textContent='Đã huỷ.';setTitle('');return;}
+    const canvas=document.createElement('canvas'),output=createPlayer(canvas,{subtitles});
     await output.load(tl);output.render(range.start);
-    const mix=await track(),t=ch&&mix?sliceTrack(mix,range.start,range.end,tl.fps):mix;
-    job = exportVideo({canvas,render:i=>output.render(range.at(i)),frames:range.frames,fps, track: t, bitrate: +$('bitrate').value,
+    if(preparingCancelled){$('exp-msg').textContent='Đã huỷ.';setTitle('');return;}
+    job = exportVideo({canvas,render:i=>output.render(range.at(i)),frames:range.frames,fps, track: t, bitrate,
       onProgress: p => { $('exp-bar').style.width = (100 * p).toFixed(1) + '%'; const el = (performance.now() - t0) / 1000; $('exp-msg').textContent = `Đang xuất ${Math.round(100 * p)}% · còn khoảng ${fmt(p > .02 ? el / p * (1 - p) : 0)} · có thể chuyển tab, đừng đóng tab này`; setTitle(`${Math.round(100 * p)}% đang xuất`); } });
     const blob = await job.done;
-    if (blob) { const ext = blob.type.includes('mp4') ? 'mp4' : 'webm', a = $('exp-link'); URL.revokeObjectURL(a.href);a.href = URL.createObjectURL(blob); a.download = `${EP.meta.episode_id || 'empire'}${ch?'-'+ch:''}.${ext}`;
-      a.textContent = `⬇ Tải video (${ext.toUpperCase()}, ${(blob.size / 1e6).toFixed(0)} MB)`; a.hidden = false; $('exp-msg').textContent = `✓ Xuất xong trong ${fmt((performance.now() - t0) / 1000)}.${$('exp-auto').checked ? ' Video đã được tự tải về (xem thư mục Downloads).' : ''}`;
-      if ($('exp-auto').checked) a.click(); setTitle('✓ Video xong'); notify('Empire Studio: video đã xong', `${a.download} · ${(blob.size / 1e6).toFixed(0)} MB`); }
+    if (blob) { const ext = blob.type.includes('mp4') ? 'mp4' : 'webm', a = $('exp-link'); URL.revokeObjectURL(a.href);a.href = URL.createObjectURL(blob); a.download = `${sourceId}${chapter?'-'+chapter:''}.${ext}`;
+      a.textContent = `⬇ Tải video (${ext.toUpperCase()}, ${(blob.size / 1e6).toFixed(0)} MB)`; a.hidden = false; $('exp-msg').textContent = `✓ Xuất xong trong ${fmt((performance.now() - t0) / 1000)}.${autoDownload ? ' Video đã được tự tải về (xem thư mục Downloads).' : ''}`;
+      if (autoDownload) a.click(); setTitle('✓ Video xong'); notify('Empire Studio: video đã xong', `${a.download} · ${(blob.size / 1e6).toFixed(0)} MB`); }
     else { $('exp-msg').textContent = 'Đã huỷ.'; setTitle(''); }
   } catch (e) { $('exp-msg').textContent = 'Lỗi xuất video: ' + e.message; setTitle('⚠ Lỗi xuất'); notify('Empire Studio: lỗi xuất video', e.message); }
-  finally { job = null; $('exp-go').disabled = false; $('exp-stop').hidden = true; player.subtitles = $('subs').checked; draw(+$('seek').value); }
+  finally { job = null; for(const [el,disabled] of controls)el.disabled=disabled; $('exp-go').disabled = false; $('exp-stop').hidden = true; player.subtitles = $('subs').checked; draw(+$('seek').value); }
 };
 $('exp-stop').onclick = () => job && job.stop();
 function dlSrt(lang) {
@@ -632,7 +643,7 @@ const panel75=document.createElement('section');
 panel75.className='panel';
 panel75.innerHTML='<div class="row wrap"><strong style="color:#ffd06c">Waterloo · V7.5</strong><button data-w="Long" disabled>6 chương · 16:9</button><button data-w="Short1" disabled>Short 1 · Chiếc xô</button><button data-w="Short2" disabled>Short 2 · Trang 100</button></div><div class="hint" id="waterStatus" role="status"></div>';
 top5.before(panel75);
-function worldsDemo(version, label, file, hint){
+function worldsDemo(version, label, file, hint, sampleRevision){
  const btn=document.createElement('button');
  btn.textContent=label; btn.disabled=true; panel75.before(btn);
  btn.onclick=async()=>{
@@ -641,7 +652,10 @@ function worldsDemo(version, label, file, hint){
   try{
     const r=await fetch(file);
     if(!r.ok)throw Error('HTTP '+r.status);
-    const ep=normalizeEpisode(await r.json(),assets),key=projKey(ep);
+    const ep=normalizeEpisode(await r.json(),assets);
+    // An updated built-in sample opens next to, never over, an older saved edit.
+    if(sampleRevision)ep.meta.episode_id=(ep.meta.episode_id||'empire_sample')+'_'+sampleRevision;
+    const key=projKey(ep);
     if(busy||job||testing6||liveMic)throw Error('Đang bận');
     if(projKey(EP)!==key)await switchProject(loadProjects()[key]||ep);
     stop();$('seek').value=0; await loadPlayer();draw(0); vmsg(hint);
@@ -665,8 +679,8 @@ function renderCutReview(){
  if(!EP?.beats?.length){$('cut-status').textContent='Chưa có kịch bản để kiểm tra.';return;}
  const ready=new Set(Object.keys(okBufs()));
  const issues=reviewCut(EP,timeline(),{voiced:ready,fullAudio:!!FULL});
- const missing=issues.filter(x=>x.code==='voice').length, visual=visualCount(issues);
- $('cut-status').textContent=visual+' vấn đề hình ảnh / nối cảnh · '+(issues.length-visual-missing)+' lưu ý khác · '+missing+' câu chưa có giọng. Vẫn nên xem lại bản dựng.';
+ const missing=issues.filter(x=>x.code==='voice').length, visual=visualCount(issues), hints=issues.filter(x=>x.code==='visual-suggestion').length;
+ $('cut-status').textContent=visual+' vấn đề theo dữ liệu dàn cảnh · '+hints+' gợi ý xem hình từ lời kể · '+(issues.length-visual-missing-hints)+' lưu ý khác · '+missing+' câu chưa có giọng.';
  for(const item of issues.slice(0,100)){
    const line=document.createElement('p'),btn=document.createElement('button'),note=document.createElement('span');
    btn.type='button';btn.textContent='Câu '+(item.i+1)+' →';note.textContent=' '+item.msg+(item.advice?' Cách sửa: '+item.advice:'');
@@ -789,8 +803,8 @@ function updateProductionStatus(){
    +' · giọng '+voiced+'/'+EP.beats.length+' · '+issues+' cảnh báo dựng'+(SHORT()?'':' · '+shortCandidates(EP,t).length+' đoạn Short');
 }
 workflow.ontoggle=updateProductionStatus;
-const demo92=worldsDemo('V9.2','Tập mẫu tái sinh · Hành động thật','samples/OutOfTime-V9-Visual.json','Mẫu hành động thật: ghế, áo, thẻ, cửa, phong bì và đồng hồ. Mở 🌍 trên từng câu để đối chiếu.');
-const demo96=worldsDemo('V9.6','Tái Sinh 1986 · Bản dài 7 phút','samples/OutOfTime-V9.6-Long.json','Mẫu 96 câu: kiểm tra cảnh trước, sau đó tạo giọng Kokoro hoặc tách Short.');
+const demo92=worldsDemo('V9.2','Tập mẫu tái sinh · Hành động thật','samples/OutOfTime-V9-Visual.json','Mẫu hành động thật: ghế, áo, thẻ, cửa, phong bì và đồng hồ. Mở 🌍 trên từng câu để đối chiếu.','preview96r2');
+const demo96=worldsDemo('V9.6','Tái Sinh 1986 · Bản dài 7 phút','samples/OutOfTime-V9.6-Long.json','Mẫu 96 câu: kiểm tra cảnh trước, sau đó tạo giọng Kokoro hoặc tách Short.','preview96r2');
 const survivalToggle=document.createElement('button');
 survivalToggle.disabled=true;
 panel75.before(survivalToggle);

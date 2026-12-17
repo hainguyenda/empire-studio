@@ -1,20 +1,21 @@
 // Preflight uses named facts, the blocking contract and baked state; suggestions aren't findings of fact.
 import {WORLD_BLOCKING,WORLD_SETS,TRANSFERS,isWorldBlocking} from './world-blocking.mjs';
+import {inspectOnScreen} from './staging-contract.mjs';
 import {classifySignificantEvent,longestEventGap,narrativeEventKind,timerResetReason} from './significant-events.mjs';
 const norm=v=>typeof v==='string'?v.trim().toLowerCase():'';
 const fold=v=>norm(v).normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d');
 const move=new Set(['walk','run','sprint','march','leap','ride','kick','jump','punch']);
 const safeList=v=>Array.isArray(v)?v.filter(x=>typeof x==='string').map(norm).filter(Boolean):[];
 const worldBeat=b=>b.scene?.startsWith('world_');
-export const usesBlocking=(ep,beats)=>ep.meta?.preflight==='v9.5'||beats.some(b=>worldBeat(b)&&b.params?.blocking);
+export const usesBlocking=(ep,beats)=>ep.meta?.preflight==='v9.5'||beats.some(b=>worldBeat(b)&&(b.params?.blocking||b.continuity?.onScreen!=null));
 
 const objects={
  wear_jacket:'jacket', show_badge:'badge', show_route:'route', show_deadline:'route', run_crowd:'letter',
  slip_hold:'letter', arrive_repair:'letter', return_letter:'letter', point_address:'route', flip_letter:'route',
  show_warning:'route', show_timer:'clock', choose_crowd:'route', show_clear:'clock', accept_letter:'letter',
- show_stamp:'stamp', flip_clock:'clock', carry_and_follow:'bag', lift_shutter:'shutter'
+ show_stamp:'stamp', flip_clock:'clock', carry_and_follow:'bag', lift_shutter:'shutter', show_at_door:'coffee', point_at_mark:'water_mark', assist_up:'bike', stamp_open_envelope:'letter'
 };
-const visitorBlocks = new Set(['return_letter','accept_letter','point_address','show_stamp','lift_shutter']);
+const visitorBlocks = new Set(['return_letter','accept_letter','point_address','show_stamp','lift_shutter','show_at_door','point_at_mark','count_people','assist_up','stamp_open_envelope']);
 const owns = v=>v==='hero'||v==='visitor';
 const isMail = v=>['letter','envelope','dispatch'].includes(norm(v));
 const isNote = v=>v==='note'||v==='route';
@@ -48,11 +49,16 @@ export function shotRuns(beats,{blocking=false}={}){
 
 function keywordHint(beat){
  const text=fold([beat.text,beat.text_vi].filter(Boolean).join(' '));
- if(/(?:\bpush(?:es|ed)?\b[^.!?]{0,30}\b(?:dispatch|letter|envelope)\s+back\b|(?:tra|day)\s+(?:lai\s+)?(?:phong bi|thu)\s+lai\b)/.test(text))
-    return 'Lời kể có vẻ nói đến việc trả thư; hãy xem có cần cảnh người đưa và người nhận chuyền thư không.';
- if(/(?:\b(?:photo|picture)\b[^.!?]{0,45}\bbadge\b|\bbadge\b[^.!?]{0,50}\b(?:photo|picture)\b|\bthe\b[^.!?]{0,25}\banh\b)/.test(text))
-    return 'Lời kể nhắc ảnh trên thẻ; hãy xem có cần cận cảnh thẻ không.';
- return null;
+ const checks=[
+   [/(?:\bpush(?:es|ed)?\b[^.!?]{0,30}\b(?:dispatch|letter|envelope)\s+back\b|(?:tra|day)\s+(?:lai\s+)?(?:phong bi|thu)\s+lai\b)/,'xem có cần thấy cả người đưa và người nhận chuyền thư không'],
+   [/(?:\b(?:photo|picture)\b[^.!?]{0,45}\bbadge\b|\bbadge\b[^.!?]{0,50}\b(?:photo|picture)\b|\bthe\b[^.!?]{0,25}\banh\b)/,'xem có cần cận cảnh ảnh trên thẻ không'],
+   [/(?:\bdoorway\b[^.!?]{0,50}\bhold(?:s|ing)?\b[^.!?]{0,25}\b(?:cup|coffee)\b|\bo cua\b[^.!?]{0,50}\bcam\b[^.!?]{0,25}\bca phe\b)/,'kiểm tra người đứng ở cửa và vật họ cầm có trong hình không'],
+   [/(?:\bpoint(?:s|ed|ing)?\b[^.!?]{0,50}\b(?:water (?:line|mark)|(?:brown )?line\b[^.!?]{0,24}\bwall)\b|\bchi\b[^.!?]{0,24}\bvet\b[^.!?]{0,42}\btuong\b)/,'kiểm tra có thấy người chỉ tay và vết mốc không'],
+   [/(?:\bcount(?:s|ed|ing)?\s+(?:each|the|every)\s+(?:person|people|evacuees)\b[^.!?]{0,32}\b(?:came out|passing|passed by|walking past)\b|\bdem (?:tung|moi) nguoi\b[^.!?]{0,32}\b(?:buoc ra|di ra|di qua cua)\b)/,'kiểm tra động tác đếm và người đi qua có xuất hiện không'],
+   [/(?:\bhelp(?:s|ed|ing)?\b[^.!?]{0,36}\b(?:a |the )?(?:neighbou?r|person)\b[^.!?]{0,30}\b(?:stairs|steps)\b|\bdo\b[^.!?]{0,32}\bnguoi\b[^.!?]{0,30}\b(?:bac thang|cau thang)\b)/,'kiểm tra có thấy động tác đỡ người lên bậc không'],
+ ];
+ const match=checks.find(([test])=>test.test(text));
+ return match?'Gợi ý dựa trên từ khóa lời kể, chưa đối chiếu hình: '+match[1]+'.':null;
 }
 
 function cueValid(cue,beat){
@@ -109,10 +115,12 @@ export function reviewCut(ep,timeline,{voiced=null,fullAudio=false,suggestUnstru
      if(norm(p.object)===objects[k]||k==='wake_bench'&&p.object==='jacket'||k==='sit_bench'&&p.object==='badge')shown.add(norm(p.object));
      // These sequences put both the route card and the physical letter on screen.
      if(p.object==='route'&&(k==='show_route'||k==='flip_letter')) shown.add('letter');
-     if(k==='accept_letter'&&p.object==='letter')shown.add('stamp');
+     if(['accept_letter','stamp_open_envelope'].includes(k)&&p.object==='letter')shown.add('stamp');
      for(const part of safeList(c.visibleProps))required.add(part);
    }
-   if(!k&&suggestUnstructured){
+   const declared=inspectOnScreen(beat);
+   for(const item of declared)add(i,item.code,item.msg,item.advice,'warning');
+   if(!k&&!c.onScreen?.length&&suggestUnstructured){
      const hint=keywordHint(beat);
      if(hint)add(i,'visual-suggestion',hint,null,'suggestion');
    }

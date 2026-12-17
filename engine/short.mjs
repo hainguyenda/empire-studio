@@ -73,10 +73,12 @@ const boundsIn = (view, box) => !box || box.x >= view.x - 0.01 && box.y >= view.
 // Leave a 50–100 px source cushion. When readable crop and context conflict, fit,
 // rather than cutting out the exchange, item, landmark, or second participant.
 export function shortViewport(boxes, params = {}, actualBoxes = null) {
-  if (params.short_layout === 'fit' || params.shot === 'wide') return FULL_VIEW;
-  const focus = params.short_focus;
+  const focus = params.short_focus, framed = focus === 'framed';
+  // An author may reuse a wide landscape shot's acting in portrait, framing
+  // every registered face, prop and landmark. Default wides remain unchanged.
+  if (params.short_layout === 'fit' || params.shot === 'wide' && !framed) return FULL_VIEW;
   const picked = priorityBoxes(boxes, focus), critical = unionOf(picked);
-  if (!critical || (focus !== 'contact' && picked.some(b => b.role === 'landmark'))) return FULL_VIEW;
+  if (!critical || (focus !== 'contact' && !framed && picked.some(b => b.role === 'landmark'))) return FULL_VIEW;
   const aspect = SW / SHORT_SAFE.pictureH;
   const xPad = Math.max(62, critical.w * .08), yPad = Math.max(50, critical.h * .10);
   const padded = clipBox({ x: critical.x - xPad, y: critical.y - yPad, w: critical.w + 2*xPad, h: critical.h + 2*yPad });
@@ -168,7 +170,7 @@ export function makeShort(land) {
           land(frame, lc, true);
           return globalThis.EMPIRE_FOCUS_BOUNDS || [];
         };
-        if (mode === 'adaptive' && bp.shot !== 'wide') {
+        if (mode === 'adaptive' && (bp.shot !== 'wide' || bp.short_focus === 'framed')) {
           poseEnvelope = envelopeCache.get(beat);
           if (!poseEnvelope) {
             const samples = shortSampleFrames(beat, endF);

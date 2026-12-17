@@ -1,7 +1,7 @@
 import {clockDisplay} from '../../core/survival.mjs';
 import {drawStoryDressing} from "./story-dressing.mjs";
 import {actor} from './actor.mjs';
-import {paintBlockingSet,itemCard,repairBell,seat} from './blocking-sets.mjs';
+import {paintBlockingSet,itemCard,repairBell,seat,ALARM_SIGN} from './blocking-sets.mjs';
 import {WORLD_BLOCKING,isWorldBlocking} from '../../core/world-blocking.mjs';
 import {ink,white,sun,clamp,smooth,sin,cos,PI} from './tools.mjs';
 
@@ -44,8 +44,10 @@ export function drawBlocking(g,world,p,t,info){
  const letter=(...v)=>prop('letter',...v);
  const note=(x,y,z=1,angle=0,more={})=>prop('route',x,y,z,angle,more);
  const lift=k==='lift_shutter'?27*hcue(.21,.53)-9*hcue(.63,.88):null;
- const backdrop={...p,...(lift==null?{}:{shutterLift:lift}),doorOpen:k==='return_letter'?.56*hcue(.25,.44):k==='point_address'?.57:0};
+ const backdrop={...p,...(lift==null?{}:{shutterLift:lift}),doorwayExterior:['show_at_door','count_people'].includes(k),
+   doorOpen:k==='return_letter'?.56*hcue(.25,.44):['point_address','show_at_door','count_people'].includes(k)?.57:0};
  paintBlockingSet(g,loc,backdrop,t,u);
+ if(p.short_focus==='framed'&&loc==='alarm')focus('landmark',ALARM_SIGN.x,ALARM_SIGN.y,ALARM_SIGN.w,ALARM_SIGN.h);
  if(p.dressing)drawStoryDressing(g,world,p,t,u);
 
  if(k==='wake_bench'||k==='sit_bench'||k==='wear_jacket'){
@@ -156,6 +158,58 @@ export function drawBlocking(g,world,p,t,info){
    pose:{tilt:lift?-.10:0,arm:hand(x,y,z,1,px,py)}},t,u,x,y,z,1,'civilian');
   hero(238,433,1,'look');
   focus('npc_face',x,y-119*z,110,93);focus('prop',658,397-lift,148,41);
+ }else if(k==='show_at_door'){
+  const turn=hcue(.08,.47), show=hcue(.36,.64), hx=mix(348,327,turn);
+  const vx=686,vy=412,px=mix(650,620,show),py=mix(351,325,show);
+  hero(hx,447,1.24,'look',{},turn>.3?1:-1);
+  V(vx,vy,px+15,py+8);prop('coffee',px,py,.92,0,{steam:t});
+  focus('contact',px,py-6,108,107);focus('landmark',681,278,151,272);
+ }else if(k==='point_at_mark'){
+  const q=hcue(.15,.60), vx=646,vy=431,px=mix(684,741,q),py=mix(364,261,q);
+  hero(302,438,1.12,'look');visitor(vx,vy,'idle',{pose:{h:0,tilt:0,arm:hand(vx,vy,1.10,1,px,py)}},1);
+  if(!p.dressing){line('#1b101d',9,638,263,864,263);line('#bc7a50',4,638,261,864,261);}
+  focus('contact',px,py,119,90);focus('landmark',754,261,239,76);
+ }else if(k==='count_people'){
+  const vx=586,vy=432;
+  for(let i=0;i<3;i++){
+   const start=.08+i*.23, step=hcue(start,start+.64);
+   if(u<start)continue;
+   const x=mix(685,990,step), y=mix(400,454,step);
+   actor(g,{outfit:'office',variant:i,action:'walk'},t+.6*i,u,x,y,mix(.80,1.08,step),1,'civilian');
+  }
+  const pulse=(a,b,c)=>hcue(a,b)*(1-hcue(b,c));
+  const tally=pulse(.09,.17,.29)+pulse(.31,.40,.52)+pulse(.54,.63,.76);
+  const count=.17>u?0:.40>u?1:.63>u?2:3;
+  const px=622+33*tally,py=339-24*tally;
+  visitor(vx,vy,'idle',{pose:{h:0,tilt:0,arm:hand(vx,vy,1.10,1,px,py)}},1);
+  if(count>0)for(let j=0;j<count;j++)line('#fff1bc',2,540+j*13,250,545+j*13,232);
+  focus('contact',px,py,99,87);focus('landmark',698,281,163,262);
+ }else if(k==='assist_up'){
+  const leave=hcue(.04,.33),reaching=hcue(.29,.53),rise=hcue(.51,.96),release=hcue(.85,.96);
+  const ax=mix(392,629,leave)+113*rise,ay=mix(441,418,leave)-104*rise;
+  const bx=555+131*rise,by=448-91*rise,px=mix(ax-38,bx+27,reaching),py=mix(ay-76,by-74,reaching);
+  prop('bike',299,435,1.12);
+  actor(g,{outfit:'office',variant:hash(p.neighborName||'Neighbor')%3,action:rise>0?'walk':'idle',
+    pose:{arm:hand(bx,by,1.02,1,mix(px,bx+41,release),mix(py,by-68,release))}},t+.3,u,bx,by,1.02,1,'civilian');
+  actor(g,{outfit:'office',variant:hash(p.visitorName)%3,action:leave>0?'walk':'idle',
+    pose:{arm:hand(ax,ay,1.10,1,mix(mix(ax-31,px,reaching),ax+36,release),mix(mix(ay-64,py,reaching),ay-71,release))}},t,u,ax,ay,1.10,1,'civilian');
+  focus('npc_face',ax,ay-130,103,87);focus('contact',px,py,147,106);
+  focus('landmark',649,373,267,205);
+ }else if(k==='stamp_open_envelope'){
+  const press=hcue(.04,.20)*(1-hcue(.21,.35)), grab=hcue(.31,.49);
+  const split=hcue(.47,.63), open=hcue(.56,.77), inspect=hcue(.74,.94);
+  const ex=mix(556,532,inspect),ey=mix(357,319,inspect), zoom=mix(.94,1.22,inspect);
+  const x=mix(670,638,inspect),y=434,z=1.10,d=-1, regrip=hcue(.69,.83);
+  const tx=mix(mix(mix(604,ex+12,press),ex-10*zoom,grab),ex-50*zoom,regrip);
+  const ty=mix(mix(302+36*press,ey+zoom*(5-53*open),grab),ey+9*zoom,regrip);
+  const support=[ex+53*zoom,ey+11*zoom];
+  visitor(x,y,'idle',{face:inspect>.52?'panic':'calm',pose:{h:0,tilt:0,
+    arm:hand(x,y,z,d,tx,ty),far:hand(x,y,z,d,...support)}});
+  hero(296,436,1.10,u>.70?'look':'idle');
+  prop('letter',ex,ey,zoom,0,{envelopeOpen:open,waxBreak:split,shownInterior:inspect,
+    marked:u>.19,stampText:p.stampText||'DELIVERED',hasInsert:p.envelopeContents==='present'});
+  if(u<.36)prop('stamp_handle',tx,ty,.76);
+  focus('contact',ex,ey-23*open,158*zoom,115*zoom);
  }else if(k==='show_stamp'){
   visitor(637,442,'salute');hero(321,437,1.12,'look');prop('stamp',485,303,1.43,hcue(.19,.4)*.13);
  }else if(k==='sit_bench'){

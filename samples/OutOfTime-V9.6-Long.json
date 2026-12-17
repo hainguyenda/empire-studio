@@ -512,7 +512,7 @@
       "text_vi": "Tôi quay lại. June đứng ở cửa, tay cầm ly cà phê của tôi.",
       "tone": "auto",
       "params": {
-        "location": "street",
+        "location": "diner",
         "shot": "medium",
         "action": "look",
         "face": "calm",
@@ -522,11 +522,23 @@
         "npcCount": 4,
         "atmosphere": "off",
         "actorName": "SAM",
-        "locationName": "Harbor Street"
+        "locationName": "June's Diner",
+        "blocking": "show_at_door",
+        "object": "coffee",
+        "visitorName": "June"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [
+          "coffee"
+        ],
+        "onScreen": [
+          {
+            "role": "visitor",
+            "name": "June",
+            "action": "hold_object"
+          }
+        ]
       },
       "survival": {
         "hud": false,
@@ -1342,7 +1354,7 @@
       "text_vi": "Mick chỉ một vệt nâu cao trên tường xưởng.",
       "tone": "auto",
       "params": {
-        "location": "lane",
+        "location": "repair",
         "shot": "medium",
         "action": "inspect",
         "face": "calm",
@@ -1354,12 +1366,22 @@
         "atmosphere": "off",
         "dressing": "water_mark",
         "actorName": "SAM",
-        "locationName": "Quay Lane"
+        "locationName": "Mick's Repair Shop",
+        "blocking": "point_at_mark",
+        "object": "water_mark",
+        "visitorName": "Mick"
       },
       "continuity": {
         "protagonist": "night courier",
         "props": [
-          "dispatch"
+          "water_mark"
+        ],
+        "onScreen": [
+          {
+            "role": "visitor",
+            "name": "Mick",
+            "action": "point_at_mark"
+          }
         ]
       },
       "survival": {
@@ -1466,7 +1488,8 @@
         "object": "route",
         "noteHeading": "WARNING",
         "noteLine": "CLEAR THE BLOCK BEFORE THE SIREN",
-        "noteSignature": "KAI"
+        "noteSignature": "KAI",
+        "portrait_wrap_card": true
       },
       "continuity": {
         "protagonist": "night courier",
@@ -1511,7 +1534,8 @@
         "object": "route",
         "noteHeading": "WARNING",
         "noteLine": "CLEAR THE BLOCK BEFORE THE SIREN",
-        "noteSignature": "KAI"
+        "noteSignature": "KAI",
+        "portrait_wrap_card": true
       },
       "continuity": {
         "protagonist": "night courier",
@@ -1724,7 +1748,8 @@
         "dressing": "delivery_slot",
         "actorName": "SAM",
         "locationName": "Harbor Street",
-        "object": "clock"
+        "object": "clock",
+        "short_focus": "framed"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -2124,11 +2149,20 @@
         "npcCount": 4,
         "atmosphere": "off",
         "actorName": "SAM",
-        "locationName": "June's Diner"
+        "locationName": "June's Diner",
+        "blocking": "count_people",
+        "visitorName": "June"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [],
+        "onScreen": [
+          {
+            "role": "visitor",
+            "name": "June",
+            "action": "count_people"
+          }
+        ]
       },
       "survival": {
         "hud": false,
@@ -2266,11 +2300,29 @@
         "atmosphere": "off",
         "dressing": "high_steps",
         "actorName": "SAM",
-        "locationName": "Harbor Street"
+        "locationName": "Harbor Street",
+        "blocking": "assist_up",
+        "object": "bike",
+        "visitorName": "Cyclist",
+        "neighborName": "Neighbor"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [
+          "bike"
+        ],
+        "onScreen": [
+          {
+            "role": "visitor",
+            "name": "Cyclist",
+            "action": "assist_up"
+          },
+          {
+            "role": "neighbor",
+            "name": "Neighbor",
+            "action": "be_assisted"
+          }
+        ]
       },
       "survival": {
         "hud": false,
@@ -2624,7 +2676,8 @@
         "atmosphere": "off",
         "actorName": "SAM",
         "locationName": "Old Porthouse",
-        "object": "clock"
+        "object": "clock",
+        "short_focus": "framed"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -2770,7 +2823,7 @@
       "tone": "dramatic",
       "params": {
         "location": "diner",
-        "blocking": "show_stamp",
+        "blocking": "stamp_open_envelope",
         "shot": "close",
         "action": "give",
         "face": "calm",
@@ -2781,14 +2834,26 @@
         "atmosphere": "off",
         "actorName": "SAM",
         "locationName": "June's Diner",
-        "object": "stamp",
-        "visitorName": "MICK",
-        "noteLine": "DELIVERED"
+        "object": "letter",
+        "visitorName": "Mick",
+        "noteLine": "DELIVERED",
+        "stampText": "DELIVERED",
+        "envelopeContents": "empty",
+        "owner": "visitor",
+        "short_focus": "contact"
       },
       "continuity": {
         "protagonist": "night courier",
         "props": [
+          "letter",
           "stamp"
+        ],
+        "onScreen": [
+          {
+            "role": "visitor",
+            "name": "Mick",
+            "action": "stamp_open_envelope"
+          }
         ]
       },
       "survival": {

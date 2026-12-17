@@ -3,6 +3,8 @@ import {bake} from '../core/bake.mjs';
 import {shortCandidatesReport, manualShortCandidate, makeShortProject} from '../core/short-cuts.mjs';
 import {LW, LH, SW, SHORT_SAFE, shortLayoutMode, shortViewport, shortSampleFrames, makeShort} from '../engine/short.mjs';
 
+import {portraitCardLines} from '../engine/worlds/blocking-sets.mjs';
+
 const box=(role,x,y,w=100,h=90)=>({role,x,y,w,h});
 const includes=(viewport,b)=>b.x>=viewport.x-.01&&b.y>=viewport.y-.01&&b.x+b.w<=viewport.x+viewport.w+.01&&b.y+b.h<=viewport.y+viewport.h+.01;
 const all=(viewport,list)=>list.every(b=>includes(viewport,b));
@@ -27,6 +29,17 @@ for(const list of [solo,moving,duet]) {
 assert.deepEqual(shortViewport(wide),whole,'essential landmark keeps geography');
 assert.deepEqual(shortViewport(duet,{shot:'wide'}),whole,'explicit widescreen ');
 assert.deepEqual(shortViewport(far),whole,'do not lose an NPC when its face cannot fit');
+// The explicit framed override is conservative even on a wide landscape shot:
+// it can't discard a face, important object, or a registered location cue.
+const set=[...solo,box('landmark',685,280,100,88)];
+const framed=shortViewport(set,{shot:'wide',short_focus:'framed'});
+assert.ok(framed.w<LW&&all(framed,set),'framed portrait includes the face, hand, prop and landmark');
+assert.deepEqual(shortViewport(wide,{shot:'wide',short_focus:'framed'}),whole,'geography wins if all cues cannot fit');
+assert.deepEqual(shortViewport(set,{shot:'wide',short_focus:'framed',short_layout:'fit'}),whole,'explicit fit still wins');
+const length=s=>s.length*10;
+assert.deepEqual(portraitCardLines('  CLEAR THE BLOCK   BEFORE THE SIREN ',length,175),['CLEAR THE BLOCK','BEFORE THE SIREN']);
+assert.deepEqual(portraitCardLines('06:00',length,100),['06:00']);
+assert.equal(portraitCardLines('SIGNATURE WITHOUT MUFFLED TINY TEXT',length,125).join(' '),'SIGNATURE WITHOUT MUFFLED TINY TEXT');
 const detail=shortViewport(far,{short_focus:'contact'});
 assert.ok(detail.w<LW&&all(detail,far.filter(b=>['hero_hand','prop','contact'].includes(b.role))),'detail can omit both faces but not hands/contact/prop');
 assert.deepEqual(shortViewport(duet,{},far),whole,'guard unsampled movement');

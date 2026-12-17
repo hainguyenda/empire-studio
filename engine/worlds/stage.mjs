@@ -1,5 +1,6 @@
 import {actor,item} from './actor.mjs';
 import {paintNPCs} from './npc.mjs';
+import {paintWeather,shotFrame} from './film.mjs';
 import {tools,clamp,smooth,ink,sun,sin,cos,PI,white} from './tools.mjs';
 const palettes={
  coast:['#542c89','#f26292','#ffbe74','#553c72','#30254d','#69fff2'],
@@ -47,8 +48,9 @@ function stage(id,background,c,t,p,info){
  for(let j=0;j<26;j++)oval(j*281%960,379+j*83%132,4+j%19,1.7,'#30143039');
  if(id==='rome')for(const h of [392,421,499])line('#7e3f3355',3,0,h,960,h);
  if(p.layout==='lane')for(let k=0;k<3;k++){rect(790+k*45,354+k*12,84,69,'#995436',5,ink);line('#f3a661',6,801+k*45,362+k*12,859+k*45,408+k*12)}
- const close=p.framing==='close',guest=p.guest!=='none'&&p.guest,wide=p.framing==='wide';
- let z=close?2.94:wide?1.04:p.framing==='pair'?1.57:1.69;
+ if(p.atmosphere&&p.atmosphere!=='off')paintWeather(g,p.atmosphere,t,0);
+ const framing=shotFrame(p.shot,p.framing),close=framing==='close',guest=p.guest!=='none'&&p.guest,wide=framing==='wide';
+ let z=close?2.94:wide?1.04:framing==='pair'?1.57:1.69;
  let x=guest?314:454,y=close?574:441;
  const walk=['walk','run','sprint','sneak','carry','march','leap','back','limp','crawl','ride','brake'].includes(a);
  if(walk&&!close)x=guest?121+191*u:travel?187+525*(a==='brake'?v:u):245+407*u;
@@ -61,7 +63,7 @@ function stage(id,background,c,t,p,info){
  if(p.portal==='in')x=431;
  if(d===-1)x=960-x;
  const follow=p.chase?x-d*(228+37*sin(PI*clamp(u/.66))):0;
- if(p.npcEvent&&p.npcEvent!=='off')paintNPCs(g,id,p,t,u,x,d);
+ if(p.npcEvent&&p.npcEvent!=='off')paintNPCs(g,id,framing===p.framing?p:{...p,framing},t,u,x,d);
  const pass=p.handoff&&guest;
  const boxX=480+d*(-59+126*v);
  if(p.layout==='shop'&&id==='coast'&&p.guest==='cook'){
@@ -87,6 +89,7 @@ function stage(id,background,c,t,p,info){
  if(pass)item(g,p.prop,boxX,349,0,1.48);
  if(p.extra==='loaf')item(g,'bread',d===1?673:287,426,-.13,2);
  if(p.portal==='out'||p.portal==='in'){const flash=p.portal==='in'?1-u*8:8*u-7;rect(0,0,960,540,'rgba(255,245,254,'+clamp(flash)+')')}
+ if(p.atmosphere&&p.atmosphere!=='off')paintWeather(g,p.atmosphere,t,1);
  if(p.label){
  const w=Math.min(433,44+p.label.length*12);
  rect(31,25,w,38,ink,8);rect(40,33,5,22,accent,2);

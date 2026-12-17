@@ -1,3 +1,4 @@
+import {shotCamera} from './worlds/film.mjs';
 import {showSurvival} from './survival-hud.mjs';
 // Player: createPlayer(canvas) -> { load(timeline), render(f), timeline }. Also exposes window.setup / window.renderFrame for the node renderer.
 import './text_fit.mjs';
@@ -205,6 +206,13 @@ export function createPlayer(canvas, opts = {}) {
       const scene = SCENES[beat.scene];
       c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.fillStyle = '#111'; c2.fillRect(0, 0, W, H);
       const cam = cameraFx(S);
+      if(beat.params?.shot && beat.scene.startsWith('world_')){
+        const shot=shotCamera(beat.params,S.u);
+        if(shot){
+          cam.z*=shot.z;
+          cam.dx+=shot.x; cam.dy+=shot.y;
+        }
+      }
       c2.save(); c2.translate(W / 2 + cam.dx, H / 2 + cam.dy); c2.rotate(cam.rot || 0); c2.scale(cam.z, cam.z); c2.translate(-W / 2, -H / 2);
       const snow = beat.params && beat.params.weather === 'snow' && SNOW_GROUND[beat.scene] && typeof CanvasRenderingContext2D !== 'undefined';
       globalThis.EMPIRE_HEADS = []; globalThis.__EMPIRE_IN_SCENE = true;   // heads drawn this frame (stamps avoid them, engine/text_fit.mjs)

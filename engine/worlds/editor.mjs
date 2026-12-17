@@ -1,3 +1,4 @@
+import {shotModes,weatherModes} from './film.mjs';
 import {choices,worlds} from './choices.mjs';
 import {npcModes} from './npc.mjs';
 import {survivalConfig,survivalLabels} from '../../core/survival.mjs';
@@ -11,7 +12,7 @@ export function editor(panel,b,update,mode){
    l.append(label,el);fields.append(l);
    el.style.cssText='width:100%;display:block;margin-top:3px;min-width:0';
  }
- const options={world:['Thế giới',...Object.entries(worlds).map(([id,title])=>id+'|'+title)],...choices,npcEvent:['Phản ứng NPC',...npcModes],npcCount:['Số NPC','3|3 người','1|1 người','2|2 người','4|4 người','5|5 người','6|6 người'],response:['Động tác vai phụ',...choices.action.slice(1)]};
+ const options={world:['Thế giới',...Object.entries(worlds).map(([id,title])=>id+'|'+title)],...choices,shot:['Góc máy',...shotModes],atmosphere:['Không khí',...weatherModes],npcEvent:['Phản ứng NPC',...npcModes],npcCount:['Số NPC','3|3 người','1|1 người','2|2 người','4|4 người','5|5 người','6|6 người'],response:['Động tác vai phụ',...choices.action.slice(1)]};
  for(const [key,[name,...values]] of Object.entries(options)){
    const el=document.createElement('select');field(name,el);
    for(const value of values){const [code,text]=value.split('|');el.append(new Option(text,code))}

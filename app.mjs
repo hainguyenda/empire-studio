@@ -646,6 +646,7 @@ function worldsDemo(version, label, file, hint){
 const demo84=worldsDemo('V8.4','🌍 V8.4 · Giao pizza qua 3 thế giới','samples/Worlds-V8.4.json','Mở 🌍 dưới mỗi câu để đổi thế giới và hành động. Mẫu chưa tạo giọng.');
 const demo85=worldsDemo('V8.5','👥 V8.5 · NPC phản ứng qua 3 thế giới','samples/NPC-V8.5.json','Bấm 🌍 dưới từng câu → Phản ứng NPC. Chọn Tắt để so cùng cảnh. Mẫu chưa tạo giọng.');
 const demo86=worldsDemo('V8.6','❤️ V8.6 · Giữ chỉ số qua cảnh','samples/Survival-V8.6.json','Mở 🌍 để sửa mức thay đổi. Mẫu: mất 30 HP, sang La Mã vẫn 70, dùng thuốc lên 95.');
+const demo87=worldsDemo('V8.7','🎥 V8.7 · Một cảnh, nhiều góc máy','samples/Camera-V8.7.json','Mở 🌍 để đổi góc máy và không khí của từng câu. Ba câu đầu dùng cùng một bối cảnh.');
 const survivalToggle=document.createElement('button');
 survivalToggle.disabled=true;
 panel75.before(survivalToggle);
@@ -964,5 +965,5 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=survivalToggle.disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=survivalToggle.disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

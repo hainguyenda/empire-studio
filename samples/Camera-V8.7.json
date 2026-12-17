@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "language": "en",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "preview_subtitles": true,
+    "title": "The Same Street, Three Ways",
+    "episode_id": "worlds_87_camera",
+    "title_vi": "Một bối cảnh, ba góc máy",
+    "chapter_card": "none",
+    "sound": "classic",
+    "era": "classic"
+  },
+  "initial_stats": {
+    "gold": 0,
+    "food": 1,
+    "army": 0,
+    "morale": 100
+  },
+  "map": {
+    "regions": {
+      "home": {
+        "label": "HOME",
+        "color": "#888",
+        "poly": [
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.35,
+            0.48
+          ]
+        ]
+      },
+      "north": {
+        "label": "NORTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.22,
+            0.08
+          ],
+          [
+            0.78,
+            0.06
+          ],
+          [
+            0.8,
+            0.28
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.25,
+            0.3
+          ]
+        ]
+      },
+      "west": {
+        "label": "WEST",
+        "color": "#888",
+        "poly": [
+          [
+            0.06,
+            0.3
+          ],
+          [
+            0.25,
+            0.3
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.35,
+            0.48
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.08,
+            0.72
+          ]
+        ]
+      },
+      "south": {
+        "label": "SOUTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.74,
+            0.62
+          ],
+          [
+            0.8,
+            0.86
+          ],
+          [
+            0.42,
+            0.92
+          ],
+          [
+            0.3,
+            0.78
+          ]
+        ]
+      }
+    },
+    "home": "home",
+    "capitals": {
+      "home": [
+        0.49,
+        0.5
+      ],
+      "north": [
+        0.52,
+        0.18
+      ],
+      "west": [
+        0.18,
+        0.52
+      ],
+      "south": [
+        0.58,
+        0.78
+      ]
+    }
+  },
+  "cast": {},
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "Neon Coast",
+      "title_vi": "Thành phố biển"
+    },
+    {
+      "id": "ch02",
+      "index": 2,
+      "title": "Rome",
+      "title_vi": "La Mã"
+    },
+    {
+      "id": "ch03",
+      "index": 3,
+      "title": "Sector 13",
+      "title_vi": "Khu 13"
+    }
+  ],
+  "beats": [
+    {
+      "id": "ch01_n1",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "Neon Coast. Plenty of room for a clean getaway.",
+      "text_vi": "Thành phố neon. Đường rộng, dễ thoát.",
+      "tone": "deadpan",
+      "params": {
+        "action": "idle",
+        "npcEvent": "off",
+        "label": "NEON COAST",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "shot": "wide",
+        "atmosphere": "off"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch01_n2",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "Then I hear the engine cut out.",
+      "text_vi": "Rồi tôi nghe động cơ tắt phụt.",
+      "tone": "deadpan",
+      "params": {
+        "action": "look",
+        "npcEvent": "off",
+        "label": "NEON COAST",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "shot": "medium",
+        "atmosphere": "off"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch02_n3",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "That was my engine.",
+      "text_vi": "Đó là động cơ xe tôi.",
+      "tone": "deadpan",
+      "params": {
+        "action": "gasp",
+        "npcEvent": "off",
+        "label": "NEON COAST",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "panic",
+        "shot": "close",
+        "atmosphere": "off"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch02_n4",
+      "chapter": "ch02",
+      "scene": "world_rome_street",
+      "text": "Rome. Now it is a foot race.",
+      "text_vi": "Sang La Mã, giờ chỉ còn chạy bộ.",
+      "tone": "deadpan",
+      "params": {
+        "action": "run",
+        "npcEvent": "off",
+        "label": "ROME",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "shot": "follow",
+        "atmosphere": "dust"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch03_n5",
+      "chapter": "ch03",
+      "scene": "world_ruins_lane",
+      "text": "The fog clears. My map says: turn around.",
+      "text_vi": "Sương tan. Bản đồ bảo: quay lại.",
+      "tone": "deadpan",
+      "params": {
+        "action": "stare",
+        "npcEvent": "off",
+        "label": "SECTOR 13",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "shot": "comedy",
+        "atmosphere": "fog"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch03_n6",
+      "chapter": "ch03",
+      "scene": "world_ruins_street",
+      "text": "Next time, I am ordering in.",
+      "text_vi": "Lần sau tôi đặt giao tận nơi.",
+      "tone": "deadpan",
+      "params": {
+        "action": "walk",
+        "npcEvent": "off",
+        "label": "SECTOR 13",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm",
+        "shot": "wide",
+        "atmosphere": "rain"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    }
+  ]
+}

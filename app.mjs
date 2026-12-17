@@ -834,7 +834,7 @@ const extras=document.createElement('details');
 extras.className='panel studio-drawer';
 extras.innerHTML='<summary>Mẫu cũ và cài đặt</summary><div class="studio-extra-buttons"></div>';
 const extrasButtons=extras.querySelector('.studio-extra-buttons');
-extrasButtons.append(demo96,demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
+extrasButtons.append(demo92,demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
 local6.querySelector('summary').textContent='Giọng đọc trên máy';
 extras.append(local6,panel75,top5);
 const studioPanels=[workflow,preflight,shortWorkshop,extras];
@@ -846,8 +846,8 @@ function showStudioPanel(target, open=true){
   panel._toolbarButton?.setAttribute('aria-expanded',String(visible));
  }
 }
-demo92.classList.add('primary');
-studioToolbar.append(demo92);
+demo96.classList.add('primary');
+studioToolbar.append(demo96);
 for(const [label,panel,id] of [
  ['Quy trình',workflow,'studio-workflow'],['Soát lỗi',preflight,'studio-preflight'],
  ['Tách Short',shortWorkshop,'studio-shorts'],['Mẫu & cài đặt',extras,'studio-extras']

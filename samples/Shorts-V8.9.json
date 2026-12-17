@@ -1,0 +1,495 @@
+{
+  "meta": {
+    "language": "en",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "preview_subtitles": true,
+    "title": "I Woke Up as the Harbour Courier",
+    "episode_id": "worlds_89_courier",
+    "title_vi": "Tôi tỉnh dậy thành người giao thư của cảng",
+    "chapter_card": "none",
+    "sound": "classic",
+    "era": "classic",
+    "shortCuts": [
+      {
+        "from": 1,
+        "to": 5,
+        "title": "The Badge Has Your Name",
+        "hook": "YOU WAKE UP WITH SOMEONE ELSE’S BADGE",
+        "payoff": "The deadline is already ticking."
+      },
+      {
+        "from": 6,
+        "to": 10,
+        "title": "A Letter from Your Future Self",
+        "hook": "THE LETTER IS SIGNED BY YOU",
+        "payoff": "The next choice is yours."
+      },
+      {
+        "from": 11,
+        "to": 15,
+        "title": "You Miss Your Own Deadline",
+        "hook": "DELIVER THE LETTER OR OPEN THE GATE?",
+        "payoff": "Turns out the gate was the delivery."
+      }
+    ]
+  },
+  "initial_stats": {
+    "gold": 0,
+    "food": 1,
+    "army": 0,
+    "morale": 100
+  },
+  "map": {
+    "regions": {
+      "home": {
+        "label": "HOME",
+        "color": "#888",
+        "poly": [
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.35,
+            0.48
+          ]
+        ]
+      },
+      "north": {
+        "label": "NORTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.22,
+            0.08
+          ],
+          [
+            0.78,
+            0.06
+          ],
+          [
+            0.8,
+            0.28
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.25,
+            0.3
+          ]
+        ]
+      },
+      "west": {
+        "label": "WEST",
+        "color": "#888",
+        "poly": [
+          [
+            0.06,
+            0.3
+          ],
+          [
+            0.25,
+            0.3
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.35,
+            0.48
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.08,
+            0.72
+          ]
+        ]
+      },
+      "south": {
+        "label": "SOUTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.74,
+            0.62
+          ],
+          [
+            0.8,
+            0.86
+          ],
+          [
+            0.42,
+            0.92
+          ],
+          [
+            0.3,
+            0.78
+          ]
+        ]
+      }
+    },
+    "home": "home",
+    "capitals": {
+      "home": [
+        0.49,
+        0.5
+      ],
+      "north": [
+        0.52,
+        0.18
+      ],
+      "west": [
+        0.18,
+        0.52
+      ],
+      "south": [
+        0.58,
+        0.78
+      ]
+    }
+  },
+  "cast": {},
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "The Badge"
+    },
+    {
+      "id": "ch02",
+      "index": 2,
+      "title": "The Letter"
+    },
+    {
+      "id": "ch03",
+      "index": 3,
+      "title": "The Gate"
+    }
+  ],
+  "beats": [
+    {
+      "id": "s1",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "You wake up in a harbour you do not recognise.",
+      "text_vi": "Bạn tỉnh dậy ở một bến cảng lạ.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "idle",
+        "framing": "wide",
+        "prop": "none",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s2",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "The courier badge in your pocket has your name.",
+      "text_vi": "Thẻ giao thư trong túi ghi tên bạn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "inspect",
+        "framing": "wide",
+        "prop": "note",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s3",
+      "chapter": "ch01",
+      "scene": "world_coast_lane",
+      "text": "You are not visiting. You are the courier now.",
+      "text_vi": "Bạn không phải khách. Bạn là người giao thư.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "close",
+        "action": "gasp",
+        "framing": "wide",
+        "prop": "none",
+        "face": "panic"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s4",
+      "chapter": "ch01",
+      "scene": "world_coast_vista",
+      "text": "Your first delivery is already due at sunset.",
+      "text_vi": "Chuyến đầu tiên đến hạn lúc mặt trời lặn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "point",
+        "framing": "wide",
+        "prop": "none",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s5",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "Your new boss starts the clock before you can ask why.",
+      "text_vi": "Sếp mới bấm giờ trước khi bạn kịp hỏi.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "comedy",
+        "action": "take",
+        "framing": "wide",
+        "prop": "none",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s6",
+      "chapter": "ch02",
+      "scene": "world_rome_street",
+      "text": "The route takes you into another version of the same city.",
+      "text_vi": "Tuyến đường đưa bạn tới một phiên bản khác của thành phố.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "follow",
+        "action": "run",
+        "framing": "wide",
+        "prop": "none",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s7",
+      "chapter": "ch02",
+      "scene": "world_rome_shop",
+      "text": "A stranger drops a sealed letter into your hand.",
+      "text_vi": "Một người lạ đặt lá thư niêm phong vào tay bạn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "take",
+        "framing": "wide",
+        "prop": "note",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s8",
+      "chapter": "ch02",
+      "scene": "world_rome_vista",
+      "text": "The signature looks familiar. It is yours.",
+      "text_vi": "Chữ ký quen thuộc. Là chữ ký của bạn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "close",
+        "action": "gasp",
+        "framing": "wide",
+        "prop": "note",
+        "face": "panic"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s9",
+      "chapter": "ch02",
+      "scene": "world_rome_lane",
+      "text": "The letter tells you to open the flood gate.",
+      "text_vi": "Thư bảo bạn mở cổng xả lũ.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "look",
+        "framing": "wide",
+        "prop": "note",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s10",
+      "chapter": "ch02",
+      "scene": "world_rome_street",
+      "text": "Your future self left instructions, not a map.",
+      "text_vi": "Bạn tương lai để lại hướng dẫn, không để bản đồ.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "comedy",
+        "action": "shrug",
+        "framing": "wide",
+        "prop": "none",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s11",
+      "chapter": "ch03",
+      "scene": "world_ruins_lane",
+      "text": "You can deliver the letter or open the gate. Not both.",
+      "text_vi": "Bạn chỉ kịp giao thư hoặc mở cổng.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "follow",
+        "action": "sprint",
+        "framing": "wide",
+        "prop": "none",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s12",
+      "chapter": "ch03",
+      "scene": "world_ruins_shop",
+      "text": "You choose the gate. The water drops.",
+      "text_vi": "Bạn chọn mở cổng. Nước rút.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "push",
+        "framing": "wide",
+        "prop": "none",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s13",
+      "chapter": "ch03",
+      "scene": "world_ruins_vista",
+      "text": "The letter finally makes sense. There is no address.",
+      "text_vi": "Giờ lá thư mới rõ nghĩa. Không hề có địa chỉ.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "close",
+        "action": "inspect",
+        "framing": "wide",
+        "prop": "note",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s14",
+      "chapter": "ch03",
+      "scene": "world_ruins_street",
+      "text": "Everyone on the other side walks home dry.",
+      "text_vi": "Người bên kia đều về nhà ráo chân.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "wave",
+        "framing": "wide",
+        "prop": "none",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    },
+    {
+      "id": "s15",
+      "chapter": "ch03",
+      "scene": "world_ruins_lane",
+      "text": "You did not miss the delivery. You were the delivery.",
+      "text_vi": "Bạn không giao trễ. Chính bạn là món cần giao.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "comedy",
+        "action": "laugh",
+        "framing": "wide",
+        "prop": "none",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.6
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {makeShortProject,shortCandidates} from './core/short-cuts.mjs';
 import {reviewCut} from './core/director.mjs';
 import { prepareScenes } from './engine/scenes/packs/lazy.mjs';
 import { audition } from './core/audition.mjs';
@@ -107,7 +108,7 @@ function setEpisode(ep, { keepVoices = false } = {}) {
  const sel=$('chapter5'),old=sel.dataset.project===projKey(ep)?sel.value:'';
  sel.dataset.project=projKey(ep);sel.replaceChildren(new Option('Cả tập',''));
  if(!SHORT())for(const c of ep.chapters)if(ep.beats.some(b=>b.chapter===c.id))sel.add(new Option(c.title_vi||c.title||c.id,c.id,false,c.id===old));
- audit5();updateSurvivalToggle();if(preflight?.open)renderCutReview();
+ audit5();updateSurvivalToggle();if(preflight?.open)renderCutReview();if(shortWorkshop?.open)renderShortWorkshop();
 }
 const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {} };
 // projects: the episode being edited lives in empire_ep; the others (e.g. a Short next to the long episode) in empire_projects
@@ -673,6 +674,69 @@ function renderCutReview(){
 }
 $('cut-review').onclick=renderCutReview;
 preflight.ontoggle=()=>{if(preflight.open&&EP)renderCutReview();};
+const demo89=worldsDemo('V8.9','✂ V8.9 · Tập dài mẫu để tách Short','samples/Shorts-V8.9.json','Mở Tách Short từ tập dài để chọn một trong ba đoạn đã đánh dấu, sửa hook và câu chốt.');
+const shortWorkshop=document.createElement('details');
+shortWorkshop.className='panel';
+shortWorkshop.innerHTML='<summary style="cursor:pointer">✂ V8.9 · Tách Short từ tập dài</summary><p class="hint">Tạo dự án dọc riêng. Câu thoại gốc được giữ; hook và câu chốt dưới đây là chữ trên hình, không tự viết lời đọc mới.</p><div id="cut-options"></div><p id="short-maker-status" role="status"></p>';
+panel75.before(shortWorkshop);
+let makingShort=false;
+function renderShortWorkshop(){
+ const host=$('cut-options');host.replaceChildren();
+ if(!EP?.beats?.length||SHORT()){$('short-maker-status').textContent='Mở tập dài để tách đoạn.';return;}
+ const source=EP,t=timeline(),cuts=shortCandidates(source,t);
+ $('short-maker-status').textContent=cuts.length?'Kiểm tra hook và câu chốt của từng Short trước khi mở.':'Chưa tìm được đoạn từ 5 đến 9 câu, dưới 60 giây.';
+ for(const cut of cuts){
+   const panel=document.createElement('details');const sum=document.createElement('summary');
+   sum.textContent=cut.title+' · câu '+(cut.a+1)+'–'+(cut.b+1)+(cut.marked?' · đã đánh dấu':' · gợi ý cần xem lại');
+   panel.append(sum);
+   const fields={};
+   for(const [key,label,value,max] of [['title','Tên Short',cut.title,90],['hook','Câu mở',cut.hook,72],['payoff','Câu chốt',cut.payoff,72]]){
+     const wrap=document.createElement('label'),input=document.createElement('input');input.value=value;input.maxLength=max;
+     wrap.append(label,input);panel.append(wrap);fields[key]=input;
+   }
+   const btn=document.createElement('button');btn.type='button';btn.textContent='Mở Short 9:16';panel.append(btn);
+   btn.onclick=async()=>{
+    if(busy||job||testing6||liveMic||makingShort||EP!==source)return;
+    makingShort=true;btn.disabled=true;
+    try{
+     const titles=Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]));
+     const result=makeShortProject(source,cut,titles,t), key=projKey(result.project), existing=loadProjects()[key];
+     if(existing){await switchProject(existing);vmsg('Đã mở bản Short đã lưu; không ghi đè chỉnh sửa cũ.');return;}
+     const prefix=voicePrefix(),prevFull=!!FULL;
+     const originals=result.originalIds.map(id=>{
+       const beat=source.beats.find(x=>x.id===id);if(!beat)return null;
+       return {id,text:beat.text,sig:sigOf(beat),key:beat.take5?prefix+'take:'+beat.take5:vk(id),take:!!beat.take5};
+     });
+     const prevSaved=await loadVoices(prefix);
+     if(EP!==source)return;
+     const prevVoiceKeys=originals.map(o=>o&&{...o,record:prevSaved[o.key]||(!o.take?prevSaved[o.id]:null)});
+     await switchProject(result.project); const target=EP;let reused=0;
+     for(const [i,beat] of target.beats.entries()){
+       if(EP!==target)break;
+       const src=prevVoiceKeys[i];
+       if(!src?.record||src.record.text!==src.sig||src.text!==beat.text)continue;
+       try{
+        const buf=await decode(src.record.bytes);if(EP!==target)break;
+        const sig=sigOf(beat);
+        if(!await putVoice(vk(beat.id),{bytes:src.record.bytes,text:sig,voice:src.record.voice}))continue;
+        if(EP!==target)break;
+        buf._text=beat._voiceText=sig;BUFS[beat.id]=buf;reused++;
+       }catch{}
+     }
+     if(EP!==target)return;
+     persist();changed({voice:true});
+     const tl=timeline(), sec=tl.frames/tl.fps;
+     const msg='Đã mở Short riêng · '+fmt(sec)+' · dùng lại '+reused+'/'+target.beats.length+' câu giọng.'
+      +(sec>60?' ⚠ Sau khi ráp giọng, bản hiện tại vượt 60 giây.':'')
+      +(prevFull?' File thu cả tập không được tách tự động.':'');
+     vmsg(msg);$('short-log').textContent=msg;
+    }catch(e){$('short-maker-status').textContent='Không mở được Short: '+e.message;}
+    finally{makingShort=false;btn.disabled=false;}
+   };
+   host.append(panel);
+ }
+}
+shortWorkshop.ontoggle=()=>{if(shortWorkshop.open)renderShortWorkshop();};
 const survivalToggle=document.createElement('button');
 survivalToggle.disabled=true;
 panel75.before(survivalToggle);
@@ -991,5 +1055,5 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

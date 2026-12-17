@@ -280,8 +280,8 @@
       "id": "nc86_001",
       "chapter": "ch01",
       "scene": "world_coast_shop",
-      "text": "I woke on a diner bench. The wall calendar said nineteen eighty-six.",
-      "text_vi": "Tôi tỉnh dậy trên ghế dài trong quán ăn. Lịch treo tường ghi năm 1986.",
+      "text": "I woke up in 1986 as a courier named Sam. That wasn't my name. The face on his badge was mine.",
+      "text_vi": "Tôi tỉnh dậy vào năm 1986, trong thân phận một người giao hàng tên Sam. Đó không phải tên tôi. Nhưng ảnh trên thẻ lại là mặt tôi.",
       "tone": "dramatic",
       "params": {
         "location": "diner",
@@ -295,11 +295,14 @@
         "atmosphere": "off",
         "actorName": "SAM",
         "locationName": "June's Diner",
-        "year": 1986
+        "year": 1986,
+        "object": "badge"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [
+          "badge"
+        ]
       },
       "survival": {
         "hud": false,
@@ -439,7 +442,8 @@
         "locationName": "Harbor Street",
         "object": "route",
         "noteHeading": "ROUTE CARD",
-        "noteLine": "DELIVER BEFORE 00:00"
+        "noteLine": "30 MINUTES TO DELIVER",
+        "noteLine2": "ONE SEALED ENVELOPE"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -1782,24 +1786,31 @@
       "tone": "dramatic",
       "params": {
         "location": "street",
-        "blocking": "choose_crowd",
+        "blocking": "pocket_and_leave",
         "shot": "medium",
         "action": "inspect",
         "face": "calm",
-        "prop": "note",
+        "prop": "none",
         "propLabel": "DISPATCH",
         "npcEvent": "off",
         "npcCount": 3,
         "atmosphere": "off",
-        "dressing": "delivery_slot",
         "actorName": "SAM",
         "locationName": "Harbor Street",
-        "object": "route"
+        "object": "letter",
+        "owner": "hero"
       },
       "continuity": {
         "protagonist": "night courier",
         "props": [
-          "route"
+          "letter"
+        ],
+        "onScreen": [
+          {
+            "role": "hero",
+            "name": "SAM",
+            "action": "pocket_and_leave"
+          }
         ]
       },
       "survival": {
@@ -2462,7 +2473,8 @@
         "locationName": "Mick's Repair Shop",
         "blocking": "lift_shutter",
         "object": "shutter",
-        "visitorName": "Mick"
+        "visitorName": "Mick",
+        "insideShutter": true
       },
       "continuity": {
         "protagonist": "night courier",
@@ -2566,13 +2578,27 @@
         "npcEvent": "off",
         "npcCount": 3,
         "atmosphere": "off",
-        "dressing": "back_steps",
         "actorName": "SAM",
-        "locationName": "Mick's Repair Shop"
+        "locationName": "Mick's Repair Shop",
+        "blocking": "pull_from_window",
+        "visitorName": "Mick",
+        "short_focus": "contact"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [],
+        "onScreen": [
+          {
+            "role": "hero",
+            "name": "SAM",
+            "action": "pull_from_window"
+          },
+          {
+            "role": "visitor",
+            "name": "Mick",
+            "action": "exit_window"
+          }
+        ]
       },
       "survival": {
         "hud": false,
@@ -2582,7 +2608,7 @@
       "characters": [],
       "pause": 0.27,
       "narrativeEvent": {
-        "kind": "transfer",
+        "kind": "evacuation",
         "before": "Mick trapped inside",
         "after": "courier pulls Mick through window"
       }
@@ -2606,11 +2632,20 @@
         "atmosphere": "off",
         "dressing": "high_steps",
         "actorName": "SAM",
-        "locationName": "Harbor Street"
+        "locationName": "Harbor Street",
+        "blocking": "companion_waves",
+        "visitorName": "The Kid"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [],
+        "onScreen": [
+          {
+            "role": "visitor",
+            "action": "wave",
+            "name": "The Kid"
+          }
+        ]
       },
       "survival": {
         "hud": false,
@@ -2638,7 +2673,8 @@
         "npcCount": 4,
         "atmosphere": "off",
         "actorName": "SAM",
-        "locationName": "Harbor Street"
+        "locationName": "Harbor Street",
+        "dressing": "street_flood"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -2873,8 +2909,8 @@
       "id": "nc86_070",
       "chapter": "ch05",
       "scene": "world_coast_shop",
-      "text": "It needed a deadline, not a letter. Last night you asked me for one.",
-      "text_vi": "Thứ cậu cần là hạn chót, không phải thư. Đêm qua cậu nhờ tôi đặt giờ.",
+      "text": "Last night, you asked me for a deadline. You knew the next reset would make you forget the flood.",
+      "text_vi": "Tối qua, cậu nhờ tôi đặt một hạn chót. Cậu biết lần lặp lại tiếp theo sẽ khiến cậu quên trận lũ.",
       "tone": "auto",
       "params": {
         "location": "diner",
@@ -2906,8 +2942,8 @@
       "id": "nc86_071",
       "chapter": "ch05",
       "scene": "world_coast_lane",
-      "text": "I'd been carrying a receipt for a job I hadn't done yet.",
-      "text_vi": "Tôi đã mang theo biên nhận cho một việc mình còn chưa làm.",
+      "text": "The envelope wasn't the job. The deadline got me moving before the street went under.",
+      "text_vi": "Nhiệm vụ đâu phải giao phong bì. Chính hạn chót khiến tôi hành động trước khi cả phố chìm trong nước.",
       "tone": "auto",
       "params": {
         "location": "lane",
@@ -2955,11 +2991,24 @@
         "npcCount": 3,
         "atmosphere": "off",
         "actorName": "SAM",
-        "locationName": "June's Diner"
+        "locationName": "June's Diner",
+        "blocking": "talk_at_counter",
+        "visitorName": "Mick",
+        "object": "letter",
+        "stampText": "DELIVERED"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [
+          "letter"
+        ],
+        "onScreen": [
+          {
+            "role": "visitor",
+            "name": "Mick",
+            "action": "talk"
+          }
+        ]
       },
       "survival": {
         "hud": false,
@@ -3183,7 +3232,7 @@
       "tone": "dramatic",
       "params": {
         "location": "diner",
-        "blocking": "flip_clock",
+        "blocking": "reset_clock",
         "shot": "close",
         "action": "stare",
         "face": "calm",
@@ -3206,7 +3255,8 @@
         "hud": false,
         "delta": {
           "time": 30
-        }
+        },
+        "at": 0.49
       },
       "anchors": [],
       "characters": [],
@@ -3230,19 +3280,27 @@
         "shot": "medium",
         "action": "inspect",
         "face": "calm",
-        "prop": "note",
+        "prop": "none",
         "label": "",
-        "propLabel": "DISPATCH",
         "npcEvent": "off",
         "npcCount": 3,
         "atmosphere": "off",
         "actorName": "SAM",
-        "locationName": "June's Diner"
+        "locationName": "June's Diner",
+        "blocking": "turn_clock_down",
+        "object": "clock"
       },
       "continuity": {
         "protagonist": "night courier",
         "props": [
-          "dispatch"
+          "clock"
+        ],
+        "onScreen": [
+          {
+            "role": "hero",
+            "action": "turn_object",
+            "name": "SAM"
+          }
         ]
       },
       "survival": {
@@ -3383,13 +3441,23 @@
         "npcEvent": "off",
         "npcCount": 4,
         "atmosphere": "off",
-        "dressing": "quay_rail",
         "actorName": "SAM",
-        "locationName": "Harbor Street"
+        "locationName": "Harbor Street",
+        "blocking": "find_parked_bike",
+        "object": "bike"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [
+          "bike"
+        ],
+        "onScreen": [
+          {
+            "role": "hero",
+            "action": "look",
+            "name": "SAM"
+          }
+        ]
       },
       "survival": {
         "hud": false,
@@ -3450,11 +3518,20 @@
         "npcCount": 4,
         "atmosphere": "off",
         "actorName": "SAM",
-        "locationName": "Harbor Street"
+        "locationName": "Harbor Street",
+        "blocking": "companion_waves",
+        "visitorName": "The Kid"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [],
+        "onScreen": [
+          {
+            "role": "visitor",
+            "action": "wave",
+            "name": "The Kid"
+          }
+        ]
       },
       "survival": {
         "hud": false,
@@ -3734,11 +3811,25 @@
         "atmosphere": "off",
         "dressing": "tenement",
         "actorName": "SAM",
-        "locationName": "Harbor Street"
+        "locationName": "Harbor Street",
+        "blocking": "knock_with_companion",
+        "visitorName": "The Kid"
       },
       "continuity": {
         "protagonist": "night courier",
-        "props": []
+        "props": [],
+        "onScreen": [
+          {
+            "role": "hero",
+            "action": "knock",
+            "name": "SAM"
+          },
+          {
+            "role": "visitor",
+            "action": "wait",
+            "name": "The Kid"
+          }
+        ]
       },
       "survival": {
         "hud": false,

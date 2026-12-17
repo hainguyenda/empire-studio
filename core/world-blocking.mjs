@@ -10,8 +10,14 @@ const entries=[
  ['clear_street','Dẫn người cuối cùng ra','street'],['show_clear','Phố trống, báo động','alarm'],['accept_letter','Trao thư, đóng dấu','diner'],
  ['carry_and_follow','Nhặt túi rồi đi theo','street'],['lift_shutter','Kéo cửa cuốn bị kẹt','repair'],['show_stamp','Cho thấy dấu hoàn tất','diner'],['stamp_open_envelope','Đóng dấu, bóc niêm phong rồi mở thư','diner'],
  ['show_at_door','Cầm vật đứng ở cửa','diner'],['point_at_mark','Chỉ vạch đánh dấu trên tường','repair'],
- ['count_people','Đếm từng người đi qua cửa','diner'],['assist_up','Bỏ vật lại và đỡ người lên bậc','street'],['sit_bench','Ngồi lại ghế','diner'],['flip_clock','Lật úp đồng hồ','diner']
+ ['count_people','Đếm từng người đi qua cửa','diner'],['assist_up','Bỏ vật lại và đỡ người lên bậc','street'],
+ ['pocket_and_leave','Cất đồ vào túi áo rồi quay đi','street'],['pull_from_window','Nắm tay kéo người qua cửa sổ','repair'],['talk_at_counter','Vai phụ nói ở quầy','diner'],['sit_bench','Ngồi lại ghế','diner'],['flip_clock','Lật úp đồng hồ','diner']
 ];
+entries.push(['reset_clock','Hiện đồng hồ về 0 rồi bắt đầu lại','diner'],
+ ['turn_clock_down','Lật úp đồng hồ bằng tay','diner'],
+ ['find_parked_bike','Phát hiện xe dựng bên lan can','street'],
+ ['companion_waves','Người đồng hành vẫy tay','street'],
+ ['knock_with_companion','Gõ cửa khi người đồng hành đứng cạnh','street']);
 export const WORLD_BLOCKING=Object.fromEntries(entries.map(([id,label,set])=>[id,{label,set}]));
 export const TRANSFERS={return_letter:{initial:'hero',result:'hero',contact:'hero',in:'visitor'},accept_letter:{initial:'hero',result:'visitor',contact:'visitor'}};
 export const WORLD_OBJECTS={badge:'Thẻ tên',letter:'Phong bì',route:'Phiếu',clock:'Đồng hồ',jacket:'Áo khoác',stamp:'Dấu',bag:'Túi xách',shutter:'Cửa cuốn',coffee:'Ly cà phê',water_mark:'Vạch mực nước',bike:'Xe đạp'};

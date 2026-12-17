@@ -804,7 +804,7 @@ function updateProductionStatus(){
 }
 workflow.ontoggle=updateProductionStatus;
 const demo92=worldsDemo('V9.2','Tập mẫu tái sinh · Hành động thật','samples/OutOfTime-V9-Visual.json','Mẫu hành động thật: ghế, áo, thẻ, cửa, phong bì và đồng hồ. Mở 🌍 trên từng câu để đối chiếu.','preview96r2');
-const demo96=worldsDemo('V9.6','Tái Sinh 1986 · Bản dài 7 phút','samples/OutOfTime-V9.6-Long.json','Mẫu 96 câu: kiểm tra cảnh trước, sau đó tạo giọng Kokoro hoặc tách Short.','preview96r2');
+const demo96=worldsDemo('V9.6','Tái Sinh 1986 · Bản dài 7 phút','samples/OutOfTime-V9.6-Long.json','Mẫu 96 câu: kiểm tra cảnh trước, sau đó tạo giọng Kokoro hoặc tách Short.','preview96r3');
 const survivalToggle=document.createElement('button');
 survivalToggle.disabled=true;
 panel75.before(survivalToggle);

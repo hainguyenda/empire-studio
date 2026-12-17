@@ -13,9 +13,9 @@ const objects={
  wear_jacket:'jacket', show_badge:'badge', show_route:'route', show_deadline:'route', run_crowd:'letter',
  slip_hold:'letter', arrive_repair:'letter', return_letter:'letter', point_address:'route', flip_letter:'route',
  show_warning:'route', show_timer:'clock', choose_crowd:'route', show_clear:'clock', accept_letter:'letter',
- show_stamp:'stamp', flip_clock:'clock', carry_and_follow:'bag', lift_shutter:'shutter', show_at_door:'coffee', point_at_mark:'water_mark', assist_up:'bike', stamp_open_envelope:'letter'
+ show_stamp:'stamp', flip_clock:'clock', carry_and_follow:'bag', lift_shutter:'shutter', show_at_door:'coffee', point_at_mark:'water_mark', assist_up:'bike', stamp_open_envelope:'letter', pocket_and_leave:'letter', reset_clock:'clock', turn_clock_down:'clock', find_parked_bike:'bike'
 };
-const visitorBlocks = new Set(['return_letter','accept_letter','point_address','show_stamp','lift_shutter','show_at_door','point_at_mark','count_people','assist_up','stamp_open_envelope']);
+const visitorBlocks = new Set(['return_letter','accept_letter','point_address','show_stamp','lift_shutter','show_at_door','point_at_mark','count_people','assist_up','stamp_open_envelope','pull_from_window','talk_at_counter','companion_waves','knock_with_companion']);
 const owns = v=>v==='hero'||v==='visitor';
 const isMail = v=>['letter','envelope','dispatch'].includes(norm(v));
 const isNote = v=>v==='note'||v==='route';
@@ -112,9 +112,10 @@ export function reviewCut(ep,timeline,{voiced=null,fullAudio=false,suggestUnstru
      // Legacy actor props aren't drawn on a blocking shot. "visibleProps" there is a request,
      // not proof: verify the opted-in object's dedicated renderer instead.
      shown.clear();
-     if(norm(p.object)===objects[k]||k==='wake_bench'&&p.object==='jacket'||k==='sit_bench'&&p.object==='badge')shown.add(norm(p.object));
+     if(norm(p.object)===objects[k]||k==='wake_bench'&&['jacket','badge'].includes(p.object)||k==='sit_bench'&&p.object==='badge')shown.add(norm(p.object));
      // These sequences put both the route card and the physical letter on screen.
      if(p.object==='route'&&(k==='show_route'||k==='flip_letter')) shown.add('letter');
+     if(k==='talk_at_counter'&&p.object==='letter')shown.add('letter');
      if(['accept_letter','stamp_open_envelope'].includes(k)&&p.object==='letter')shown.add('stamp');
      for(const part of safeList(c.visibleProps))required.add(part);
    }

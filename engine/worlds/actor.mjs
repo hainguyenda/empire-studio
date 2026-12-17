@@ -136,6 +136,7 @@ export function actor(g,p,t,u,x,y,z,d=1,role='hero'){
  if(f==='mad'||f==='sad')line(ink,4,ex-8,-10+k*(f==='mad'?4:-4),ex+8,-10-k*(f==='mad'?4:-4))
  }
  if(f==='panic'||a==='laugh'){oval(8,21,10,10,ink);oval(9,26,6,3,'#ff7585')}
+ else if(p.speaking){oval(8,21,8,2+5*abs(sin(t*17)),ink);}
  else if(dead){rect(-7,15,30,11,ink,3);rect(0,15,6,5,white)}
  else line(ink,3.3,-1,18,9,f==='happy'?25:f==='sad'?13:18,18,18);
  if(a==='cry')line('#60bdee',5,-11,7,-11,24);

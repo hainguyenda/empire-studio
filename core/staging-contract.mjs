@@ -19,6 +19,11 @@ const capabilities = {
   count_people:{visitor:['count_people']},
   assist_up:{visitor:['assist_up'],neighbor:['be_assisted']},
   stamp_open_envelope:{hero:[],visitor:['stamp_open_envelope']},
+  pocket_and_leave:{hero:['pocket_and_leave']}, pull_from_window:{hero:['pull_from_window'],visitor:['exit_window']},
+  talk_at_counter:{hero:['look'],visitor:['talk']},
+  reset_clock:{}, turn_clock_down:{hero:['turn_object']}, find_parked_bike:{hero:['look']},
+  companion_waves:{hero:[],visitor:['wave']}, knock_with_companion:{hero:['knock'],visitor:['wait']},
+
 };
 const roleLabels={hero:'vai chính',visitor:'vai phụ',neighbor:'người được giúp'};
 const actionLabels={

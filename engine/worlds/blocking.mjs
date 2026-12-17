@@ -1,6 +1,8 @@
+import {drawLoopBlocking} from './loop-blocking.mjs';
 import {clockDisplay} from '../../core/survival.mjs';
 import {drawStoryDressing} from "./story-dressing.mjs";
 import {actor} from './actor.mjs';
+import {drawStoryAction} from './story-actions.mjs';
 import {paintBlockingSet,itemCard,repairBell,seat,ALARM_SIGN} from './blocking-sets.mjs';
 import {WORLD_BLOCKING,isWorldBlocking} from '../../core/world-blocking.mjs';
 import {ink,white,sun,clamp,smooth,sin,cos,PI} from './tools.mjs';
@@ -49,6 +51,8 @@ export function drawBlocking(g,world,p,t,info){
  paintBlockingSet(g,loc,backdrop,t,u);
  if(p.short_focus==='framed'&&loc==='alarm')focus('landmark',ALARM_SIGN.x,ALARM_SIGN.y,ALARM_SIGN.w,ALARM_SIGN.h);
  if(p.dressing)drawStoryDressing(g,world,p,t,u);
+ if(drawStoryAction({g,p,t,u,q:hcue,hero,visitor,hand,letter,focus}))return true;
+ if(drawLoopBlocking(g,p,t,u,info,{hero,hand,focus}))return true;
 
  if(k==='wake_bench'||k==='sit_bench'||k==='wear_jacket'){
   seat(g);
@@ -61,6 +65,12 @@ export function drawBlocking(g,world,p,t,info){
   const rise=hcue(.13,.69);
   hero(377+29*rise,396,1.27,'sit',{pose:{tilt:-.79*(1-rise),h:12*rise,arm:[28,-46],far:[-26,-43]},face:rise>.76?'panic':'sleep'});
   if(p.object==='jacket')prop('jacket',522,376,.54);
+  if(p.object==='badge'){
+   prop('badge',522,374,.38,.12);
+   // A native close insert, while the calendar and Sam remain visible.
+   const peek=hcue(.38,.58);
+   if(peek>0){const bx=717,by=239;rect(601,145,232,186,'#241a35',9,ink,4);prop('badge',bx,by,1.02,0);}
+  }
  }else if(k==='wear_jacket'){
   const lift=hcue(.17,.52),on=hcue(.64,.84),x=mix(499,398,lift),y=mix(370,292,lift);
   const suit=on>.55?opts.outfit:'office';
@@ -83,6 +93,7 @@ export function drawBlocking(g,world,p,t,info){
  }else if(k==='run_crowd'||k==='clear_street'||k==='call_crowd'){
   const x=mix(180,695,hcue(.02,.95)), clearing=k==='clear_street';
   for(let i=0;i<4;i++){
+   if(clearing&&p.dressing==='street_flood'&&u>.79)continue;
    const q=hcue(.24+i*.11,.65+i*.09),start=418+i*83,dx=k==='call_crowd'?0:(clearing?540:130)*(i%2?-1:1)*q;
    const px=start+dx,y=381+i%2*18;
    if(px>-65&&px<1020)actor(g,{outfit:world,variant:i,action:k==='call_crowd'?(i===1&&u>contact?'look':'idle'):q>0?(clearing?'run':'back'):'idle',face:i===1&&u>contact?'panic':'calm'},t+i*.25,u,px,y,.77,i%2?-1:1,'civilian');
@@ -152,6 +163,23 @@ export function drawBlocking(g,world,p,t,info){
   else actor(g,{outfit:'office',variant:2,action:'idle',pose:{tilt:.29*lift*(1-hcue(.52,.67)),arm:hand(x,y,z,1,hx,hy)}},t,u,x,y,z,1,'civilian');
   prop('bag',hx,hy+16,.9);
   focus('npc_face',x,y-122,110,90);focus('landmark',590+315*leader,326,96,90);
+ }else if(k==='lift_shutter'&&p.insideShutter){
+  const x0=511,x1=816,y0=397-lift;
+  hero(301,439,1.17,'look');
+  // Interior is seen only through the moving gap. Mick's fingers hook
+  // the inner edge and remain there when the mechanism stops.
+  if(lift>1){rect(x0,y0,x1-x0,lift,'#1a1627');line('#c8abba',2,x0,y0+lift-2,x1,y0+lift-2);}
+  const reach=hcue(.08,.23), px=640,py=mix(397,y0+5,reach), vx=665;
+  if(lift>3)oval(vx,y0+Math.min(15,lift*.58),20,Math.min(9,lift*.42),'#ead4cd');
+  if(lift>13){oval(vx-7,y0+13,3,3,ink);oval(vx+5,y0+13,3,3,ink);}
+  if(reach>.03){
+   line(ink,9,px,py+11,px-1,py);
+   oval(px-1,py-1,8,6,'#fff3e3',ink,2);
+   for(let j=0;j<3;j++)line(ink,1,px-6+j*4,py-4,px-6+j*4,py-1);
+  }
+  rect(593,y0-8,137,9,'#9eabb6',3,ink,2);
+  if(u>.56){line('#ffca7a',2,529,y0-14,535,y0-30,544,y0-19);line('#ffca7a',2,785,y0-14,789,y0-31,798,y0-21);}
+  focus('contact',px,py,120,90);focus('landmark',665,258,312,279);
  }else if(k==='lift_shutter'){
   const grip=hcue(.09,.22),x=449,y=436,z=1.15,px=mix(487,594,grip),py=mix(375,397-lift,grip);
   actor(g,{outfit:'office',variant:hash(p.visitorName)%3,action:'idle',face:u>.55?'panic':'calm',

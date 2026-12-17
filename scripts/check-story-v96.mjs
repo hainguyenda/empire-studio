@@ -23,8 +23,17 @@ for(const ep of [e,read('OutOfTime-V9-Visual')]){
  assert.equal(timer.at,0); // speech describes a value already reached before the shot
  assert.notEqual(clockDisplay(timer,-.001),'06:00');
  assert.equal(clockDisplay(timer,timer.at),'06:00');
- const c=bake(ep).beats.find(b=>b.params?.blocking==='flip_clock').survivalFrame;
+ const scenes=bake(ep).beats, reset=scenes.find(b=>['flip_clock','reset_clock'].includes(b.params?.blocking));
+ const c=reset.survivalFrame;
+ assert.equal(clockDisplay(c,c.at-.001),'00:00');
  assert.equal(clockDisplay(c,c.at),'30:00');
+ if(reset.params.blocking==='reset_clock'){
+   const turn=scenes[scenes.indexOf(reset)+1];
+   assert.equal(turn.params.blocking,'turn_clock_down');
+   assert.equal(turn.text,e.beats[79].text);
+   assert.equal(clockDisplay(turn.survivalFrame,0),'30:00');
+   assert.equal(clockDisplay(turn.survivalFrame,.95),'30:00');
+ }
 }
 const cuts=shortCandidates(e,tl).slice(0,3);
 assert.deepEqual(cuts.map(c=>[c.a+1,c.b+1]),[[1,6],[33,41],[64,72]]);

@@ -1,3 +1,4 @@
+import {SIGNIFICANT_EVENT_KINDS} from '../../core/significant-events.mjs';
 import {WORLD_BLOCKING,WORLD_SETS,WORLD_OBJECTS} from '../../core/world-blocking.mjs';
 import {shotModes,weatherModes} from './film.mjs';
 import {choices,worlds} from './choices.mjs';
@@ -43,6 +44,22 @@ export function editor(panel,b,update,mode){
  }
  const notes=document.createElement('details'),sum=document.createElement('summary');
  sum.textContent='Chữ và vai trong cảnh';notes.append(sum);panel.append(notes);
+ const event=(b.narrativeEvent&&typeof b.narrativeEvent==='object')?{...b.narrativeEvent}:{kind:typeof b.narrativeEvent==='string'?b.narrativeEvent:''};
+ const story=document.createElement('details'),storySum=document.createElement('summary');
+ storySum.textContent='Biến cố thật và nhịp kể';story.append(storySum);notes.append(story);
+ const vn={time:'Đổi thời gian',decision:'Quyết định',transfer:'Đổi người giữ đồ',evacuation:'Di tản',warning:'Cảnh báo',outcome:'Kết quả'};
+ const kind=document.createElement('select'), kindLabel=document.createElement('label');
+ kind.append(new Option('Không đánh dấu',''),...SIGNIFICANT_EVENT_KINDS.map(v=>new Option(vn[v],v)));
+ if(event.kind&&!SIGNIFICANT_EVENT_KINDS.includes(event.kind))kind.append(new Option(event.kind,event.kind));
+ kind.value=event.kind||'';kindLabel.append('Loại biến cố ',kind);story.append(kindLabel);
+ const saveEvent=()=>{if(event.kind)b.narrativeEvent={...event};else delete b.narrativeEvent;update()};
+ kind.onchange=()=>{event.kind=kind.value;saveEvent()};
+ for(const [key,title] of [['before','Trước'],['after','Sau'],['reason','Lý do đồng hồ đặt lại']]){
+  const input=document.createElement('input'), label=document.createElement('label');input.maxLength=140;
+  input.value=event[key]??'';input.style.cssText='width:100%;display:block;margin:2px 0 6px';
+  label.append(title,input);story.append(label);
+  input.onchange=()=>{if(input.value.trim())event[key]=input.value.trim();else delete event[key];saveEvent()};
+ }
  const cue=document.createElement('input');
  cue.maxLength=44;cue.placeholder='Ví dụ: takes hoặc back#2';
  cue.value=Array.isArray(p.contactCue)?p.contactCue[0]+(p.contactCue[1]>1?'#'+p.contactCue[1]:''):'';

@@ -8,7 +8,7 @@ import { finalMix } from './core/mix.mjs';
 import { bake } from './core/bake.mjs';
 import { align } from './core/align.mjs';
 import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
-import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, deleteChapter, moveChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
+import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, buildSurvivalChatPrompt, deleteChapter, moveChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
 import { TONES, voiceSig } from './core/prosody.mjs';
 import { SPEAKERS, speakerVoice } from './core/speakers.mjs';
 import { EDGE_VOICES, edgeVoice, kokoroVoice, decode, layout, mixTrack, putVoice, delVoice, clearVoices, loadVoices, SR, TONE_SPEED, VOICE_FX, fxOf } from './core/voice.mjs';
@@ -336,6 +336,10 @@ $('json-apply').onclick = () => { try { const target = $('json-target').value;
   catch (e) { $('json-log').textContent = 'JSON lỗi: ' + e.message; } };
 $('copy-prompt').onclick = async () => { await navigator.clipboard.writeText(buildChatPrompt($('ai-topic').value.trim(), +$('ai-chapters').value || 5, assets, sample));
   $('ai-log').textContent = '✓ Đã copy. Mở Claude hoặc Gemini chat → dán (Ctrl+V) → gửi. Khi nó trả lời, copy khối JSON → bấm "Dán JSON" ở trên → dán → Áp dụng. Muốn chương tiếp theo: nhắn "tiếp".'; };
+$('copy-prompt-survival').onclick=async()=>{
+ try{await navigator.clipboard.writeText(buildSurvivalChatPrompt($('ai-topic').value.trim(),+$('ai-chapters').value||6));$('ai-log').textContent='✓ Đã copy lệnh Xuyên không sinh tồn. Dán vào một chat AI, nhận JSON rồi dùng Dán JSON trong Studio. App không gọi API ở bước này.';}
+ catch(e){$('ai-log').textContent='Chưa copy được lệnh: '+e.message;}
+};
 $('ai-key').value = LS.getItem('empire_gkey') || ''; $('ai-key').onchange = e => LS.setItem('empire_gkey', e.target.value.trim());
 $('ai-go').onclick = async () => {
   const key = $('ai-key').value.trim(), topic = $('ai-topic').value.trim(), log = m => $('ai-log').textContent = m;

@@ -255,3 +255,17 @@ outfits: ${Object.keys(assets.outfits).join(', ')}
 VÍ DỤ VÀI CÂU (chỉ để xem định dạng, đừng chép):
 ${ex}`;
 }
+
+// Free, copy-only prompt for reincarnation/survival; the legacy Empire writer stays available.
+export function buildSurvivalChatPrompt(topic, chapters=6) {
+ const count=Math.max(3,Math.min(8,Math.floor(chapters)||6));
+ const worlds=ALL_SCENES.filter(k=>k.startsWith('world_')).join(', ');
+ return `Viết một tập YouTube hoạt hình xuyên không sinh tồn cho Empire Studio V9.6. Đề tài: ${topic||'Tỉnh dậy trong thân phận mới, có một thời hạn và một lựa chọn phải trả giá'}.
+Viết tiếng Anh để đọc và tiếng Việt làm phụ đề. Mở ngay bằng việc nhân vật tỉnh lại trong thân phận mới; không bắt buộc là hoàng đế. Giữ tên, trang phục và đồ vật nhất quán. ${count} chương, tổng khoảng 90–110 câu, 1.000–1.150 từ tiếng Anh, 6–8 phút; 1 vai chính, tối đa 2 giọng thoại phụ để dễ dựng. Tạo mở đầu rõ, lựa chọn khó và kết quả có thể thấy trên hình. Đừng lặp cùng hành động và bối cảnh 4 câu liền trừ khi có lý do.
+Chỉ dùng ID cảnh có sẵn: ${worlds}.
+${worldBlockingSummary()}
+Cho beat có biến cố thật, dùng `+JSON.stringify({narrativeEvent:{kind:'decision',before:'alone at the door',after:'helping the last person leave'}})+`. Giá trị kind: time, decision, transfer, evacuation, warning, outcome. Không đánh dấu chuyển góc hoặc biểu cảm là biến cố; phấn đấu không quá 25 giây giữa hai thay đổi thực sự. Đừng đổi chủ vật phẩm ngoài khung hình trừ khi có lý do rõ; với trao/nhận đặt params.owner là người giữ lúc bắt đầu, thêm visitorName và từ chạm thực sự có trong lời đọc. Nếu đồng hồ tăng trở lại thì ghi narrativeEvent.reason giải thích. Có thể ghi continuity.props và continuity.expectedSpeaker khi có yêu cầu cụ thể.
+Trả duy nhất một khối JSON hợp lệ, cả tập. Mẫu cấu trúc (ví dụ một câu; viết đủ ${count} chương, không dùng lại ví dụ):
+`+JSON.stringify({meta:{episode_id:'unique_slug',title:'Long title',title_vi:'Tên tập',fps:30,short_layout:'adaptive',preflight:'v9.5',story:{protagonist:'Sam'},survival:{stats:{time:{start:30,max:30}}},shortCuts:[{from:1,to:6,title:'Title',hook:'Same moment as the opening image',payoff:'A real outcome'}]},chapters:[{id:'ch01',index:1,title:'Opening'}],beats:[{id:'b001',chapter:'ch01',scene:'world_coast_shop',text:'I woke up on a diner bench.',text_vi:'Tôi tỉnh dậy trên ghế dài trong quán ăn.',params:{blocking:'wake_bench',location:'diner',actorName:'Sam'}}]},null,2)+`
+Cho 3 đoạn Short không trùng nhau nếu câu chuyện thực sự có đủ đoạn: mỗi đoạn 5–9 câu, có mở, biến cố và kết quả, dưới 60 giây. from/to là số thứ tự câu tính từ 1 và gồm cả hai đầu; nếu không đủ đoạn tốt thì để shortCuts trống, không chế thêm tình tiết chỉ để lấp ô.`;
+}

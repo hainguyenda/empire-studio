@@ -1,3 +1,4 @@
+import {buildSurvivalChatPrompt} from '../core/gemini.mjs';
 import {clockDisplay} from '../core/survival.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -25,6 +26,9 @@ for(const ep of [e,read('OutOfTime-V9-Visual')]){
 }
 const cuts=shortCandidates(e,tl).slice(0,3);
 assert.deepEqual(cuts.map(c=>[c.a+1,c.b+1]),[[1,6],[33,41],[64,72]]);
+const prompt=buildSurvivalChatPrompt('Tỉnh dậy thành người gác ga',6);
+for(const key of ['Tỉnh dậy thành người gác ga','90–110','narrativeEvent','contactCue','short_layout','25 giây','world_coast_shop'])assert.ok(prompt.includes(key),key);
+assert.ok(!prompt.includes('throne_hall'));
 const before=JSON.stringify(e);
 for(const c of cuts){
  const {project,estimated}=makeShortProject(e,c,{hook:c.hook,payoff:c.payoff},tl);

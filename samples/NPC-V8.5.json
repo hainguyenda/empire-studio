@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "language": "en",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "preview_subtitles": true,
+    "title": "The Long Way to Lunch",
+    "episode_id": "worlds_85_npc",
+    "title_vi": "Ba thế giới, sáu phản ứng",
+    "chapter_card": "none",
+    "sound": "classic",
+    "era": "classic"
+  },
+  "initial_stats": {
+    "gold": 0,
+    "food": 1,
+    "army": 0,
+    "morale": 100
+  },
+  "map": {
+    "regions": {
+      "home": {
+        "label": "HOME",
+        "color": "#888",
+        "poly": [
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.35,
+            0.48
+          ]
+        ]
+      },
+      "north": {
+        "label": "NORTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.22,
+            0.08
+          ],
+          [
+            0.78,
+            0.06
+          ],
+          [
+            0.8,
+            0.28
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.25,
+            0.3
+          ]
+        ]
+      },
+      "west": {
+        "label": "WEST",
+        "color": "#888",
+        "poly": [
+          [
+            0.06,
+            0.3
+          ],
+          [
+            0.25,
+            0.3
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.35,
+            0.48
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.08,
+            0.72
+          ]
+        ]
+      },
+      "south": {
+        "label": "SOUTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.74,
+            0.62
+          ],
+          [
+            0.8,
+            0.86
+          ],
+          [
+            0.42,
+            0.92
+          ],
+          [
+            0.3,
+            0.78
+          ]
+        ]
+      }
+    },
+    "home": "home",
+    "capitals": {
+      "home": [
+        0.49,
+        0.5
+      ],
+      "north": [
+        0.52,
+        0.18
+      ],
+      "west": [
+        0.18,
+        0.52
+      ],
+      "south": [
+        0.58,
+        0.78
+      ]
+    }
+  },
+  "cast": {},
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "Neon Coast",
+      "title_vi": "Thành phố biển"
+    },
+    {
+      "id": "ch02",
+      "index": 2,
+      "title": "Rome",
+      "title_vi": "La Mã"
+    },
+    {
+      "id": "ch03",
+      "index": 3,
+      "title": "Sector 13",
+      "title_vi": "Khu 13"
+    }
+  ],
+  "beats": [
+    {
+      "id": "ch01_n1",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "You race for lunch. The crowd makes a lane.",
+      "text_vi": "Bạn phóng đi ăn trưa. Đám đông né đường.",
+      "tone": "deadpan",
+      "params": {
+        "action": "ride",
+        "npcEvent": "auto",
+        "label": "NEON COAST / NÉ ĐƯỜNG",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch01_n2",
+      "chapter": "ch01",
+      "scene": "world_coast_vista",
+      "text": "Then it rains. Everyone runs for cover.",
+      "text_vi": "Rồi trời mưa. Mọi người chạy tìm chỗ trú.",
+      "tone": "deadpan",
+      "params": {
+        "action": "walk",
+        "npcEvent": "shelter",
+        "label": "NEON COAST / TRÚ MƯA",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch02_n3",
+      "chapter": "ch02",
+      "scene": "world_rome_street",
+      "text": "You trip in the forum. All of Rome notices.",
+      "text_vi": "Bạn vấp giữa quảng trường. Cả La Mã quay nhìn.",
+      "tone": "deadpan",
+      "params": {
+        "action": "trip",
+        "npcEvent": "auto",
+        "label": "LA MÃ / GIẬT MÌNH",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch02_n4",
+      "chapter": "ch02",
+      "scene": "world_rome_vista",
+      "text": "You somehow stick the landing. They applaud.",
+      "text_vi": "Bạn đáp xuống như có chủ ý. Họ vỗ tay.",
+      "tone": "deadpan",
+      "params": {
+        "action": "bow",
+        "npcEvent": "cheer",
+        "label": "LA MÃ / ĂN MỪNG",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch03_n5",
+      "chapter": "ch03",
+      "scene": "world_ruins_street",
+      "text": "You wave. Nobody has seen that in years.",
+      "text_vi": "Bạn vẫy tay. Đã lâu chẳng ai làm vậy.",
+      "tone": "deadpan",
+      "params": {
+        "action": "wave",
+        "npcEvent": "stare",
+        "label": "KHU 13 / QUAY NHÌN",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    },
+    {
+      "id": "ch03_n6",
+      "chapter": "ch03",
+      "scene": "world_ruins_lane",
+      "text": "An alarm sounds. Everyone scatters.",
+      "text_vi": "Còi báo động vang lên. Đám đông tản ra.",
+      "tone": "deadpan",
+      "params": {
+        "action": "gasp",
+        "npcEvent": "flee",
+        "label": "KHU 13 / TẢN RA",
+        "npcCount": 4,
+        "framing": "wide",
+        "face": "calm"
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.45
+    }
+  ]
+}

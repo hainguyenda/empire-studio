@@ -1,4 +1,5 @@
 import {choices,worlds} from './choices.mjs';
+import {npcModes} from './npc.mjs';
 export function editor(panel,b,update){
  const fields=document.createElement('div');
  fields.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;padding:8px 0';
@@ -9,12 +10,12 @@ export function editor(panel,b,update){
    l.append(label,el);fields.append(l);
    el.style.cssText='width:100%;display:block;margin-top:3px;min-width:0';
  }
- const options={world:['Thế giới',...Object.entries(worlds).map(([id,title])=>id+'|'+title)],...choices,response:['Động tác vai phụ',...choices.action.slice(1)]};
+ const options={world:['Thế giới',...Object.entries(worlds).map(([id,title])=>id+'|'+title)],...choices,npcEvent:['Phản ứng NPC',...npcModes],npcCount:['Số NPC','3|3 người','1|1 người','2|2 người','4|4 người','5|5 người','6|6 người'],response:['Động tác vai phụ',...choices.action.slice(1)]};
  for(const [key,[name,...values]] of Object.entries(options)){
    const el=document.createElement('select');field(name,el);
    for(const value of values){const [code,text]=value.split('|');el.append(new Option(text,code))}
    const current=key==='world'?world:key==='layout'?layout:p[key];
-   if(current!=null)el.value=current;
+   if(current!=null && [...el.options].some(o=>o.value===String(current)))el.value=String(current);
    el.onchange=()=>{
      if(key==='world'||key==='layout'){
        const [,w,l]=b.scene.split('_');

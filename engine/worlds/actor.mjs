@@ -21,7 +21,7 @@ export function item(g,id,x,y,r=0,s=1){
 export function actor(g,p,t,u,x,y,z,d=1,role='hero'){
  const {at,rect,oval,path,poly,line,txt,star}=g;
  const a=p.action||'idle',is=names=>names.split(' ').includes(a),v=smooth((u-.14)/.66),pulse=sin(PI*v),w=sin(t*5),hop=abs(sin(t*7)),hero=role==='hero',dead=role==='zombie',guard=role==='guard';
- const suit=hero?p.outfit:guard?'rome':dead?'ruins':'office',shirt={coast:'#19b7c2',rome:'#fff2c8',ruins:'#597350',office:white}[suit]||white;
+ const suit=hero||role==='civilian'?p.outfit:guard?'rome':dead?'ruins':'office',shirt={coast:'#19b7c2',rome:'#fff2c8',ruins:'#597350',office:white}[suit]||white;
  const f=({laugh:'happy',cry:'sad',sleep:'sleep',gasp:'panic',stare:'blank'})[a]||p.face||'calm';
  const moving=is('run sprint walk march carry limp sneak crawl back leap'),fast=is('run sprint leap'),ph=t*(fast?12:a==='sneak'?4:7)*(a==='back'?-1:1);
  let h=0,tilt=0,head=0,dx=0,eyes=0,arm=[20,-52],far=[-25,-52],prop=p.prop,rot=0,scale=1;
@@ -117,6 +117,9 @@ export function actor(g,p,t,u,x,y,z,d=1,role='hero'){
  at(-25,16,.9,-.28,()=>{rect(-9,-4,19,8,'#f1b882',2,'#a96745',1);rect(-3,-4,6,8,'#ffe0aa')})
  }else if(guard){
  rect(-23,-69,45,34,'#c72f3d',10,ink);rect(-43,-39,86,27,'#dea64f',12,ink);line(ink,5,-43,-14,44,-14)
+ }else if(role==='civilian'){
+ const hair=['#2d2546','#5c342b','#92683e'][p.variant%3]||'#2d2546';
+ path(hair,ink,3,-41,-3,-40,-27,-29,-38,-4,-42,23,-40,39,-25,41,-5,26,-16,10,-20,-14,-16,-30,-4);
  }else if(dead){line('#608557',3,-22,-29,-15,-19,-24,-14);oval(26,19,4,4,'#84ab64')}
  else{for(let k=-1;k<=1;k++)oval(k*25,-40,21,18,white,ink,3);rect(-34,-38,68,22,white,5,ink)}
  const shut=f==='sleep'||(t%3.1<.087&&f!=='panic');

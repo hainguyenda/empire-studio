@@ -625,25 +625,26 @@ const panel75=document.createElement('section');
 panel75.className='panel';
 panel75.innerHTML='<div class="row wrap"><strong style="color:#ffd06c">Waterloo · V7.5</strong><button data-w="Long" disabled>6 chương · 16:9</button><button data-w="Short1" disabled>Short 1 · Chiếc xô</button><button data-w="Short2" disabled>Short 2 · Trang 100</button></div><div class="hint" id="waterStatus" role="status"></div>';
 top5.before(panel75);
-const demo84=document.createElement('button');
-demo84.textContent='🌍 V8.4 · Giao pizza qua 3 thế giới';
-demo84.disabled=true;
-panel75.before(demo84);
-demo84.onclick=async()=>{
- if(busy||job||testing6||liveMic)return alert('Đợi tác vụ hiện tại hoàn tất.');
- demo84.disabled=true;
- try{
-   const r=await fetch('samples/Worlds-V8.4.json');
-   if(!r.ok)throw Error('HTTP '+r.status);
-   const ep=normalizeEpisode(await r.json(),assets),key=projKey(ep);
-   if(busy||job||testing6||liveMic)throw Error('Đang bận');
-   if(projKey(EP)!==key)await switchProject(loadProjects()[key]||ep);
-   stop();$('seek').value=0;
-   await loadPlayer();draw(0);
-   vmsg('Mở 🌍 dưới mỗi câu để đổi thế giới và hành động. Mẫu chưa tạo giọng.')
- }catch(e){vmsg('Không mở được mẫu V8.4 · '+e.message)}
- finally{demo84.disabled=false}
-};
+function worldsDemo(version, label, file, hint){
+ const btn=document.createElement('button');
+ btn.textContent=label; btn.disabled=true; panel75.before(btn);
+ btn.onclick=async()=>{
+  if(busy||job||testing6||liveMic)return alert('Đợi tác vụ hiện tại hoàn tất.');
+  btn.disabled=true;
+  try{
+    const r=await fetch(file);
+    if(!r.ok)throw Error('HTTP '+r.status);
+    const ep=normalizeEpisode(await r.json(),assets),key=projKey(ep);
+    if(busy||job||testing6||liveMic)throw Error('Đang bận');
+    if(projKey(EP)!==key)await switchProject(loadProjects()[key]||ep);
+    stop();$('seek').value=0; await loadPlayer();draw(0); vmsg(hint);
+  }catch(e){vmsg('Không mở được mẫu '+version+' · '+e.message)}
+  finally{btn.disabled=false}
+ };
+ return btn;
+}
+const demo84=worldsDemo('V8.4','🌍 V8.4 · Giao pizza qua 3 thế giới','samples/Worlds-V8.4.json','Mở 🌍 dưới mỗi câu để đổi thế giới và hành động. Mẫu chưa tạo giọng.');
+const demo85=worldsDemo('V8.5','👥 V8.5 · NPC phản ứng qua 3 thế giới','samples/NPC-V8.5.json','Bấm 🌍 dưới từng câu → Phản ứng NPC. Chọn Tắt để so cùng cảnh. Mẫu chưa tạo giọng.');
 const buttons75=panel75.querySelectorAll('button');
 for(const btn of buttons75)btn.onclick=async()=>{
  if(busy||job||testing6||liveMic)return alert('Đợi tác vụ hiện tại hoàn tất.');
@@ -948,5 +949,5 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

@@ -1,4 +1,5 @@
 import {actor,item} from './actor.mjs';
+import {paintNPCs} from './npc.mjs';
 import {tools,clamp,smooth,ink,sun,sin,cos,PI,white} from './tools.mjs';
 const palettes={
  coast:['#542c89','#f26292','#ffbe74','#553c72','#30254d','#69fff2'],
@@ -60,6 +61,7 @@ function stage(id,background,c,t,p,info){
  if(p.portal==='in')x=431;
  if(d===-1)x=960-x;
  const follow=p.chase?x-d*(228+37*sin(PI*clamp(u/.66))):0;
+ if(p.npcEvent&&p.npcEvent!=='off')paintNPCs(g,id,p,t,u,x,d);
  const pass=p.handoff&&guest;
  const boxX=480+d*(-59+126*v);
  if(p.layout==='shop'&&id==='coast'&&p.guest==='cook'){

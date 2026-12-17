@@ -229,7 +229,7 @@ function renderCards() {
         if(!b.scene.startsWith('world_'))return;
         const panel=document.createElement('details');
         panel.className='world84 hint';
-        panel.innerHTML='<summary style="cursor:pointer;color:#70e5d9">🌍 Thế giới · Trang phục · Hành động</summary>';
+        panel.innerHTML='<summary style="cursor:pointer;color:#70e5d9">🌍 Thế giới · Góc máy · Hành động thật</summary>';
         panel.ontoggle=async()=>{
           if(!panel.open||panel.dataset.ready)return;
           panel.dataset.ready='1';
@@ -763,6 +763,7 @@ function updateProductionStatus(){
    +' · giọng '+voiced+'/'+EP.beats.length+' · '+issues+' cảnh báo dựng'+(SHORT()?'':' · '+shortCandidates(EP,t).length+' đoạn Short');
 }
 workflow.ontoggle=updateProductionStatus;
+const demo92=worldsDemo('V9.2','Tập mẫu tái sinh · Hành động thật','samples/OutOfTime-V9-Visual.json','Mẫu hành động thật: ghế, áo, thẻ, cửa, phong bì và đồng hồ. Mở 🌍 trên từng câu để đối chiếu.');
 const survivalToggle=document.createElement('button');
 survivalToggle.disabled=true;
 panel75.before(survivalToggle);
@@ -810,7 +811,7 @@ const extras=document.createElement('details');
 extras.className='panel studio-drawer';
 extras.innerHTML='<summary>Mẫu cũ và cài đặt</summary><div class="studio-extra-buttons"></div>';
 const extrasButtons=extras.querySelector('.studio-extra-buttons');
-extrasButtons.append(demo84,demo85,demo86,demo87,demo88,demo89,survivalToggle,$('reset-sample'));
+extrasButtons.append(demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
 local6.querySelector('summary').textContent='Giọng đọc trên máy';
 extras.append(local6,panel75,top5);
 const studioPanels=[workflow,preflight,shortWorkshop,extras];
@@ -822,9 +823,8 @@ function showStudioPanel(target, open=true){
   panel._toolbarButton?.setAttribute('aria-expanded',String(visible));
  }
 }
-demo90.textContent='Tập mẫu tái sinh';
-demo90.classList.add('primary');
-studioToolbar.append(demo90);
+demo92.classList.add('primary');
+studioToolbar.append(demo92);
 for(const [label,panel,id] of [
  ['Quy trình',workflow,'studio-workflow'],['Soát lỗi',preflight,'studio-preflight'],
  ['Tách Short',shortWorkshop,'studio-shorts'],['Mẫu & cài đặt',extras,'studio-extras']
@@ -1119,5 +1119,5 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=demo92.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

@@ -1,3 +1,4 @@
+import {drawBlocking} from './blocking.mjs';
 import {actor,item} from './actor.mjs';
 import {paintNPCs} from './npc.mjs';
 import {paintWeather,shotFrame} from './film.mjs';
@@ -20,6 +21,7 @@ function stage(id,background,c,t,p,info){
  try{
  c.scale(2,2);c.lineJoin='round';c.lineCap='round';
  const g=tools(c),{rect,line,txt,oval,poly,grad,at,star}=g;
+ if(p.blocking && drawBlocking(g,id,p,t,info))return;
  const u=info.u,v=smooth(u),a=p.action,d=p.dir==='left'?-1:1;
  const [top,mid,low,road,bottom,accent]=palettes[id];
  const sky=({night:['#0c132f','#593069','#df5696'],gold:['#a74862','#fe9664','#ffe8a0'],sunrise:['#5498cb','#ffd5a4','#fff4b7']})[p.light]||[top,mid,low];

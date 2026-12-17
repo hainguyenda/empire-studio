@@ -85,6 +85,12 @@ export function actor(g,p,t,u,x,y,z,d=1,role='hero'){
  if(prop==='pizza'&&a==='warp')arm=[70,-56];
  if(prop==='pizza'&&a==='lift')arm=[96,-56-78*v];
  if(p.grip)arm=[p.grip,-58];
+ if(p.pose){const q=p.pose;
+  if(Number.isFinite(q.h))h=q.h;
+  if(Number.isFinite(q.tilt))tilt=q.tilt;
+  if(Array.isArray(q.arm)&&q.arm.length===2)arm=q.arm;
+  if(Array.isArray(q.far)&&q.far.length===2)far=q.far;
+ }
  const seated=is('ride brake sit'),skin=dead?'#b0d68c':white;
  at(x+dx,y,z,0,()=>{
  if(!is('ride brake warp'))oval(0,0,41,6,'#22152743');

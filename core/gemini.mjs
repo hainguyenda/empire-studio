@@ -1,3 +1,4 @@
+import {worldBlockingSummary} from './world-blocking.mjs';
 import { ALL_SCENES, HIDDEN_SCENES } from './validate.mjs';
 import { TONES } from './prosody.mjs';
 import { SPEAKER_IDS } from './speakers.mjs';
@@ -106,6 +107,7 @@ KEYS:\n${castKeys}`);
   for (const ch of ep.chapters) {
     log(`Đang viết chương ${ch.index}/${ep.chapters.length}: ${ch.title}…`);
     const R = await call(key, model, `Write the beats of one chapter of this episode.\n${RULES}\n${SCENE_DOC}\n
+For scenes with actual item use, choose structured blocking and mark who holds the item after the action. ${worldBlockingSummary()}
 EPISODE: ${JSON.stringify({ meta: ep.meta, cast: Object.fromEntries(Object.entries(ep.cast).map(([k, c]) => [k, { role: c.role, name: c.name, office_analog: c.office_analog }])), map: Object.fromEntries(Object.entries(ep.map.regions).map(([k, r]) => [k, r.label])), chapters: ep.chapters })}
 CHAPTER TO WRITE: ${JSON.stringify(ch)}\nSTATS AT THE START OF THIS CHAPTER: ${JSON.stringify(stats)}
 ${ep.beats.length ? 'LAST LINES OF THE PREVIOUS CHAPTER: ' + ep.beats.slice(-4).map(b => b.text).join(' ') : 'This is chapter 1: start with 2 office_isekai beats (desk, then flash), then the throne.'}
@@ -219,8 +221,9 @@ export function normalizeEpisode(raw, assets) {
 
 // prompt to paste into Claude / Gemini chat (no API key needed); the reply is pasted back into the app
 export function buildChatPrompt(topic, chapters, assets, sample) {
+  const blockingGuide=worldBlockingSummary();
   const ex = JSON.stringify(sample.beats.slice(0, 10).map(({ id, chapter, ...b }) => b));
-  return `Bạn là biên kịch cho kênh YouTube hoạt hình "Empire POV" (tiếng Anh). Hãy viết kịch bản cho app Empire Studio theo đúng định dạng JSON bên dưới.
+  return `World scene direction: ${blockingGuide}\nBạn là biên kịch cho kênh YouTube hoạt hình "Empire POV" (tiếng Anh). Hãy viết kịch bản cho app Empire Studio theo đúng định dạng JSON bên dưới.
 
 ĐỀ TÀI: ${topic || '(bạn tự chọn một đề tài hấp dẫn)'}
 SỐ CHƯƠNG: ${chapters} (mỗi chương ~2 phút, 26-32 câu, 280-340 từ lời đọc)

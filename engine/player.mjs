@@ -36,7 +36,7 @@ function packScene(sc) {
     // A ruler can hand off the crown within a shot sequence. Never leak the override to another frame.
     const bare = bp.king_bareheaded === true, oldHat = globalThis.EMPIRE_KING_HAT, oldDraw = globalThis.EMPIRE_DRAW_BICORNE;
     if (bare) { globalThis.EMPIRE_KING_HAT = 'bicorne'; globalThis.EMPIRE_DRAW_BICORNE = () => {}; }
-    try { renderPack(sc.id,ctx, Math.min(0.999, S.u) * (sc.dur || 4), p, { line:S.beat.text, chapter:S.beat.chapter, u: S.u, frame: S.f, fps: S.fps, meta: S.tl.meta, map: S.tl.map, cast: S.tl.cast, characters: S.beat.characters || [], prev_params: S.prev && S.prev.scene === S.beat.scene ? S.prev.params || {} : null, events: (S.beat.events || []).map(e => ({ ...e, t: (e.f - S.beat.f0) / S.len * (sc.dur || 4) })) }); }
+    try { renderPack(sc.id,ctx, Math.min(0.999, S.u) * (sc.dur || 4), p, { line:S.beat.text, chapter:S.beat.chapter, u: S.u, frame: S.f, fps: S.fps, meta: S.tl.meta, map: S.tl.map, cast: S.tl.cast, characters: S.beat.characters || [], prev_params: S.prev && S.prev.scene === S.beat.scene ? S.prev.params || {} : null, blockingFrame:S.beat.blockingFrame, events: (S.beat.events || []).map(e => ({ ...e, t: (e.f - S.beat.f0) / S.len * (sc.dur || 4) })) }); }
     finally {
       if (bare) { globalThis.EMPIRE_KING_HAT = oldHat; globalThis.EMPIRE_DRAW_BICORNE = oldDraw; }
       ctx.restore(); globalThis.EMPIRE_TEXT_SWAP = null; if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
@@ -215,7 +215,7 @@ export function createPlayer(canvas, opts = {}) {
       }
       c2.save(); c2.translate(W / 2 + cam.dx, H / 2 + cam.dy); c2.rotate(cam.rot || 0); c2.scale(cam.z, cam.z); c2.translate(-W / 2, -H / 2);
       const snow = beat.params && beat.params.weather === 'snow' && SNOW_GROUND[beat.scene] && typeof CanvasRenderingContext2D !== 'undefined';
-      globalThis.EMPIRE_HEADS = []; globalThis.__EMPIRE_IN_SCENE = true;   // heads drawn this frame (stamps avoid them, engine/text_fit.mjs)
+      globalThis.EMPIRE_HEADS = []; if(S.tl.meta?.short_layout==='adaptive'||beat.params?.short_layout==='adaptive')globalThis.EMPIRE_FOCUS_BOUNDS=[];else globalThis.EMPIRE_FOCUS_BOUNDS=null; globalThis.__EMPIRE_IN_SCENE = true;   // heads drawn this frame (stamps avoid them, engine/text_fit.mjs)
       try { if (scene) { if (snow) withSnow(c2, beat.scene, () => scene(c2, S)); else scene(c2, S); } else throw new Error('missing scene ' + beat.scene); }
       catch (e) { c2.setTransform(1, 0, 0, 1, 0, 0); c2.fillStyle = '#400'; c2.fillRect(0, 0, W, H); c2.fillStyle = '#fff'; c2.font = `bold 50px ${FONT}`; c2.fillText(beat.id + ': ' + e.message, 80, 200); }
       finally { globalThis.__EMPIRE_IN_SCENE = false; }
@@ -226,7 +226,7 @@ export function createPlayer(canvas, opts = {}) {
       const cut = TL.meta && TL.meta.format === 'short';   // Shorts cut hard between lines
       if (cut) {} else if (S.prev && S.d < XF && S.prev.scene !== beat.scene && beat.f0 > 0 && typeof document !== 'undefined') {
         const xf = P._xf || (P._xf = Object.assign(document.createElement('canvas'), { width: W, height: H })), xc = xf.getContext('2d');
-        P.land(beat.f0 - 1, xc, true); c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;
+        const focus=globalThis.EMPIRE_FOCUS_BOUNDS; P.land(beat.f0 - 1, xc, true); globalThis.EMPIRE_FOCUS_BOUNDS=focus; c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;
       } else if (S.d < 3) { c2.fillStyle = `rgba(0,0,0,${0.2 * (1 - S.d / 3)})`; c2.fillRect(0, 0, W, H); }
       if (!noSubs) chapterStrip(c2, S);
       // params.pre_black: the screen stays black until the line's first word, then the picture comes in with a white flash

@@ -1,0 +1,139 @@
+import {actor} from './actor.mjs';
+import {paintBlockingSet,itemCard,repairBell,seat} from './blocking-sets.mjs';
+import {WORLD_BLOCKING,isWorldBlocking} from '../../core/world-blocking.mjs';
+import {ink,white,sun,clamp,smooth,sin,cos,PI} from './tools.mjs';
+
+const mix=(a,b,t)=>a+(b-a)*t;
+const range=(u,a,b)=>smooth(clamp((u-a)/(b-a)));
+const hash=s=>[...String(s||'mechanic')].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,11);
+const exact=(p,l)=>p[l]||null;
+function observeFocus(g,role,x,y,w,h){
+ const dst=globalThis.EMPIRE_FOCUS_BOUNDS;if(!Array.isArray(dst))return;
+ const m=g.c.getTransform(), X=x-w/2,Y=y-h/2;
+ const a=[[X,Y],[X+w,Y],[X,Y+h],[X+w,Y+h]].map(([xx,yy])=>[m.a*xx+m.c*yy+m.e,m.b*xx+m.d*yy+m.f]);
+ const left=Math.min(...a.map(v=>v[0])),top=Math.min(...a.map(v=>v[1]));
+ dst.push({role,x:left,y:top,w:Math.max(...a.map(v=>v[0]))-left,h:Math.max(...a.map(v=>v[1]))-top});
+}
+function badgeWorld(p){return {roleLabel:p.roleLabel,actorName:p.actorName};}
+function nameBox(g,name,x,y){if(name){g.rect(x-55,y-13,110,26,'#231731',5);g.txt(name,x,y,13,white,102);}}
+
+export function drawBlocking(g,world,p,t,info){
+ if(!isWorldBlocking(p.blocking))return false;
+ const u=clamp(info.u||0),k=p.blocking, loc=p.location||WORLD_BLOCKING[k].set;
+ const {rect,line,txt,oval,at,poly}=g;
+ const focus=(role,x,y,w,h)=>observeFocus(g,role,x,y,w,h);
+ const event=info.events?.find(x=>x.event==='blocking_contact'&&!x.missing);
+ const contact=Math.min(.71,Math.max(.29,info.blockingFrame?.at??(event?event.t/4:.57)));
+ const hcue=(a,b)=>range(u,a,b);
+ const opts={outfit:p.outfit&&p.outfit!=='auto'?p.outfit:world,prop:'none',face:'calm'};
+ const hero=(x=380,y=444,z=1.23,a='idle',add={},dir=1)=>{
+  actor(g,{...opts,action:a,...add},t,u,x,y,z,dir,'hero');focus('hero_face',x,y-119*z,100*z,96*z);
+ };
+ const visitor=(x=628,y=440,a='idle',add={},dir=-1)=>{
+  const name=p.visitorName||'Mechanic';actor(g,{action:a,outfit:'office',face:'calm',variant:hash(name)%3,...add},t+.3,u,x,y,1.10,dir,'civilian');
+  focus('npc_face',x,y-131,110,96);if(p.showRole)nameBox(g,name,x,y+12);
+ };
+ const hand=(x,y,z,d,px,py)=>[(px-x)/(z*d),(py-y)/z];
+ const H=(x,y,z,px,py,face='calm',d=1)=>hero(x,y,z,'idle',{pose:{h:0,tilt:0,arm:hand(x,y,z,d,px,py)},face},d);
+ const V=(x,y,px,py,face='calm')=>visitor(x,y,'idle',{pose:{h:0,tilt:0,arm:hand(x,y,1.10,-1,px,py)},face});
+ const prop=(kind,x,y,z=1,a=0,more={})=>{
+   itemCard(g,kind,{...p,...badgeWorld(p),...more},x,y,z,a);focus('prop',x,y,kind==='letter'?124*z:195*z,kind==='letter'?75*z:145*z);
+ };
+ const letter=(...v)=>prop('letter',...v);
+ const note=(x,y,z=1,angle=0,more={})=>prop('route',x,y,z,angle,more);
+ const backdrop={...p,doorOpen:k==='return_letter'?.56*hcue(.25,.44):k==='point_address'?.57:0};
+ paintBlockingSet(g,loc,backdrop,t,u);
+
+ if(k==='wake_bench'||k==='sit_bench'||k==='wear_jacket'){
+  seat(g);
+  focus('landmark',422,344,285,126);
+  rect(91,100,144,101,'#fff5d5',8,ink,4);rect(91,100,144,24,'#ab3d57',7,ink,3);
+  txt('CALENDAR',163,112,12,white);txt(String(p.year||'1986'),163,151,43,ink,136);
+  focus('landmark',163,148,144,101);
+ }
+ if(k==='wake_bench'){
+  const rise=hcue(.13,.69);
+  hero(377+29*rise,396,1.27,'sit',{pose:{tilt:-.79*(1-rise),h:12*rise,arm:[28,-46],far:[-26,-43]},face:rise>.76?'panic':'sleep'});
+  if(p.object==='jacket')prop('jacket',522,376,.54);
+ }else if(k==='wear_jacket'){
+  const lift=hcue(.17,.52),on=hcue(.64,.84),x=mix(499,398,lift),y=mix(370,292,lift);
+  const suit=on>.55?opts.outfit:'office';
+  hero(379,433,1.28,'idle',{outfit:suit,pose:{h:0,tilt:.21*(1-lift),arm:hand(379,433,1.28,1,x-22,y+9),far:[-20,-54]}});
+  if(on<.65)prop('jacket',x,y,.65-.13*on,-.22*(1-lift));
+ }else if(k==='show_badge'){
+  const y=mix(358,272,hcue(.12,.54)),x=570;
+  H(380,463,1.63,x-76,y+59,'panic');if(p.object==='badge')prop('badge',x,y,1.36,.10*(1-u));focus('hero_hand',x-76,y+59,53,50);
+ }else if(k==='exit_diner'){
+  const q=hcue(.07,.88), x=mix(381,874,q),y=mix(448,355,q);
+  rect(822,123,79,225,'#f4a580',4,ink,4);rect(829,132,65,211,'#82436f',4);
+  if(q>.62){rect(828,132,54,211,'#4e3259');line('#d975ab',6,874,136,874,346);}
+  if(q<.93)hero(x,y,mix(1.25,.88,q),'walk');
+ }else if(['show_route','show_deadline','show_warning'].includes(k)){
+  const close=k!=='show_route', sz=close?2.02:1.48, x=585,y=mix(346,246,hcue(.09,.54));
+  H(339,462,1.56,x-79,y+70,k==='show_deadline'?'panic':'calm');
+  if(k==='show_route')letter(425,369,.69);
+  note(x,y,sz,0,{noteHeading:p.noteHeading||'DISPATCH',noteLine:p.noteLine||'DUE IN 30 MIN'});
+  focus('hero_hand',x-79,y+70,45,44);
+ }else if(k==='run_crowd'||k==='clear_street'||k==='call_crowd'){
+  const x=mix(180,695,hcue(.02,.95)), clearing=k==='clear_street';
+  for(let i=0;i<4;i++){
+   const q=hcue(.24+i*.11,.65+i*.09),start=418+i*83,dx=k==='call_crowd'?0:(clearing?540:130)*(i%2?-1:1)*q;
+   const px=start+dx,y=381+i%2*18;
+   if(px>-65&&px<1020)actor(g,{outfit:world,variant:i,action:k==='call_crowd'?(i===1&&u>contact?'look':'idle'):q>0?(clearing?'run':'back'):'idle',face:i===1&&u>contact?'panic':'calm'},t+i*.25,u,px,y,.77,i%2?-1:1,'civilian');
+  }
+  if(k==='call_crowd'){hero(258,435,1.25,u>.15?'wave':'idle', {face:'panic'});if(u>contact)line('#ffe8ae',3,355,239,396,228);}
+  else { const hx=x+55,hy=427-62; hero(x,427,1.19,'run',{pose:{h:0,tilt:0,arm:hand(x,427,1.19,1,hx,hy)},face:clearing?'panic':'calm'});if(!clearing)letter(hx+34,hy-8,.51);}
+ }else if(k==='slip_hold'){
+  const q=hcue(.20,.63),x=mix(416,624,q),y=mix(439,458,q),px=x+68,py=y-107;
+  hero(x,y,1.32,q>.75?'kneel':'run',{face:'panic',pose:{h:8*q,tilt:.29*q,arm:[57,-96],far:[-41,-41]}});
+  letter(px,py,.65, .27*q);line('#b8e8ff90',3,722,412,815,407);
+ }else if(k==='arrive_repair'){
+  const x=mix(256,456,hcue(0,.78));hero(x,438,1.19,'limp');letter(x+79,366,.57);
+ }else if(k==='return_letter'||k==='accept_letter'){
+  const back=k==='return_letter', go=hcue(back?.39:.23,contact), ret=back?hcue(contact+.045,.88):0;
+  const midX=506, midY=329, hx=mix(421,midX,go)-85*ret, vx=mix(578,midX,go)+36*ret;
+  const hx2=back?hx:mix(hx,428,hcue(contact,.86)), vx2=back?vx:mix(vx,559,hcue(contact,.83));
+  let x,y;
+  if(back){x=mix(407,midX,go)-86*ret;y=mix(349,midY,go)+24*ret;}
+  else {x=u<=contact?mix(408,midX,go):mix(midX,565,hcue(contact,.83));y=mix(349,midY,go);}
+  if(back&&u<.37){
+   let tap=hcue(.06,.21)*(1-hcue(.22,.38));H(407,437,1.25,438+71*tap,370-128*tap,'calm');letter(360,383,.6);
+  }else{
+   H(357,439,1.32,hx2,midY,'calm');
+   if(u>(back?.31:.06))V(646,437,vx2,midY,'calm');
+   letter(x,y,.70,back?-.16*ret:0);
+   focus('contact',midX,midY,145,80);
+  }
+  if(!back&&u>Math.max(.80,contact+.15))prop('stamp',678,350,.53);
+ }else if(k==='point_address'){
+  H(354,438,1.38,476,365,'calm');V(671,438,543,295);note(545,311,1.38,0,{noteHeading:'RETURN ADDRESS',noteLine:p.noteLine||p.originName||'HARBOR DINER'});
+  focus('contact',543,295,95,60);
+ }else if(k==='show_alarm'||k==='show_clear'){
+  repairBell(g,t,true);focus('landmark',682,92,112,92);
+  if(k==='show_alarm')hero(231,440,.91,'point');
+  if(k==='show_clear')prop('clock',467,333,.85,0,{clockText:'00:00'});
+ }else if(k==='flip_letter'){
+  H(331,446,1.45,440,331,'calm');letter(473,343,.95);
+  const q=hcue(.18,.65),ang=mix(-1.42,.08,q);
+  note(608,284,1.66,ang,{noteHeading:q>.5?'WARNING':'ROUTE NOTE',noteLine:q>.5?(p.noteLine||'CLEAR THE BLOCK'):(p.outerLabel||'RETURN ADDRESS')});
+ }else if(k==='choose_path'||k==='choose_crowd'||k==='show_timer'){
+  rect(734,233,148,113,'#282739',13,ink,4);rect(758,270,101,11,'#090f21',3);
+  txt('DROP SLOT',808,300,16,white,130);focus('landmark',808,287,145,115);
+  if(k!=='show_timer')for(let i=0;i<3;i++)actor(g,{outfit:world,variant:i},t+i*.5,u,148+51*i,421,.65,1,'civilian');
+  if(k==='show_timer'){H(421,438,1.24,537,322,'panic');prop('clock',604,317,.96,0,{clockText:p.clockText||'06:00'});}
+  else{
+   const q=hcue(.22,.72),x=k==='choose_crowd'?mix(500,362,q):482;
+   hero(x,441,1.34,k==='choose_crowd'&&q>.55?'point':'look',{},q>.6?-1:1);
+   if(k==='choose_crowd')note(556,341,.65,.18,{noteHeading:'WARNING'});
+  }
+ }else if(k==='show_stamp'){
+  visitor(637,442,'salute');hero(321,437,1.12,'look');prop('stamp',485,303,1.43,hcue(.19,.4)*.13);
+ }else if(k==='sit_bench'){
+  hero(385,399,1.18,'sit',{pose:{tilt:-.12*(1-hcue(.07,.64)),h:12,arm:[50,-65]},face:'happy'});
+  prop('badge',481,377,.46,.14);
+ }else if(k==='flip_clock'){
+  const q=hcue(.48,.87);H(342,434,1.37,mix(490,559,q),315-37*sin(PI*q),'calm');
+  prop('clock',550,316,1.22,-.48*sin(PI*q),{clockText:u<.27?'00:00':'30:00',faceDown:q>.66});
+ }
+ return true;
+}

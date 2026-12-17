@@ -1,3 +1,4 @@
+import {WORLD_BLOCKING,WORLD_SETS,WORLD_OBJECTS} from '../../core/world-blocking.mjs';
 import {shotModes,weatherModes} from './film.mjs';
 import {choices,worlds} from './choices.mjs';
 import {npcModes} from './npc.mjs';
@@ -12,7 +13,7 @@ export function editor(panel,b,update,mode){
    l.append(label,el);fields.append(l);
    el.style.cssText='width:100%;display:block;margin-top:3px;min-width:0';
  }
- const options={world:['Thế giới',...Object.entries(worlds).map(([id,title])=>id+'|'+title)],...choices,shot:['Góc máy',...shotModes],atmosphere:['Không khí',...weatherModes],npcEvent:['Phản ứng NPC',...npcModes],npcCount:['Số NPC','3|3 người','1|1 người','2|2 người','4|4 người','5|5 người','6|6 người'],response:['Động tác vai phụ',...choices.action.slice(1)]};
+ const options={world:['Thế giới',...Object.entries(worlds).map(([id,title])=>id+'|'+title)],...choices,blocking:['Hành động thật','|Theo cảnh gốc',...Object.entries(WORLD_BLOCKING).map(([k,v])=>k+'|'+v.label)],location:['Địa điểm trong cảnh','|Theo hành động',...Object.entries(WORLD_SETS).map(([k,v])=>k+'|'+v)],object:['Đồ vật trong hành động','|Không khai báo',...Object.entries(WORLD_OBJECTS).map(([k,v])=>k+'|'+v)],shot:['Góc máy',...shotModes],atmosphere:['Không khí',...weatherModes],npcEvent:['Phản ứng NPC',...npcModes],npcCount:['Số NPC','3|3 người','1|1 người','2|2 người','4|4 người','5|5 người','6|6 người'],response:['Động tác vai phụ',...choices.action.slice(1)]};
  for(const [key,[name,...values]] of Object.entries(options)){
    const el=document.createElement('select');field(name,el);
    for(const value of values){const [code,text]=value.split('|');el.append(new Option(text,code))}
@@ -40,8 +41,10 @@ export function editor(panel,b,update,mode){
        el.value=d[key]??0;update()};
    }
  }
- for(const [key,label] of [['label','Nhãn địa điểm'],['sign','Lời trên hình'],['propLabel','Chữ trên giấy']]){
-   const input=document.createElement('input');input.maxLength=42;input.value=p[key]||'';
-   field(label,input);input.onchange=()=>{p[key]=input.value.trim();update()}
+ const notes=document.createElement('details'),sum=document.createElement('summary');
+ sum.textContent='Chữ và vai trong cảnh';notes.append(sum);panel.append(notes);
+ for(const [key,label] of [['label','Nhãn địa điểm'],['sign','Lời trên hình'],['propLabel','Chữ trên giấy'],['locationName','Tên nơi'],['actorName','Tên vai chính'],['visitorName','Tên vai phụ'],['noteHeading','Tiêu đề giấy'],['noteLine','Dòng chữ chính'],['noteLine2','Dòng chữ thứ hai'],['noteSignature','Chữ ký']]){
+   const input=document.createElement('input');input.maxLength=66;input.value=p[key]||'';
+   const row=document.createElement('label');row.append(label,input);notes.append(row);input.style.cssText='width:100%;display:block;margin:2px 0 6px';input.onchange=()=>{p[key]=input.value.trim();update()}
  }
 }

@@ -1,0 +1,1198 @@
+{
+  "meta": {
+    "language": "en",
+    "fps": 30,
+    "size": [
+      1920,
+      1080
+    ],
+    "preview_subtitles": true,
+    "title": "You Woke Up as a Courier in Neon Coast, 1986",
+    "episode_id": "outoftime_92_neon_dispatch",
+    "title_vi": "Tỉnh dậy thành người đưa thư · Kiểm tra chuyển động",
+    "chapter_card": "none",
+    "sound": "classic",
+    "era": "classic",
+    "shortCuts": [
+      {
+        "from": 1,
+        "to": 6,
+        "title": "My First Shift Was Already Over",
+        "hook": "YOU WOKE UP WITH A DEADLINE",
+        "payoff": "Your shift started yesterday."
+      },
+      {
+        "from": 9,
+        "to": 14,
+        "title": "The Delivery Was a Warning",
+        "hook": "THIS PACKAGE WAS MEANT FOR YOU",
+        "payoff": "Your name is on the warning."
+      },
+      {
+        "from": 17,
+        "to": 22,
+        "title": "You Delivered the Wrong Thing",
+        "hook": "YOU CAN SAVE THE DELIVERY OR THE BLOCK",
+        "payoff": "The block was the delivery."
+      }
+    ],
+    "story": {
+      "protagonist": "night courier"
+    },
+    "survival": {
+      "stats": {
+        "time": {
+          "start": 30,
+          "max": 30
+        },
+        "hp": {
+          "start": 100,
+          "max": 100
+        }
+      },
+      "items": {
+        "dispatch": 1
+      }
+    },
+    "short_layout": "adaptive",
+    "blockingInitial": {
+      "owners": {
+        "letter": "hero"
+      }
+    }
+  },
+  "initial_stats": {
+    "gold": 0,
+    "food": 1,
+    "army": 0,
+    "morale": 100
+  },
+  "map": {
+    "regions": {
+      "home": {
+        "label": "HOME",
+        "color": "#888",
+        "poly": [
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.35,
+            0.48
+          ]
+        ]
+      },
+      "north": {
+        "label": "NORTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.22,
+            0.08
+          ],
+          [
+            0.78,
+            0.06
+          ],
+          [
+            0.8,
+            0.28
+          ],
+          [
+            0.61,
+            0.42
+          ],
+          [
+            0.52,
+            0.34
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.25,
+            0.3
+          ]
+        ]
+      },
+      "west": {
+        "label": "WEST",
+        "color": "#888",
+        "poly": [
+          [
+            0.06,
+            0.3
+          ],
+          [
+            0.25,
+            0.3
+          ],
+          [
+            0.4,
+            0.38
+          ],
+          [
+            0.35,
+            0.48
+          ],
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.3,
+            0.78
+          ],
+          [
+            0.08,
+            0.72
+          ]
+        ]
+      },
+      "south": {
+        "label": "SOUTH",
+        "color": "#888",
+        "poly": [
+          [
+            0.39,
+            0.6
+          ],
+          [
+            0.5,
+            0.66
+          ],
+          [
+            0.6,
+            0.58
+          ],
+          [
+            0.74,
+            0.62
+          ],
+          [
+            0.8,
+            0.86
+          ],
+          [
+            0.42,
+            0.92
+          ],
+          [
+            0.3,
+            0.78
+          ]
+        ]
+      }
+    },
+    "home": "home",
+    "capitals": {
+      "home": [
+        0.49,
+        0.5
+      ],
+      "north": [
+        0.52,
+        0.18
+      ],
+      "west": [
+        0.18,
+        0.52
+      ],
+      "south": [
+        0.58,
+        0.78
+      ]
+    }
+  },
+  "cast": {},
+  "chapters": [
+    {
+      "id": "ch01",
+      "index": 1,
+      "title": "Wake-up call",
+      "title_vi": "Tỉnh dậy"
+    },
+    {
+      "id": "ch02",
+      "index": 2,
+      "title": "The warning",
+      "title_vi": "Lời cảnh báo"
+    },
+    {
+      "id": "ch03",
+      "index": 3,
+      "title": "The choice",
+      "title_vi": "Lựa chọn"
+    }
+  ],
+  "beats": [
+    {
+      "id": "v9s1",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "You wake up on a diner bench. The wall calendar says 1986.",
+      "text_vi": "Bạn tỉnh dậy trên ghế quán ăn. Lịch treo tường ghi năm 1986.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "wake",
+        "face": "calm",
+        "prop": "none",
+        "label": "NEON COAST / 1986",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "wake_bench",
+        "object": "jacket",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s2",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "A courier jacket is folded beside you. It fits like it is yours.",
+      "text_vi": "Áo khoác giao thư nằm cạnh, vừa vặn như của bạn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "pick",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "wear_jacket",
+        "object": "jacket",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s3",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "The badge says night courier. The photo is your face.",
+      "text_vi": "Thẻ ghi nhân viên giao đêm. Ảnh trên thẻ là mặt bạn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "close",
+        "action": "gasp",
+        "face": "panic",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "show_badge",
+        "object": "badge",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "unknown identity",
+        "after": "night courier badge confirms name"
+      }
+    },
+    {
+      "id": "v9s4",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "Outside, the street looks like a postcard that somehow knows your name.",
+      "text_vi": "Ngoài kia, con phố trông như tấm bưu thiếp bằng cách nào đó biết tên bạn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "exit_diner",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s5",
+      "chapter": "ch01",
+      "scene": "world_coast_lane",
+      "text": "Your route card says to deliver an envelope before the thirty minutes are up.",
+      "text_vi": "Thẻ lộ trình yêu cầu giao phong bì trước khi hết ba mươi phút.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "propLabel": "DISPATCH",
+        "blocking": "show_route",
+        "object": "route",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "noteHeading": "ROUTE CARD",
+        "noteLine": "DUE IN 30 MIN",
+        "noteLine2": "NIGHT DELIVERY"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "note"
+        ]
+      },
+      "survival": {
+        "hud": true,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s6",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "Under the deadline it says: your shift started yesterday.",
+      "text_vi": "Bên dưới hạn chót ghi: ca của bạn bắt đầu từ hôm qua.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "comedy",
+        "action": "stare",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "show_deadline",
+        "object": "route",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "noteHeading": "DUE IN 30 MIN",
+        "noteLine": "SHIFT STARTED YESTERDAY"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": "new shift",
+        "after": "shift started yesterday; delivery is overdue"
+      }
+    },
+    {
+      "id": "v9s7",
+      "chapter": "ch01",
+      "scene": "world_coast_street",
+      "text": "You take the quickest route, right through the evening crowd.",
+      "text_vi": "Bạn chọn đường tắt nhanh nhất, xuyên qua đám đông buổi tối.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "follow",
+        "action": "run",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "yield",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "run_crowd",
+        "object": "letter",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s8",
+      "chapter": "ch01",
+      "scene": "world_coast_lane",
+      "text": "One wet curb later, you are holding the envelope and an aching knee.",
+      "text_vi": "Vấp một mép đường ướt, bạn vẫn giữ phong bì nhưng đầu gối đau nhói.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "fall",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "rain",
+        "propLabel": "DISPATCH",
+        "blocking": "slip_hold",
+        "object": "letter",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "note"
+        ]
+      },
+      "survival": {
+        "hud": true,
+        "delta": {
+          "hp": -15,
+          "time": -10
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s9",
+      "chapter": "ch02",
+      "scene": "world_coast_lane",
+      "text": "You reach the address. It is a repair shop with the lights out.",
+      "text_vi": "Bạn tới địa chỉ. Đó là một tiệm sửa đồ đang tắt đèn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "limp",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "arrive_repair",
+        "object": "letter",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "locationName": "MICK’S REPAIR",
+        "visitorName": "Mick"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s10",
+      "chapter": "ch02",
+      "scene": "world_coast_shop",
+      "text": "You knock once. A mechanic pushes the dispatch back without opening it.",
+      "text_vi": "Bạn gõ cửa một lần. Thợ máy đẩy thư lại mà không mở.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "knock",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "return_letter",
+        "object": "letter",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "locationName": "MICK’S REPAIR",
+        "visitorName": "Mick",
+        "contactCue": [
+          "back",
+          1
+        ],
+        "owner": "hero"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "transfer",
+        "before": "offer to mechanic",
+        "after": "mechanic refused and handed the unopened letter back"
+      }
+    },
+    {
+      "id": "v9s11",
+      "chapter": "ch02",
+      "scene": "world_coast_shop",
+      "text": "The mechanic points to the return address. It is your own diner.",
+      "text_vi": "Thợ máy chỉ địa chỉ người gửi. Đó là quán ăn bạn vừa tỉnh dậy.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "close",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "propLabel": "DISPATCH",
+        "blocking": "point_address",
+        "object": "route",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "locationName": "MICK’S REPAIR",
+        "visitorName": "Mick",
+        "noteLine": "HARBOR DINER"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "note"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s12",
+      "chapter": "ch02",
+      "scene": "world_coast_street",
+      "text": "A red light is blinking over the building at the end of the street.",
+      "text_vi": "Đèn đỏ nhấp nháy trên tòa nhà cuối phố.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "look",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "show_alarm",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "building dark",
+        "after": "red warning light activates"
+      }
+    },
+    {
+      "id": "v9s13",
+      "chapter": "ch02",
+      "scene": "world_coast_lane",
+      "text": "You turn over the dispatch. There is no package code, just a warning.",
+      "text_vi": "Bạn lật phong bì. Không có mã kiện, chỉ có một lời cảnh báo.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "take",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "propLabel": "DISPATCH",
+        "blocking": "flip_letter",
+        "object": "route",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "noteLine": "NO PACKAGE CODE",
+        "noteLine2": "SEE WARNING",
+        "outerLabel": "RETURN ADDRESS"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "note"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s14",
+      "chapter": "ch02",
+      "scene": "world_coast_lane",
+      "text": "It says to clear the block before the siren. It is signed with your name.",
+      "text_vi": "Nó bảo sơ tán cả dãy nhà trước tiếng còi. Ký tên bạn.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "close",
+        "action": "gasp",
+        "face": "panic",
+        "prop": "note",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "propLabel": "DISPATCH",
+        "blocking": "show_warning",
+        "object": "route",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "noteHeading": "WARNING",
+        "noteLine": "CLEAR THE BLOCK",
+        "noteLine2": "BEFORE THE SIREN",
+        "noteSignature": "SAM P."
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "note"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "unknown dispatch",
+        "after": "evacuation warning revealed under sender’s name"
+      }
+    },
+    {
+      "id": "v9s15",
+      "chapter": "ch02",
+      "scene": "world_coast_vista",
+      "text": "You can reach the delivery slot, or you can warn everyone still standing outside.",
+      "text_vi": "Bạn có thể tới khe giao thư hoặc cảnh báo những người còn đứng bên ngoài.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "choose_path",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s16",
+      "chapter": "ch02",
+      "scene": "world_coast_street",
+      "text": "You try to yell over the music. One person finally turns.",
+      "text_vi": "Bạn cố gọi át nhạc. Cuối cùng có một người quay lại.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "wave",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "stare",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "call_crowd",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {
+          "time": -9
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "attempt delivery",
+        "after": "asks bystanders to clear the block"
+      }
+    },
+    {
+      "id": "v9s17",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "The timer has six minutes left. The delivery slot is just across the road.",
+      "text_vi": "Đồng hồ còn sáu phút. Khe giao thư ở ngay bên kia đường.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "idle",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "show_timer",
+        "object": "clock",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "clockText": "06:00"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": true,
+        "delta": {
+          "time": -5
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": 11,
+        "after": 6
+      }
+    },
+    {
+      "id": "v9s18",
+      "chapter": "ch03",
+      "scene": "world_coast_lane",
+      "text": "You look at the warning again. Finishing the route will not clear the block.",
+      "text_vi": "Bạn nhìn lại lời cảnh báo. Giao xong thư không giúp sơ tán khu phố.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "close",
+        "action": "inspect",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "propLabel": "DISPATCH",
+        "blocking": "choose_crowd",
+        "object": "route",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "noteHeading": "WARNING",
+        "noteLine": "CLEAR THE BLOCK"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "note"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "delivery slot",
+        "after": "clear the block"
+      }
+    },
+    {
+      "id": "v9s19",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "You run down the street to get the last few people out.",
+      "text_vi": "Bạn chạy dọc phố kéo những người cuối cùng ra ngoài.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "follow",
+        "action": "run",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "flee",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "clear_street",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "evacuation",
+        "before": "people in the street",
+        "after": "last people are directed out"
+      }
+    },
+    {
+      "id": "v9s20",
+      "chapter": "ch03",
+      "scene": "world_coast_vista",
+      "text": "The siren goes off after the street is empty. Nobody is left behind.",
+      "text_vi": "Tiếng còi vang lên sau khi phố đã trống. Không ai bị bỏ lại.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "point",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "show_clear",
+        "object": "clock",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": true,
+        "delta": {
+          "time": -6
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "evacuation underway",
+        "after": "street empty before siren"
+      }
+    },
+    {
+      "id": "v9s21",
+      "chapter": "ch03",
+      "scene": "world_coast_shop",
+      "text": "Back at the diner, the mechanic takes the envelope and marks the job complete.",
+      "text_vi": "Về quán ăn, thợ máy nhận thư và đánh dấu đã xong.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "give",
+        "face": "calm",
+        "prop": "note",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "propLabel": "DISPATCH",
+        "blocking": "accept_letter",
+        "object": "letter",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "visitorName": "Mick",
+        "contactCue": [
+          "takes",
+          1
+        ],
+        "owner": "hero",
+        "stampText": "DELIVERED"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": [
+          "note"
+        ]
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "transfer",
+        "before": "hero has the letter",
+        "after": "mechanic takes it and marks completed"
+      }
+    },
+    {
+      "id": "v9s22",
+      "chapter": "ch03",
+      "scene": "world_coast_shop",
+      "text": "You thought you were delivering an envelope. The block was the delivery.",
+      "text_vi": "Bạn tưởng mình giao một lá thư. Cả khu phố mới là thứ cần giao.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "comedy",
+        "action": "laugh",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "show_stamp",
+        "object": "stamp",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "visitorName": "Mick",
+        "owner": "visitor",
+        "stampText": "BLOCK CLEARED"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "parcel task",
+        "after": "saving the block was the actual delivery"
+      }
+    },
+    {
+      "id": "v9s23",
+      "chapter": "ch03",
+      "scene": "world_coast_shop",
+      "text": "You sit on the same bench. This time, you know whose jacket it is.",
+      "text_vi": "Bạn ngồi lại trên ghế cũ. Lần này bạn biết chiếc áo là của ai.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "medium",
+        "action": "sit",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "sit_bench",
+        "object": "badge",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": false,
+        "delta": {}
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65
+    },
+    {
+      "id": "v9s24",
+      "chapter": "ch03",
+      "scene": "world_coast_street",
+      "text": "The clock resets to thirty minutes. You turn it face down.",
+      "text_vi": "Đồng hồ lại về ba mươi phút. Bạn úp nó xuống.",
+      "tone": "deadpan",
+      "params": {
+        "shot": "wide",
+        "action": "stare",
+        "face": "calm",
+        "prop": "none",
+        "label": "",
+        "npcEvent": "off",
+        "npcCount": 3,
+        "atmosphere": "off",
+        "blocking": "flip_clock",
+        "object": "clock",
+        "actorName": "SAM P.",
+        "originName": "HARBOR DINER",
+        "year": 1986,
+        "clockText": "30:00"
+      },
+      "continuity": {
+        "protagonist": "night courier",
+        "props": []
+      },
+      "survival": {
+        "hud": true,
+        "delta": {
+          "time": 30
+        }
+      },
+      "anchors": [],
+      "characters": [],
+      "pause": 0.65,
+      "narrativeEvent": {
+        "kind": "time",
+        "before": 0,
+        "after": 30
+      }
+    }
+  ]
+}

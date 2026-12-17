@@ -90,21 +90,32 @@ export function drawBlocking(g,world,p,t,info){
  }else if(k==='arrive_repair'){
   const x=mix(256,456,hcue(0,.78));hero(x,438,1.19,'limp');letter(x+79,366,.57);
  }else if(k==='return_letter'||k==='accept_letter'){
-  const back=k==='return_letter', go=hcue(back?.39:.23,contact), ret=back?hcue(contact+.045,.88):0;
-  const midX=506, midY=329, hx=mix(421,midX,go)-85*ret, vx=mix(578,midX,go)+36*ret;
-  const hx2=back?hx:mix(hx,428,hcue(contact,.86)), vx2=back?vx:mix(vx,559,hcue(contact,.83));
-  let x,y;
-  if(back){x=mix(407,midX,go)-86*ret;y=mix(349,midY,go)+24*ret;}
-  else {x=u<=contact?mix(408,midX,go):mix(midX,565,hcue(contact,.83));y=mix(349,midY,go);}
-  if(back&&u<.37){
-   let tap=hcue(.06,.21)*(1-hcue(.22,.38));H(407,437,1.25,438+71*tap,370-128*tap,'calm');letter(360,383,.6);
+  const back=k==='return_letter', state=info.blockingFrame;
+  const canTransfer=(state?state.result==='returned'||state.result==='accepted':p.object==='letter')&&!!p.visitorName;
+  const approach=hcue(back?.40:.22,contact),returnAt=Math.min(.82,contact+.09),ret=back?hcue(returnAt,.94):0;
+  const handshakeX=506, handshakeY=328, fromX=422, toX=593;
+  let envelopeX, envelopeY;
+  if(u<=contact){envelopeX=mix(fromX,handshakeX,approach);envelopeY=mix(351,handshakeY,approach);}
+  else if(back){envelopeX=mix(handshakeX,fromX,ret);envelopeY=mix(handshakeY,351,ret);}
+  else {const take=hcue(contact,.91);envelopeX=mix(handshakeX,toX,take);envelopeY=mix(handshakeY,354,take);}
+  if(back&&u<.38){
+   const tap=hcue(.04,.20)*(1-hcue(.20,.35));
+   const fx=408,fy=438,z=1.24;
+   hero(fx,fy,z,'idle',{pose:{h:0,tilt:0,arm:hand(fx,fy,z,1,442+68*tap,363-115*tap),far:hand(fx,fy,z,1,380,378)}});
+   if(canTransfer)letter(411,372,.58);
+  }else if(canTransfer){
+   const atContact=u>=contact-.035&&u<=contact+.055, toVisitor=!back&&u>contact;
+   const heroX=toVisitor&&!atContact?405:envelopeX-36,heroY=toVisitor&&!atContact?373:envelopeY+8;
+   const visX=(!toVisitor&&!atContact)?mix(595,envelopeX+36,hcue(.40,contact)):envelopeX+36;
+   H(345,442,1.30,heroX,heroY,'calm');
+   if(u>(back?.31:.05))V(651,442,visX,toVisitor||atContact?envelopeY+4:mix(373,envelopeY+4,approach));
+   letter(envelopeX,envelopeY,.67,back?-.12*ret:0);
+   focus('contact',envelopeX,envelopeY,139,94);
+   if(!back&&u>Math.max(.80,contact+.15))prop('stamp',689,353,.51);
   }else{
-   H(357,439,1.32,hx2,midY,'calm');
-   if(u>(back?.31:.06))V(646,437,vx2,midY,'calm');
-   letter(x,y,.70,back?-.16*ret:0);
-   focus('contact',midX,midY,145,80);
+   hero(351,442,1.28,'idle');
+   if(p.visitorName)visitor(650,442,'idle');
   }
-  if(!back&&u>Math.max(.80,contact+.15))prop('stamp',678,350,.53);
  }else if(k==='point_address'){
   H(354,438,1.38,476,365,'calm');V(671,438,543,295);note(545,311,1.38,0,{noteHeading:'RETURN ADDRESS',noteLine:p.noteLine||p.originName||'HARBOR DINER'});
   focus('contact',543,295,95,60);
@@ -120,7 +131,7 @@ export function drawBlocking(g,world,p,t,info){
   rect(734,233,148,113,'#282739',13,ink,4);rect(758,270,101,11,'#090f21',3);
   txt('DROP SLOT',808,300,16,white,130);focus('landmark',808,287,145,115);
   if(k!=='show_timer')for(let i=0;i<3;i++)actor(g,{outfit:world,variant:i},t+i*.5,u,148+51*i,421,.65,1,'civilian');
-  if(k==='show_timer'){H(421,438,1.24,537,322,'panic');prop('clock',604,317,.96,0,{clockText:p.clockText||'06:00'});}
+  if(k==='show_timer'){H(421,438,1.24,537,322,'panic');prop('clock',604,317,.96,0,{clockText:info.survivalFrame&&Number.isFinite(info.survivalFrame.before.stats.time)?String(info.survivalFrame.before.stats.time).padStart(2,'0')+':00':p.clockText||'06:00'});}
   else{
    const q=hcue(.22,.72),x=k==='choose_crowd'?mix(500,362,q):482;
    hero(x,441,1.34,k==='choose_crowd'&&q>.55?'point':'look',{},q>.6?-1:1);
@@ -133,7 +144,8 @@ export function drawBlocking(g,world,p,t,info){
   prop('badge',481,377,.46,.14);
  }else if(k==='flip_clock'){
   const q=hcue(.48,.87);H(342,434,1.37,mix(490,559,q),315-37*sin(PI*q),'calm');
-  prop('clock',550,316,1.22,-.48*sin(PI*q),{clockText:u<.27?'00:00':'30:00',faceDown:q>.66});
+  const sf=info.survivalFrame,before=sf?.before?.stats?.time??0,after=sf?.after?.stats?.time??30;
+  prop('clock',550,316,1.22,-.48*sin(PI*q),{clockText:String(u<(sf?.at??.27)?before:after).padStart(2,'0')+':00',faceDown:q>.66});
  }
  return true;
 }

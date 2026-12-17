@@ -12,9 +12,9 @@ const objects={
  wear_jacket:'jacket', show_badge:'badge', show_route:'route', show_deadline:'route', run_crowd:'letter',
  slip_hold:'letter', arrive_repair:'letter', return_letter:'letter', point_address:'route', flip_letter:'route',
  show_warning:'route', show_timer:'clock', choose_crowd:'route', show_clear:'clock', accept_letter:'letter',
- show_stamp:'stamp', flip_clock:'clock'
+ show_stamp:'stamp', flip_clock:'clock', carry_and_follow:'bag', lift_shutter:'shutter'
 };
-const visitorBlocks = new Set(['return_letter','accept_letter','point_address','show_stamp']);
+const visitorBlocks = new Set(['return_letter','accept_letter','point_address','show_stamp','lift_shutter']);
 const owns = v=>v==='hero'||v==='visitor';
 const isMail = v=>['letter','envelope','dispatch'].includes(norm(v));
 const isNote = v=>v==='note'||v==='route';

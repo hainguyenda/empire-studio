@@ -31,7 +31,11 @@ export function paintBlockingSet(g,set,p,t,u){
    rect(300,77,595,312,'#494354',8,ink,6);
    rect(510,127,306,270,'#202536',8,ink,5);
    const open=clamp(p.doorOpen||0),w=306*(1-open);
-   if(w>3){rect(510,127,w,270,'#566174',4,ink,5);for(let k=0;k<13;k++)line('#30394d',2,513,142+k*19,510+w-3,142+k*19);}
+   if(typeof p.shutterLift==='number'){
+     const h=270-p.shutterLift;rect(510,127,306,h,'#566174',4,ink,5);
+     for(let yy=143;yy<127+h-4;yy+=19)line('#30394d',2,513,yy,813,yy);
+     rect(594,119+h,138,14,'#a4abb5',4,ink,3);
+   }else if(w>3){rect(510,127,w,270,'#566174',4,ink,5);for(let k=0;k<13;k++)line('#30394d',2,513,142+k*19,510+w-3,142+k*19);}
    rect(0,397,960,145,'#504052');line('#a68a93',5,0,398,960,398);
    sign(g,place,642,81,291);oval(858,153,12,11,'#35202b');
    break;
@@ -60,6 +64,7 @@ export function itemCard(g,kind,p,x,y,scale=1,angle=0){
  const {rect,line,txt,oval,at,poly}=g;
  at(x,y,scale,angle,()=>{
   if(kind==='letter'){rect(-60,-33,120,66,'#fff0c4',7,ink,4);line('#aa825e',3,-57,-29,0,5,57,-29);oval(0,5,12,12,'#be4b5d',ink,2);return;}
+  if(kind==='bag'){rect(-31,-5,62,51,'#ba7844',7,ink,4);line(ink,5,-16,-6,-13,-21,12,-21,16,-6);line('#e9b86b',3,-23,12,23,12);return;}
   if(kind==='jacket'){
     poly('#1e9ea6',-61,-28,-25,-39,24,-39,62,-28,76,15,48,27,38,3,38,41,-38,41,-38,3,-48,27,-76,15);
     line(ink,4,-32,-31,0,-7,31,-32);line('#adeccc',3,0,-7,0,41);return;

@@ -8,10 +8,10 @@ const entries=[
  ['flip_letter','Lật phiếu bên ngoài','lane'],['show_warning','Xem lời cảnh báo','lane'],['choose_path','Nhìn hai lựa chọn','street'],
  ['call_crowd','Gọi một người quay lại','street'],['show_timer','Xem đồng hồ','street'],['choose_crowd','Chọn dẫn người đi','street'],
  ['clear_street','Dẫn người cuối cùng ra','street'],['show_clear','Phố trống, báo động','alarm'],['accept_letter','Trao thư, đóng dấu','diner'],
- ['show_stamp','Cho thấy dấu hoàn tất','diner'],['sit_bench','Ngồi lại ghế','diner'],['flip_clock','Lật úp đồng hồ','diner']
+ ['carry_and_follow','Nhặt túi rồi đi theo','street'],['lift_shutter','Kéo cửa cuốn bị kẹt','repair'],['show_stamp','Cho thấy dấu hoàn tất','diner'],['sit_bench','Ngồi lại ghế','diner'],['flip_clock','Lật úp đồng hồ','diner']
 ];
 export const WORLD_BLOCKING=Object.fromEntries(entries.map(([id,label,set])=>[id,{label,set}]));
 export const TRANSFERS={return_letter:{initial:'hero',result:'hero',contact:'hero',in:'visitor'},accept_letter:{initial:'hero',result:'visitor',contact:'visitor'}};
-export const WORLD_OBJECTS={badge:'Thẻ tên',letter:'Phong bì',route:'Phiếu',clock:'Đồng hồ',jacket:'Áo khoác',stamp:'Dấu'};
+export const WORLD_OBJECTS={badge:'Thẻ tên',letter:'Phong bì',route:'Phiếu',clock:'Đồng hồ',jacket:'Áo khoác',stamp:'Dấu',bag:'Túi xách',shutter:'Cửa cuốn'};
 export const isWorldBlocking=value=>typeof value==='string'&&Object.hasOwn(WORLD_BLOCKING,value);
 export const worldBlockingSummary=()=> 'Dùng params.blocking cho hành động thật: '+Object.entries(WORLD_BLOCKING).map(([k,v])=>k+'='+v.label).join('; ')+'. params.location: '+Object.keys(WORLD_SETS).join(', ')+'. params.object: '+Object.keys(WORLD_OBJECTS).join(', ')+'. params.actorName, visitorName, locationName, noteHeading, noteLine, noteSignature, year, owner (hero/visitor), contactCue [word,occurrence]. Nếu không có hành động phù hợp, giữ cảnh cũ và ghi chú để người dựng kiểm tra; không thay lời để khớp cảnh ngẫu nhiên.';

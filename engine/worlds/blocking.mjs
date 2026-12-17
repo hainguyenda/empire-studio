@@ -43,7 +43,8 @@ export function drawBlocking(g,world,p,t,info){
  };
  const letter=(...v)=>prop('letter',...v);
  const note=(x,y,z=1,angle=0,more={})=>prop('route',x,y,z,angle,more);
- const backdrop={...p,doorOpen:k==='return_letter'?.56*hcue(.25,.44):k==='point_address'?.57:0};
+ const lift=k==='lift_shutter'?27*hcue(.21,.53)-9*hcue(.63,.88):null;
+ const backdrop={...p,...(lift==null?{}:{shutterLift:lift}),doorOpen:k==='return_letter'?.56*hcue(.25,.44):k==='point_address'?.57:0};
  paintBlockingSet(g,loc,backdrop,t,u);
  if(p.dressing)drawStoryDressing(g,world,p,t,u);
 
@@ -140,6 +141,21 @@ export function drawBlocking(g,world,p,t,info){
    hero(x,441,1.34,k==='choose_crowd'&&q>.55?'point':'look',{},q>.6?-1:1);
    if(k==='choose_crowd')note(556,341,.65,.18,{noteHeading:'WARNING'});
   }
+ }else if(k==='carry_and_follow'){
+  const lift=hcue(.16,.52), follow=hcue(.51,.97), leader=hcue(.29,.95);
+  actor(g,{outfit:'office',variant:1,action:leader>0?'walk':'idle'},t,u,590+315*leader,437,1.075,1,'civilian');
+  const x=450+286*follow,y=437,z=1.13;
+  const hx=mix(491,x+55,lift),hy=mix(410,365,lift);
+  if(follow>0)actor(g,{outfit:'office',variant:2,action:'walk',pose:{arm:hand(x,y,z,1,hx,hy)}},t,u,x,y,z,1,'civilian');
+  else actor(g,{outfit:'office',variant:2,action:'idle',pose:{tilt:.29*lift*(1-hcue(.52,.67)),arm:hand(x,y,z,1,hx,hy)}},t,u,x,y,z,1,'civilian');
+  prop('bag',hx,hy+16,.9);
+  focus('npc_face',x,y-122,110,90);focus('landmark',590+315*leader,326,96,90);
+ }else if(k==='lift_shutter'){
+  const grip=hcue(.09,.22),x=449,y=436,z=1.15,px=mix(487,594,grip),py=mix(375,397-lift,grip);
+  actor(g,{outfit:'office',variant:hash(p.visitorName)%3,action:'idle',face:u>.55?'panic':'calm',
+   pose:{tilt:lift?-.10:0,arm:hand(x,y,z,1,px,py)}},t,u,x,y,z,1,'civilian');
+  hero(238,433,1,'look');
+  focus('npc_face',x,y-119*z,110,93);focus('prop',658,397-lift,148,41);
  }else if(k==='show_stamp'){
   visitor(637,442,'salute');hero(321,437,1.12,'look');prop('stamp',485,303,1.43,hcue(.19,.4)*.13);
  }else if(k==='sit_bench'){

@@ -49,6 +49,12 @@ export function buildSrt(tl, lang = 'en') {
     }
   });
   // hold each cue until the next one (max +0.6 s), never overlapping
-  cues.forEach((c, i) => { const nx = cues[i + 1] ? cues[i + 1].a : c.b + 0.6; c.b = Math.min(Math.max(c.b + 0.6, c.a + 1), nx - 0.04); if (c.b <= c.a) c.b = c.a + 0.5; });
-  return cues.map((c, i) => `${i + 1}\n${ts(c.a)} --> ${ts(c.b)}\n${wrap(c.text)}\n`).join('\n');
+  const duration=tl.frames/fps;
+  cues.forEach((c, i) => {
+    const nextStart=cues[i+1]?.a??duration, boundary=Math.min(nextStart,duration);
+    const available=boundary-c.a;
+    c.b=Math.min(Math.max(c.b+.6,c.a+1),boundary-(available>.06?.04:0));
+    if(c.b<=c.a&&available>0)c.b=boundary;
+  });
+  return cues.filter(c=>c.b-c.a>=.001).map((c, i) => `${i + 1}\n${ts(c.a)} --> ${ts(c.b)}\n${wrap(c.text)}\n`).join('\n');
 }

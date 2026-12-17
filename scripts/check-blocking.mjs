@@ -9,7 +9,13 @@ const assets=read('core/assets.json'), src=read('samples/OutOfTime-V9-Visual.jso
 const norm=normalizeEpisode(src,assets);assert.equal(norm.beats.length,24);
 assert.deepEqual(norm.beats.map(b=>b.text),old.beats.map(b=>b.text));
 for(const b of norm.beats)assert.ok(isWorldBlocking(b.params.blocking));
-assert.equal(new Set(norm.beats.map(b=>b.params.blocking)).size,Object.keys(WORLD_BLOCKING).length);
+assert.equal(new Set(norm.beats.map(b=>b.params.blocking)).size,24);
+const long=read('samples/OutOfTime-V9.6-Long.json');
+assert.equal(long.beats[48].params.blocking,'carry_and_follow');
+assert.equal(long.beats[48].params.object,'bag');
+assert.equal(long.beats[58].params.blocking,'lift_shutter');
+assert.equal(long.beats[58].params.visitorName,'Mick');
+assert.deepEqual(new Set([...norm.beats,...long.beats].map(b=>b.params?.blocking).filter(Boolean)),new Set(Object.keys(WORLD_BLOCKING)));
 assert.ok(norm.beats[0].params.year===1986&&norm.beats[2].params.object==='badge');
 norm.beats[9].params.visitorName='Sol';norm.beats[9].params.noteHeading='A completely different set';
 const result=normalizeEpisode(JSON.parse(JSON.stringify(norm)),assets);

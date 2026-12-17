@@ -2056,7 +2056,9 @@
         "atmosphere": "off",
         "dressing": "high_steps",
         "actorName": "SAM",
-        "locationName": "Harbor Street"
+        "locationName": "Harbor Street",
+        "blocking": "carry_and_follow",
+        "object": "bag"
       },
       "continuity": {
         "protagonist": "night courier",
@@ -2405,7 +2407,10 @@
         "npcCount": 3,
         "atmosphere": "off",
         "actorName": "SAM",
-        "locationName": "Mick's Repair Shop"
+        "locationName": "Mick's Repair Shop",
+        "blocking": "lift_shutter",
+        "object": "shutter",
+        "visitorName": "Mick"
       },
       "continuity": {
         "protagonist": "night courier",

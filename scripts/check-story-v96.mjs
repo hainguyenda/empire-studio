@@ -1,3 +1,4 @@
+import {buildSrt} from '../core/srt.mjs';
 import {buildSurvivalChatPrompt} from '../core/gemini.mjs';
 import {clockDisplay} from '../core/survival.mjs';
 import assert from 'node:assert/strict';
@@ -30,6 +31,10 @@ assert.deepEqual(cuts.map(c=>[c.a+1,c.b+1]),[[1,6],[33,41],[64,72]]);
 const prompt=buildSurvivalChatPrompt('Tỉnh dậy thành người gác ga',6);
 for(const key of ['Tỉnh dậy thành người gác ga','90–110','narrativeEvent','contactCue','short_layout','25 giây','world_coast_shop'])assert.ok(prompt.includes(key),key);
 assert.ok(!prompt.includes('throne_hall'));
+for(const lang of ['en','vi']){
+ const timed={fps:30,frames:30,beats:[{f0:0,text_vi:'Tỉnh dậy.',words:[{w:'Awake.',f0:0,f1:29}]}]};
+ assert.match(buildSrt(timed,lang),/00:00:00,000 --> 00:00:00,960/);
+}
 const before=JSON.stringify(e);
 for(const c of cuts){
  const {project,estimated}=makeShortProject(e,c,{hook:c.hook,payoff:c.payoff},tl);

@@ -1,3 +1,4 @@
+import {needsFootage} from '../core/footage.mjs';
 import {shotCamera} from './worlds/film.mjs';
 import {showSurvival} from './survival-hud.mjs';
 // Player: createPlayer(canvas) -> { load(timeline), render(f), timeline }. Also exposes window.setup / window.renderFrame for the node renderer.
@@ -157,15 +158,21 @@ export function createPlayer(canvas, opts = {}) {
     subtitles: opts.subtitles ?? true,
     async load(tl, onProgress) {
       const gen=++generation;
-      await prepareScenes(tl.beats);
+      await prepareScenes(tl.beats.filter(b=>b.footage==null));
       if(gen!==generation)return;
+      if(needsFootage(tl.beats).length){
+        const m=await import('./footage-runtime.mjs');
+        if(gen!==generation)return;
+        P.media?.clear();
+        P.media=m.createFootageController(opts.onMediaFrame);
+      }else if(P.media){P.media.clear();P.media=null;}
       TL = tl;lastBeat=0; globalThis.EMPIRE_KING_HAT = (tl.meta && tl.meta.king_hat) || (tl.cast && tl.cast.king && tl.cast.king.hat === 'bicorne' ? 'bicorne' : null) || (eraOf(tl) === 'napoleonic' ? 'bicorne' : null);
       // meta.king_hat = "bicorne": the king's own puppet wears Napoleon's hat too (episodes without it keep the crown)
       const cast = globalThis.EMPIRE_KING_HAT && tl.cast && tl.cast.king ? { ...tl.cast, king: { ...tl.cast.king, hat: globalThis.EMPIRE_KING_HAT, gear: null } } : tl.cast;
       const key=JSON.stringify([cast,globalThis.EMPIRE_KING_HAT]);
       if(key!==castKey){IMG.clear();castKey=key}
       makeCast(cast); const jobs = [], active=new Set(); let done = 0;
-      for (const b of tl.beats) for (const c of b.characters || []) {
+      for (const b of tl.beats) for (const c of b.footage==null?(b.characters||[]):[]) {
         const st = stateOf(c), k = keyOf(c.who, st);
         if(active.has(k))continue;
         active.add(k);
@@ -181,6 +188,14 @@ export function createPlayer(canvas, opts = {}) {
       const i=TL.beats.findIndex(b => f>=b.f0 && f<b.f1);
       return lastBeat=i<0?TL.beats.length-1:i;
     },
+    dispose(){P.media?.clear();P.media=null;},
+    preflightMedia(start,end){return P.media?.preflight(TL.beats,start,end,TL.fps);},
+    async renderExact(f){
+      const beat=TL.beats[P.beatAt(f)];
+      if(beat.footage!=null&&!(TL.meta.format==='short'&&f>=TL.short_end_f))await P.media.exact(beat,f,TL.fps);
+      P.strictMedia=true;
+      try{return P.render(f);}finally{P.strictMedia=false;}
+    },
     // meta.format "short": the normal 16:9 frame (land) laid out on a 1080x1920 canvas by engine/short.mjs
     render(f, c2 = ctx, noSubs = false) {
       if (c2 !== ctx) return P.land(f,c2,noSubs);
@@ -195,6 +210,12 @@ export function createPlayer(canvas, opts = {}) {
       };
       try {
         if(vertical) return (P._short || (P._short = makeShort((g,c,n)=>P.land(g,c,n))))(ctx,f,P,TL);
+        const beat=TL.beats[P.beatAt(f)];
+        if(beat.footage!=null&&P.media){
+          P.media.paint(ctx,beat,f,TL.fps,W,H,P.strictMedia);
+          if(P.subtitles&&!noSubs)subtitles(ctx,{beat,tl:TL,f,d:f-beat.f0,len:beat.f1-beat.f0,fps:TL.fps});
+          return;
+        }
         return P.land(f,ctx,noSubs);
       } finally { if(k!==1) ctx.setTransform=base; }
     },
@@ -224,7 +245,7 @@ export function createPlayer(canvas, opts = {}) {
       // place change: 7-frame crossfade from the last frame of the previous line (the reference films almost never hard-cut)
       const XF = 7;
       const cut = TL.meta && TL.meta.format === 'short';   // Shorts cut hard between lines
-      if (cut) {} else if (S.prev && S.d < XF && S.prev.scene !== beat.scene && beat.f0 > 0 && typeof document !== 'undefined') {
+      if (cut) {} else if (S.prev && S.prev.footage==null && S.d < XF && S.prev.scene !== beat.scene && beat.f0 > 0 && typeof document !== 'undefined') {
         const xf = P._xf || (P._xf = Object.assign(document.createElement('canvas'), { width: W, height: H })), xc = xf.getContext('2d');
         const focus=globalThis.EMPIRE_FOCUS_BOUNDS; P.land(beat.f0 - 1, xc, true); globalThis.EMPIRE_FOCUS_BOUNDS=focus; c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;
       } else if (S.d < 3) { c2.fillStyle = `rgba(0,0,0,${0.2 * (1 - S.d / 3)})`; c2.fillRect(0, 0, W, H); }

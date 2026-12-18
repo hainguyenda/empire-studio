@@ -98,3 +98,8 @@ input[type=range]{padding:0;border:0;border-radius:0;background:transparent;heig
 .reader-pair{border-bottom:1px solid var(--line);margin:0 0 9px;padding:1px 0 6px}
 .reader-pair .reader-english{font-size:15px;margin:0 0 7px}
 .reader-overlay{border-left:3px solid var(--gold);background:#171421;padding:4px 10px;font-size:14px}
+.footage-box{margin-top:8px;border-top:1px solid var(--line);padding-top:5px}
+.footage-box summary{color:#83c7fa}
+.footage-controls{padding:8px;background:#151d2b;border:1px solid #344962;border-radius:9px}
+.footage-trim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.footage-trim input[type=range]{display:block;margin:4px 0}

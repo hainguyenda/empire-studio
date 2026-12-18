@@ -1,3 +1,4 @@
+import {footageRef} from './footage.mjs';
 import { PACKS } from '../engine/scenes/packs/catalog.mjs';
 import {longestEventGap} from './significant-events.mjs';
 import {shotRuns,usesBlocking} from './director.mjs';
@@ -14,11 +15,13 @@ export const HUB_NAMES = {royal_zoom_call: "Họp Zoom 4 Đế Chế", empire_st
 
 export function validate(ep, tl, keys = null) {
   const B = tl.beats, R = [], fps = tl.fps, gate = (id, ok, warn, msg) => R.push({ id, s: ok ? 'PASS' : warn ? 'WARN' : 'FAIL', msg });
+  const hasClips=B.some(b=>b.footage!=null);
   const bad = B.filter(b => !ALL_SCENES.includes(b.scene)); gate('Cảnh hợp lệ', !bad.length, false, bad.map(b => `${b.id}: ${b.scene}`).join(', ') || `${B.length} câu đều có cảnh`);
   let run = 1, worst = 1, at = '';
-  const signatures=usesBlocking(ep,B)?shotRuns(B,{blocking:true}):null;
+  const signatures=usesBlocking(ep,B)&&!hasClips?shotRuns(B,{blocking:true}):null;
+  const visualKey=b=>{const ref=footageRef(b.footage);return ref?ref.id+':'+ref.start+':'+ref.end:b.scene;};
   B.forEach((b,i)=>{
-    run=signatures?signatures[i]:i&&b.scene===B[i-1].scene?run+1:1;
+    run=signatures?signatures[i]:i&&visualKey(b)===visualKey(B[i-1])?run+1:1;
     if(run>worst){worst=run;at=b.id;}
   });
   gate('Không lặp cảnh', worst <= 3, worst === 4, `dài nhất ${worst} câu liền${at?' ('+at+')':''}`);
@@ -32,7 +35,11 @@ export function validate(ep, tl, keys = null) {
     const lines=B.filter(b=>!b.text_vi);
     gate('Đủ lời song ngữ',!lines.length,true,lines.length+' câu thiếu tiếng Việt');
   }
-  const k = B.find(b => (b.characters || []).some(c => (c.who || '').startsWith('king'))); if (!short&&!worlds) gate('Vua xuất hiện trong 5 giây đầu', k && k.f0 / fps <= 5, false, k ? `ở giây ${(k.f0 / fps).toFixed(1)}` : 'không thấy vua');
+  const k = B.find(b => (b.characters || []).some(c => (c.who || '').startsWith('king'))); if (!short&&!worlds&&!hasClips) gate('Vua xuất hiện trong 5 giây đầu', k && k.f0 / fps <= 5, false, k ? `ở giây ${(k.f0 / fps).toFixed(1)}` : 'không thấy vua');
+  if(hasClips){
+    const invalid=B.filter(b=>b.footage!=null&&!footageRef(b.footage));
+    gate('Thông tin cắt MP4',!invalid.length,false,invalid.length?'Kiểm điểm vào/ra '+invalid.length+' cảnh.':'Điểm cắt hợp lệ. App kiểm tệp và thời lượng khi xuất.');
+  }
   if (short) { const secs = tl.frames / fps; gate('Short dưới 60 giây', secs <= 60, false, `dài ${secs.toFixed(0)} giây`); gate('Short 5–9 câu', B.length >= 5 && B.length <= 9, B.length >= 3 && B.length <= 12, `${B.length} câu`); }
   if (keys) { const m = [];
     for (const [w, c] of Object.entries(ep.cast || {})) { for (const o of [c.outfit, c.outfit_alt].filter(Boolean)) if (!keys.outfits.has(o)) m.push(`${w}.outfit=${o}`);
@@ -47,6 +54,6 @@ export function validate(ep, tl, keys = null) {
     gate('Túi đồ sinh tồn',!issues.length,true,issues.join(', ')||'Hợp lệ');
   }
   const neg = B.filter(b => Object.values(b.after).some(v => v < 0)); gate('Chỉ số không âm', !neg.length, false, neg.map(b => b.id).join(', ') || 'ổn');
-  const met = B.filter(b => b.office_metaphor).length, chs = new Set(B.map(b => b.chapter)).size; if (!short&&!worlds) gate('Đủ phép so sánh công sở', met >= 2 * chs, met >= chs, `${met} phép so sánh / ${chs} chương`);
+  const met = B.filter(b => b.office_metaphor).length, chs = new Set(B.map(b => b.chapter)).size; if (!short&&!worlds&&!hasClips) gate('Đủ phép so sánh công sở', met >= 2 * chs, met >= chs, `${met} phép so sánh / ${chs} chương`);
   return R;
 }

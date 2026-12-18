@@ -1,3 +1,4 @@
+import {needsFootage,footageRef} from './core/footage.mjs';
 import { onScene } from './core/workspace-cast.mjs';
 import { WORLD_BLOCKING, WORLD_SETS, WORLD_OBJECTS } from './core/world-blocking.mjs';
 import { choices as worldChoices } from './engine/worlds/choices.mjs';
@@ -26,8 +27,9 @@ const SCENE_VI = { office_isekai: 'Văn phòng (mở đầu)', throne_hall: 'Đi
 const escapedHtml = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sceneName = s => SCENE_VI[s] || HUB_NAMES[s] || s;
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+let fullInput=null;
 let EP = null, BUFS = {}, FULL = null, TL = null, TRACK = null, trackDirty = true, assets, keys, sample, busy = false;
-const player = createPlayer($('screen'));
+const player = createPlayer($('screen'),{onMediaFrame:()=>{if(!playing&&player.timeline===TL)draw(+$('seek').value||0);}});
 const S = Object.assign({ engine: 'edge', edgeVoice: 'en-US-ChristopherNeural', kokoroVoice: 'am_onyx', speed: 1.15, expressive: true, dialogEdge: true }, JSON.parse(LS.getItem('empire_voice_cfg') || '{}'));
 if (!(S.cfgV >= 2)) { if (+S.speed === 1) S.speed = 1.15; S.cfgV = 2; }   // 2026-12: narrator default speed 1.15x
 const saveCfg = () => LS.setItem('empire_voice_cfg', JSON.stringify(S));
@@ -106,7 +108,8 @@ function setEpisode(ep, { keepVoices = false } = {}) {
  }
  $('waterStatus').textContent=waterloo75()?projName(ep)+' · '+ep.beats.length+' câu':'Mở riêng từng dự án. Nếu đã chỉnh sửa, app sẽ mở lại bản đã lưu.';
  try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {}
-  if (!keepVoices) { FULL = null; }
+  if (!keepVoices || (fullInput && fullInput.ep!==ep)) { if(!keepVoices)FULL=null;fullInput=null; }
+  syncFullAudioNote();
   for (const id of Object.keys(BUFS)) if (!EP.beats.some(b => b.id === id && b._voiceText === BUFS[id]._text)) delete BUFS[id];
   TL = null; trackDirty = true; TRACK=RAW=null; MIXKEY=''; renderCards(); renderSpeakerVoices(); refresh(); if ($('tab-long')) updateTabs();
  const sel=$('chapter5'),old=sel.dataset.project===projKey(ep)?sel.value:'';
@@ -261,6 +264,23 @@ function renderCards() {
         el.append(panel)
       }
       worldControls();el.querySelector('.top select').addEventListener('change',worldControls);
+      const footage=document.createElement('details');footage.className='footage-box hint';
+      const label=document.createElement('summary');
+      const ref=footageRef(b.footage);label.textContent=ref?'🎞 Clip MP4 · '+ref.name:'🎞 Dùng clip MP4 cho cảnh này';
+      footage.append(label);el.append(footage);
+      footage.ontoggle=async()=>{
+        if(!footage.open||footage.dataset.ready)return;footage.dataset.ready='1';
+        try{
+          const {attachFootageEditor}=await import('./engine/footage-editor.mjs');
+          if(!footage.isConnected)return;
+          attachFootageEditor(footage,{
+            get:()=>b.footage,canEdit:()=>!job&&!busy&&footage.isConnected&&EP?.beats.includes(b),
+            sceneDuration:()=>{const tl=timeline(),beat=tl.beats[i];return beat?(beat.f1-beat.f0)/tl.fps:0;},
+            apply:ref=>{stop();if(ref)b.footage=ref;else delete b.footage;persist();changed();},
+            preview:async()=>{await loadPlayer();if(EP?.beats.includes(b))seekBeat(i);}
+          });
+        }catch(e){delete footage.dataset.ready;vmsg('Không mở được kho MP4 · '+e.message);}
+      };
       controls5(el,b);body.appendChild(el);
     }
   }
@@ -548,11 +568,63 @@ $('gen-stop').onclick = () => genStop = true;
 $('clear-voice').onclick = async () => { if (!confirm('Xoá giọng của tất cả các câu?')) return; BUFS = {}; FULL = null; for (const b of EP.beats){if(b.take5)await delVoice(voicePrefix()+'take:'+b.take5);delete b.take5;await delVoice(vk(b.id));if(!SHORT())await delVoice(b.id)}persist(); vmsg('Đã xoá giọng.'); changed({ voice: true }); };
 $('dl-voice').onclick = async () => { const t = await track(); if (!t) return vmsg('Chưa có giọng nào.'); const a = document.createElement('a'); a.href = URL.createObjectURL(toWav(t.getChannelData(0), t.sampleRate)); a.download = (EP.meta.episode_id || 'empire') + '_voice.wav'; a.click(); };
 $('copy-text').onclick = async () => { await navigator.clipboard.writeText(EP.beats.map(b => b.text).join('\n\n')); vmsg('✓ Đã copy lời đọc. Mỗi câu một đoạn.'); };
-$('voice-file').onchange = async e => { const f = e.target.files[0]; if (!f) return; vmsg('Đang khớp giọng với kịch bản…');
-  try { const ac = new AudioContext(), buf = await ac.decodeAudioData(await f.arrayBuffer()); ac.close();
-    const r = align(buf.getChannelData(0), buf.sampleRate, EP.beats); FULL = { buffer: buf, words: r.words };
-    vmsg(`✓ Đã khớp file ${fmt(buf.duration)}: ${r.pauses} khoảng lặng cho ${r.sentences} câu.`); changed({ voice: true }); }
-  catch (er) { vmsg('Lỗi: ' + er.message); } e.target.value = ''; };
+function syncFullAudioNote(){
+ const f=fullInput?.ep===EP?fullInput:null;
+ $('voice-remove-srt').hidden=!f?.sub;
+ $('voice-cue-note').textContent=f?.sub?'SRT đã chọn: '+f.sub.name
+   :'Có SRT đúng lời và đúng bản thu thì app dùng mốc đó thay vì đoán theo khoảng lặng.';
+}
+const activeAudio=()=>{
+ if(fullInput?.ep!==EP)fullInput={ep:EP,buffer:null,sub:null,run:0};
+ return fullInput;
+};
+async function resolveFullAudio(state){
+ const seq=++state.run;
+ const current=()=>fullInput===state&&state.ep===EP&&state.run===seq;
+ if(!current()||!state.buffer)return;
+ FULL=null;changed({voice:true});
+ try{
+  let result;
+  if(state.sub){
+   const {timingsFromSrt}=await import('./core/voice-cues.mjs');
+   if(!current())return;
+   result=timingsFromSrt(state.sub.text,EP.beats,state.buffer.duration);
+  }else result=align(state.buffer.getChannelData(0),state.buffer.sampleRate,EP.beats);
+  if(!current())return;
+  FULL={buffer:state.buffer,words:result.words};
+  vmsg(state.sub?'✓ Dùng '+result.cues+' mốc SRT cho file '+fmt(state.buffer.duration)+'.'
+    :'✓ Đã tự căn file '+fmt(state.buffer.duration)+'. Có SRT đúng bản thu thì gắn để dùng mốc có sẵn.');
+  changed({voice:true});
+ }catch(error){if(current())vmsg('Chưa khớp giọng · '+error.message)}
+}
+$('voice-file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||job||!EP)return;
+ const state=activeAudio(),seq=++state.run;FULL=null;state.buffer=null;
+ changed({voice:true});vmsg('Đang mở file giọng…');
+ let ac;
+ try{
+  ac=new AudioContext();
+  const buf=await ac.decodeAudioData(await f.arrayBuffer());
+  if(fullInput!==state||state.ep!==EP||state.run!==seq)return;
+  state.buffer=buf;await resolveFullAudio(state);
+ }catch(error){if(fullInput===state&&state.ep===EP&&state.run===seq)vmsg('Lỗi mở file giọng · '+error.message)}
+ finally{if(ac)ac.close().catch(()=>{});}
+};
+$('voice-srt-file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||job||!EP)return;
+ if(f.size>1000000){vmsg('Tệp SRT quá lớn.');return;}
+ const state=activeAudio(),ep=EP;
+ try{
+  const text=await f.text();if(fullInput!==state||EP!==ep)return;
+  state.sub={name:f.name,text};syncFullAudioNote();
+  if(state.buffer)await resolveFullAudio(state);
+  else vmsg('Đã chọn SRT. Bây giờ chọn file giọng của đúng bản thu.');
+ }catch(error){vmsg('Không đọc được tệp SRT · '+error.message)}
+};
+$('voice-remove-srt').onclick=async()=>{
+ if(job||fullInput?.ep!==EP)return;
+ fullInput.sub=null;syncFullAudioNote();if(fullInput.buffer)await resolveFullAudio(fullInput);
+};
 
 // ---------------- preview ----------------
 async function loadPlayer() { const tl = timeline(); if (player.timeline !== tl) { $('loading').textContent = 'Đang vẽ nhân vật…'; try{await player.load(tl, (d, n) => $('loading').textContent = `Đang vẽ nhân vật ${d}/${n}…`)}catch(e){$('loading').textContent='Không tải được cảnh. Kiểm tra mạng rồi bấm Phát để thử lại.';throw e}
@@ -561,7 +633,7 @@ function draw(f) { if (!player.timeline) return; f = Math.min(f, player.timeline
   const tl = player.timeline, bi = player.beatAt(f), b = tl.beats[bi]; const time = `${fmt(f / tl.fps)} / ${fmt(tl.frames / tl.fps)}`;
   if($('time').textContent!==time)$('time').textContent=time;
   if(highlighted===b)return;
-  $('beat-label').textContent = `Câu ${bi + 1}/${tl.beats.length} · ${sceneName(b.scene)} · ${b.text_vi || b.text}`;
+  $('beat-label').textContent = `Câu ${bi + 1}/${tl.beats.length} · ${footageRef(b.footage)?.name||sceneName(b.scene)} · ${b.text_vi || b.text}`;
   renderSceneOverview(b,bi);
   highlighted=b;
   const prev = document.querySelector('.card.on'), cur = document.querySelector(`.card[data-i="${bi}"]`);
@@ -588,7 +660,11 @@ const askNotify = () => { try { if (window.Notification && Notification.permissi
 let job = null;
 $('exp-go').onclick = async () => {
   if(job||busy)return;
-  let preparingCancelled=false;
+  if(S.engine==='file'&&fullInput?.ep===EP&&(fullInput.sub||fullInput.buffer)&&!FULL){
+    $('exp-msg').textContent='Chưa xuất: file tiếng và mốc SRT chưa khớp. Sửa trong mục Giọng đọc trước.';
+    return;
+  }
+  let preparingCancelled=false, output, exportedFormat;
   job={stop:()=>{preparingCancelled=true;}};
   const sourceId=EP.meta.episode_id||'empire', chapter=$('chapter5').value;
   const fps=+$('hz5').value, bitrate=+$('bitrate').value, subtitles=$('exp-subs').checked, autoDownload=$('exp-auto').checked;
@@ -601,18 +677,23 @@ $('exp-go').onclick = async () => {
     const tl=structuredClone(timeline()),range=exportRange(tl,chapter,fps);
     const mix=await track(),t=chapter&&mix?sliceTrack(mix,range.start,range.end,tl.fps):mix;
     if(preparingCancelled){$('exp-msg').textContent='Đã huỷ.';setTitle('');return;}
-    const canvas=document.createElement('canvas'),output=createPlayer(canvas,{subtitles});
-    await output.load(tl);output.render(range.start);
+    const canvas=document.createElement('canvas');output=createPlayer(canvas,{subtitles});
+    await output.load(tl);
+    const exact=needsFootage(tl.beats,range.start,range.end).length>0;
+    if(exact){await output.preflightMedia(range.start,range.end);await output.renderExact(range.start);}
+    else output.render(range.start);
     if(preparingCancelled){$('exp-msg').textContent='Đã huỷ.';setTitle('');return;}
-    job = exportVideo({canvas,render:i=>output.render(range.at(i)),frames:range.frames,fps, track: t, bitrate,
+    job = exportVideo({canvas,requireExact:exact,render:i=>exact?output.renderExact(range.at(i)):output.render(range.at(i)),frames:range.frames,fps, track: t, bitrate,
+      onFormat:value=>{exportedFormat=value;},
       onProgress: p => { $('exp-bar').style.width = (100 * p).toFixed(1) + '%'; const el = (performance.now() - t0) / 1000; $('exp-msg').textContent = `Đang xuất ${Math.round(100 * p)}% · còn khoảng ${fmt(p > .02 ? el / p * (1 - p) : 0)} · có thể chuyển tab, đừng đóng tab này`; setTitle(`${Math.round(100 * p)}% đang xuất`); } });
     const blob = await job.done;
     if (blob) { const ext = blob.type.includes('mp4') ? 'mp4' : 'webm', a = $('exp-link'); URL.revokeObjectURL(a.href);a.href = URL.createObjectURL(blob); a.download = `${sourceId}${chapter?'-'+chapter:''}.${ext}`;
       a.textContent = `⬇ Tải video (${ext.toUpperCase()}, ${(blob.size / 1e6).toFixed(0)} MB)`; a.hidden = false; $('exp-msg').textContent = `✓ Xuất xong trong ${fmt((performance.now() - t0) / 1000)}.${autoDownload ? ' Video đã được tự tải về (xem thư mục Downloads).' : ''}`;
+      if(exportedFormat?.audio==='opus')$('exp-msg').textContent+=' Âm thanh Opus: mở file kiểm tiếng trên Windows trước khi dùng.';
       if (autoDownload) a.click(); setTitle('✓ Video xong'); notify('Empire Studio: video đã xong', `${a.download} · ${(blob.size / 1e6).toFixed(0)} MB`); }
     else { $('exp-msg').textContent = 'Đã huỷ.'; setTitle(''); }
   } catch (e) { $('exp-msg').textContent = 'Lỗi xuất video: ' + e.message; setTitle('⚠ Lỗi xuất'); notify('Empire Studio: lỗi xuất video', e.message); }
-  finally { job = null; for(const [el,disabled] of controls)el.disabled=disabled; $('exp-go').disabled = false; $('exp-stop').hidden = true; player.subtitles = $('subs').checked; draw(+$('seek').value); }
+  finally { output?.dispose(); job = null; for(const [el,disabled] of controls)el.disabled=disabled; $('exp-go').disabled = false; $('exp-stop').hidden = true; player.subtitles = $('subs').checked; draw(+$('seek').value); }
 };
 $('exp-stop').onclick = () => job && job.stop();
 function dlSrt(lang) {
@@ -887,7 +968,29 @@ function showStudioPanel(target, open=true){
  syncFilmmakingView();
 }
 demo96.classList.add('primary');
-studioToolbar.append(demo96);
+const demoFootage=document.createElement('button');
+demoFootage.type='button';demoFootage.textContent='Thử mẫu MP4';
+demoFootage.onclick=async()=>{
+ if(!EP||busy||job)return;
+ demoFootage.disabled=true;
+ try{
+  const {rememberFootage}=await import('./engine/footage-runtime.mjs');
+  const response=await fetch('samples/footage-v10-demo.mp4');
+  if(!response.ok)throw Error('Chưa tải được clip mẫu.');
+  const rec=await rememberFootage(new File([await response.blob()],'Mẫu V10 – xe dừng ở cổng.mp4',{type:'video/mp4'}));
+  if(busy||job)return;
+  const source=structuredClone(sample);
+  source.meta={...source.meta,episode_id:'v10_mp4_demo',title:'V10 · MP4 test only',title_vi:'Mẫu thử MP4 · không dùng đăng',format:'long',chapter_card:'none'};
+  source.chapters=[{id:'demo',title:'Motion test',title_vi:'Kiểm thử chuyển động'}];
+  source.beats=[{id:'v10demo',chapter:'demo',scene:'office_isekai',text:'A shuttle approaches the gate. The barrier comes down. The shuttle stops.',text_vi:'Xe tiến tới cổng. Thanh chắn hạ xuống. Xe dừng lại.',characters:[],anchors:[],footage:{id:rec.id,name:rec.name,start:.4,end:Math.min(rec.duration,9),focusX:.62,focusY:.5}}];
+  const key=projKey(source);
+  if(projKey(EP)!==key)await switchProject(loadProjects()[key]||source);
+  await loadPlayer();draw(0);
+  vmsg('Đã mở mẫu MP4 riêng. Bấm Phát hoặc mở “Dùng clip MP4” để thử cắt đoạn. Mẫu chưa có giọng.');
+ }catch(e){vmsg('Không mở được mẫu MP4 · '+e.message);}
+ finally{demoFootage.disabled=false;}
+};
+studioToolbar.append(demo96,demoFootage);
 for(const [label,panel,id] of [
  ['Quy trình',workflow,'studio-workflow'],['Soát lỗi',preflight,'studio-preflight'],
  ['Tách Short',shortWorkshop,'studio-shorts'],['Mẫu & cài đặt',extras,'studio-extras']
@@ -942,7 +1045,7 @@ function revealScene(i,{edit=false}={}){
  const card=$('cards').querySelector('.card[data-i="'+i+'"]');
  if(!card)return;
  if(edit){
-  const panel=card.querySelector('.world84');
+  const panel=b.footage!=null?card.querySelector('.footage-box'):card.querySelector('.world84');
   if(panel){panel.open=true;goTo(panel.querySelector('summary'),'nearest');}
   else goTo(card.querySelector('.top select'),'nearest');
  }else{seekBeat(i);showStudioPanel(null,false);goTo(card.querySelector('.go'),'center');}
@@ -952,7 +1055,7 @@ function renderSceneOverview(b,i){
  const p=b.params||{}, block=Object.hasOwn(WORLD_BLOCKING,p.blocking)?WORLD_BLOCKING[p.blocking]:null;
  const names=castController?.namesFor(EP,b)||onScene(EP,b).map(x=>x.name);
  $('work-who').textContent=names.join(', ')||'Theo cảnh gốc';
- $('work-where').textContent=p.locationName||WORLD_SETS[p.location||block?.set]||sceneName(b.scene);
+ $('work-where').textContent=footageRef(b.footage)?.name||p.locationName||WORLD_SETS[p.location||block?.set]||sceneName(b.scene);
  $('work-action').textContent=block?.label||labelOf(p.action,worldChoices.action)||'Theo cảnh gốc';
  $('work-prop').textContent=WORLD_OBJECTS[p.object]||labelOf(p.prop,worldChoices.prop)||'Theo cảnh gốc';
  $('work-scene-summary').hidden=false;

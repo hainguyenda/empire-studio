@@ -50,10 +50,11 @@ export function mp4Parts(){
 }
 
 // render(f) draws frame f on canvas. track: AudioBuffer or null. Returns { done: Promise<Blob|null>, stop(), mime }
-export function exportVideo({ canvas, render, frames, fps = 30, track = null, bitrate = 10e6, onProgress = () => {} }) {
+export function exportVideo({ canvas, render, requireExact=false, frames, fps = 30, track = null, bitrate = 10e6, onProgress = () => {}, onFormat = () => {} }) {
   let cancelled = false; const stop = () => { cancelled = true; };
   const job = async () => {
     const vcfg = typeof VideoEncoder !== 'undefined' ? await videoConfig(canvas.width, canvas.height, fps, bitrate) : null;
+    if ((!vcfg || typeof AudioEncoder === 'undefined')&&requireExact) throw Error('Để xuất cảnh MP4 chính xác, dùng Chrome hoặc Edge có WebCodecs và bộ mã hóa H.264.');
     if (!vcfg || typeof AudioEncoder === 'undefined') return realtime({ canvas, render, frames, fps, track, bitrate, onProgress, isCancelled: () => cancelled });
     const { Muxer, StreamTarget } = await import(MUXER);
     const parts=mp4Parts();
@@ -62,6 +63,7 @@ export function exportVideo({ canvas, render, frames, fps = 30, track = null, bi
     if(track)fastStart.expectedAudioChunks=Math.ceil(frames/fps*SR/480)+32;
     let acodec = 'aac', acfg = { codec: 'mp4a.40.2', sampleRate: SR, numberOfChannels: 2, bitrate: 192000 };
     if (!(await AudioEncoder.isConfigSupported(acfg)).supported) { acodec = 'opus'; acfg = { codec: 'opus', sampleRate: SR, numberOfChannels: 2, bitrate: 192000 }; }
+    onFormat({video:'h264',audio:track?acodec:null});
     const muxer = new Muxer({ target, video: { codec: 'avc', width: canvas.width, height: canvas.height, frameRate: fps },
       audio: track ? { codec: acodec, numberOfChannels: 2, sampleRate: SR } : undefined, fastStart, firstTimestampBehavior: 'offset' });
     let err = null;
@@ -88,7 +90,7 @@ export function exportVideo({ canvas, render, frames, fps = 30, track = null, bi
     const stamp = i => Math.round(i * 1e6 / fps);
     for (let i = 0; i < frames && !cancelled; i++) {
       if (err) throw err;
-      render(i);
+      const rendered=render(i);if(rendered&&typeof rendered.then==='function')await rendered;
       const vf = new VideoFrame(canvas, { timestamp: stamp(i), duration: stamp(i+1)-stamp(i) }); try{venc.encode(vf, { keyFrame: i % (fps * 2) === 0 })}finally{vf.close()}
       while (!cancelled && !err && venc.encodeQueueSize > 5) await yieldTask();
       if (i % 5 === 0) { onProgress(i / frames); await yieldTask(); }

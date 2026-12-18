@@ -1,0 +1,18 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {parseVoiceCues,timingsFromSrt} from '../core/voice-cues.mjs';
+import {bake} from '../core/bake.mjs';
+const sample=JSON.parse(readFileSync(new URL('../samples/OutOfTime-V9.6-Long.json',import.meta.url),'utf8'));
+const beats=[{text:'I took it & pulled. I did not stop.'},{text:"Mick’s ready, at thirty minutes."}];
+const srt='\uFEFF1\r\n00:00:00,400 --> 00:00:01,800\r\nI took it & pulled.\r\n\r\n2\n00:00:02,000 --> 00:00:03,900\nI did not stop.\n\n3\n00:00:04.100 --> 00:00:06,500\nMick\'s ready, at thirty minutes.\n';
+const data=timingsFromSrt(srt,beats,7);
+assert.equal(data.cues,3);
+assert.equal(data.words[0].start,.4);
+assert.equal(data.words.find(x=>x.word==='Mick’s').start,4.1);
+assert.equal(data.words.at(-1).end,6.5);
+assert.equal(bake({...sample,beats,chapters:[]},{words:data.words}).beats[1].t0,4.1);
+assert.throws(()=>timingsFromSrt(srt.replace('thirty','forty'),beats,7),/không khớp/);
+assert.throws(()=>timingsFromSrt(srt,beats,4.2),/dài hơn/);
+assert.throws(()=>timingsFromSrt(srt.split('\n\n3')[0],beats,7),/chưa đủ/);
+assert.throws(()=>parseVoiceCues(srt.replace('04.100','03.100')),/bị chồng/);
+console.log('PASS • SRT cue timing used for scene boundaries, mismatched/overlapping/incomplete cues rejected');

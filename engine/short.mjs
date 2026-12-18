@@ -160,6 +160,14 @@ export function makeShort(land) {
   return function renderShort(ctx, f, P, TL) {
     const bi = P.beatAt(f), beat = TL.beats[bi], fps = TL.fps, endF = TL.short_end_f ?? TL.frames, t = f / fps, lt = (f - beat.f0) / fps;
     const bp = beat.params || {}, mode = shortLayoutMode(TL.meta, bp);
+    if(beat.footage!=null&&P.media){
+      ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.filter='none';
+      if(f>=endF){endCard(ctx,(f-endF)/fps,TL);progress(ctx,1);return;}
+      P.media.paint(ctx,beat,f,fps,SW,SH,P.strictMedia);
+      if(TL.meta.hook_text)hook(ctx,String(TL.meta.hook_text),bi===0?lt:9,true,true);
+      if(P.subtitles)subtitles(ctx,f,beat,TL,groupCache,SHORT_SAFE.subY);
+      progress(ctx,f/Math.max(1,endF));return;
+    }
     if (mode !== 'legacy') {
       const previousBounds = globalThis.EMPIRE_FOCUS_BOUNDS, previousHUD = globalThis.EMPIRE_SHORT_NATIVE_HUD;
       let view, poseEnvelope;

@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Empire Studio – video "Bạn là Hoàng đế"</title>
+<title>Empire Studio · V10 Preview</title>
 <link rel="stylesheet" href="app.css">
 </head><body>
 <main>
 <header>
-  <h1>👑 Empire Studio · V9.7 Preview · Đọc kịch bản</h1>
+  <h1>👑 Empire Studio · V10 Preview · Thử sản xuất</h1>
   <p class="hint">Chọn phim, tìm nhân vật, dựng từng cảnh rồi xuất video.</p>
   <div class="hdr-btns"><button id="guide-btn" class="ghost">📖 Hướng dẫn</button><button id="reset-sample" class="ghost">Nạp lại tập mẫu</button></div>
 </header>
@@ -119,6 +119,9 @@
           <p class="hint">Một file đọc cả bài (WAV/MP3), mỗi câu cách nhau một khoảng nghỉ. App tự tìm khoảng lặng để khớp từng câu.</p>
           <button id="copy-text" class="ghost">📋 Copy toàn bộ lời đọc</button>
           <label class="file">Chọn file giọng<input id="voice-file" type="file" accept="audio/*"></label>
+          <label class="file">Gắn SRT tiếng Anh (nếu có)<input id="voice-srt-file" type="file" accept=".srt,application/x-subrip,text/plain"></label>
+          <button id="voice-remove-srt" class="ghost" type="button" hidden>Bỏ SRT</button>
+          <p id="voice-cue-note" class="hint">Có SRT đúng lời và đúng bản thu thì app dùng mốc đó thay vì đoán theo khoảng lặng.</p>
         </div>
         <details class="mixbox" open><summary>🔊 Âm thanh hoàn thiện (hiệu ứng + nhạc nền)</summary>
           <label class="chk"><input id="sfx" type="checkbox" checked> Hiệu ứng âm thanh theo hình: bụp khi zoom, rầm khi rung, cộp khi đóng dấu, vút khi sang chương</label>

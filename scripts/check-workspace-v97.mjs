@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {bake} from '../core/bake.mjs';
+import {normalizeEpisode} from '../core/gemini.mjs';
+import {collectScenes, onScene, pinnedCast, toggleCast, foldName} from '../core/workspace-cast.mjs';
+
+const read = path => JSON.parse(readFileSync(new URL('../'+path,import.meta.url),'utf8'));
+const assets=read('core/assets.json');
+const raw=read('samples/OutOfTime-V9.6-Long.json');
+const ep=normalizeEpisode(raw,assets);
+const other=normalizeEpisode(read('samples/ep01.json'),assets);
+assert.equal(foldName('  Đạo Cụ  '),'dao cu');
+assert.deepEqual([...collectScenes(ep).values()].filter(x=>foldName(x.name)==='mick').map(x=>x.count),[8]);
+assert.equal(onScene(ep,ep.beats.find(x=>x.params.blocking==='pull_from_window')).some(x=>foldName(x.name)==='mick'),true);
+assert.equal(onScene(other,other.beats[0]).some(x=>x.id==='project:king'),true);
+
+const original=structuredClone(ep);
+const before=bake(ep);
+const candidate={id:'waterloo:you',name:'Napoleon',group:'Waterloo'};
+assert.equal(toggleCast(ep,candidate),true);
+assert.deepEqual(pinnedCast(ep),[candidate]);
+assert.deepEqual(pinnedCast(other),[]);
+assert.deepEqual(pinnedCast(normalizeEpisode(JSON.parse(JSON.stringify(ep)),assets)),[candidate]);
+const after=bake(ep);
+assert.equal(after.frames,before.frames);
+assert.deepEqual(after.beats,before.beats);
+assert.equal(toggleCast(ep,candidate),false);
+assert.deepEqual(ep,original);
+assert.deepEqual(pinnedCast({meta:{workspace_cast:[null,'bad',{id:'x',name:' '},candidate,candidate]}}),[candidate]);
+console.log('PASS • fold/filter, discover current roles, project-scoped planned cast, JSON roundtrip and unchanged renderer timing/voice');

@@ -5,11 +5,16 @@
 </head><body>
 <main>
 <header>
-  <h1>👑 Empire Studio · V9.6 Preview</h1>
-  <p class="hint">Kịch bản → Giọng đọc → Xuất video</p>
+  <h1>👑 Empire Studio · V9.7 Preview</h1>
+  <p class="hint">Chọn phim, tìm nhân vật, dựng từng cảnh rồi xuất video.</p>
   <div class="hdr-btns"><button id="guide-btn" class="ghost">📖 Hướng dẫn</button><button id="reset-sample" class="ghost">Nạp lại tập mẫu</button></div>
 </header>
-<nav class="tabs"><button id="tab-long" class="tab on">🎬 Video dài (16:9)</button><button id="tab-short" class="tab">📱 Short (9:16)</button><span id="tab-hint" class="hint"></span></nav>
+<nav class="work-nav" aria-label="Các khu làm phim">
+  <button type="button" data-work="project">Dự án</button><button type="button" data-work="script">Kịch bản</button>
+  <button type="button" id="open-cast-library" aria-controls="cast-library" aria-expanded="false">Kho nhân vật</button>
+  <button type="button" data-work="scene">Dựng cảnh</button><button type="button" data-work="export">Xuất video</button>
+</nav>
+<nav class="tabs" aria-label="Định dạng phim"><button id="tab-long" class="tab on">🎬 Video dài (16:9)</button><button id="tab-short" class="tab">📱 Short (9:16)</button><span id="tab-hint" class="hint"></span></nav>
 <div id="short-box" class="panel short-box" hidden>
   <h2>📱 Short: dán JSON Short ở đây</h2>
   <p class="hint">Mỗi Short là một dự án riêng, không đụng tới video dài. JSON Short = <code>{"meta": {"format": "short", "episode_id": "short_…", "title": "…", "hook_text": "CÂU HỎI GÂY TÒ MÒ?!", "end_text": "FULL STORY ON THE CHANNEL", "end_sub": "…"}, "chapters": [{"id": "ch01", "music": "comedy"}], "beats": [5–9 câu]}</code>, dưới 60 giây. Thiếu <code>"format": "short"</code> thì app tự thêm.</p>
@@ -73,8 +78,15 @@
 
   <!-- RIGHT -->
   <div class="col">
-    <section class="panel">
-      <div class="ptitle"><h2>2. Xem trước (16:9)</h2><label class="chk"><input id="subs" type="checkbox" checked> Phụ đề xem thử</label></div>
+    <section class="panel" id="work-scene">
+      <div class="ptitle"><h2>2. Xem trước</h2><label class="chk"><input id="subs" type="checkbox" checked> Phụ đề xem thử</label></div>
+      <div id="work-scene-summary" class="work-scene-summary" hidden>
+        <div><b>Nhân vật</b><span id="work-who"></span></div>
+        <div><b>Bối cảnh</b><span id="work-where"></span></div>
+        <div><b>Hành động</b><span id="work-action"></span></div>
+        <div><b>Đạo cụ</b><span id="work-prop"></span></div>
+        <button type="button" id="work-scene-edit">Sửa cảnh này</button>
+      </div>
       <canvas id="screen"></canvas>
       <div class="controls"><button id="play" class="primary">▶ Phát</button><input id="seek" type="range" min="0" value="0"><span id="time">0:00 / 0:00</span></div>
       <div id="beat-label" class="hint"></div><div id="loading" class="log"></div>

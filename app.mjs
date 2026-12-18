@@ -12,6 +12,7 @@ import { finalMix } from './core/mix.mjs';
 import { bake } from './core/bake.mjs';
 import { align } from './core/align.mjs';
 import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
+import {nativeBeatErrors} from './core/native-actions.mjs';
 import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, buildSurvivalChatPrompt, deleteChapter, moveChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
 import { TONES, voiceSig } from './core/prosody.mjs';
 import { SPEAKERS, speakerVoice } from './core/speakers.mjs';
@@ -675,6 +676,8 @@ $('exp-go').onclick = async () => {
   $('exp-go').disabled = true; $('exp-stop').hidden = false; $('exp-link').hidden = true; const t0 = performance.now();
   try {
     const tl=structuredClone(timeline()),range=exportRange(tl,chapter,fps);
+    const interactionIssues=tl.beats.filter(b=>b.f1>range.start&&b.f0<range.end).flatMap(nativeBeatErrors);
+    if(interactionIssues.length)throw Error(interactionIssues.join('; '));
     const mix=await track(),t=chapter&&mix?sliceTrack(mix,range.start,range.end,tl.fps):mix;
     if(preparingCancelled){$('exp-msg').textContent='Đã huỷ.';setTitle('');return;}
     const canvas=document.createElement('canvas');output=createPlayer(canvas,{subtitles});
@@ -990,7 +993,26 @@ demoFootage.onclick=async()=>{
  }catch(e){vmsg('Không mở được mẫu MP4 · '+e.message);}
  finally{demoFootage.disabled=false;}
 };
-studioToolbar.append(demo96,demoFootage);
+for(const [file,label] of [['native-taxi','Thử JSON · Taxi'],['native-van','Thử JSON · Xe van']]){
+ const button=document.createElement('button');button.type='button';button.textContent=label;
+ button.onclick=async()=>{
+  if(!EP||busy||job)return;
+  button.disabled=true;
+  try{
+   const response=await fetch('samples/'+file+'.json');
+   if(!response.ok)throw Error('Chưa tải được JSON mẫu.');
+   const ep=await response.json();
+   const issues=ep.beats.flatMap(nativeBeatErrors);if(issues.length)throw Error(issues.join('; '));
+   if(busy||job)return;
+   if(projKey(EP)!==projKey(ep)&&!await switchProject(loadProjects()[projKey(ep)]||ep))return;
+   await loadPlayer();draw(0);
+   vmsg('Mẫu dựng từ JSON, không dùng clip quay sẵn. Bấm Phát để xem.');
+  }catch(e){vmsg('Không mở được mẫu · '+e.message);}
+  finally{button.disabled=false;}
+ };
+ studioToolbar.append(button);
+}
+studioToolbar.prepend(demo96,demoFootage);
 for(const [label,panel,id] of [
  ['Quy trình',workflow,'studio-workflow'],['Soát lỗi',preflight,'studio-preflight'],
  ['Tách Short',shortWorkshop,'studio-shorts'],['Mẫu & cài đặt',extras,'studio-extras']

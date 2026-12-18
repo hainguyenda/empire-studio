@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "episode_id": "native-van",
+    "title": "JSON acting test: van",
+    "title_vi": "Mẫu JSON · Xe van",
+    "format": "long",
+    "chapter_card": "none",
+    "preview_subtitles": false
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "JSON acting test: van",
+      "title_vi": "Mẫu JSON · Xe van"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "I ran to the waiting car, opened the door, took my seat, and the driver pulled away.",
+      "text_vi": "Tôi chạy tới chiếc xe đang đợi, mở cửa, ngồi vào ghế rồi tài xế lái đi.",
+      "params": {
+        "location": "market_square",
+        "vehicle": {
+          "id": "ride",
+          "model": "van"
+        },
+        "actors": {
+          "guest": {
+            "model": "noah",
+            "start": "curb"
+          },
+          "driver": {
+            "model": "linh",
+            "start": "driver"
+          }
+        },
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "run_to",
+            "target": "ride",
+            "weight": 2
+          },
+          {
+            "actor": "guest",
+            "action": "enter_vehicle",
+            "seat": "passenger",
+            "target": "ride",
+            "weight": 4
+          },
+          {
+            "actor": "driver",
+            "action": "drive_off",
+            "target": "ride",
+            "weight": 3
+          }
+        ]
+      }
+    }
+  ]
+}

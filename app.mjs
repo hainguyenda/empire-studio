@@ -993,7 +993,7 @@ demoFootage.onclick=async()=>{
  }catch(e){vmsg('Không mở được mẫu MP4 · '+e.message);}
  finally{demoFootage.disabled=false;}
 };
-for(const [file,label] of [['native-taxi','Thử JSON · Taxi'],['native-van','Thử JSON · Xe van'],['native-continuity','Thử JSON · Cắt cảnh'],['native-arrival','Thử JSON · Xuống xe']]){
+for(const [file,label] of [['native-taxi','Thử JSON · Taxi'],['native-van','Thử JSON · Xe van'],['native-continuity','Thử JSON · Cắt cảnh'],['native-arrival','Thử JSON · Xuống xe'],['key-17-native','Xem phim thử · Chìa khóa số 17']]){
  const button=document.createElement('button');button.type='button';button.textContent=label;
  button.onclick=async()=>{
   if(!EP||busy||job)return;

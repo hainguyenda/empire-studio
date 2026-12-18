@@ -107,3 +107,27 @@ for(const [mutate,index] of invalidTrip){
  assert.equal(validate(bad,tl).find(x=>x.id==='Tương tác bằng JSON').s,'FAIL');
 }
 console.log('PASS two locations, same occupied car on arrival, stop before exit and empty seat after walk');
+const film=normalizeEpisode(json('../samples/key-17-native.json'),assets), filmLine=bake(film);
+assert.equal(filmLine.beats.length,17);
+assert(filmLine.frames/filmLine.fps>=120);
+const shots=filmLine.beats.map(b=>b.nativeSceneFrame.plan);
+const shop=(i,k)=>shots[i].final.shop[k];
+assert.equal(shots[0].initial.actors.guest.position,'asleep');
+assert.equal(shots[0].final.actors.guest.position,'curb');
+assert.equal(shop(1,'key'),'hand');
+assert.equal(shop(8,'locked'),true);
+assert.equal(shop(10,'locked'),false);
+assert(sampleNative(shots[11],.48).shop.shutter>0&&sampleNative(shots[11],.48).shop.shutter<1);
+assert.equal(shots[12].final.actors.guest.position,'inside');
+assert.equal(shots[13].initial.shop.lit,false);
+assert.equal(shop(13,'lit'),true);
+assert.equal(shop(14,'read'),true);
+assert.equal(shop(15,'open'),true);
+assert.equal(shop(16,'open'),true);
+assert.equal(filmLine.beats.some(b=>b.footage!=null),false);
+assert.deepEqual(bake(film,{chapter:'ch03'}).beats[0].nativeSceneFrame.plan.initial,shots[12].initial);
+assert(!validate(film,filmLine).some(x=>x.s==='FAIL'));
+for(const [index,change] of [[10,b=>b.params.actions[0].actor='driver'],[11,b=>b.params.actions[0].action='switch_light'],[13,b=>b.params.actions[0].action='read_note'],[15,b=>b.params.actions[0].action='run_to']]){
+ const bogus=structuredClone(film);change(bogus.beats[index]);assert(nativeBeatErrors(bake(bogus).beats[index]).length);
+}
+console.log('PASS full native film: key stays with lead, lock then shutter, entry then lamp, changes remembered across 3 chapters');

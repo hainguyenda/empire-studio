@@ -1,3 +1,4 @@
+import {drawKey,shopExterior,drawInterior,drawShopInsert} from './interaction-shop.mjs';
 import {SCENE_ID,PEOPLE,VEHICLES,VEHICLE_X,sampleNative} from '../../core/native-actions.mjs';
 import {actor} from './actor.mjs';
 import {tools,ink} from './tools.mjs';
@@ -67,10 +68,21 @@ function render(ctx,t,p,info){
  ctx.save();
  try{
  ctx.scale(2,2);
+ const sh=s.shop,lead=sh&&s.actors[sh.lead];
+ if(sh&&drawShopInsert(g,s,plan.camera,info.u))return;
+ if(sh&&['shop_inside','note_insert'].includes(plan.camera)){drawInterior(g,s,plan.camera,t,info.u);return;}
+ if(plan.camera==='curb_detail'){ctx.translate(480,300);ctx.scale(1.9,1.9);ctx.translate(-258,-360);}
+ if(plan.camera==='shop_detail'||plan.camera==='street_sign'){ctx.translate(480,290);ctx.scale(1.92,1.92);ctx.translate(-254,-307);}
  if(plan.camera==='door_detail'){
   ctx.translate(480,270);ctx.scale(1.68,1.68);ctx.translate(-538,-344);
  }
  street(g,s.location==='market_square');
+ if(sh){
+  shopExterior(g,s);
+  if(s.location==='city_block'){
+   g.rect(176,371,102,9,'#694d57',3,ink,2);g.line(ink,4,192,379,189,389);g.line(ink,4,261,379,258,389);
+  }
+ }
  vehicle(g,x,plan.vehicle,door);
  // Faces are seen through distinct windows; the exterior body hides seated limbs.
  for(const a of Object.values(s.actors)){
@@ -83,17 +95,24 @@ function render(ctx,t,p,info){
   g.line(ink,3,handle-5,frontY,handle+5,frontY);
  }
  for(const a of Object.values(s.actors)){
-  if(a.position==='driver'||a.position==='passenger'||a.board>=.82)continue;
+  if(a.position==='driver'||a.position==='passenger'||a.board>=.82||a.position==='inside')continue;
   const q=a.board??0, r=a.reach??0;
   const away=a.position==='walked_away'?1:a.walkProgress??0;
-  const aX=a.position==='curb'?230+(x-118-230)*(a.approach??0):x-118+65*q-220*away;
-  const aY=ground+5-q*36-57*away,dir=a.walking||away>0?-1:1;
+  const entry=a.enterShop??0,isLead=a===lead,asleep=a.position==='asleep',waking=a.wake??0;
+  const aX=asleep?214+16*waking:a.position==='curb'?230+(x-118-230)*(a.approach??0):x-118+65*q-220*away+16*entry;
+  const aY=asleep?369+83*waking:ground+5-q*36-57*away-23*entry,dir=a.walking||away>0&&!a.reachShop&&!entry?-1:1;
   // Wrist meets the rear door handle before the body ducks into the opening.
-  const style={...PEOPLE[a.model],action:a.running?'run':a.walking?'walk':'idle',pose:(q||r)?{h:12*q,tilt:.36*q,arm:[22+22*r,-51-8*r]}:undefined};
+  const shopReach=a.reachShop??0;
+  const style={...PEOPLE[a.model],action:asleep?'sleep':a.running?'run':a.walking||entry?'walk':'idle',
+   face:asleep&&waking<.24?'sleep':'calm',
+   pose:asleep?{h:-25*(1-waking),tilt:-1.46*(1-waking),arm:[30,-49]}:shopReach?{h:0,tilt:.15*shopReach,arm:[21+38*shopReach,-57-29*shopReach]}:(q||r)?{h:12*q,tilt:.36*q,arm:[22+22*r,-51-8*r]}:undefined};
+  if(entry>0)ctx.globalAlpha=Math.max(.15,1-.78*entry);
   if(q>0){
    ctx.save();ctx.beginPath();ctx.rect(0,0,x-101,540);ctx.rect(x-101,ground-100,85,100);ctx.clip();
    actor(g,style,t,info.u,aX,aY,.69,dir,'civilian');ctx.restore();
-  }else actor(g,style,t,info.u,aX,aY,.69,dir,'civilian');
+  }else actor(g,style,t,info.u,aX,aY,.69*(1-.20*entry),dir,'civilian');
+  ctx.globalAlpha=1;
+  if(isLead&&sh.key==='hand'&&shopReach>0)drawKey(g,aX+39,aY-50,.48,0);
  }
  if(door>0){
   const tip=x-106-34*door;

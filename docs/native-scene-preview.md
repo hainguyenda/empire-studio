@@ -29,3 +29,12 @@ Trong **Làm phim**, mở **Thử JSON · Xuống xe**. Mẫu `samples/native-ar
 - `exit_vehicle` dành cho đúng hành khách đang ngồi. Xe phải dừng hẳn; app mở cửa, đưa khách xuống rồi đóng cửa. Ghế sau trống và tài xế vẫn ở nguyên vị trí.
 - `walk_away` đưa người vừa xuống rời cửa xe. Hai hành động cần góc toàn cảnh (`arrive_at` và `walk_away`) được kiểm ngay trong JSON.
 - Tìm nhanh: xuất riêng chương **Đến chợ** vẫn giữ đúng người, ghế, xe và điểm đến từ chương đầu. Chỉ hỗ trợ hai người và một xe trong mẫu này.
+
+## Phim thử liền mạch: Chìa khóa số 17
+
+**Làm phim → Xem phim thử · Chìa khóa số 17** mở 17 cảnh liên tục, ba chương, từ một file JSON. Không cần tải video đầu vào. Phần dựng hình gồm một chuyến taxi hoàn chỉnh và chuỗi hoạt động tại cửa tiệm.
+
+- Cảnh mở có thể khai báo `shop: {number, note, sign}` và cho khách bắt đầu ở `asleep`.
+- Vai chính giữ chìa khóa qua các cảnh. `wake_up`, `inspect_key`, `try_lock`, `unlock_shop`, `raise_shutter`, `enter_shop`, `switch_light`, `read_note`, `turn_sign` dùng `target: "shop"`.
+- App không cho mở cửa khi còn khóa, đọc ghi chú khi chưa bật đèn, hoặc dùng góc trong tiệm trước lúc nhân vật bước vào. Đèn và biển hiệu giữ nguyên trạng thái ở góc quay tiếp theo.
+- Bản xem trực tiếp dựng hình từ `samples/key-17-native.json`. Phim bàn giao có giọng tiếng Anh và phụ đề được xuất cùng cảnh bằng file âm thanh và SRT khớp lời. Bản dựng vẫn là mẫu kỹ thuật, không phải tập GTA đã duyệt đăng.

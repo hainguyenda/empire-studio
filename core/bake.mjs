@@ -1,3 +1,4 @@
+import {compileNativeBeats,SCENE_ID as NATIVE_SCENE} from './native-actions.mjs';
 import {initialBlocking,advanceBlocking} from './blocking-timeline.mjs';
 import {applySurvival,initialSurvival,survivalConfig} from './survival.mjs';
 // episode.json (+ optional word timings) -> timeline the player draws. Pure: runs in the browser and in node.
@@ -20,6 +21,7 @@ export function bake(ep, { words = null, chapter = null } = {}) {
     if(b.chapter===chapter)break;
     current=applySurvival(config,current,b.survival).after;
   }
+  const native=ep.beats.some(b=>b.scene===NATIVE_SCENE&&b.footage==null)?compileNativeBeats(ep.beats):null;
   const out = [];
   for (const b of beats) {
     const ws = splitWords(b.text).map(w => ({ w, n: norm(w) }));
@@ -39,7 +41,8 @@ export function bake(ep, { words = null, chapter = null } = {}) {
       return { ...a, f: Math.max(0, Math.round((hit ? hit.s : t0) * fps) - LEAD), missing: !hit }; });
     const survivalFrame=config ? applySurvival(config,current,b.survival) : null;
     if(survivalFrame)current=survivalFrame.after;
-    out.push({ ...b, ...(survivalFrame ? {survivalFrame} : {}), before, after: { ...stats }, t0, t1, words: ws.map(x => ({ w: x.w, f0: Math.round(x.s * fps), f1: Math.round(x.e * fps) })), events });
+    const nativeFrame=native?.get(b);
+    out.push({ ...b, ...(nativeFrame?{nativeSceneFrame:nativeFrame}:{}), ...(survivalFrame ? {survivalFrame} : {}), before, after: { ...stats }, t0, t1, words: ws.map(x => ({ w: x.w, f0: Math.round(x.s * fps), f1: Math.round(x.e * fps) })), events });
   }
   out.forEach((b, i) => { b.f0 = i === 0 ? 0 : Math.round((b.t0 - (+(b.params && b.params.pre_black) || 0)) * fps) - 2; });   // a pre_black line starts with its black screen
   const short = ep.meta?.format === 'short', endF = out.length ? Math.round((out[out.length - 1].t1 + (short ? 0.4 : 0.9)) * fps) : fps;

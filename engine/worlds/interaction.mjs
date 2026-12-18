@@ -1,4 +1,4 @@
-import {SCENE_ID,PEOPLE,VEHICLES,compileNative,sampleNative} from '../../core/native-actions.mjs';
+import {SCENE_ID,PEOPLE,VEHICLES,sampleNative} from '../../core/native-actions.mjs';
 import {actor} from './actor.mjs';
 import {tools,ink} from './tools.mjs';
 
@@ -50,27 +50,24 @@ function face(g,x,y,model){
  path(['#2d2546','#5c342b','#92683e'][p.variant],ink,1,x-10,y,x-10,y-7,x-3,y-11,x+9,y-8,x+9,y-3,x-1,y-4,x-4,y);
  line(ink,1.7,x+2,y,x+3,y);
 }
-const compiled=new WeakMap();
-function plan(p){
- const key=p.actions;
- const cached=Array.isArray(key)&&compiled.get(key);
- if(cached&&cached.actors===p.actors&&cached.vehicle===p.vehicle&&cached.location===p.location)return cached.value;
- const value=compileNative(p);
- compiled.set(key,{actors:p.actors,vehicle:p.vehicle,location:p.location,value});
- return value;
-}
 function render(ctx,t,p,info){
- const s=sampleNative(plan(p),info.u), {vehicleX:x,door}=s;
+ const frame=info.nativeSceneFrame;
+ if(!frame?.plan)throw Error(frame?.error||'Thiếu trạng thái cảnh tương tác.');
+ const {plan}=frame, s=sampleNative(plan,info.u),{vehicleX:x,door}=s;
+ const rise=VEHICLES[plan.vehicle].rise;
  const g=tools(ctx);
  ctx.save();
  try{
  ctx.scale(2,2);
- street(g,p.location==='market_square');
- vehicle(g,x,p.vehicle.model,door);
+ if(plan.camera==='door_detail'){
+  ctx.translate(480,270);ctx.scale(1.68,1.68);ctx.translate(-538,-344);
+ }
+ street(g,plan.location==='market_square');
+ vehicle(g,x,plan.vehicle,door);
  // Faces are seen through distinct windows; the exterior body hides seated limbs.
  for(const a of Object.values(s.actors)){
-  if(a.position==='driver')face(g,x+37,ground-88-VEHICLES[p.vehicle.model].rise*.6,a.model);
-  else if(a.position==='passenger'||a.board>=.82)face(g,x-52,ground-88-VEHICLES[p.vehicle.model].rise*.6,a.model);
+  if(a.position==='driver')face(g,x+37,ground-88-rise*.6,a.model);
+  else if(a.position==='passenger'||a.board>=.82)face(g,x-52,ground-88-rise*.6,a.model);
  }
  const hinge=x-17, handle=x-91, frontY=ground-46;
  if(!door){
@@ -91,7 +88,7 @@ function render(ctx,t,p,info){
  }
  if(door>0){
   const tip=x-106-34*door;
-  path(g,VEHICLES[p.vehicle.model].door,hinge,ground-70,tip,ground-65+33*door,tip,ground-27+27*door,hinge,ground-28);
+  path(g,VEHICLES[plan.vehicle].door,hinge,ground-70,tip,ground-65+33*door,tip,ground-27+27*door,hinge,ground-28);
   g.line(ink,3,tip+12,ground-46+29*door,tip+22,ground-46+29*door);
  }
  }finally{ctx.restore()}

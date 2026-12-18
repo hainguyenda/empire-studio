@@ -28,3 +28,35 @@ for(const f of ['native-taxi','native-van']){
  }
 }
 console.log('PASS native actions: two casts and vehicles, frame-independent state, wrong inputs fail');
+const ep=normalizeEpisode(json('../samples/native-continuity.json'),assets);
+const tl=bake(ep);
+const [a,b,c]=tl.beats.map(x=>x.nativeSceneFrame.plan);
+assert.deepEqual(a.final,b.initial);
+assert.deepEqual(b.final,c.initial);
+assert.equal(a.final.actors.guest.position,'door');
+assert.equal(c.initial.actors.guest.position,'passenger');
+assert.equal(c.initial.seat,'guest');
+assert.equal(c.initial.vehicleX,a.initial.vehicleX);
+assert.equal(c.initial.actors.driver.model,a.initial.actors.driver.model);
+assert.equal(sampleNative(c,0).door,0);
+assert.deepEqual(sampleNative(a,1),sampleNative(b,0));
+assert.deepEqual(sampleNative(b,1),sampleNative(c,0));
+assert.equal(sampleNative(c,.2).vehicleX,c.initial.vehicleX);
+assert(sampleNative(c,.6).vehicleX>c.initial.vehicleX);
+assert.deepEqual(bake(ep,{chapter:'ch02'}).beats[0].nativeSceneFrame.plan.initial,c.initial);
+assert(bake(ep,{chapter:'ch02'}).beats.length===1);
+assert(!validate(ep,tl).some(x=>x.s==='FAIL'));
+for(const broken of [
+ p=>{p.beats[1].params.sequence='another_ride'},
+ p=>{p.beats[1].params.location='market_square'},
+ p=>{p.beats[1].footage={bad:true}},
+ p=>{p.beats[0].scene='world_coast_street'},
+ p=>{p.beats.splice(1,1)},
+]){
+ const bad=structuredClone(ep);broken(bad);
+ const baked=bake(bad),last=baked.beats.at(-1);
+ assert(last.nativeSceneFrame.error&&nativeBeatErrors(last).length);
+ assert.equal(validate(bad,baked).find(x=>x.id==='Tương tác bằng JSON').s,'FAIL');
+}
+assert.equal(json('../samples/native-continuity.json').beats[1].params.actors,undefined);
+console.log('PASS native continuity: matching boundaries, chapter-only carry, invalid chains do not reset');

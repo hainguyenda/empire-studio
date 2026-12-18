@@ -38,7 +38,7 @@ export function validate(ep, tl, keys = null) {
   }
   const k = B.find(b => (b.characters || []).some(c => (c.who || '').startsWith('king'))); if (!short&&!worlds&&!hasClips) gate('Vua xuất hiện trong 5 giây đầu', k && k.f0 / fps <= 5, false, k ? `ở giây ${(k.f0 / fps).toFixed(1)}` : 'không thấy vua');
   if(B.some(b=>b.scene===NATIVE_SCENE)){
-    const issues=B.flatMap(nativeBeatErrors);
+    const issues=B.flatMap(b=>nativeBeatErrors(b));
     gate('Tương tác bằng JSON',!issues.length,false,issues.join('; ')||'Nhân vật, xe, ghế và thứ tự hợp lệ.');
   }
   if(hasClips){

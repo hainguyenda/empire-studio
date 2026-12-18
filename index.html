@@ -10,9 +10,8 @@
   <div class="hdr-btns"><button id="guide-btn" class="ghost">📖 Hướng dẫn</button><button id="reset-sample" class="ghost">Nạp lại tập mẫu</button></div>
 </header>
 <nav class="work-nav" aria-label="Các khu làm phim">
-  <button type="button" data-work="project">Dự án</button><button type="button" id="open-script-reader" aria-controls="script-reader" aria-expanded="false">Kịch bản</button>
+  <button type="button" id="filmmaking-home" aria-controls="filmmaking-workspace" aria-pressed="true">Làm phim</button><button type="button" id="open-script-reader" aria-controls="script-reader" aria-expanded="false">Kịch bản</button>
   <button type="button" id="open-cast-library" aria-controls="cast-library" aria-expanded="false">Kho nhân vật</button>
-  <button type="button" data-work="scene">Dựng cảnh</button><button type="button" data-work="export">Xuất video</button>
 </nav>
 <nav class="tabs" aria-label="Định dạng phim"><button id="tab-long" class="tab on">🎬 Video dài (16:9)</button><button id="tab-short" class="tab">📱 Short (9:16)</button><span id="tab-hint" class="hint"></span></nav>
 <div id="short-box" class="panel short-box" hidden>
@@ -38,7 +37,7 @@
   <button id="guide-close">Đã hiểu, ẩn hướng dẫn</button>
 </section>
 
-<div class="grid">
+<div id="filmmaking-workspace" class="grid">
   <!-- LEFT: script -->
   <section class="panel left">
     <div class="ptitle"><h2>1. Kịch bản song ngữ (Anh – Việt)</h2>

@@ -993,9 +993,7 @@ demoFootage.onclick=async()=>{
  }catch(e){vmsg('Không mở được mẫu MP4 · '+e.message);}
  finally{demoFootage.disabled=false;}
 };
-for(const [file,label] of [['native-taxi','Thử JSON · Taxi'],['native-van','Thử JSON · Xe van'],['native-continuity','Thử JSON · Cắt cảnh'],['native-arrival','Thử JSON · Xuống xe'],['key-17-native','Xem phim thử · Chìa khóa số 17']]){
- const button=document.createElement('button');button.type='button';button.textContent=label;
- button.onclick=async()=>{
+async function openNativeExample(file,button){
   if(!EP||busy||job)return;
   button.disabled=true;
   try{
@@ -1010,9 +1008,16 @@ for(const [file,label] of [['native-taxi','Thử JSON · Taxi'],['native-van','T
    vmsg('Mẫu dựng từ JSON, không dùng clip quay sẵn. Bấm Phát để xem.');
   }catch(e){vmsg('Không mở được mẫu · '+e.message);}
   finally{button.disabled=false;}
- };
- studioToolbar.append(button);
+ }
+for(const [file,label] of [['native-taxi','Thử JSON · Taxi'],['native-van','Thử JSON · Xe van'],['native-continuity','Thử JSON · Cắt cảnh'],['native-arrival','Thử JSON · Xuống xe'],['key-17-native','Xem phim thử · Chìa khóa số 17']]){
+ const button=document.createElement('button');button.type='button';button.textContent=label;
+ button.onclick=()=>openNativeExample(file,button);studioToolbar.append(button);
 }
+const roadExamples=document.createElement('select');
+roadExamples.setAttribute('aria-label','Thử cảnh GTA');
+roadExamples.append(new Option('Thử cảnh GTA',''),new Option('S1 · Xe gặp rào chắn','g01-s1-native'),new Option('S2 · Taxi, giá cước','g01-s2-native'),new Option('S3 · Quay lại giúp bác tài','g01-s3-native'));
+roadExamples.onchange=async()=>{const file=roadExamples.value;if(file)await openNativeExample(file,roadExamples);roadExamples.value='';};
+studioToolbar.append(roadExamples);
 studioToolbar.prepend(demo96,demoFootage);
 for(const [label,panel,id] of [
  ['Quy trình',workflow,'studio-workflow'],['Soát lỗi',preflight,'studio-preflight'],

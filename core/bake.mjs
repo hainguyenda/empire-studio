@@ -1,4 +1,4 @@
-import {compileNativeBeats,SCENE_ID as NATIVE_SCENE} from './native-actions.mjs';
+import {compileNativeBeats,isNative} from './native-actions.mjs';
 import {initialBlocking,advanceBlocking} from './blocking-timeline.mjs';
 import {applySurvival,initialSurvival,survivalConfig} from './survival.mjs';
 // episode.json (+ optional word timings) -> timeline the player draws. Pure: runs in the browser and in node.
@@ -21,7 +21,7 @@ export function bake(ep, { words = null, chapter = null } = {}) {
     if(b.chapter===chapter)break;
     current=applySurvival(config,current,b.survival).after;
   }
-  const native=ep.beats.some(b=>b.scene===NATIVE_SCENE&&b.footage==null)?compileNativeBeats(ep.beats):null;
+  const native=ep.beats.some(isNative)?compileNativeBeats(ep.beats):null;
   const out = [];
   for (const b of beats) {
     const ws = splitWords(b.text).map(w => ({ w, n: norm(w) }));

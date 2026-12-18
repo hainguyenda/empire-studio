@@ -188,6 +188,15 @@ export function createPlayer(canvas, opts = {}) {
       const i=TL.beats.findIndex(b => f>=b.f0 && f<b.f1);
       return lastBeat=i<0?TL.beats.length-1:i;
     },
+    roadPortrait(target,beat,u){
+      try{renderPack('world_road_story',target,u*5,beat.params||{},{u,nativeSceneFrame:beat.nativeSceneFrame,portrait:true});}
+      catch(e){
+        console.error('Road scene:',e);
+        target.fillStyle='#400';target.fillRect(0,0,1080,1520);
+        target.fillStyle='#fff';target.font='bold 40px '+FONT;
+        target.fillText(String(e.message).slice(0,80),35,500,1000);
+      }
+    },
     dispose(){P.media?.clear();P.media=null;},
     preflightMedia(start,end){return P.media?.preflight(TL.beats,start,end,TL.fps);},
     async renderExact(f){

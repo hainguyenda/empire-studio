@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "episode_id": "g01_s1_native",
+    "title": "My Fastest Car Was Useless in Vice City",
+    "title_vi": "G01-S1 · Cầu đã bị chặn",
+    "format": "short",
+    "short_layout": "adaptive",
+    "hook_text": "THE ROAD WAS CLOSED",
+    "end_text": "THE FASTEST THING WAS ME",
+    "fps": 30,
+    "chapter_card": "none",
+    "language": "en"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "Cầu đã bị chặn",
+      "title_vi": "Cầu đã bị chặn"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "I woke up as Tommy Vercetti.",
+      "text_vi": "Tôi tỉnh dậy trong thân phận Tommy Vercetti.",
+      "params": {
+        "sequence": "g01_s1_native",
+        "action": "wake_at_wheel",
+        "setup": {
+          "layout": "closed_road",
+          "area": "neon_coast",
+          "vehicle": "coral_coupe",
+          "otherVehicle": "cream_cab",
+          "lead": "coast_hero",
+          "npc": "cab_driver"
+        }
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "asleep",
+        "after": "awake at the wheel"
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "My fastest car couldn't get past one bridge.",
+      "text_vi": "Chiếc xe nhanh nhất của tôi lại không qua nổi một cây cầu.",
+      "params": {
+        "sequence": "g01_s1_native",
+        "action": "face_barrier",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "clear road",
+        "after": "road blocked"
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "So I opened the door.",
+      "text_vi": "Thế là tôi mở cửa xe.",
+      "params": {
+        "sequence": "g01_s1_native",
+        "action": "open_car_door",
+        "continue": true
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "I stepped out. The sidewalk was clear.",
+      "text_vi": "Tôi bước xuống. Lối đi bộ vẫn trống.",
+      "params": {
+        "sequence": "g01_s1_native",
+        "action": "step_from_car",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "in car",
+        "after": "on foot"
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "I sprinted past the whole line. For once, the fastest thing on that bridge was me.",
+      "text_vi": "Tôi chạy vượt cả hàng xe. Lần đầu tiên, thứ nhanh nhất trên cầu là tôi.",
+      "params": {
+        "sequence": "g01_s1_native",
+        "action": "run_on_sidewalk",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "before gate",
+        "after": "past the line"
+      }
+    }
+  ]
+}

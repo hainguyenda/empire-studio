@@ -168,6 +168,16 @@ export function makeShort(land) {
       if(P.subtitles)subtitles(ctx,f,beat,TL,groupCache,SHORT_SAFE.subY);
       progress(ctx,f/Math.max(1,endF));return;
     }
+    if(beat.scene==='world_road_story'){
+      ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.filter='none';
+      ctx.fillStyle='#20233b';ctx.fillRect(0,0,SW,SH);
+      if(f>=endF){endCard(ctx,(f-endF)/fps,TL);progress(ctx,1);return;}
+      const u=clamp((f-beat.f0)/Math.max(1,beat.f1-beat.f0));
+      ctx.save();ctx.translate(0,208);P.roadPortrait(ctx,beat,u);ctx.restore();
+      if(TL.meta.hook_text)hook(ctx,String(TL.meta.hook_text),bi===0?lt:9,false,true);
+      if(P.subtitles)subtitles(ctx,f,beat,TL,groupCache,SHORT_SAFE.subY);
+      progress(ctx,f/Math.max(1,endF));return;
+    }
     if (mode !== 'legacy') {
       const previousBounds = globalThis.EMPIRE_FOCUS_BOUNDS, previousHUD = globalThis.EMPIRE_SHORT_NATIVE_HUD;
       let view, poseEnvelope;

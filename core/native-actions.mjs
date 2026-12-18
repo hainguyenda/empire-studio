@@ -1,3 +1,4 @@
+import {ROAD_SCENE,compileRoad} from './native-road.mjs';
 import {initialNativeShop,SHOP_CAMERAS,shopStep,sampleShop} from './native-shop.mjs';
 // Pure fixed-order scene state. No clock, media, or DOM dependency: seek and export agree.
 export const SCENE_ID='world_interaction';
@@ -126,7 +127,7 @@ export function sampleNative(plan,fraction){
  sampleShop(s.op,actor,state,u,ease);
  return {...state,door};
 }
-const isNative=b=>b.scene===SCENE_ID&&b.footage==null;
+export const isNative=b=>[SCENE_ID,ROAD_SCENE].includes(b.scene)&&b.footage==null;
 // Always compile in episode order, including shots earlier than a selected export chapter.
 // Non-native/MP4 and invalid shots break a chain instead of borrowing an unrelated state.
 export function compileNativeBeats(beats){
@@ -134,7 +135,8 @@ export function compileNativeBeats(beats){
  for(const b of beats){
   if(!isNative(b)){previous=null;continue;}
   try{
-   const plan=compileNative(b.params,previous);
+   const prev=!!previous?.road===(b.scene===ROAD_SCENE)?previous:null;
+   const plan=b.scene===ROAD_SCENE?compileRoad(b.params,prev):compileNative(b.params,prev);
    frames.set(b,{plan});previous=plan;
   }catch(e){
    frames.set(b,{error:e.message});previous=null;

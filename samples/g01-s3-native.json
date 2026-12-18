@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "episode_id": "g01_s3_native",
+    "title": "Would You Risk Your Only Life for an NPC?",
+    "title_vi": "G01-S3 · Quay lại cứu bác tài",
+    "format": "short",
+    "short_layout": "adaptive",
+    "hook_text": "I COULD HAVE KEPT DRIVING",
+    "end_text": "BILL ME LATER",
+    "fps": 30,
+    "chapter_card": "none",
+    "language": "en"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "Quay lại cứu bác tài",
+      "title_vi": "Quay lại cứu bác tài"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "I got my car back. The road was finally clear.",
+      "text_vi": "Tôi lấy lại được xe. Đường cuối cùng cũng thông.",
+      "params": {
+        "sequence": "g01_s3_native",
+        "action": "drive_return_car",
+        "setup": {
+          "layout": "roadside_help",
+          "area": "neon_coast",
+          "vehicle": "coral_coupe",
+          "otherVehicle": "cream_cab",
+          "lead": "coast_hero",
+          "npc": "cab_driver"
+        }
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "Then I saw the taxi driver in my mirror. His door was jammed.",
+      "text_vi": "Rồi tôi thấy bác tài taxi trong gương. Cửa xe bác ấy bị kẹt.",
+      "params": {
+        "sequence": "g01_s3_native",
+        "action": "spot_driver_in_mirror",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "road clear ahead",
+        "after": "driver trapped behind"
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "That was the guy who'd given me a ride.",
+      "text_vi": "Chính bác ấy đã cho tôi đi nhờ.",
+      "params": {
+        "sequence": "g01_s3_native",
+        "action": "recognize_driver",
+        "continue": true
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "I had one life left. I turned around anyway.",
+      "text_vi": "Tôi chỉ còn một mạng. Nhưng tôi vẫn quay xe lại.",
+      "params": {
+        "sequence": "g01_s3_native",
+        "action": "turn_back_to_help",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "safe to keep driving",
+        "after": "returns to help"
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "I lifted the barrier, and he climbed out.",
+      "text_vi": "Tôi nhấc thanh chắn lên, bác ấy trèo ra.",
+      "params": {
+        "sequence": "g01_s3_native",
+        "action": "lift_barrier_and_free",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "driver trapped",
+        "after": "driver safe outside"
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "Get in. You can bill me later.",
+      "text_vi": "Lên xe đi. Tính tiền tôi sau cũng được.",
+      "params": {
+        "sequence": "g01_s3_native",
+        "action": "give_driver_a_ride",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "driver stranded",
+        "after": "both safely seated"
+      }
+    }
+  ]
+}

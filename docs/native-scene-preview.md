@@ -38,3 +38,11 @@ Trong **Làm phim**, mở **Thử JSON · Xuống xe**. Mẫu `samples/native-ar
 - Vai chính giữ chìa khóa qua các cảnh. `wake_up`, `inspect_key`, `try_lock`, `unlock_shop`, `raise_shutter`, `enter_shop`, `switch_light`, `read_note`, `turn_sign` dùng `target: "shop"`.
 - App không cho mở cửa khi còn khóa, đọc ghi chú khi chưa bật đèn, hoặc dùng góc trong tiệm trước lúc nhân vật bước vào. Đèn và biển hiệu giữ nguyên trạng thái ở góc quay tiếp theo.
 - Bản xem trực tiếp dựng hình từ `samples/key-17-native.json`. Phim bàn giao có giọng tiếng Anh và phụ đề được xuất cùng cảnh bằng file âm thanh và SRT khớp lời. Bản dựng vẫn là mẫu kỹ thuật, không phải tập GTA đã duyệt đăng.
+
+## G01: Ba Short có cảnh dựng sẵn trong app
+
+Trên Preview, dùng hộp **Thử cảnh GTA** để mở **S1 · Xe gặp rào chắn**, **S2 · Taxi, giá cước** hoặc **S3 · Quay lại giúp bác tài**. JSON tương ứng: `samples/g01-s1-native.json`, `samples/g01-s2-native.json`, `samples/g01-s3-native.json`.
+
+Cả ba dùng cảnh `world_road_story`, vẽ trực tiếp trong khung dọc. Mỗi chuỗi khai báo một lần địa điểm, xe và vai. Cảnh tiếp theo chỉ cần mã chuỗi, tên hành động và `continue: true`. Sai thứ tự hoặc thay người/xe giữa chuỗi sẽ báo lỗi thay vì tự đổi cảnh. Tư liệu là hình hoạt họa nguyên bản, không lấy footage hoặc tài nguyên từ GTA.
+
+Các cảnh trong app đã có chuyển động từ JSON. Các mẫu không đính kèm giọng, MP4 hay trạng thái duyệt đăng. Không phải video dài G01.

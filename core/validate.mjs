@@ -1,4 +1,4 @@
-import {nativeBeatErrors,SCENE_ID as NATIVE_SCENE} from './native-actions.mjs';
+import {nativeBeatErrors,isNative} from './native-actions.mjs';
 import {footageRef} from './footage.mjs';
 import { PACKS } from '../engine/scenes/packs/catalog.mjs';
 import {longestEventGap} from './significant-events.mjs';
@@ -20,7 +20,7 @@ export function validate(ep, tl, keys = null) {
   const bad = B.filter(b => !ALL_SCENES.includes(b.scene)); gate('Cảnh hợp lệ', !bad.length, false, bad.map(b => `${b.id}: ${b.scene}`).join(', ') || `${B.length} câu đều có cảnh`);
   let run = 1, worst = 1, at = '';
   const signatures=usesBlocking(ep,B)&&!hasClips?shotRuns(B,{blocking:true}):null;
-  const visualKey=b=>{const ref=footageRef(b.footage);const plan=b.nativeSceneFrame?.plan;return ref?ref.id+':'+ref.start+':'+ref.end:plan?b.scene+':'+plan.location+':'+plan.camera+':'+plan.steps.map(s=>s.op.action).join(','):b.scene;};
+  const visualKey=b=>{const ref=footageRef(b.footage);const plan=b.nativeSceneFrame?.plan;return ref?ref.id+':'+ref.start+':'+ref.end:plan?b.scene+':'+(plan.road?plan.action:[plan.location,plan.camera,plan.steps.map(s=>s.op.action).join(',')].join(':')):b.scene;};
   B.forEach((b,i)=>{
     run=signatures?signatures[i]:i&&visualKey(b)===visualKey(B[i-1])?run+1:1;
     if(run>worst){worst=run;at=b.id;}
@@ -37,7 +37,7 @@ export function validate(ep, tl, keys = null) {
     gate('Đủ lời song ngữ',!lines.length,true,lines.length+' câu thiếu tiếng Việt');
   }
   const k = B.find(b => (b.characters || []).some(c => (c.who || '').startsWith('king'))); if (!short&&!worlds&&!hasClips) gate('Vua xuất hiện trong 5 giây đầu', k && k.f0 / fps <= 5, false, k ? `ở giây ${(k.f0 / fps).toFixed(1)}` : 'không thấy vua');
-  if(B.some(b=>b.scene===NATIVE_SCENE)){
+  if(B.some(isNative)){
     const issues=B.flatMap(b=>nativeBeatErrors(b));
     gate('Tương tác bằng JSON',!issues.length,false,issues.join('; ')||'Nhân vật, xe, ghế và thứ tự hợp lệ.');
   }

@@ -1,3 +1,4 @@
+import {roadReferenceSpans,roadReferenceWords} from './core/native-road.mjs';
 import {needsFootage,footageRef} from './core/footage.mjs';
 import { onScene } from './core/workspace-cast.mjs';
 import { WORLD_BLOCKING, WORLD_SETS, WORLD_OBJECTS } from './core/world-blocking.mjs';
@@ -40,8 +41,9 @@ const saveCfg = () => LS.setItem('empire_voice_cfg', JSON.stringify(S));
 // after a paste or a text edit: lines whose voice no longer matches are read again by themselves (Edge / Kokoro)
 function autoVoice() { if (!EP || busy || S.engine === 'file') return; if (EP.beats.some(b => !(BUFS[b.id] && BUFS[b.id]._text === sigOf(b)))) setTimeout(() => !busy && $('gen-all').onclick(), 300); }
 function okBufs() { const o = {}; for (const b of EP.beats) { const v = BUFS[b.id]; if (v && v._text === sigOf(b)) o[b.id] = v; } return o; }
+const lineLayout = bufs => layout(EP.beats, bufs, {v2:V2(), short:SHORT(), minSpans:roadReferenceSpans(EP)});
 function timeline() {
-  if (!TL) { const words = FULL ? FULL.words : layout(EP.beats, okBufs(), { v2: V2(), short: SHORT() }).words; TL = bake(EP, { words }); }
+  if (!TL) { const bufs=okBufs(); const words = FULL?.words || (!Object.keys(bufs).length && roadReferenceWords(EP)) || lineLayout(bufs).words; TL = bake(EP, { words }); }
   return TL;
 }
 function changed({ voice = false } = {}) { if(scriptReader.open)readerController?.refresh(); TL = null; if (voice) { trackDirty = true; TRACK=RAW=null; MIXKEY=''; } refresh(); }
@@ -94,7 +96,7 @@ async function finish(raw) {
 async function track() {
   if (FULL) return finish(FULL.buffer);
   if (!Object.keys(BUFS).length) return null;
-  if (trackDirty || !RAW) { const VB = okBufs(); RAW = await mixTrack(EP.beats, VB, layout(EP.beats, VB, { v2: V2(), short: SHORT() }), { v2: V2(), fx: EP.meta.voice_fx || {} }); trackDirty = false; }
+  if (trackDirty || !RAW) { const VB = okBufs(); RAW = await mixTrack(EP.beats, VB, lineLayout(VB), { v2: V2(), fx: EP.meta.voice_fx || {} }); trackDirty = false; }
   return finish(RAW);
 }
 let refreshT = 0;

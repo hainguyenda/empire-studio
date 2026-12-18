@@ -1,3 +1,5 @@
+import {layout} from '../core/voice.mjs';
+import {roadReferenceSpans,roadReferenceWords,roadArtTime} from '../core/native-road.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {bake} from '../core/bake.mjs';
@@ -9,6 +11,17 @@ const expected=[['lead','past_gate'],['pocket',true],['npc','passenger']];
 for(let n=1;n<=3;n++){
  const ep=normalizeEpisode(read('../samples/g01-s'+n+'-native.json'),assets),tl=bake(ep);
  const plans=tl.beats.map(b=>b.nativeSceneFrame.plan);
+ const original=bake(ep,{words:roadReferenceWords(ep)});
+ for (const [i,b] of original.beats.entries()){
+  assert(Math.abs(b.f0/original.fps-roadArtTime(plans[i],0))<=1/original.fps);
+  assert(Math.abs(b.f1/original.fps-roadArtTime(plans[i],1))<=1/original.fps);
+ }
+ const spans=roadReferenceSpans(ep), quick=Object.fromEntries(ep.beats.map(b=>[b.id,{duration:.9}]));
+ const spoken=layout(ep.beats,quick,{short:true,minSpans:spans});
+ const retimed=bake(ep,{words:spoken.words});
+ assert(retimed.beats.slice(1,-1).every((b,i)=>
+  ((b.f1-b.f0)/retimed.fps)>=spans[i+1]-1/retimed.fps));
+ assert(spoken.words[0].end < spoken.starts[0]+.9);
  assert(plans.every(p=>p.road));
  assert(tl.beats.every(b=>b.footage==null));
  assert.equal(tl.meta.format,'short');
@@ -18,6 +31,8 @@ for(let n=1;n<=3;n++){
  const [key,value]=expected[n-1];assert.equal(plans.at(-1).final[key],value);
  const alt=structuredClone(ep);
  Object.assign(alt.beats[0].params.setup,{area:'harbor',lead:'market_guest',vehicle:'teal_van',look:'graphic'});
+ assert.equal(roadReferenceWords(alt),null);
+ assert.equal(roadReferenceSpans(alt),null);
  const changed=bake(alt);
  assert(changed.beats.every(b=>b.nativeSceneFrame.plan.desc.vehicle==='teal_van'));
  let bad=structuredClone(ep);bad.beats[1].params.action=bad.beats[2].params.action;

@@ -81,7 +81,9 @@ export function layout(beats, bufs, opt = {}) {
     const dur = bufs[b.id] ? bufs[b.id].duration : estDur(b.text); starts.push(t);
     const ws = b.text.split(/\s+/).filter(Boolean), wt = ws.map(w => w.length + 2 + (/[,;:]$/.test(w) ? 3 : /[.?!]$/.test(w) ? 4 : 0)), sw = wt.reduce((p, q) => p + q, 0) || 1;
     let s = t; ws.forEach((w, k) => { const d = dur * wt[k] / sw; words.push({ word: w, start: +s.toFixed(3), end: +(s + d * .9).toFixed(3) }); s += d; });
-    t += dur + (Number.isFinite(b.pause) ? Math.max(0,Math.min(4,b.pause)) : opt.short ? 0.15 : opt.v2 ? tonePause(b) : PAUSE);   // Shorts: tight 0.15 s between lines
+    const pause=Number.isFinite(b.pause) ? Math.max(0,Math.min(4,b.pause)) : opt.short ? 0.15 : opt.v2 ? tonePause(b) : PAUSE;
+    // The optional minimum is a gap in the mixed track, never a narration speed change.
+    t += Math.max(dur+pause,opt.minSpans?.[i]||0);
   });
   return { starts, words, total: t + 0.5 };
 }

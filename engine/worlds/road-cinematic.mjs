@@ -925,21 +925,43 @@ function cab_escape(d,x,y,s,r,t){
   limb(d,[p((i*58),(-39)),p((i*69),(-4)),p((i*59),19)],"#bc8b57",(19*s));
  }
 }
+// Stage the driver behind the taxi window, through the opening, then on the
+// street. The aperture follows the same continuous move as the character.
+function driverThroughDoor(d,t){
+ const open=ease((t-16.86)/0.95);
+ const lean=ease((t-16.9)/1.02);
+ const step=ease((t-17.8)/1.19);
+ if(open>0){
+  // The dark interior is uncovered by the moving door, not faded in.
+  const edge=it(0,1,open);
+  poly(d,[[375,594],[375+147*edge,594+38*edge],[375+192*edge,806-13*edge],[375,806]],"#363148",null);
+ }
+ // Draw only what is visible through the glass/door until the driver's body
+ // clears the sill; the opening grows continuously, not at a frame cutoff.
+ const reveal=ease((t-17.3)/1.09);
+ const headroom=ease((t-17.18)/.66);
+ const opening=[[375,it(554,501,headroom)],[it(527,680,headroom),it(632,501,headroom)],
+  [it(568,719,headroom),it(634,1280,reveal)],[it(365,360,reveal),it(636,1280,reveal)]];
+ d.c.save();
+ d.path(opening,true);
+ d.c.clip();
+ cab_escape(d,it(443,583,lean),it(717,866,step),it(.73,1.12,lean),step,t);
+ d.c.restore();
+ if(open>0){
+  d.c.save();
+  d.c.globalAlpha=open;
+  poly(d,[[370,672],[it(480,305,open),it(677,770,open)],[it(491,323,open),it(810,908,open)],[379,815]],AMBER,INK,5);
+  line(d,[[381,679],[it(471,306,open),it(690,784,open)]],GOLD,6);
+  d.c.restore();
+ }
+}
 function lift(t){
- let a,b,d,dz,im,j,k,r,shoulder,x1,x2,xx,y1,y2,yb;
+ let a,b,d,dz,im,j,k,shoulder,x1,x2,xx,y1,y2,yb;
  im=curb_back(t,120);
  d=ImageDraw.Draw(im);
  taxi_side(d,378,728,1.74,true,t);
  k=ease(((t-16.35)/1.48));
- r=ease(((t-17.37)/1.62));
- if((k>0.36)){
-  a=ease(((t-17.02)/0.79));
-  poly(d,[[370,672],[(480-(175*a)),(677+(93*a))],[(491-(168*a)),(810+(98*a))],[379,815]],AMBER,INK,5);
-  line(d,[[381,679],[(471-(165*a)),(690+(94*a))]],GOLD,6);
- }
- if((t>=17.26)){
-  cab_escape(d,(482+(101*r)),(755+(111*r)),1.12,r,t);
- }
+ driverThroughDoor(d,t);
  if((t<17.8)){
   fullperson(d,301,(884-(45*k)),1.07,t,0.48,"step");
  }else{

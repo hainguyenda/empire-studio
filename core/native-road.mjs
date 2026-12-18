@@ -69,3 +69,39 @@ export function roadArtTime(plan,u){
  const bounds=ART_BOUNDS[plan.desc.layout],i=plan.cursor-1;
  return bounds[i]+(bounds[i+1]-bounds[i])*Math.max(0,Math.min(.999999,u));
 }
+
+// Timing is scoped to an unbroken sequence of cinematic shots.
+function roadReferenceBounds(ep){
+ if(ep.meta?.format!=='short'||!ep.beats?.length||
+ !ep.beats.every(b=>b.scene===ROAD_SCENE&&b.footage==null))return null;
+ const first=ep.beats[0].params, bounds=ART_BOUNDS[first?.setup?.layout];
+ if(first?.setup?.look!=='cinematic'||!bounds||bounds.length!==ep.beats.length+1)return null;
+ let plan=null;
+ for(const [i,b] of ep.beats.entries()){
+  try{plan=compileRoad(b.params,plan);}catch{return null;}
+  if(plan.sequence!==first.sequence||plan.cursor!==i+1)return null;
+ }
+ return bounds;
+}
+
+export function roadReferenceSpans(ep){
+ const bounds=roadReferenceBounds(ep);
+ return bounds&&bounds.slice(1).map((end,i)=>end-bounds[i]);
+}
+
+// Silent previews use the reference cut points. For per-line voice the mixer
+// uses the same minimum shot spans without stretching or changing a recording.
+export function roadReferenceWords(ep){
+ const bounds=roadReferenceBounds(ep);
+ if(!bounds)return null;
+ const fps=ep.meta.fps||30, words=[];
+ for(const [i,b] of ep.beats.entries()){
+  const tokens=String(b.text??'').trim().split(/\s+/).filter(Boolean),a=bounds[i],z=bounds[i+1];
+  if(!tokens.length)return null;
+  const start=a+(i===0?.18:2/fps),end=z-(i===ep.beats.length-1?.4:.12);
+  if(end<=start)return null;
+  const width=tokens.reduce((s,w)=>s+w.length+2,0);let pos=start;
+  for(const word of tokens){const stop=pos+(end-start)*(word.length+2)/width;words.push({word,start:pos,end:stop});pos=stop;}
+ }
+ return words;
+}

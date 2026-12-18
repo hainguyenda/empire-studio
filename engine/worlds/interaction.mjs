@@ -1,4 +1,4 @@
-import {SCENE_ID,PEOPLE,VEHICLES,sampleNative} from '../../core/native-actions.mjs';
+import {SCENE_ID,PEOPLE,VEHICLES,VEHICLE_X,sampleNative} from '../../core/native-actions.mjs';
 import {actor} from './actor.mjs';
 import {tools,ink} from './tools.mjs';
 
@@ -20,7 +20,15 @@ function street(g,market){
   }
   rect(x+63,295,38,51,'#3b5262',3);
  }
- rect(0,345,960,48,'#cdb7a3');rect(0,390,960,5,'#f6ddc5');
+ if(market){
+  for(const x of [264,455,752,931]){
+   rect(x-4,294,8,58,'#77594b',2);
+   oval(x,285,28,22,'#749e78','#446d5f',2);oval(x-16,290,17,13,'#8db281');
+  }
+  rect(542,216,96,24,'#f7dc9d',3,'#394757',2);
+  g.txt('MARKET',590,228,13,'#394757');
+ }
+ rect(0,345,960,48,market?'#cda990':'#cdb7a3');rect(0,390,960,5,'#f6ddc5');
  rect(0,395,960,145,grad(395,540,'#525c6c','#363c52'));
  for(let i=0;i<9;i++)rect(i*120-8,510,65,5,'#b8abb0',2);
  c.globalAlpha=.15;rect(0,395,960,5,'#000');c.globalAlpha=1;
@@ -32,7 +40,7 @@ function vehicle(g,x,model,door){
   oval(0,9,151,13,'#22223870');
   for(const p of [-89,89]){
    oval(p,0,23,23,'#23293a',ink,2);oval(p,0,11,11,'#cbd4df',ink,2);
-   at(p,0,1,(x-564)/22,()=>line('#60758a',2,-8,0,8,0));
+   at(p,0,1,(x-VEHICLE_X.parked)/22,()=>line('#60758a',2,-8,0,8,0));
   }
   path(g,v.color,-147,-22,-142,-57,-111,-72,-82,-108-rise,60,-108-rise,105,-70,138,-57,146,-18,111,-17,102,-28,80,-30,66,-16,-69,-16,-78,-27,-100,-29,-113,-16);
   path(g,'#273d53',-102,-68,-75,-101-rise,-12,-101-rise,-12,-68);
@@ -62,7 +70,7 @@ function render(ctx,t,p,info){
  if(plan.camera==='door_detail'){
   ctx.translate(480,270);ctx.scale(1.68,1.68);ctx.translate(-538,-344);
  }
- street(g,plan.location==='market_square');
+ street(g,s.location==='market_square');
  vehicle(g,x,plan.vehicle,door);
  // Faces are seen through distinct windows; the exterior body hides seated limbs.
  for(const a of Object.values(s.actors)){
@@ -77,14 +85,15 @@ function render(ctx,t,p,info){
  for(const a of Object.values(s.actors)){
   if(a.position==='driver'||a.position==='passenger'||a.board>=.82)continue;
   const q=a.board??0, r=a.reach??0;
-  const aX=a.position==='curb'?230+(x-118-230)*(a.approach??0):x-118+65*q;
-  const aY=ground+5-q*36;
+  const away=a.position==='walked_away'?1:a.walkProgress??0;
+  const aX=a.position==='curb'?230+(x-118-230)*(a.approach??0):x-118+65*q-220*away;
+  const aY=ground+5-q*36-57*away,dir=a.walking||away>0?-1:1;
   // Wrist meets the rear door handle before the body ducks into the opening.
-  const style={...PEOPLE[a.model],action:a.running?'run':'idle',pose:(q||r)?{h:12*q,tilt:.36*q,arm:[22+22*r,-51-8*r]}:undefined};
+  const style={...PEOPLE[a.model],action:a.running?'run':a.walking?'walk':'idle',pose:(q||r)?{h:12*q,tilt:.36*q,arm:[22+22*r,-51-8*r]}:undefined};
   if(q>0){
    ctx.save();ctx.beginPath();ctx.rect(0,0,x-101,540);ctx.rect(x-101,ground-100,85,100);ctx.clip();
-   actor(g,style,t,info.u,aX,aY,.69,1,'civilian');ctx.restore();
-  }else actor(g,style,t,info.u,aX,aY,.69,1,'civilian');
+   actor(g,style,t,info.u,aX,aY,.69,dir,'civilian');ctx.restore();
+  }else actor(g,style,t,info.u,aX,aY,.69,dir,'civilian');
  }
  if(door>0){
   const tip=x-106-34*door;

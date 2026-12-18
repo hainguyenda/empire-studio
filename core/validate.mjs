@@ -20,7 +20,7 @@ export function validate(ep, tl, keys = null) {
   const bad = B.filter(b => !ALL_SCENES.includes(b.scene)); gate('Cảnh hợp lệ', !bad.length, false, bad.map(b => `${b.id}: ${b.scene}`).join(', ') || `${B.length} câu đều có cảnh`);
   let run = 1, worst = 1, at = '';
   const signatures=usesBlocking(ep,B)&&!hasClips?shotRuns(B,{blocking:true}):null;
-  const visualKey=b=>{const ref=footageRef(b.footage);return ref?ref.id+':'+ref.start+':'+ref.end:b.scene;};
+  const visualKey=b=>{const ref=footageRef(b.footage);const plan=b.nativeSceneFrame?.plan;return ref?ref.id+':'+ref.start+':'+ref.end:plan?b.scene+':'+plan.location+':'+plan.camera+':'+plan.steps.map(s=>s.op.action).join(','):b.scene;};
   B.forEach((b,i)=>{
     run=signatures?signatures[i]:i&&visualKey(b)===visualKey(B[i-1])?run+1:1;
     if(run>worst){worst=run;at=b.id;}

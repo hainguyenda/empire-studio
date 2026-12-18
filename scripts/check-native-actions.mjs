@@ -60,3 +60,50 @@ for(const broken of [
 }
 assert.equal(json('../samples/native-continuity.json').beats[1].params.actors,undefined);
 console.log('PASS native continuity: matching boundaries, chapter-only carry, invalid chains do not reset');
+const trip=normalizeEpisode(json('../samples/native-arrival.json'),assets);
+const tripLine=bake(trip);
+const [board,leave,arrive,getOut]=tripLine.beats.map(b=>b.nativeSceneFrame.plan);
+assert.equal(board.final.seat,'guest');
+assert.equal(leave.final.location,'city_block');
+assert.equal(leave.final.vehicleStatus,'in_transit');
+assert(leave.final.vehicleX>960);
+assert.equal(arrive.initial.location,'market_square');
+assert.equal(arrive.initial.vehicleStatus,'arriving');
+assert(arrive.initial.vehicleX<0);
+assert.deepEqual(leave.final.actors,arrive.initial.actors);
+assert.equal(leave.final.seat,arrive.initial.seat);
+assert.equal(leave.vehicle,arrive.vehicle);
+assert.equal(leave.vehicleId,arrive.vehicleId);
+assert(sampleNative(arrive,.25).vehicleX>arrive.initial.vehicleX);
+assert.equal(sampleNative(arrive,.82).vehicleStatus,'parked');
+assert.equal(getOut.initial.actors.guest.position,'passenger');
+assert.deepEqual(sampleNative(arrive,1),sampleNative(getOut,0));
+const exiting=sampleNative(getOut,.26);
+assert(exiting.door>.95);
+assert(exiting.actors.guest.board>0&&exiting.actors.guest.board<1);
+assert.equal(sampleNative(getOut,.7).seat,null);
+assert(sampleNative(getOut,.7).actors.guest.walkProgress>0);
+assert.equal(getOut.final.actors.guest.position,'walked_away');
+assert.equal(getOut.final.actors.driver.position,'driver');
+assert.equal(getOut.final.vehicleX,arrive.final.vehicleX);
+assert.equal(getOut.final.seat,null);
+assert.deepEqual(bake(trip,{chapter:'ch02'}).beats[0].nativeSceneFrame.plan.initial,arrive.initial);
+assert(!validate(trip,tripLine).some(x=>x.s==='FAIL'));
+const invalidTrip=[
+ [p=>p.beats.splice(1,1),1],
+ [p=>p.beats[2].params.actions[0].location='city_block',2],
+ [p=>p.beats[2].params.actions[0].location='missing',2],
+ [p=>p.beats[2].params.actions[0].actor='guest',2],
+ [p=>p.beats[2].params.actions.reverse(),2],
+ [p=>p.beats[3].params.actions[0].actor='driver',3],
+ [p=>p.beats[3].params.actions.reverse(),3],
+ [p=>p.beats[3].params.camera='door_detail',3],
+ [p=>{p.beats[2].params.actions=[{actor:'guest',action:'exit_vehicle',target:'ride'}]},2]
+];
+for(const [mutate,index] of invalidTrip){
+ const bad=structuredClone(trip);mutate(bad);
+ const tl=bake(bad);
+ assert(nativeBeatErrors(tl.beats[index]).length);
+ assert.equal(validate(bad,tl).find(x=>x.id==='Tương tác bằng JSON').s,'FAIL');
+}
+console.log('PASS two locations, same occupied car on arrival, stop before exit and empty seat after walk');

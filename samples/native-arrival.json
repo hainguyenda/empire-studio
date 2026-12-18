@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "episode_id": "native-arrival",
+    "title": "JSON trip test: from the street to the market",
+    "title_vi": "Mẫu JSON · Từ đường phố đến chợ",
+    "format": "long",
+    "chapter_card": "none",
+    "preview_subtitles": false
+  },
+  "chapters": [
+    {"id": "ch01", "title": "Departure", "title_vi": "Khởi hành"},
+    {"id": "ch02", "title": "At the market", "title_vi": "Đến chợ"}
+  ],
+  "beats": [
+    {
+      "chapter": "ch01", "scene": "world_interaction",
+      "text": "The taxi is waiting. I run to the door and settle into the back seat.",
+      "text_vi": "Taxi đang đợi. Tôi chạy tới cửa xe rồi ngồi vào ghế sau.",
+      "params": {
+        "sequence": "market_trip", "camera": "wide", "location": "city_block",
+        "vehicle": {"id": "ride", "model": "taxi"},
+        "actors": {"guest": {"model": "mina", "start": "curb"}, "driver": {"model": "noah", "start": "driver"}},
+        "actions": [
+          {"actor": "guest", "action": "run_to", "target": "ride", "weight": 2},
+          {"actor": "guest", "action": "enter_vehicle", "seat": "passenger", "target": "ride", "weight": 4}
+        ]
+      }
+    },
+    {
+      "chapter": "ch01", "scene": "world_interaction",
+      "text": "The driver pulls away. We leave the quiet street behind.",
+      "text_vi": "Tài xế lái đi. Chúng tôi rời con phố yên ắng.",
+      "params": {
+        "sequence": "market_trip", "continue": true, "camera": "wide",
+        "actions": [{"actor": "driver", "action": "drive_off", "target": "ride"}]
+      }
+    },
+    {
+      "chapter": "ch02", "scene": "world_interaction",
+      "text": "We reach the market. The driver rolls to a stop beside the stalls.",
+      "text_vi": "Chúng tôi đến chợ. Tài xế giảm tốc rồi dừng cạnh các quầy hàng.",
+      "params": {
+        "sequence": "market_trip", "continue": true, "camera": "wide",
+        "actions": [
+          {"actor": "driver", "action": "arrive_at", "target": "ride", "location": "market_square", "weight": 3},
+          {"actor": "driver", "action": "hold", "target": "ride", "weight": 1.4}
+        ]
+      }
+    },
+    {
+      "chapter": "ch02", "scene": "world_interaction",
+      "text": "I open the back door, step out, shut it, and walk over to the market.",
+      "text_vi": "Tôi mở cửa sau, bước xuống, đóng cửa rồi đi bộ về phía chợ.",
+      "params": {
+        "sequence": "market_trip", "continue": true, "camera": "wide",
+        "actions": [
+          {"actor": "guest", "action": "exit_vehicle", "target": "ride", "weight": 3.4},
+          {"actor": "guest", "action": "walk_away", "target": "ride", "weight": 2.6}
+        ]
+      }
+    }
+  ]
+}

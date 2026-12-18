@@ -20,3 +20,12 @@ Mở **Thử JSON · Cắt cảnh**, bấm **Phát**. Mẫu `samples/native-cont
 - Cảnh kế tiếp giữ cùng `sequence` và đặt `continue: true`. Không khai báo lại người, xe hoặc bối cảnh. Cảnh nối tiếp phải đứng ngay sau cảnh hợp lệ cùng chuỗi.
 - `camera: "wide"` hoặc `"door_detail"` chọn góc mà không thay vị trí trong cảnh. `hold` giữ nguyên tư thế/vị trí trước hành động tiếp theo.
 - Kéo qua lại hoặc chỉ xuất chương sau vẫn lấy trạng thái từ đầu chuỗi đầy đủ. Mốc này nối **giữa các hành động đã hoàn tất**, chưa hỗ trợ cắt giữa lúc đang mở cửa hoặc đang lên xe.
+
+## Mốc 3: Đến địa điểm mới, xuống xe và đi tiếp
+
+Trong **Làm phim**, mở **Thử JSON · Xuống xe**. Mẫu `samples/native-arrival.json` đưa cùng một chiếc taxi từ đường phố đến chợ. Không cần video nguồn.
+
+- Sau `drive_off`, cảnh liền sau cùng chuỗi bắt đầu bằng `arrive_at` với vai tài xế, cùng mã xe và `location` là điểm đến khác. Xe ra khỏi khung cũ rồi đi vào khung mới; đây là cắt cảnh, không mô phỏng toàn bộ tuyến đường.
+- `exit_vehicle` dành cho đúng hành khách đang ngồi. Xe phải dừng hẳn; app mở cửa, đưa khách xuống rồi đóng cửa. Ghế sau trống và tài xế vẫn ở nguyên vị trí.
+- `walk_away` đưa người vừa xuống rời cửa xe. Hai hành động cần góc toàn cảnh (`arrive_at` và `walk_away`) được kiểm ngay trong JSON.
+- Tìm nhanh: xuất riêng chương **Đến chợ** vẫn giữ đúng người, ghế, xe và điểm đến từ chương đầu. Chỉ hỗ trợ hai người và một xe trong mẫu này.

@@ -12,6 +12,7 @@ export const VEHICLES=Object.freeze({
 export const LOCATIONS=Object.freeze(['city_block','market_square']);
 const has=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
 const id=k=>typeof k==='string'&&/^[a-z][a-z0-9_]{0,23}$/.test(k);
+export const VEHICLE_X=Object.freeze({parked:564,offLeft:-180,offRight:1170});
 const clamp=x=>Math.min(1,Math.max(0,x));
 const ease=x=>{const v=clamp(x);return v*v*(3-2*v)};
 const copy=s=>({...s,actors:Object.fromEntries(Object.entries(s.actors).map(([k,v])=>[k,{...v}]))});
@@ -26,7 +27,7 @@ export function compileNative(p,previous=null){
  let initial,location,vehicle,vehicleId;
  if(carry){
   if(!sequence||previous?.sequence!==sequence)fail('Không có cảnh liền trước hợp lệ cùng chuỗi '+(sequence||'(thiếu mã)')+'.');
-  if(['actors','vehicle','location'].some(k=>Object.hasOwn(p,k)))fail('Cảnh nối tiếp phải kế thừa người, xe, bối cảnh; không khai báo lại.');
+  if(['actors','vehicle','location'].some(k=>Object.hasOwn(p,k)))fail('Cảnh nối tiếp phải kế thừa người, xe và bối cảnh. Dùng arrive_at để đổi địa điểm.');
   ({location,vehicle,vehicleId}=previous);initial=copy(previous.final);
  }else{
   if(!LOCATIONS.includes(p?.location))fail('Bối cảnh không có trong kho.');
@@ -39,7 +40,17 @@ export function compileNative(p,previous=null){
    actors[k]={model:v.model,position:v.start};
   }
   if(Object.values(actors).filter(v=>v.position==='driver').length!==1)fail('Cần đúng một tài xế.');
-  initial={actors,vehicleX:564,seat:null};location=p.location;vehicle=p.vehicle.model;vehicleId=p.vehicle.id;
+  location=p.location;vehicle=p.vehicle.model;vehicleId=p.vehicle.id;
+  initial={actors,vehicleX:VEHICLE_X.parked,vehicleStatus:'parked',seat:null,location};
+ }
+ // An arrival is a cut from an already departed car (off the right edge)
+ // to the same occupied car entering the next location from the left edge.
+ if(durations[0]?.action==='arrive_at'){
+  const target=durations[0]?.location;
+  if(!carry||initial.vehicleStatus!=='in_transit'||!initial.seat)fail('Cảnh xe đến nơi cần nối ngay sau khi xe đã rời và khách còn ngồi trong xe.');
+  if(!LOCATIONS.includes(target)||target===initial.location)fail('Điểm đến phải là bối cảnh khác có trong kho.');
+  if(camera!=='wide')fail('Dùng góc toàn cảnh cho lúc xe tới điểm mới.');
+  location=target;initial={...initial,location,vehicleX:VEHICLE_X.offLeft,vehicleStatus:'arriving'};
  }
  let state=initial,total=0;
  const steps=Array.from(durations,(op,i)=>{
@@ -49,14 +60,24 @@ export function compileNative(p,previous=null){
   if(!Number.isFinite(w)||w<.5||w>5)bad('Trọng số thời gian phải từ 0,5 đến 5.');
   const from=state,to=copy(from), a=to.actors[op.actor];
   if(op.action==='run_to'){
-   if(a.position!=='curb'||to.vehicleX!==564)bad('Chỉ chạy tới xe đang đỗ từ lề đường.');
+   if(a.position!=='curb'||to.vehicleStatus!=='parked')bad('Chỉ chạy tới xe đang đỗ từ lề đường.');
    a.position='door';
   }else if(op.action==='enter_vehicle'){
-   if(a.position!=='door'||op.seat!=='passenger'||to.seat)bad('Phải đứng cạnh cửa và ghế khách còn trống.');
+   if(a.position!=='door'||op.seat!=='passenger'||to.seat||to.vehicleStatus!=='parked')bad('Phải đứng cạnh cửa và ghế khách còn trống.');
    a.position='passenger';to.seat=op.actor;
   }else if(op.action==='drive_off'){
-   if(a.position!=='driver'||!to.seat||to.vehicleX!==564)bad('Cần tài xế và khách đã vào xe trước khi đi.');
-   to.vehicleX=1170;
+   if(a.position!=='driver'||!to.seat||to.vehicleStatus!=='parked')bad('Cần tài xế và khách đã vào xe trước khi đi.');
+   to.vehicleX=VEHICLE_X.offRight;to.vehicleStatus='in_transit';
+  }else if(op.action==='arrive_at'){
+   if(i!==0||a.position!=='driver'||from.vehicleStatus!=='arriving'||!to.seat)bad('Xe chỉ được đến điểm mới ở đầu cảnh nối, có tài xế và khách.');
+   to.vehicleX=VEHICLE_X.parked;to.vehicleStatus='parked';
+  }else if(op.action==='exit_vehicle'){
+   if(a.position!=='passenger'||to.seat!==op.actor||to.vehicleStatus!=='parked')bad('Xe phải dừng hẳn và đúng khách đang ngồi mới xuống được.');
+   a.position='door';to.seat=null;
+  }else if(op.action==='walk_away'){
+   if(a.position!=='door'||to.vehicleStatus!=='parked')bad('Khách phải đứng cạnh cửa trước khi đi tiếp.');
+   if(camera!=='wide')bad('Dùng góc toàn cảnh để nhìn thấy khách đi tiếp.');
+   a.position='walked_away';
   }else if(op.action!=='hold')bad('Chưa hỗ trợ hành động '+String(op.action).slice(0,48)+'.');
   state=to; const start=total; total+=w; return {op,start,end:total,from,to};
  });
@@ -79,7 +100,17 @@ export function sampleNative(plan,fraction){
   actor.reach=ease(u/.16)*(1-ease((u-.27)/.25));
   actor.position='door';
  }
- if(s.op.action==='drive_off')state.vehicleX+=q*(s.to.vehicleX-s.from.vehicleX);
+ if(s.op.action==='exit_vehicle'){
+  door=ease(u/.24)*(1-ease((u-.78)/.22));
+  actor.board=1-ease((u-.29)/.43);
+  actor.reach=.66*ease((u-.66)/.12)*(1-ease((u-.86)/.14));
+  actor.position='door';
+ }
+ if(s.op.action==='walk_away'){actor.walkProgress=q;actor.walking=true;}
+ if(s.op.action==='drive_off'||s.op.action==='arrive_at'){
+  const move=s.op.action==='arrive_at'?1-(1-u)**2:q;
+  state.vehicleX+=move*(s.to.vehicleX-s.from.vehicleX);
+ }
  return {...state,door};
 }
 const isNative=b=>b.scene===SCENE_ID&&b.footage==null;

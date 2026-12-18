@@ -1,7 +1,12 @@
+import {originalSVG} from './empire-original-cast.mjs';
+import {drawCompanion} from './worlds/loop-blocking.mjs';
+import {actor} from './worlds/actor.mjs';
+import {tools} from './worlds/tools.mjs';
+import {charImage} from './characters.mjs';
 import {collectScenes, onScene, pinnedCast, toggleCast, foldName} from '../core/workspace-cast.mjs';
-import {displayCatalog,shelfArt} from './cast-shelf-art.mjs';
-import {cast5,roster5} from './scenes/packs/outoftime5.mjs';
-import {roles75} from './scenes/packs/waterloo.mjs';
+import {displayCatalog} from './cast-shelf-art.mjs';
+import {cast5,lead,roster5} from './scenes/packs/outoftime5.mjs';
+import {roles75,portrait75} from './scenes/packs/waterloo.mjs';
 
 const element=(tag,text,klass)=>{
  const e=document.createElement(tag);
@@ -23,11 +28,32 @@ function fixed(beat){
  }
  return [];
 }
-function portrait(who,ep){
- const img=element('img');img.alt='';img.className='work-shelf-avatar';
- img.width=800;img.height=1500;img.loading='lazy';img.decoding='async';
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(shelfArt(who,ep));
- return img;
+const worldVariant=name=>[...name].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,11)%3;
+function portrait(who){
+ const p=who.portrait;
+ if(p?.type==='classic'){
+  const im=element('img');im.alt='';im.className='work-shelf-avatar';
+  im.width=800;im.height=1500;im.loading='lazy';im.decoding='async';
+  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(originalSVG(p.id));
+  return im;
+ }
+ if(!p)return element('div',who.name[0].toUpperCase(),'work-letter');
+ const c=element('canvas');c.width=168;c.height=124;c.setAttribute('aria-hidden','true');
+ const ctx=c.getContext('2d');
+ if(p.type==='world'){
+  const g=tools(ctx);
+  if(p.field==='actorName')actor(g,{outfit:p.outfit&&p.outfit!=='auto'?p.outfit:p.world},.5,.5,84,112,.59);
+  else if (foldName(who.name)==='the kid' || foldName(who.name)==='kid')drawCompanion(g,.5,.5,84,112,.59);
+  else actor(g,{outfit:'office',variant:worldVariant(who.name)},.5,.5,84,112,.59,1,'civilian');
+ }else if(p.type==='oot'&&globalThis.EMPIRE_NP){lead(ctx,p.id,84,114,.61);}
+ else if(p.type==='waterloo'&&globalThis.EMPIRE_NP){
+  ctx.setTransform(.53,0,0,.53,21,-42);portrait75(ctx,p.id,'calm');
+ }else if(p.type==='project'){
+  charImage(p.id).then(im=>{
+   ctx.drawImage(im,0,0,im.width,im.height,50,2,68,123);
+  }).catch(()=>{if(c.isConnected)c.replaceWith(element('div',who.name[0].toUpperCase(),'work-letter'));});
+ }else return element('div',who.name[0].toUpperCase(),'work-letter');
+ return c;
 }
 const presetUrl='samples/OutOfTime-V9.6-Long.json';
 export function mountCast(host, api){
@@ -104,5 +130,6 @@ export function mountCast(host, api){
   if(focusId)([...shelf.querySelectorAll('[data-cast-action]')].find(e=>e.dataset.castAction===focusId)||query).focus();
  }
  render();test();
+ if(!globalThis.EMPIRE_NP)import('./scenes/packs/napoleon_pack.mjs').then(()=>{if(host.getClientRects().length)render();}).catch(()=>{});
  return {refresh:()=>{cachedUsed=null;render();},namesFor:(ep,beat)=>onScene(ep,beat,fixed).map(x=>x.name)};
 }

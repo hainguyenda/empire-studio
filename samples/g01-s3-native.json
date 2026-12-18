@@ -1,11 +1,10 @@
 {
   "meta": {
-    "episode_id": "g01_s3_native",
+    "episode_id": "g01_s3_cinematic_canvas",
     "title": "Would You Risk Your Only Life for an NPC?",
     "title_vi": "G01-S3 · Quay lại cứu bác tài",
     "format": "short",
     "short_layout": "adaptive",
-    "hook_text": "I COULD HAVE KEPT DRIVING",
     "end_text": "BILL ME LATER",
     "fps": 30,
     "chapter_card": "none",
@@ -33,7 +32,8 @@
           "vehicle": "coral_coupe",
           "otherVehicle": "cream_cab",
           "lead": "coast_hero",
-          "npc": "cab_driver"
+          "npc": "cab_driver",
+          "look": "cinematic"
         }
       }
     },

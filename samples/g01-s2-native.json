@@ -1,11 +1,10 @@
 {
   "meta": {
-    "episode_id": "g01_s2_native",
+    "episode_id": "g01_s2_cinematic_canvas",
     "title": "My Taxi Driver Stopped During a Police Chase",
     "title_vi": "G01-S2 · Taxi dừng giữa đường",
     "format": "short",
     "short_layout": "adaptive",
-    "hook_text": "TWELVE DOLLARS. RIGHT NOW.",
     "end_text": "CHECK YOUR POCKETS",
     "fps": 30,
     "chapter_card": "none",
@@ -34,7 +33,8 @@
           "otherVehicle": "coral_coupe",
           "lead": "coast_hero",
           "npc": "cab_driver",
-          "fare": 12
+          "fare": 12,
+          "look": "cinematic"
         }
       }
     },

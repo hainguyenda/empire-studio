@@ -1,4 +1,5 @@
-import {ROAD_SCENE} from '../../core/native-road.mjs';
+import {ROAD_SCENE,roadArtTime} from '../../core/native-road.mjs';
+import {renderCinematicRoad} from './road-cinematic.mjs';
 import {tools,ink,smooth,clamp} from './tools.mjs';
 const paper='#fff1cd', asphalt='#34364d', rim='#b7c7d3';
 const tones={coral_coupe:['#dd535a','#fb777a'],cream_cab:['#eab64f','#fad67e'],teal_van:['#47a496','#87caba']};
@@ -187,6 +188,12 @@ function renderScene(ctx,_seconds,params,info){
  const g=tools(ctx);
  ctx.save();
  try{
+ if(d.look==='cinematic'){
+  if(info.portrait)ctx.scale(1.5,1.5);
+  else {ctx.fillStyle='#20233b';ctx.fillRect(0,0,1920,1080);ctx.translate((1920-607.5)/2,0);ctx.scale(.84375,.84375);}
+  renderCinematicRoad(ctx,d.layout,roadArtTime(info.nativeSceneFrame.plan,u),d.fare);
+  return;
+ }
  if(info.portrait)ctx.scale(2,2);
  else{
   ctx.fillStyle='#20233b';ctx.fillRect(0,0,1920,1080);

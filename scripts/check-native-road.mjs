@@ -17,7 +17,7 @@ for(let n=1;n<=3;n++){
  for(let i=1;i<plans.length;i++)assert.deepEqual(plans[i].initial,plans[i-1].final);
  const [key,value]=expected[n-1];assert.equal(plans.at(-1).final[key],value);
  const alt=structuredClone(ep);
- Object.assign(alt.beats[0].params.setup,{area:'harbor',lead:'market_guest',vehicle:'teal_van'});
+ Object.assign(alt.beats[0].params.setup,{area:'harbor',lead:'market_guest',vehicle:'teal_van',look:'graphic'});
  const changed=bake(alt);
  assert(changed.beats.every(b=>b.nativeSceneFrame.plan.desc.vehicle==='teal_van'));
  let bad=structuredClone(ep);bad.beats[1].params.action=bad.beats[2].params.action;

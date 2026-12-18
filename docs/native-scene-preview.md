@@ -46,3 +46,7 @@ Trên Preview, dùng hộp **Thử cảnh GTA** để mở **S1 · Xe gặp rào
 Cả ba dùng cảnh `world_road_story`, vẽ trực tiếp trong khung dọc. Mỗi chuỗi khai báo một lần địa điểm, xe và vai. Cảnh tiếp theo chỉ cần mã chuỗi, tên hành động và `continue: true`. Sai thứ tự hoặc thay người/xe giữa chuỗi sẽ báo lỗi thay vì tự đổi cảnh. Tư liệu là hình hoạt họa nguyên bản, không lấy footage hoặc tài nguyên từ GTA.
 
 Các cảnh trong app đã có chuyển động từ JSON. Các mẫu không đính kèm giọng, MP4 hay trạng thái duyệt đăng. Không phải video dài G01.
+
+### Hình bản mẫu cho G01
+
+Ba mẫu G01 mặc định dùng `setup.look: "cinematic"`. Canvas vẽ lại bố cục, nhân vật, nét màu và góc của các bản mẫu bằng mã hình học, không phát MP4, không cần gắn tư liệu. Ở chế độ này, app kiểm đúng người, xe và bối cảnh của bản mẫu. Chọn `look: "graphic"` nếu muốn dùng bộ nhân vật và xe khác. Sửa trực tiếp kịch bản không xóa bản nháp cũ: các mẫu hình gốc có mã dự án riêng.

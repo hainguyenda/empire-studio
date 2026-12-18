@@ -47,6 +47,10 @@ export function compileRoad(p,prior){
   if(!d||!Object.hasOwn(SETUPS,d.layout)||!ROAD_AREAS.includes(d.area))fail('Chọn bố cục và địa điểm đường phố có trong app.');
   if(!ROAD_CARS.includes(d.vehicle)||!ROAD_CARS.includes(d.otherVehicle)||!ROAD_PEOPLE.includes(d.lead)||!ROAD_PEOPLE.includes(d.npc)||d.lead===d.npc)fail('Kiểm hai vai và mẫu xe trong kho.');
   if(d.layout==='cab_stop'&&(!Number.isInteger(d.fare)||d.fare<1||d.fare>99))fail('Giá cước taxi phải từ 1 đến 99.');
+  if(d.look!=null&&!['graphic','cinematic'].includes(d.look))fail('Phong cách cảnh đường phố không có trong app.');
+  if(d.look==='cinematic'&&(d.area!=='neon_coast'||d.lead!=='coast_hero'||d.npc!=='cab_driver'||
+   d.vehicle!==(d.layout==='cab_stop'?'cream_cab':'coral_coupe')||d.otherVehicle!==(d.layout==='cab_stop'?'coral_coupe':'cream_cab')))
+   fail('Hình bản mẫu dùng đúng vai và xe gốc; chọn graphic nếu thay vai hoặc xe.');
   desc={...d};initial=clone(SETUPS[d.layout]);cursor=0;
  }
  const order=ORDERS[desc.layout];
@@ -55,3 +59,13 @@ export function compileRoad(p,prior){
  return {road:true,sequence:p.sequence,action:p.action,desc,initial,final,cursor:cursor+1};
 }
 export const roadActions=layout=>[...(ORDERS[layout]??[])];
+
+const ART_BOUNDS = {
+ closed_road:[0,2.7333333333,5.7,7.5666666667,11.1,15.74],
+ cab_stop:[0,2.8,5.6,8.37,12.23,15.72],
+ roadside_help:[0,3.4,7.47,11.1,15.76,20.1,22.28],
+};
+export function roadArtTime(plan,u){
+ const bounds=ART_BOUNDS[plan.desc.layout],i=plan.cursor-1;
+ return bounds[i]+(bounds[i+1]-bounds[i])*Math.max(0,Math.min(.999999,u));
+}

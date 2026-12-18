@@ -1,11 +1,10 @@
 {
   "meta": {
-    "episode_id": "g01_s1_native",
+    "episode_id": "g01_s1_cinematic_canvas",
     "title": "My Fastest Car Was Useless in Vice City",
     "title_vi": "G01-S1 · Cầu đã bị chặn",
     "format": "short",
     "short_layout": "adaptive",
-    "hook_text": "THE ROAD WAS CLOSED",
     "end_text": "THE FASTEST THING WAS ME",
     "fps": 30,
     "chapter_card": "none",
@@ -33,7 +32,8 @@
           "vehicle": "coral_coupe",
           "otherVehicle": "cream_cab",
           "lead": "coast_hero",
-          "npc": "cab_driver"
+          "npc": "cab_driver",
+          "look": "cinematic"
         }
       },
       "narrativeEvent": {

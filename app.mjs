@@ -41,7 +41,7 @@ function timeline() {
   if (!TL) { const words = FULL ? FULL.words : layout(EP.beats, okBufs(), { v2: V2(), short: SHORT() }).words; TL = bake(EP, { words }); }
   return TL;
 }
-function changed({ voice = false } = {}) { TL = null; if (voice) { trackDirty = true; TRACK=RAW=null; MIXKEY=''; } refresh(); }
+function changed({ voice = false } = {}) { if(scriptReader.open)readerController?.refresh(); TL = null; if (voice) { trackDirty = true; TRACK=RAW=null; MIXKEY=''; } refresh(); }
 let RAW = null, MIXKEY = '', MUSIC = null;
 // sound v2 (per-line sfx, tone pacing, character voice colour, chapter music): on for Napoleonic episodes or meta.sound "v2"; meta.sound "classic" turns it off
 // YouTube Short (meta.format "short"): 9:16 layout (engine/short.mjs), 0.15 s between lines, narrator x1.1, no chapter card, end card
@@ -113,6 +113,7 @@ function setEpisode(ep, { keepVoices = false } = {}) {
  sel.dataset.project=projKey(ep);sel.replaceChildren(new Option('Cả tập',''));
  if(!SHORT())for(const c of ep.chapters)if(ep.beats.some(b=>b.chapter===c.id))sel.add(new Option(c.title_vi||c.title||c.id,c.id,false,c.id===old));
  if(castLibrary.open)castController?.refresh();
+ if(scriptReader.open)readerController?.refresh();
  audit5();updateSurvivalToggle();if(preflight?.open)renderCutReview();if(shortWorkshop?.open)renderShortWorkshop();updateProductionStatus();
 }
 const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } catch (e) {} };
@@ -219,7 +220,9 @@ function renderCards() {
         <select class="spk" title="Ai nói câu này">${Object.entries(SPEAKERS).map(([k, s]) => `<option value="${k}" ${k === (b.speaker || 'narrator') ? 'selected' : ''}>🗣 ${speaker75(k)}</option>`).join('')}</select>
         <select class="tone" title="Giọng điệu câu này (Edge · nhấn nhá)">${Object.entries(TONES).map(([k, t]) => `<option value="${k}" ${k === (b.tone || 'auto') ? 'selected' : ''}>🎭 ${t.vi}</option>`).join('')}</select>
         <span class="vstat"></span><span class="acts"><button class="edtx" title="Sửa chữ hiện trong cảnh">✏️ Chữ</button><button class="listen" title="Nghe câu này">🔊</button><button class="regen" title="Đọc lại câu này">↻</button></span></div>
-        <textarea>${b.text}</textarea><div class="vi">${b.text_vi || ''}</div><div class="txed" hidden></div>`;
+        <textarea></textarea><div class="vi"></div><div class="txed" hidden></div>`;
+      el.querySelector('textarea').value = b.text;
+      el.querySelector('.vi').textContent = b.text_vi || '';
       el.querySelector('.go').onclick = () => seekBeat(i);
       el.querySelector('.spk').onchange = e => { b.speaker = e.target.value === 'narrator' ? undefined : e.target.value; el.classList.toggle('dlg', !!b.speaker); delete b.take5; delete BUFS[b.id]; delVoice(vk(b.id)); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
       el.querySelector('.tone').onchange = e => { b.tone = e.target.value === 'auto' ? undefined : e.target.value; if(b.take5){persist();changed({voice:true});return} delete BUFS[b.id]; delVoice(vk(b.id)); FULL = null; persist(); changed({ voice: true }); updVoiceInfo(); };
@@ -790,7 +793,7 @@ workflow.innerHTML='<summary style="cursor:pointer">Quy trình OutOfTime</summar
 panel75.before(workflow);
 function openProductionPart(tab){
  if(!EP?.beats?.length)return;
- if(tab==='story'){$('ep-title').scrollIntoView({block:'start'});return;}
+ if(tab==='story'){openReader();return;}
  if(tab==='voice'){$('gen-all').scrollIntoView({block:'center'});return;}
  if(tab==='review'){showStudioPanel(preflight);renderCutReview();preflight.scrollIntoView({block:'start'});return;}
  if(tab==='short'){showStudioPanel(shortWorkshop);renderShortWorkshop();shortWorkshop.scrollIntoView({block:'start'});return;}
@@ -864,7 +867,11 @@ const castLibrary=document.createElement('details');
 castLibrary.id='cast-library';castLibrary.className='panel studio-drawer';castLibrary.hidden=true;
 castLibrary.innerHTML='<summary>Kho nhân vật</summary><div id="work-cast-content"></div>';
 let castController=null, castLoading=null;
-const studioPanels=[workflow,preflight,shortWorkshop,extras,castLibrary];
+const scriptReader=document.createElement('details');
+scriptReader.id='script-reader';scriptReader.className='panel studio-drawer';scriptReader.hidden=true;
+scriptReader.innerHTML='<summary>Đọc trọn kịch bản</summary><div id="script-reader-content"></div>';
+let readerController=null,readerLoading=null;
+const studioPanels=[workflow,preflight,shortWorkshop,extras,castLibrary,scriptReader];
 function showStudioPanel(target, open=true){
  for(const panel of studioPanels){
   const visible=panel===target&&open;
@@ -890,6 +897,29 @@ for(const [label,panel,id] of [
  });
 }
 document.querySelector('.tabs').after(studioToolbar,...studioPanels);
+const readerButton=$('open-script-reader');
+scriptReader._toolbarButton=readerButton;
+function openReader(){
+ showStudioPanel(scriptReader);
+ if(readerController)readerController.refresh();
+ else if(!readerLoading){
+  $('script-reader-content').textContent='Đang mở kịch bản…';
+  readerLoading=import('./engine/reader-ui.mjs').then(({mountScriptReader})=>{
+   readerController=mountScriptReader($('script-reader-content'),{get:()=>EP,edit:()=>{
+    showStudioPanel(null,false);
+    $('ep-title').setAttribute('tabindex','-1');
+    goTo($('ep-title'),'start');
+   }});
+  }).catch(()=>{$('script-reader-content').textContent='Chưa mở được kịch bản. Đóng và mở lại để thử.';})
+   .finally(()=>{readerLoading=null;});
+ }
+ goTo(scriptReader.querySelector('summary'));
+}
+readerButton.onclick=()=>scriptReader.open?showStudioPanel(null,false):openReader();
+scriptReader.addEventListener('toggle',()=>{
+ readerButton.setAttribute('aria-expanded',String(scriptReader.open));
+ if(!scriptReader.open)scriptReader.hidden=true;
+});
 const castButton=$('open-cast-library');
 castLibrary._toolbarButton=castButton;
 function goTo(element, block='start'){
@@ -942,7 +972,6 @@ castLibrary.addEventListener('toggle',()=>{
 document.querySelectorAll('[data-work]').forEach(btn=>btn.onclick=()=>{
  showStudioPanel(null,false);
  if(btn.dataset.work==='project')goTo($('proj'),'center');
- if(btn.dataset.work==='script')goTo($('mode-json'));
  if(btn.dataset.work==='scene')goTo($('play'),'center');
  if(btn.dataset.work==='export')goTo($('exp-go'),'center');
 });

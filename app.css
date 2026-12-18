@@ -85,3 +85,5 @@ input[type=range]{padding:0;border:0;border-radius:0;background:transparent;heig
 .work-scene-summary button{align-self:center;min-height:36px}
 
 .work-cast-confirmation{border:1px solid #4ca282;background:#182f2d;color:#a9f0d3;padding:7px 10px;border-radius:7px;font-weight:700}
+
+.work-shelf-avatar{height:128px;width:auto;max-width:100%;object-fit:contain;display:block;margin-top:-5px}

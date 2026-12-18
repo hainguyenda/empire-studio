@@ -87,7 +87,8 @@ export function mountCast(host, api){
   const cards=[...catalog.values()].filter(c=>(view==='all'||ids.has(c.id))&&foldName([c.name,c.group,c.role].join(' ')).includes(needle));
   mine.className=view==='mine'?'primary':'ghost';all.className=view==='all'?'primary':'ghost';
   mine.setAttribute('aria-pressed',view==='mine');all.setAttribute('aria-pressed',view==='all');
-  desc.textContent='Thêm vào phim để lưu vào dàn nhân vật. Không tự chèn vào cảnh hay đổi giọng.';
+  desc.textContent='Lưu vào dàn phim để giữ nhân vật cho phim này. Muốn xem nhân vật đang diễn, bấm “Tới cảnh”.';
+  result.classList.remove('work-cast-confirmation');
   result.textContent=cards.length?cards.length+' nhân vật'+(cards.length>60?' · hiện 60 thẻ đầu, dùng ô tìm để lọc':''):(needle?'Không có nhân vật khớp.':'Phim chưa có dàn nhân vật. Mở “Toàn bộ kho” để chọn.');
   const fragment=document.createDocumentFragment();
   for(const who of cards.slice(0,60)){
@@ -100,13 +101,17 @@ export function mountCast(host, api){
     jump.type='button';jump.onclick=()=>api.jump(info.first);
     buttons.append(jump);
    }else{
-    const pick=element('button',selected?'Bỏ khỏi dàn':'Thêm vào phim',selected?'ghost':'primary');
+    const pick=element('button',selected?'Bỏ khỏi dàn':'Lưu vào dàn phim',selected?'ghost':'primary');
     pick.type='button';pick.dataset.castAction=who.id;
-    pick.setAttribute('aria-label',(selected?'Bỏ khỏi dàn: ':'Thêm vào phim: ')+who.name);
+    pick.setAttribute('aria-label',(selected?'Bỏ khỏi dàn: ':'Lưu vào dàn phim: ')+who.name);
     pick.onclick=()=>{
      if(api.get()!==ep||!api.canEdit())return;
      const added=toggleCast(ep,who);api.save();
-     render(who.id);result.textContent=added?'Đã thêm '+who.name+' vào dàn nhân vật. Chưa đặt vào cảnh.':'Đã bỏ '+who.name+' khỏi dàn nhân vật.';
+     if(added){view='mine';query.value='';}
+     render(who.id);
+     result.classList.add('work-cast-confirmation');
+     result.textContent=added?'Đã lưu '+who.name+' vào dàn của phim này. Chưa đặt vào cảnh.':'Đã bỏ '+who.name+' khỏi dàn nhân vật.';
+     result.scrollIntoView({block:'nearest'});
     };
     buttons.append(pick);
    }

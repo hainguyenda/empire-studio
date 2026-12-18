@@ -1,3 +1,4 @@
+import {originalSpec,originalSVG} from './empire-original-cast.mjs';
 // Character layer: episode cast entries -> SVG cards (800 x 1500, feet at y 1440) -> cached images.
 // Built on the vector puppet package by Nur Mohammad Duari (CC BY 4.0), copied unchanged into vendor_rig/ and vendor_poses/.
 import * as char2d from '../vendor_rig/char2d.mjs';
@@ -15,6 +16,7 @@ import { initPuppets, svgFor, CARD } from '../vendor_poses/puppets.mjs';
 
 export { CARD };
 const castIndex = {};
+const originals = new Map();
 
 // one cast entry of episode.json -> a castkit spec. outfit_alt makes a second puppet "<who>@alt".
 function specOf(c, outfit) {
@@ -30,10 +32,13 @@ export function makeCast(castJson) {
   const next=JSON.stringify([castJson,globalThis.EMPIRE_KING_HAT]);
   if(next!==lastCast){
     cache.clear();
+    originals.clear();
     for(const k of Object.keys(castIndex))delete castIndex[k];
     lastCast=next;
   }
   for (const [who, c] of Object.entries(castJson)) {
+    const custom=originalSpec(who,c);
+    if(custom){originals.set(who,custom);if(c.outfit_alt)originals.set(who+'@alt',who==='king'?'king@alt':custom);continue;}
     castIndex[who] = specOf(c, c.outfit);
     if (c.outfit_alt) castIndex[who + '@alt'] = specOf({ ...c, hat: null, gear: null, pieces: [] }, c.outfit_alt);
   }
@@ -42,6 +47,7 @@ export function makeCast(castJson) {
 
 // st: { view: front|34|side|back, dir: 1|-1, face, pose, mouth, blink }
 export function charSvg(who, st = {}) {
+  if(originals.has(who))return originalSVG(originals.get(who),st);
   return svgFor({ puppet: 'cast:' + who }, { view: 'front', dir: 1, pose: 'stand', face: 'standard', ...st });
 }
 

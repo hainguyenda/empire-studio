@@ -430,6 +430,7 @@ function prepareFiles(parts, current, assets) {
   for (const {x} of rest) ep = mergePasted(JSON.stringify(x),ep,assets).ep;
   return {ep,root};
 }
+let loadCalendar;
 const picker = $('open-file');
 picker.multiple = true;
 picker.parentElement.firstChild.textContent = 'Mở JSON';
@@ -446,9 +447,22 @@ picker.onchange = async e => {
   picker.disabled = true;
   try {
     const parts = await Promise.all(files.map(async file => {
-      try { return readScript(await file.text()); }
+      try {
+        const input=await file.text();
+        let data;
+        try { data=JSON.parse(input.replace(/^\uFEFF/,'')); } catch { /* readScript also handles fenced JSON */ }
+        if(Array.isArray(data?.items)&&!data.beats){
+          if(files.length!==1)throw Error('Mở riêng tệp lịch, không chọn chung với kịch bản.');
+          if(!loadCalendar)throw Error('Đang tải ứng dụng, vui lòng thử lại.');
+          const count=loadCalendar(data);
+          fileNote.textContent='Đã nạp lịch '+count+' video. Chọn video ở trên rồi bấm Mở dự án.';
+          return null;
+        }
+        return readScript(input);
+      }
       catch (err) { throw Error(file.name+' — '+err.message); }
     }));
+    if(parts[0]===null)return;
     const {ep,root} = prepareFiles(parts,EP,assets);
     const same = projKey(ep) === projKey(EP);
     const old = same ? EP : loadProjects()[projKey(ep)];
@@ -1395,7 +1409,7 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  mountPlan({current:()=>({ep:EP,tl:timeline()}),open:async raw=>{
+  loadCalendar=mountPlan({current:()=>({ep:EP,tl:timeline()}),open:async raw=>{
     if(job||busy||testing6||liveMic)throw Error('Đợi tác vụ hiện tại hoàn tất.');
     const ep=normalizeEpisode(raw,assets),key=projKey(ep);
     if(!ep.beats.length)throw Error('Dự án rỗng');

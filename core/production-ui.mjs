@@ -30,12 +30,20 @@ export function mountPlan({open,current}){
   video.replaceChildren(...rows.filter(r=>!week.value||r.week===week.value).map(r=>new Option(r.id+' · '+r.title,r.id)));show();
  };
  video.onchange=show;
+ function loadCalendar(data){
+  rows=readPlan(data);
+  week.replaceChildren(new Option('Tất cả',''),...[...new Set(rows.map(r=>r.week))].map(w=>new Option(w,w)));
+  week.onchange();
+  const ready=rows.find(r=>r.project);
+  if(ready){video.value=ready.id;show()}
+  el.open=true;
+  el.scrollIntoView({block:'nearest'});
+  return rows.length;
+ }
  el.querySelector('input').onchange=async e=>{
   try{
    const file=e.target.files[0];if(!file)return;
-   rows=readPlan(JSON.parse(await file.text()));
-   week.replaceChildren(new Option('Tất cả',''),...[...new Set(rows.map(r=>r.week))].map(w=>new Option(w,w)));
-   week.onchange();
+   loadCalendar(JSON.parse((await file.text()).replace(/^\uFEFF/,'')));
   }catch(err){status.textContent=err.message}finally{e.target.value=''}
  };
  check.onclick=()=>{
@@ -50,4 +58,5 @@ export function mountPlan({open,current}){
   try{await open(projectFor(selected()));check.onclick()}catch(e){status.textContent=e.message}finally{start.disabled=false}
  };
  status.textContent='Chọn tệp lịch riêng trên máy. Dự án đã sửa được ưu tiên khi mở lại.';
+ return loadCalendar;
 }

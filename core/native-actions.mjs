@@ -54,6 +54,7 @@ export function compileNative(p,previous=null){
    !has(PEOPLE,n?.model)||!Number.isFinite(n.x)||n.x<0||n.x>960||!['look','point','wave','walk'].includes(n.action))))fail('Sai nhóm người ở chợ.');
  if(carry&&p.crowd!==undefined)fail('Kế thừa nhóm người từ cảnh đầu.');
  if(route&&initial.miles==null)initial.miles=0;
+ if(route&&!carry&&p.key17===true)initial.hasKey=true;
  // An arrival is a cut from an already departed car (off the right edge)
  // to the same occupied car entering the next location from the left edge.
  const arrivalIndex=route&&durations[0]?.action==='cruise'?1:0;
@@ -106,6 +107,18 @@ export function compileNative(p,previous=null){
    if(a.position!=='door'||to.vehicleStatus!=='parked')bad('Khách phải đứng cạnh cửa trước khi đi tiếp.');
    if(camera!=='wide')bad('Dùng góc toàn cảnh để nhìn thấy khách đi tiếp.');
    a.position='walked_away';
+  }else if(['blackout','start_beacon','evacuate'].includes(op.action)){
+   if(!follow||!crowd?.length||a.position!=='walked_away'||to.location!=='market_square'||to.vehicleStatus!=='parked')bad('Phải đến nhóm người ở chợ trước.');
+   if(op.action==='blackout'){
+    if(to.blackout)bad('Chợ đã mất điện.');
+    to.blackout=true;
+   }else if(op.action==='start_beacon'){
+    if(!to.blackout||to.lit||!from.hasKey)bad('Cần chìa khóa và chợ mất điện.');
+    to.lit=true;to.hasKey=false;
+   }else{
+    if(!to.lit||to.safe)bad('Cần đèn dẫn đường trước khi sơ tán.');
+    to.safe=true;
+   }
   }else if(op.action!=='hold')bad('Chưa hỗ trợ hành động '+String(op.action).slice(0,48)+'.');
   if(route&&['arrive_at','drive_off'].includes(op.action))to.miles=(from.miles||0)+to.vehicleX-from.vehicleX;
   state=to; const start=total; total+=w; return {op,start,end:total,from,to};
@@ -125,6 +138,9 @@ export function sampleNative(plan,fraction){
  const state=copy(s.from);
  const actor=state.actors[a];
  let door=0;
+ if(s.op.action==='blackout')state.failure=q;
+ if(s.op.action==='start_beacon'){state.insert=ease(u/.56);state.turn=u}
+ if(s.op.action==='evacuate')state.exitProgress=u;
  if(s.op.action==='cruise')state.miles=s.from.miles+u*s.op.distance;
  if(s.op.action==='run_to'){actor.running=u<1;actor.approach=q}
  if(s.op.action==='enter_vehicle'){

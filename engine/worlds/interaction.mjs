@@ -1,3 +1,5 @@
+import {panel,flood,rescuePose} from './market-rescue.mjs';
+import {smooth} from './tools.mjs';
 import {routeFrame,boulevard} from './rain-route.mjs';
 import {drawKey,shopExterior,drawInterior,drawShopInsert} from './interaction-shop.mjs';
 import {SCENE_ID,PEOPLE,VEHICLES,VEHICLE_X,sampleNative} from '../../core/native-actions.mjs';
@@ -75,7 +77,7 @@ function render(ctx,t,p,info){
  const door=boarding?boarding.door:s.door;
  const time=info.frame/info.fps;
  const rise=VEHICLES[plan.vehicle].rise;
- const g=tools(ctx);
+ const g=tools(ctx);let rescue;
  ctx.save();
  try{
  ctx.scale(2,2);
@@ -88,9 +90,13 @@ function render(ctx,t,p,info){
   ctx.translate(480,270);ctx.scale(1.68,1.68);ctx.translate(-538,-344);
  }
  if(ride?.follow){
-  const scale=boardingShot?1.43:plan.crowd?1.68:1.82;
-  ctx.translate(480,270);ctx.scale(scale,scale);ctx.translate(boardingShot?-410:-510,boardingShot?-330:-357);
+  const insert=p.shot==='insert',close=p.shot==='close';
+  const scale=insert?3.65:close?2.35:boardingShot?1.43:plan.crowd?1.68:1.82;
+  ctx.translate(480,270);ctx.scale(scale,scale);ctx.translate(insert?-373:close?-425:boardingShot?-410:-510,insert?-388:close?-372:boardingShot?-330:-357);
   boulevard(g,ride,time,s.location==='market_square');
+  if(s.blackout||s.failure){
+   ctx.save();ctx.globalAlpha=.72*(s.failure??1);g.rect(0,0,960,540,'#070b21');ctx.restore();
+  }
   if(s.location==='market_square'){
    const travel=.72*(plan.final.miles-ride.distance);
    const people=plan.crowd??[{model:'mina',action:'look',x:302}];
@@ -100,8 +106,10 @@ function render(ctx,t,p,info){
     const direction=walk?Math.sign(Math.cos(phase*.62))||1:n.x>440?-1:1;
     const action=ride.speed>.25&&!walk?'look':n.action;
     const z=walk?.41:i===0?.58:.49;
-    const px=n.x+travel+dx,py=walk?367:i===0?403:384;
-    actor(g,{...PEOPLE[n.model],action},phase,info.u,px,py,z,direction,'civilian');
+    const flee=s.safe?1:smooth(((s.exitProgress||0)-i*.12)/.61);
+    if(flee===1)continue;
+    const px=(n.x+travel+dx)*(1-flee)+536*flee,py=(walk?367:i===0?403:384)*(1-flee)+343*flee;
+    actor(g,{...PEOPLE[n.model],action:flee?'run':action},phase,info.u,px,py,z*(1-.64*flee),flee?(n.x>536?-1:1):direction,'civilian');
    }
   }
  }else if(ride&&(!boarding||ride.tracking)){
@@ -146,7 +154,8 @@ function render(ctx,t,p,info){
   if(boarding||ride){
    const transfer=boarding||{board:0,reach:0,door:0,handle:[x-91,402]};
    if(transfer.board>=.97)continue;
-   const pose=taxiPose(x,a,transfer,time,variant,rise);
+   let pose=taxiPose(x,a,transfer,time,variant,rise);
+   if((s.hasKey&&s.location==='market_square')||s.blackout||s.failure)pose=rescue=rescuePose(pose,s);
    ctx.save();
    if(transfer.board>0){
     ctx.beginPath();ctx.rect(0,0,x-101,540);ctx.rect(x-101,ground-100-rise,85,100+rise-68*Math.min(1,transfer.board/.8));ctx.clip();
@@ -177,6 +186,10 @@ function render(ctx,t,p,info){
   path(g,VEHICLES[plan.vehicle].door,hinge,ground-70,tip,ground-65+33*door,tip,ground-27+27*door,hinge,ground-28);
   g.line(ink,3,tip+12,ground-46+29*door,tip+22,ground-46+29*door);
  }
+  if(rescue||s.hasKey&&s.location==='market_square'){
+   ctx.save();ctx.translate(.72*(plan.final.miles-ride.distance),0);panel(g,s,rescue);ctx.restore();
+   flood(g,s,time);
+  }
   if(boarding?.reach>.995)g.oval(...boarding.handle,4,4,'#fff9ed',ink,1);
  }finally{ctx.restore()}
 }

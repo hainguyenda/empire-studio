@@ -5,7 +5,18 @@ export function routeSound(tl,sr=48000){
  const at=f=>Math.round(f*sr/tl.fps);
  for(const beat of tl.beats){
   const p=beat.nativeSceneFrame?.plan;
-  if(!p?.route)continue;
+  if(!p?.route){
+   if(beat.params?.rig==='night'){
+    const hit=beat.blockingFrame?.contactFrame;
+    for(let i=at(beat.f0);i<at(beat.f1);i++){
+     seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+     out[i]=(seed/2147483648-1)*.012;
+     const dt=(i-at(hit))/sr;
+     if(dt>=0&&dt<.4)out[i]+=.14*Math.exp(-18*dt)*Math.sin((beat.params.action==='pick'?7200:790)*dt);
+    }
+   }
+   continue;
+  }
   const length=beat.f1-beat.f0;
   for(const step of p.steps){
    const start=at(beat.f0+length*step.start/p.total),end=at(beat.f0+length*step.end/p.total);
@@ -20,6 +31,10 @@ export function routeSound(tl,sr=48000){
     if(k==='enter_vehicle'||k==='exit_vehicle'){
      const t=(u-(k==='enter_vehicle'?.97:.82))*(end-start)/sr;
      if(t>0&&t<.28)y+=.3*Math.exp(-24*t)*(Math.sin(490*t)+.35*rain);
+    }
+    if(k==='start_beacon'&&u>.83){
+     const dt=(u-.83)*(end-start)/sr;
+     y+=.12*Math.sin(dt*4900)*Math.exp(-5*dt);
     }
     if(k==='arrive_at')y+=.025*Math.sin(7*phase)*Math.sin(Math.PI*u)**6;
     out[i]=y*Math.min(1,i/(.05*sr),(out.length-i)/(.15*sr));

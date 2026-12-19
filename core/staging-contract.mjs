@@ -3,6 +3,8 @@
 import {isWorldBlocking} from './world-blocking.mjs';
 
 const capabilities = {
+  receive_key:{hero:['receive_object'],visitor:['pass_object']},
+  open_locker:{hero:['unlock']},
   wake_bench:{hero:['wake']}, wear_jacket:{hero:['put_on_jacket']}, show_badge:{hero:['hold_object']},
   exit_diner:{hero:['exit']}, show_route:{hero:['hold_object']}, show_deadline:{hero:['hold_object']},
   run_crowd:{hero:['run','hold_object']}, slip_hold:{hero:['slip','hold_object']}, arrive_repair:{hero:['arrive','hold_object']},
@@ -35,6 +37,7 @@ const fold=v=>clean(v).toLocaleLowerCase('vi').normalize('NFC');
 const requiredIdentity = (role,p) => clean(role==='hero'?p.actorName:role==='visitor'?p.visitorName:p.neighborName);
 const actionReady=(beat,role,action)=>{
   const p=beat.params||{},k=p.blocking;
+  if(['receive_key','open_locker'].includes(k))return p.object==='key'&&!!beat.blockingFrame?.result;
   if(['return_letter','accept_letter'].includes(k)&&role!=='hero'){
     return p.object==='letter'&&(!beat.blockingFrame||Boolean(beat.blockingFrame.result));
   }

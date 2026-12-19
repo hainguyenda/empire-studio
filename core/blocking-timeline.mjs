@@ -3,10 +3,10 @@ const ownerOk=o=>o==='hero'||o==='visitor'||o==='ground'||o==='none';
 export function initialBlocking(meta){
  const owners={};
  for(const [k,o] of Object.entries(meta?.blockingInitial?.owners||{}))
-  if(['letter','badge','route','jacket','clock','stamp'].includes(k)&&ownerOk(o))owners[k]=o;
+  if(['key','letter','badge','route','jacket','clock','stamp'].includes(k)&&ownerOk(o))owners[k]=o;
  return {owners};
 }
-const cueWord=x=>String(x||'').toLowerCase().replace(/[^a-z0-9%']/g,'');
+import {cueWord} from './cue.mjs';
 function contactAt(b){
  const [word,count]=Array.isArray(b.params?.contactCue)?b.params.contactCue:[];
  const term=cueWord(word);let n=0;
@@ -21,6 +21,20 @@ export function advanceBlocking(prev,b){
  const key=p.object;
  if(key&&!Object.hasOwn(before.owners,key)&&ownerOk(p.owner))before.owners[key]=after.owners[key]=p.owner;
  let result=null;
+ if(['receive_key','open_locker'].includes(p.blocking)){
+  const receive=p.blocking==='receive_key';
+  const expected=receive?'visitor':'hero';
+  if(receive&&before.owners.key==null)before.owners.key=after.owners.key='visitor';
+  const valid=key==='key'&&before.owners.key===expected&&(!receive||!!p.visitorName);
+  if(valid){after.owners.key='hero';result=receive?'received':'unlocked'}
+  const [word,n=1]=Array.isArray(p.contactCue)?p.contactCue:[];
+  let count=0;
+  const hit=word&&b.words?.find(w=>cueWord(w.w)===cueWord(word)&&++count===Number(n));
+  const length=Math.max(1,b.f1-b.f0||1);
+  const contactFrame=hit?.f0??Math.round((b.f0||0)+length*.57);
+  return {before,after,at:(contactFrame-(b.f0||0))/length,contactFrame,missingCue:!!word&&!hit,
+   result,object:key,visitors:receive?[p.visitorName]:[]};
+ }
  if(x&&key==='letter'&&p.visitorName){
   if(!Object.hasOwn(before.owners,key))before.owners[key]=after.owners[key]='hero';
   if(before.owners[key]==='hero'){

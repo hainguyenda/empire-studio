@@ -10,12 +10,12 @@ const worldBeat=b=>b.scene?.startsWith('world_');
 export const usesBlocking=(ep,beats)=>ep.meta?.preflight==='v9.5'||beats.some(b=>worldBeat(b)&&(b.params?.blocking||b.continuity?.onScreen!=null));
 
 const objects={
- wear_jacket:'jacket', show_badge:'badge', show_route:'route', show_deadline:'route', run_crowd:'letter',
+ receive_key:'key',open_locker:'key',wear_jacket:'jacket', show_badge:'badge', show_route:'route', show_deadline:'route', run_crowd:'letter',
  slip_hold:'letter', arrive_repair:'letter', return_letter:'letter', point_address:'route', flip_letter:'route',
  show_warning:'route', show_timer:'clock', choose_crowd:'route', show_clear:'clock', accept_letter:'letter',
  show_stamp:'stamp', flip_clock:'clock', carry_and_follow:'bag', lift_shutter:'shutter', show_at_door:'coffee', point_at_mark:'water_mark', assist_up:'bike', stamp_open_envelope:'letter', pocket_and_leave:'letter', reset_clock:'clock', turn_clock_down:'clock', find_parked_bike:'bike'
 };
-const visitorBlocks = new Set(['return_letter','accept_letter','point_address','show_stamp','lift_shutter','show_at_door','point_at_mark','count_people','assist_up','stamp_open_envelope','pull_from_window','talk_at_counter','companion_waves','knock_with_companion']);
+const visitorBlocks = new Set(['receive_key','return_letter','accept_letter','point_address','show_stamp','lift_shutter','show_at_door','point_at_mark','count_people','assist_up','stamp_open_envelope','pull_from_window','talk_at_counter','companion_waves','knock_with_companion']);
 const owns = v=>v==='hero'||v==='visitor';
 const isMail = v=>['letter','envelope','dispatch'].includes(norm(v));
 const isNote = v=>v==='note'||v==='route';

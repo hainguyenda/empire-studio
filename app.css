@@ -103,3 +103,10 @@ input[type=range]{padding:0;border:0;border-radius:0;background:transparent;heig
 .footage-controls{padding:8px;background:#151d2b;border:1px solid #344962;border-radius:9px}
 .footage-trim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
 .footage-trim input[type=range]{display:block;margin:4px 0}
+
+#production-plan{margin:6px 14px;padding:8px 14px;border:1px solid #426078;border-radius:12px;background:#142031;color:#e3edf8;max-height:38vh;overflow:auto}
+#production-plan summary{cursor:pointer;font-weight:700;color:#9ee8e1}
+#production-plan select{max-width:min(520px,78vw)}
+#production-plan p{margin:6px 0;line-height:1.4;font-size:13px}
+#production-plan a{color:#80dfff}
+#production-plan [role=status]{color:#ffd787}

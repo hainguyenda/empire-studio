@@ -16,6 +16,11 @@ export const HUB_NAMES = {royal_zoom_call: "Họp Zoom 4 Đế Chế", empire_st
 
 export function validate(ep, tl, keys = null) {
   const B = tl.beats, R = [], fps = tl.fps, gate = (id, ok, warn, msg) => R.push({ id, s: ok ? 'PASS' : warn ? 'WARN' : 'FAIL', msg });
+  const keys17=B.filter(b=>['receive_key','open_locker'].includes(b.params?.blocking));
+  if(keys17.length){
+    const bad=keys17.filter(b=>!b.blockingFrame?.result||b.blockingFrame.missingCue);
+    gate('Chìa khóa và mốc chạm',!bad.length,false,bad.map(b=>b.id).join(', ')||'Đủ đạo cụ và đúng chủ');
+  }
   const hasClips=B.some(b=>b.footage!=null);
   const bad = B.filter(b => !ALL_SCENES.includes(b.scene)); gate('Cảnh hợp lệ', !bad.length, false, bad.map(b => `${b.id}: ${b.scene}`).join(', ') || `${B.length} câu đều có cảnh`);
   let run = 1, worst = 1, at = '';

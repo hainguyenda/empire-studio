@@ -1,0 +1,8 @@
+{
+ "meta":{"episode_id":"locker17_v11","title":"Tủ số 17","language":"vi","fps":30,"chapter_card":"none","preview_subtitles":true},
+ "chapters":[{"id":"ch01","title":"Chìa khóa"}],
+ "beats":[
+  {"chapter":"ch01","scene":"world_coast_shop","text":"Tôi đưa tay nhận chìa khóa số mười bảy từ bác bảo vệ.","params":{"blocking":"receive_key","object":"key","visitorName":"Bác bảo vệ","contactCue":["nhận",1],"location":"repair","shot":"medium"}},
+  {"chapter":"ch01","scene":"world_coast_shop","text":"Tôi tra chìa vào ổ, xoay một vòng rồi mở tủ số mười bảy. Một lá thư!","params":{"blocking":"open_locker","object":"key","contactCue":["mở",1],"location":"repair","shot":"close"}}
+ ]
+}

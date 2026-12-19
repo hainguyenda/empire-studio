@@ -4,7 +4,8 @@ import {applySurvival,initialSurvival,survivalConfig} from './survival.mjs';
 // episode.json (+ optional word timings) -> timeline the player draws. Pure: runs in the browser and in node.
 // words: [{word, start, end}] in seconds for the whole episode (or the chosen chapter), e.g. from align.mjs.
 export const WPS = 2.55, PAUSE = 0.3, LEAD = 3;      // LEAD: events fire 3 frames before their word
-export const norm = w => String(w).toLowerCase().replace(/[^a-z0-9%']/g, '');
+import {cueWord as norm} from './cue.mjs';
+export {norm};
 export const splitWords = t => t.split(/\s+/).filter(Boolean);
 
 // chapter change: "corner" (default) = the next line starts at once and a small "CHAPTER 2 · title" strip slides in at the top left;
@@ -51,7 +52,11 @@ export function bake(ep, { words = null, chapter = null } = {}) {
   if(ep.meta?.blockingInitial||ep.beats.some(b=>b.params?.blocking)){
     let state=initialBlocking(ep.meta);
     if(chapter) for(const b of ep.beats){if(b.chapter===chapter)break;const v=advanceBlocking(state,b); if(v)state=v.after;}
-    for(const b of out){const v=advanceBlocking(state,b);if(v){b.blockingFrame=v;state=v.after;}}
+    for(const b of out){const v=advanceBlocking(state,b);if(v){b.blockingFrame=v;state=v.after;
+      if(v.result&&v.contactFrame!=null&&!v.missingCue&&b.params.keySound!==false){
+        b.events=b.events.filter(e=>!e.auto&&e.event!=='key_click');
+        b.events.push({event:'key_click',f:v.contactFrame,at:b.params.contactCue||[]});
+      }}}
   }
   return { meta: ep.meta, fps, frames: end, chapter, chapter_list: (ep.chapters || []).map((c, i) => ({ id: c.id, n: c.index || i + 1, title: c.title || '' })), card_mode: chapterCardMode(ep), ...(short ? { short_end_f: endF } : {}), timing: words ? 'audio' : 'estimate', cast: ep.cast, map: ep.map, beats: out };
 }

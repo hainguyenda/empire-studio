@@ -46,6 +46,11 @@ function whoosh(oc, out, t, v, dur = 0.32) {
   n.connect(f); const g = oc.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + dur * 0.55); g.gain.linearRampToValueAtTime(0, t + dur); f.connect(g); g.connect(out); n.start(t); n.stop(t + dur + 0.05);
 }
 export const SFX = {
+  key_click:(oc,out,t)=>{
+    burst(oc,out,t,.28,.028,'bandpass',3700,4);
+    thump(oc,out,t,.24,1780,1290,.095);
+    burst(oc,out,t+.058,.2,.032,'bandpass',2200,3);
+  },
   punch: (oc, out, t) => { thump(oc, out, t, 0.9, 160, 55, 0.18); burst(oc, out, t, 0.25, 0.06, 'highpass', 2500); },
   shake: (oc, out, t) => { thump(oc, out, t, 1.0, 90, 32, 0.55); burst(oc, out, t, 0.6, 0.5, 'lowpass', 420); },
   stamp: (oc, out, t) => { thump(oc, out, t, 1.0, 120, 40, 0.14); burst(oc, out, t, 0.55, 0.05, 'bandpass', 1800, 2); },
@@ -54,7 +59,7 @@ export const SFX = {
   flash: (oc, out, t) => whoosh(oc, out, t, 0.45, 0.22),
   tick: (oc, out, t) => { for (let k = 0; k < 6; k++) burst(oc, out, t + k * 0.055, 0.5, 0.018, 'bandpass', 3200 + (k % 2) * 900, 6); },
 };
-const OLD_SFX = ['punch', 'shake', 'stamp', 'whoosh'];
+const OLD_SFX = ['key_click', 'punch', 'shake', 'stamp', 'whoosh'];
 
 // render each SFX once into a short buffer, then mix by plain sample math (a 15-minute Web Audio graph with
 // hundreds of nodes renders slowly; arrays are fast)

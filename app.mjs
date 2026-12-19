@@ -95,7 +95,20 @@ async function finish(raw) {
   TRACK = await finalMix(raw, { events, cuts, speech, music, sfx: S.sfx !== false, musicDb: -(S.musicDb || 12), v2, beds, musics }); TRACK._raw = raw; MIXKEY = key;
   return TRACK;
 }
-async function track() {
+async function track(){
+ const mix=await voiceTrack(),tl=timeline();
+ if(S.sfx===false||tl.meta?.routeAudio!==true||!tl.beats.some(b=>b.nativeSceneFrame?.plan?.route))return mix;
+ const {routeSound}=await import('./core/route-audio.mjs');
+ const sound=routeSound(tl,SR);
+ const out=new AudioBuffer({length:Math.max(sound.length,mix?.length||0),sampleRate:SR,numberOfChannels:mix?.numberOfChannels||1});
+ for(let c=0;c<out.numberOfChannels;c++){
+  const data=out.getChannelData(c);
+  if(mix)data.set(mix.getChannelData(c));
+  for(let i=0;i<sound.length;i++)data[i]=Math.max(-1,Math.min(1,data[i]+sound[i]*(mix?.35:1)));
+ }
+ return out;
+}
+async function voiceTrack() {
   if (FULL) return finish(FULL.buffer);
   if (!Object.keys(BUFS).length) return null;
   if (trackDirty || !RAW) { const VB = okBufs(); RAW = await mixTrack(EP.beats, VB, lineLayout(VB), { v2: V2(), fx: EP.meta.voice_fx || {} }); trackDirty = false; }
@@ -585,7 +598,7 @@ $('gen-all').onclick = async () => {
 };
 $('gen-stop').onclick = () => genStop = true;
 $('clear-voice').onclick = async () => { if (!confirm('Xoá giọng của tất cả các câu?')) return; BUFS = {}; FULL = null; for (const b of EP.beats){if(b.take5)await delVoice(voicePrefix()+'take:'+b.take5);delete b.take5;await delVoice(vk(b.id));if(!SHORT())await delVoice(b.id)}persist(); vmsg('Đã xoá giọng.'); changed({ voice: true }); };
-$('dl-voice').onclick = async () => { const t = await track(); if (!t) return vmsg('Chưa có giọng nào.'); const a = document.createElement('a'); a.href = URL.createObjectURL(toWav(t.getChannelData(0), t.sampleRate)); a.download = (EP.meta.episode_id || 'empire') + '_voice.wav'; a.click(); };
+$('dl-voice').onclick = async () => { const t = await voiceTrack(); if (!t) return vmsg('Chưa có giọng nào.'); const a = document.createElement('a'); a.href = URL.createObjectURL(toWav(t.getChannelData(0), t.sampleRate)); a.download = (EP.meta.episode_id || 'empire') + '_voice.wav'; a.click(); };
 $('copy-text').onclick = async () => { await navigator.clipboard.writeText(EP.beats.map(b => b.text).join('\n\n')); vmsg('✓ Đã copy lời đọc. Mỗi câu một đoạn.'); };
 function syncFullAudioNote(){
  const f=fullInput?.ep===EP?fullInput:null;

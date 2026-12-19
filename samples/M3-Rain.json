@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "episode_id": "m3_last_fare",
+    "title": "Night Shift · Last fare",
+    "title_vi": "Chuyến cuối đêm mưa",
+    "format": "long",
+    "chapter_card": "none",
+    "preview_subtitles": false,
+    "fps": 30,
+    "routeAudio": true
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "Midnight",
+      "title_vi": "Nửa đêm"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "The last taxi was still waiting at the curb. I ran as fast as I could. Rain soaked my jacket. The car was about to leave. One hand on the handle. I pulled the door open, ducked under the roof, and slid into the back seat. As soon as the door closed, the driver took off into the night.",
+      "text_vi": "Chiếc taxi cuối vẫn đợi bên đường. Tôi chạy đến. Mưa thấm qua áo khoác. Chiếc xe sắp rời đi. Tôi nắm tay cửa, kéo cửa mở, cúi đầu ngồi vào ghế sau. Cửa vừa đóng, bác tài liền lái xe đi.",
+      "params": {
+        "location": "city_block",
+        "vehicle": {
+          "id": "ride",
+          "model": "taxi"
+        },
+        "actors": {
+          "guest": {
+            "model": "mina",
+            "start": "curb"
+          },
+          "driver": {
+            "model": "noah",
+            "start": "driver"
+          }
+        },
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "run_to",
+            "target": "ride",
+            "weight": 2.5
+          },
+          {
+            "actor": "guest",
+            "action": "enter_vehicle",
+            "seat": "passenger",
+            "target": "ride",
+            "weight": 4
+          },
+          {
+            "actor": "driver",
+            "action": "drive_off",
+            "target": "ride",
+            "weight": 2
+          }
+        ],
+        "rig": "night",
+        "variant": "courier",
+        "route": true,
+        "sequence": "fare"
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "Through the rain, the city went dark behind us.",
+      "text_vi": "Qua màn mưa, cả thành phố tối dần sau lưng.",
+      "params": {
+        "sequence": "fare",
+        "continue": true,
+        "rig": "night",
+        "camera": "wide",
+        "actions": [
+          {
+            "actor": "driver",
+            "action": "cruise",
+            "target": "ride",
+            "distance": 940
+          }
+        ]
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "The driver whispered, “Stay in the back.”",
+      "text_vi": "Bác tài thì thầm, “Cứ ngồi yên ở ghế sau.”",
+      "params": {
+        "sequence": "fare",
+        "continue": true,
+        "rig": "night",
+        "camera": "door_detail",
+        "actions": [
+          {
+            "actor": "driver",
+            "action": "cruise",
+            "target": "ride",
+            "distance": 715
+          }
+        ]
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "At the market he hit the brakes. Someone in a blue coat was waiting.",
+      "text_vi": "Đến chợ, bác tài đạp phanh. Một người mặc áo xanh đang đợi.",
+      "params": {
+        "sequence": "fare",
+        "continue": true,
+        "rig": "night",
+        "camera": "wide",
+        "actions": [
+          {
+            "actor": "driver",
+            "action": "arrive_at",
+            "target": "ride",
+            "location": "market_square",
+            "weight": 4
+          },
+          {
+            "actor": "driver",
+            "action": "hold",
+            "target": "ride",
+            "weight": 1
+          }
+        ]
+      }
+    }
+  ]
+}

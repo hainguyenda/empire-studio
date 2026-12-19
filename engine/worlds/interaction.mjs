@@ -1,3 +1,4 @@
+import {routeFrame,boulevard} from './rain-route.mjs';
 import {drawKey,shopExterior,drawInterior,drawShopInsert} from './interaction-shop.mjs';
 import {SCENE_ID,PEOPLE,VEHICLES,VEHICLE_X,sampleNative} from '../../core/native-actions.mjs';
 import {nightStreet,boardingState,taxiPose,outside,seated} from './taxi-rig.mjs';
@@ -36,21 +37,22 @@ function street(g,market){
  c.globalAlpha=.15;rect(0,395,960,5,'#000');c.globalAlpha=1;
 }
 const ground=448;
-function vehicle(g,x,model,door){
+function vehicle(g,x,model,door,ride){
  const v=VEHICLES[model],{at,oval,rect,line,poly}=g,rise=v.rise;
  at(x,ground,1,0,()=>{
   oval(0,9,151,13,'#22223870');
   for(const p of [-89,89]){
    oval(p,0,23,23,'#23293a',ink,2);oval(p,0,11,11,'#cbd4df',ink,2);
-   at(p,0,1,(x-VEHICLE_X.parked)/22,()=>line('#60758a',2,-8,0,8,0));
+   at(p,0,1,(ride?.distance??(x-VEHICLE_X.parked))/22,()=>line('#60758a',2,-8,0,8,0));
   }
+  if(ride){g.c.translate(0,ride.bounce);g.c.rotate(ride.pitch)}
   path(g,v.color,-147,-22,-142,-57,-111,-72,-82,-108-rise,60,-108-rise,105,-70,138,-57,146,-18,111,-17,102,-28,80,-30,66,-16,-69,-16,-78,-27,-100,-29,-113,-16);
   path(g,'#273d53',-102,-68,-75,-101-rise,-12,-101-rise,-12,-68);
   path(g,'#273d53',-4,-68,-4,-101-rise,55,-101-rise,90,-68);
   poly('#4e7587',-93,-73,-72,-97-rise,-61,-97-rise,-83,-73);
   poly('#4e7587',5,-73,24,-97-rise,40,-97-rise,22,-73);
   if(v.roof==='taxi'){rect(-28,-129,51,20,'#fff0a9',4,ink,2);g.txt('TAXI',-2,-119,11,ink)}
-  rect(122,-50,19,10,'#fff2ac',3);rect(-141,-51,11,10,'#ed6868',2);line('#e5e7ed',2,-123,-39,-101,-39);
+  rect(122,-50,19,10,'#fff2ac',3);rect(-141,-51,11,10,ride?.brake?'#ffed8c':'#ed6868',2);line('#e5e7ed',2,-123,-39,-101,-39);
   if(door>0)rect(-104,-88,88,64,'#212b37',3,ink,2);
  });
 }
@@ -63,10 +65,12 @@ function face(g,x,y,model){
 function render(ctx,t,p,info){
  const frame=info.nativeSceneFrame;
  if(!frame?.plan)throw Error(frame?.error||'Thiếu trạng thái cảnh tương tác.');
- const {plan}=frame, s=sampleNative(plan,info.u),{vehicleX:x}=s;
+ const {plan}=frame, s=sampleNative(plan,info.u);
+ const ride=plan.route&&!s.shop?routeFrame(plan,info.u,s):null;
+ const x=ride?ride.x:s.vehicleX;
  const night=p.rig==='night'&&!s.shop&&plan.steps.every(step=>['run_to','enter_vehicle','drive_off'].includes(step.op.action));
- const boarding=night&&boardingState(plan,info.u,s);
- const variant=p.variant==='pilot'?'pilot':'courier';
+ const boarding=(ride||night)&&boardingState(plan,info.u,s);
+ const variant=(plan.variant??p.variant)==='pilot'?'pilot':'courier';
  const door=boarding?boarding.door:s.door;
  const time=info.frame/info.fps;
  const rise=VEHICLES[plan.vehicle].rise;
@@ -79,10 +83,27 @@ function render(ctx,t,p,info){
  if(sh&&['shop_inside','note_insert'].includes(plan.camera)){drawInterior(g,s,plan.camera,t,info.u);return;}
  if(plan.camera==='curb_detail'){ctx.translate(480,300);ctx.scale(1.9,1.9);ctx.translate(-258,-360);}
  if(plan.camera==='shop_detail'||plan.camera==='street_sign'){ctx.translate(480,290);ctx.scale(1.92,1.92);ctx.translate(-254,-307);}
- if(plan.camera==='door_detail'){
+ if(plan.camera==='door_detail'&&!ride?.tracking){
   ctx.translate(480,270);ctx.scale(1.68,1.68);ctx.translate(-538,-344);
  }
- if(boarding){
+ if(ride?.follow){
+  const scale=boarding?1.43:1.82;
+  ctx.translate(480,270);ctx.scale(scale,scale);ctx.translate(boarding?-410:-510,boarding?-330:-357);
+  boulevard(g,ride,time,s.location==='market_square');
+  if(s.location==='market_square'){
+   const mx=302+.72*(plan.final.miles-ride.distance);
+   actor(g,{...PEOPLE.mina,action:'look',outfit:'coast'},time,info.u,mx,403,.58,1,'civilian');
+  }
+ }else if(ride&&(!boarding||ride.tracking)){
+  if(ride.tracking){
+   const scale=plan.camera==='door_detail'?2.84:1.48;
+   ctx.translate(480,270);ctx.scale(scale,scale);ctx.translate(-480,-380);
+  }
+  boulevard(g,ride,time,s.location==='market_square');
+  if(!ride.tracking&&s.location==='market_square'){
+   actor(g,{...PEOPLE.mina,action:'look',outfit:'coast'},time,info.u,282,403,.58,1,'civilian');
+  }
+ }else if(boarding){
   ctx.translate(480,270);ctx.scale(1.43,1.43);ctx.translate(-410,-330);
   nightStreet(g,time);
   g.poly('#ffeda044',x+135,388,x+352,419,x+342,446,x+135,398);
@@ -93,11 +114,16 @@ function render(ctx,t,p,info){
    g.rect(176,371,102,9,'#694d57',3,ink,2);g.line(ink,4,192,379,189,389);g.line(ink,4,261,379,258,389);
   }
  }
- vehicle(g,x,plan.vehicle,door);
+ vehicle(g,x,plan.vehicle,door,ride);
+ if(ride){ctx.translate(x,ground+ride.bounce);ctx.rotate(ride.pitch);ctx.translate(-x,-ground)}
  // Faces are seen through distinct windows; the exterior body hides seated limbs.
  for(const a of Object.values(s.actors)){
   if(a.position==='driver')face(g,x+37,ground-88-rise*.6,a.model);
-  else if(boarding&&(a.position==='passenger'||boarding.board>=.97))seated(g,x-52,ground-88-rise*.6,variant);
+  else if((ride||boarding)&&(a.position==='passenger'||boarding?.board>=.97)){
+   ctx.save();ctx.beginPath();ctx.rect(x-81,ground-101-rise,67,33+rise);ctx.clip();
+   seated(g,x-52,ground-88-rise*.6,variant);
+   ctx.restore();
+  }
   else if(!boarding&&(a.position==='passenger'||a.board>=.82))face(g,x-52,ground-88-rise*.6,a.model);
  }
  const hinge=x-17, handle=x-91, frontY=ground-46;
@@ -140,7 +166,7 @@ function render(ctx,t,p,info){
   path(g,VEHICLES[plan.vehicle].door,hinge,ground-70,tip,ground-65+33*door,tip,ground-27+27*door,hinge,ground-28);
   g.line(ink,3,tip+12,ground-46+29*door,tip+22,ground-46+29*door);
  }
-  if(boarding?.reach>.995)g.oval(...boarding.handle,4,4,'#ffb378',ink,1);
+  if(boarding?.reach>.995)g.oval(...boarding.handle,4,4,'#fff9ed',ink,1);
  }finally{ctx.restore()}
 }
 export default {name:'Dựng bằng JSON',scenes:[{id:SCENE_ID,name_vi:'Tương tác · Lên xe',dur:8,doc:'Đổi nhân vật và phương tiện; chạy tới xe, lên ghế khách, tài xế lái đi. Dùng params.location, actors, vehicle, actions.',params:{},render}]};

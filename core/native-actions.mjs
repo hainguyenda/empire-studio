@@ -47,14 +47,18 @@ export function compileNative(p,previous=null){
   const shop=initialNativeShop(p.shop,lead);
   initial={actors,vehicleX:VEHICLE_X.parked,vehicleStatus:'parked',seat:null,location,...(shop?{shop}:{})};
  }
+ const route=!initial.shop&&(carry?previous.route===true:p.rig==='night'&&!!(p.route||sequence));
+ const follow=route&&(carry?previous.follow:p.follow===true);
+ if(route&&initial.miles==null)initial.miles=0;
  // An arrival is a cut from an already departed car (off the right edge)
  // to the same occupied car entering the next location from the left edge.
- if(durations[0]?.action==='arrive_at'){
-  const target=durations[0]?.location;
+ const arrivalIndex=route&&durations[0]?.action==='cruise'?1:0;
+ if(durations[arrivalIndex]?.action==='arrive_at'){
+  const target=durations[arrivalIndex]?.location;
   if(!carry||initial.vehicleStatus!=='in_transit'||!initial.seat)fail('Cảnh xe đến nơi cần nối ngay sau khi xe đã rời và khách còn ngồi trong xe.');
   if(!LOCATIONS.includes(target)||target===initial.location)fail('Điểm đến phải là bối cảnh khác có trong kho.');
   if(camera!=='wide')fail('Dùng góc toàn cảnh cho lúc xe tới điểm mới.');
-  location=target;initial={...initial,location,vehicleX:VEHICLE_X.offLeft,vehicleStatus:'arriving'};
+  if(!arrivalIndex){location=target;initial={...initial,location,vehicleX:VEHICLE_X.offLeft,vehicleStatus:'arriving'};}
  }
  if(SHOP_CAMERAS.includes(camera)){
   if(!initial.shop)fail('Góc này cần chuỗi cửa tiệm.');
@@ -69,6 +73,9 @@ export function compileNative(p,previous=null){
   if(!op||!Object.hasOwn(initial.actors,op.actor)||(op.target!==vehicleId&&op.target!=='shop'))bad('Sai mã nhân vật hoặc mã phương tiện.');
   const w=op.weight??1;
   if(!Number.isFinite(w)||w<.5||w>5)bad('Trọng số thời gian phải từ 0,5 đến 5.');
+  if(op.action==='arrive_at'&&i===1&&arrivalIndex===1){
+   location=op.location;state={...state,location,vehicleStatus:'arriving',vehicleX:VEHICLE_X.offLeft};
+  }
   const from=state,to=copy(from), a=to.actors[op.actor];
   const handled=shopStep(op,a,to,bad);
   if(!handled&&op.target!==vehicleId)bad('Hành động xe cần đúng mã xe.');
@@ -81,8 +88,12 @@ export function compileNative(p,previous=null){
   }else if(op.action==='drive_off'){
    if(a.position!=='driver'||!to.seat||to.vehicleStatus!=='parked')bad('Cần tài xế và khách đã vào xe trước khi đi.');
    to.vehicleX=VEHICLE_X.offRight;to.vehicleStatus='in_transit';
+  }else if(op.action==='cruise'){
+   if(!route||i!==0||(durations.length>1&&durations[1].action!=='arrive_at')||!carry||!to.seat||a.position!=='driver'||from.vehicleStatus!=='in_transit')bad('Cảnh chạy đêm cần nối sau khi xe rời bến và còn khách.');
+   if(!Number.isFinite(op.distance)||op.distance<100||op.distance>6000)bad('Quãng đường phải từ 100 đến 6000.');
+   to.miles=(from.miles||0)+op.distance;
   }else if(op.action==='arrive_at'){
-   if(i!==0||a.position!=='driver'||from.vehicleStatus!=='arriving'||!to.seat)bad('Xe chỉ được đến điểm mới ở đầu cảnh nối, có tài xế và khách.');
+   if(i!==arrivalIndex||a.position!=='driver'||from.vehicleStatus!=='arriving'||!to.seat)bad('Xe chỉ được đến điểm mới ở đầu cảnh nối, có tài xế và khách.');
    to.vehicleX=VEHICLE_X.parked;to.vehicleStatus='parked';
   }else if(op.action==='exit_vehicle'){
    if(a.position!=='passenger'||to.seat!==op.actor||to.vehicleStatus!=='parked')bad('Xe phải dừng hẳn và đúng khách đang ngồi mới xuống được.');
@@ -92,9 +103,13 @@ export function compileNative(p,previous=null){
    if(camera!=='wide')bad('Dùng góc toàn cảnh để nhìn thấy khách đi tiếp.');
    a.position='walked_away';
   }else if(op.action!=='hold')bad('Chưa hỗ trợ hành động '+String(op.action).slice(0,48)+'.');
+  if(route&&['arrive_at','drive_off'].includes(op.action))to.miles=(from.miles||0)+to.vehicleX-from.vehicleX;
   state=to; const start=total; total+=w; return {op,start,end:total,from,to};
  });
- return {steps,total,initial,final:state,location,vehicle,vehicleId,sequence,camera};
+
+
+ if(route&&carry&&!previous.route)fail('Bật route ngay từ đầu tuyến.');
+ return {steps,total,initial,final:state,location,vehicle,vehicleId,sequence,camera,route,follow,variant:carry?previous.variant:p.variant};
 }
 export function sampleNative(plan,fraction){
  if(fraction<=0)return {...copy(plan.initial),door:0};
@@ -106,6 +121,7 @@ export function sampleNative(plan,fraction){
  const state=copy(s.from);
  const actor=state.actors[a];
  let door=0;
+ if(s.op.action==='cruise')state.miles=s.from.miles+u*s.op.distance;
  if(s.op.action==='run_to'){actor.running=u<1;actor.approach=q}
  if(s.op.action==='enter_vehicle'){
   door=ease(u/.24)*(1-ease((u-.74)/.26));
@@ -121,8 +137,9 @@ export function sampleNative(plan,fraction){
  }
  if(s.op.action==='walk_away'){actor.walkProgress=q;actor.walking=true;}
  if(s.op.action==='drive_off'||s.op.action==='arrive_at'){
-  const move=s.op.action==='arrive_at'?1-(1-u)**2:q;
+  const move=s.op.action==='arrive_at'?1-(1-u)**2:plan.route?u*u:q;
   state.vehicleX+=move*(s.to.vehicleX-s.from.vehicleX);
+  if(plan.route)state.miles=(s.from.miles||0)+state.vehicleX-s.from.vehicleX;
  }
  sampleShop(s.op,actor,state,u,ease);
  return {...state,door};

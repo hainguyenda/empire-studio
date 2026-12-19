@@ -1,4 +1,5 @@
 import {solveRig,between,ink} from './character-rig.mjs';
+import {chibiCoat} from './chibi-art.mjs';
 import {drawBody,paintHead,palettes} from './chibi-skin.mjs';
 import {smooth,clamp} from './tools.mjs';
 export function nightStreet(g,t){
@@ -75,5 +76,6 @@ export function outside(g,pose){
  g.at(root,ground,z,0,()=>drawBody(g,rig,palettes[rig.variant]));
 }
 export function seated(g,x,y,variant){
+ g.at(x,y+.374*119,.374,0,()=>chibiCoat(g,{suit:'office',shirt:palettes[variant]?.cloth||'#e54130',hero:true,w:0}));
  paintHead(g,{head:[x,y],unit:.374,time:0,yaw:1.4,tilt:0,variant});
 }

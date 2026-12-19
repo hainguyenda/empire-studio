@@ -95,7 +95,20 @@ async function finish(raw) {
   TRACK = await finalMix(raw, { events, cuts, speech, music, sfx: S.sfx !== false, musicDb: -(S.musicDb || 12), v2, beds, musics }); TRACK._raw = raw; MIXKEY = key;
   return TRACK;
 }
-async function track() {
+async function track(){
+ const mix=await voiceTrack(),tl=timeline();
+ if(S.sfx===false||tl.meta?.routeAudio!==true||!tl.beats.some(b=>b.nativeSceneFrame?.plan?.route))return mix;
+ const {routeSound}=await import('./core/route-audio.mjs');
+ const sound=routeSound(tl,SR);
+ const out=new AudioBuffer({length:Math.max(sound.length,mix?.length||0),sampleRate:SR,numberOfChannels:mix?.numberOfChannels||1});
+ for(let c=0;c<out.numberOfChannels;c++){
+  const data=out.getChannelData(c);
+  if(mix)data.set(mix.getChannelData(c));
+  for(let i=0;i<sound.length;i++)data[i]=Math.max(-1,Math.min(1,data[i]+sound[i]*(mix?.35:1)));
+ }
+ return out;
+}
+async function voiceTrack() {
   if (FULL) return finish(FULL.buffer);
   if (!Object.keys(BUFS).length) return null;
   if (trackDirty || !RAW) { const VB = okBufs(); RAW = await mixTrack(EP.beats, VB, lineLayout(VB), { v2: V2(), fx: EP.meta.voice_fx || {} }); trackDirty = false; }
@@ -585,7 +598,7 @@ $('gen-all').onclick = async () => {
 };
 $('gen-stop').onclick = () => genStop = true;
 $('clear-voice').onclick = async () => { if (!confirm('Xoá giọng của tất cả các câu?')) return; BUFS = {}; FULL = null; for (const b of EP.beats){if(b.take5)await delVoice(voicePrefix()+'take:'+b.take5);delete b.take5;await delVoice(vk(b.id));if(!SHORT())await delVoice(b.id)}persist(); vmsg('Đã xoá giọng.'); changed({ voice: true }); };
-$('dl-voice').onclick = async () => { const t = await track(); if (!t) return vmsg('Chưa có giọng nào.'); const a = document.createElement('a'); a.href = URL.createObjectURL(toWav(t.getChannelData(0), t.sampleRate)); a.download = (EP.meta.episode_id || 'empire') + '_voice.wav'; a.click(); };
+$('dl-voice').onclick = async () => { const t = await voiceTrack(); if (!t) return vmsg('Chưa có giọng nào.'); const a = document.createElement('a'); a.href = URL.createObjectURL(toWav(t.getChannelData(0), t.sampleRate)); a.download = (EP.meta.episode_id || 'empire') + '_voice.wav'; a.click(); };
 $('copy-text').onclick = async () => { await navigator.clipboard.writeText(EP.beats.map(b => b.text).join('\n\n')); vmsg('✓ Đã copy lời đọc. Mỗi câu một đoạn.'); };
 function syncFullAudioNote(){
  const f=fullInput?.ep===EP?fullInput:null;
@@ -915,6 +928,7 @@ function updateProductionStatus(){
    +' · giọng '+voiced+'/'+EP.beats.length+' · '+issues+' cảnh báo dựng'+(SHORT()?'':' · '+shortCandidates(EP,t).length+' đoạn Short');
 }
 workflow.ontoggle=updateProductionStatus;
+const m1Demo=worldsDemo('V11.2','M1 · Ca đêm','samples/M1-Night-Shift.json','Sam tỉnh dậy, mặc áo và nhặt chìa khóa.');
 const demo17=worldsDemo('V11','Chìa khóa · Tủ 17','samples/key17.json','Mốc chạm theo từ nhận và mở.');
 const demo92=worldsDemo('V9.2','Tập mẫu tái sinh · Hành động thật','samples/OutOfTime-V9-Visual.json','Mẫu hành động thật: ghế, áo, thẻ, cửa, phong bì và đồng hồ. Mở 🌍 trên từng câu để đối chiếu.','preview96r2');
 const demo96=worldsDemo('V9.6','Tái Sinh 1986 · Bản dài 7 phút','samples/OutOfTime-V9.6-Long.json','Mẫu 96 câu: kiểm tra cảnh trước, sau đó tạo giọng Kokoro hoặc tách Short.','preview96r3');
@@ -965,7 +979,7 @@ const extras=document.createElement('details');
 extras.className='panel studio-drawer';
 extras.innerHTML='<summary>Mẫu cũ và cài đặt</summary><div class="studio-extra-buttons"></div>';
 const extrasButtons=extras.querySelector('.studio-extra-buttons');
-extrasButtons.append(demo17,demo92,demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
+extrasButtons.append(m1Demo,demo17,demo92,demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
 local6.querySelector('summary').textContent='Giọng đọc trên máy';
 extras.append(local6,panel75,top5);
 const castLibrary=document.createElement('details');
@@ -1416,5 +1430,5 @@ function sliceTrack(buf,start,end,fps){
     if(projKey(EP)!==key&&!await switchProject(loadProjects()[key]||ep))throw Error('Không đổi được dự án. Hãy lưu JSON hiện tại.');
     stop();$('seek').value=0;await loadPlayer();draw(0);
   }});
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=demo17.disabled=demo92.disabled=demo96.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=m1Demo.disabled=demo17.disabled=demo92.disabled=demo96.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

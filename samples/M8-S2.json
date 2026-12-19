@@ -1,0 +1,698 @@
+{
+ "meta": {
+  "language": "en",
+  "fps": 30,
+  "size": [
+   1920,
+   1080
+  ],
+  "preview_subtitles": false,
+  "title": "One bridge",
+  "episode_id": "short_m7_channel17_14_20",
+  "title_vi": "",
+  "format": "short",
+  "chapter_card": "none",
+  "routeAudio": true,
+  "survival": {
+   "stats": {
+    "stamina": {
+     "start": 65,
+     "max": 100
+    }
+   },
+   "items": {
+    "key17": 0
+   }
+  },
+  "short_id": "cut_m7_channel17_14_20",
+  "hook_text": "The ambulance or the boat?",
+  "end_text": "The ambulance stopped halfway.",
+  "end_sub": "",
+  "cut_source": {
+   "episode_id": "m7_channel17",
+   "start": 14,
+   "end": 20
+  },
+  "short_layout": "fit"
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "index": 1,
+   "title": "One bridge",
+   "title_vi": "Xe cứu thương"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "An ambulance rolled out of the mist. Its driver was trying to get a patient to the hospital on the other side.",
+   "text_vi": "Một chiếc xe cứu thương hiện ra trong sương. Tài xế cần đưa bệnh nhân đến viện bên kia cầu.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "van",
+      "value": 117
+     }
+    ],
+    "routeHistory": [
+     {
+      "location": "city_block",
+      "vehicle": {
+       "id": "ride",
+       "model": "taxi"
+      },
+      "actors": {
+       "guest": {
+        "model": "mina",
+        "start": "curb"
+       },
+       "driver": {
+        "model": "noah",
+        "start": "driver"
+       }
+      },
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "run_to",
+        "target": "ride",
+        "weight": 2.5
+       },
+       {
+        "actor": "guest",
+        "action": "enter_vehicle",
+        "seat": "passenger",
+        "target": "ride",
+        "weight": 4
+       },
+       {
+        "actor": "driver",
+        "action": "drive_off",
+        "target": "ride",
+        "weight": 2
+       }
+      ],
+      "rig": "night",
+      "variant": "courier",
+      "route": true,
+      "sequence": "fare",
+      "follow": true,
+      "crowd": [
+       {
+        "x": 284,
+        "model": "mina",
+        "action": "wave"
+       },
+       {
+        "x": 728,
+        "model": "linh",
+        "action": "point"
+       },
+       {
+        "x": 455,
+        "model": "noah",
+        "action": "walk"
+       },
+       {
+        "x": 650,
+        "model": "noah",
+        "action": "look"
+       }
+      ],
+      "key17": true,
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "camera": "wide",
+      "actions": [
+       {
+        "actor": "driver",
+        "action": "cruise",
+        "target": "ride",
+        "distance": 1511,
+        "weight": 5
+       },
+       {
+        "actor": "driver",
+        "action": "arrive_at",
+        "target": "ride",
+        "location": "market_square",
+        "weight": 4
+       },
+       {
+        "actor": "driver",
+        "action": "hold",
+        "target": "ride",
+        "weight": 2.3
+       }
+      ],
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "exit_vehicle",
+        "target": "ride",
+        "weight": 5
+       }
+      ],
+      "shot": "close"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "walk_away",
+        "target": "ride",
+        "weight": 4
+       },
+       {
+        "actor": "guest",
+        "action": "hold",
+        "target": "ride",
+        "weight": 2
+       }
+      ],
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "blackout",
+        "target": "ride",
+        "weight": 4
+       }
+      ],
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "start_beacon",
+        "target": "ride",
+        "weight": 4
+       }
+      ],
+      "shot": "insert"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "evacuate",
+        "target": "ride",
+        "weight": 5
+       },
+       {
+        "actor": "guest",
+        "action": "hold",
+        "target": "ride",
+        "weight": 1
+       }
+      ],
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "medium",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "power",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "insert",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 3
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "fog",
+        "value": 0.35
+       }
+      ]
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "An ambulance rolled out of the mist. Its driver was trying to get a patient to the hospital on the other side."
+   },
+   "id": "ch01_s001",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "a",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I found the driver on channel six. He wanted to know if I could keep the bridge down for just a minute.",
+   "text_vi": "Tôi tìm thấy bác tài ở kênh sáu. Bác hỏi liệu tôi có thể giữ cầu đóng một phút không.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 6
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I found the driver on channel six. He wanted to know if I could keep the bridge down for just a minute."
+   },
+   "id": "ch01_s002",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "could",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "He stopped short of the first joint. Down below, the red boat was waiting for me to lift that same bridge.",
+   "text_vi": "Xe dừng trước khớp cầu. Dưới nước, tàu đỏ đợi tôi nâng chính cây cầu ấy.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "bridge",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "van",
+      "value": 271
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "He stopped short of the first joint. Down below, the red boat was waiting for me to lift that same bridge."
+   },
+   "id": "ch01_s003",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "was",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "The pilot eased forward. He had heard a distress call from the pier and wanted permission to cross.",
+   "text_vi": "Tàu nhích tới. Thuyền trưởng vừa nghe báo nạn ở bến và xin đi qua.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "boat",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 238
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "The pilot eased forward. He had heard a distress call from the pier and wanted permission to cross."
+   },
+   "id": "ch01_s004",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "from",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I told him to wait. If I lifted the bridge now, the ambulance would have nowhere to turn around.",
+   "text_vi": "Tôi bảo ông chờ. Nếu nâng cầu bây giờ, xe cứu thương không có chỗ quay đầu.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "insert",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 12
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I told him to wait. If I lifted the bridge now, the ambulance would have nowhere to turn around."
+   },
+   "id": "ch01_s005",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "the",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I sounded the crossing signal. The ambulance had the road. The boat had to stay clear until I called again.",
+   "text_vi": "Tôi bật tín hiệu. Xe cứu thương được đi trước. Tàu phải đợi lệnh.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "medium",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "siren",
+      "value": 1
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I sounded the crossing signal. The ambulance had the road. The boat had to stay clear until I called again."
+   },
+   "id": "ch01_s006",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "had",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "The ambulance made it halfway across and stopped. A wave hit the concrete and the headlights disappeared in spray.",
+   "text_vi": "Xe đến giữa cầu rồi dừng lại. Sóng đập vào bê tông, bọt nước che đèn pha.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "bridge",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "van",
+      "value": 482
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "The ambulance made it halfway across and stopped. A wave hit the concrete and the headlights disappeared in spray."
+   },
+   "id": "ch01_s007",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "the",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  }
+ ],
+ "initial_stats": {
+  "gold": 100,
+  "food": 30,
+  "army": 500,
+  "morale": 50
+ },
+ "cast": {},
+ "map": {
+  "home": "home",
+  "regions": {
+   "home": {
+    "label": "HOME",
+    "color": "#888",
+    "poly": [
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.35,
+      0.48
+     ]
+    ]
+   },
+   "north": {
+    "label": "NORTH",
+    "color": "#888",
+    "poly": [
+     [
+      0.22,
+      0.08
+     ],
+     [
+      0.78,
+      0.06
+     ],
+     [
+      0.8,
+      0.28
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.25,
+      0.3
+     ]
+    ]
+   },
+   "west": {
+    "label": "WEST",
+    "color": "#888",
+    "poly": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.25,
+      0.3
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.35,
+      0.48
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.3,
+      0.78
+     ],
+     [
+      0.08,
+      0.72
+     ]
+    ]
+   },
+   "south": {
+    "label": "SOUTH",
+    "color": "#888",
+    "poly": [
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.74,
+      0.62
+     ],
+     [
+      0.8,
+      0.86
+     ],
+     [
+      0.42,
+      0.92
+     ],
+     [
+      0.3,
+      0.78
+     ]
+    ]
+   }
+  },
+  "capitals": {
+   "home": [
+    0.49,
+    0.5
+   ],
+   "north": [
+    0.52,
+    0.18
+   ],
+   "west": [
+    0.18,
+    0.52
+   ],
+   "south": [
+    0.58,
+    0.78
+   ]
+  }
+ }
+}

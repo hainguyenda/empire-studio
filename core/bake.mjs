@@ -49,7 +49,7 @@ export function bake(ep, { words = null, chapter = null } = {}) {
   const short = ep.meta?.format === 'short', endF = out.length ? Math.round((out[out.length - 1].t1 + (short ? 0.4 : 0.9)) * fps) : fps;
   const end = short ? endF + Math.round(1.5 * fps) : endF;   // a Short ends with a 1.5 s end card (meta.end_text), then loops
   out.forEach((b, i) => { b.f1 = i + 1 < out.length ? out[i + 1].f0 : endF; });
-  if(ep.meta?.blockingInitial||ep.beats.some(b=>b.params?.blocking)){
+  if(ep.meta?.blockingInitial||ep.beats.some(b=>b.params?.blocking||b.params?.rig==='night')){
     let state=initialBlocking(ep.meta);
     if(chapter) for(const b of ep.beats){if(b.chapter===chapter)break;const v=advanceBlocking(state,b); if(v)state=v.after;}
     for(const b of out){const v=advanceBlocking(state,b);if(v){b.blockingFrame=v;state=v.after;

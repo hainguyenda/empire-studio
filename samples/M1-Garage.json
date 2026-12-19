@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "The Garage Pass",
+    "episode_id": "m1_garage",
+    "language": "en",
+    "format": "long",
+    "fps": 30,
+    "chapter_card": "none",
+    "preview_subtitles": false
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "Last call"
+    }
+  ],
+  "cast": {},
+  "beats": [
+    {
+      "id": "ch01_s001",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "Thunder woke me on the garage bench. My night shift was already starting.",
+      "text_vi": "Tiếng sấm đánh thức tôi trên ghế. Ca đêm đã bắt đầu.",
+      "params": {
+        "rig": "night",
+        "actorName": "Mai",
+        "blocking": "wake_bench",
+        "object": "jacket",
+        "location": "repair",
+        "shot": "wide",
+        "variant": "pilot",
+        "carry": "pass"
+      },
+      "anchors": [
+        {
+          "at": [
+            "woke",
+            1
+          ],
+          "event": "wake"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s002",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "I reached for my teal jacket, slipped both arms inside and pulled it tight.",
+      "text_vi": "Tôi với áo khoác xanh, xỏ hai tay và kéo áo sát người.",
+      "params": {
+        "rig": "night",
+        "actorName": "Mai",
+        "blocking": "wear_jacket",
+        "object": "jacket",
+        "location": "repair",
+        "shot": "wide",
+        "contactCue": [
+          "jacket",
+          1
+        ],
+        "variant": "pilot",
+        "carry": "pass"
+      },
+      "anchors": [
+        {
+          "at": [
+            "jacket",
+            1
+          ],
+          "event": "grip"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s003",
+      "chapter": "ch01",
+      "scene": "world_coast_shop",
+      "text": "Then I spotted a pass. I picked it up. Gate A2.",
+      "text_vi": "Tôi thấy một tấm thẻ. Tôi nhấc lên. Cổng A2.",
+      "params": {
+        "rig": "night",
+        "actorName": "Mai",
+        "action": "pick",
+        "object": "pass",
+        "prop": "pass",
+        "location": "repair",
+        "shot": "wide",
+        "contactCue": [
+          "picked",
+          1
+        ],
+        "variant": "pilot",
+        "carry": "pass"
+      },
+      "anchors": [
+        {
+          "at": [
+            "picked",
+            1
+          ],
+          "event": "grip"
+        }
+      ]
+    }
+  ]
+}

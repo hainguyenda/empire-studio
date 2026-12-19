@@ -235,7 +235,7 @@ export function createPlayer(canvas, opts = {}) {
       S.u = clamp(S.d / S.len); S.img = c => IMG.get(keyOf(c.who, stateOf(c)));
       const scene = SCENES[beat.scene];
       c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.fillStyle = '#111'; c2.fillRect(0, 0, W, H);
-      const cam = beat.scene === 'world_interaction' && beat.nativeSceneFrame?.plan?.sequence ? { z:1, dx:0, dy:0, rot:0 } : cameraFx(S);
+      const cam = beat.params?.rig==='night' || beat.scene === 'world_interaction' && beat.nativeSceneFrame?.plan?.sequence ? { z:1, dx:0, dy:0, rot:0 } : cameraFx(S);
       if(beat.params?.shot && beat.scene.startsWith('world_')){
         const shot=shotCamera(beat.params,S.u);
         if(shot){

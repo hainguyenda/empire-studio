@@ -1,3 +1,4 @@
+import {harborStep,sampleHarbor} from './harbor.mjs';
 import {ROAD_SCENE,compileRoad} from './native-road.mjs';
 import {initialNativeShop,SHOP_CAMERAS,shopStep,sampleShop} from './native-shop.mjs';
 // Pure fixed-order scene state. No clock, media, or DOM dependency: seek and export agree.
@@ -47,14 +48,23 @@ export function compileNative(p,previous=null){
   const shop=initialNativeShop(p.shop,lead);
   initial={actors,vehicleX:VEHICLE_X.parked,vehicleStatus:'parked',seat:null,location,...(shop?{shop}:{})};
  }
+ const route=!initial.shop&&(carry?previous.route===true:p.rig==='night'&&!!(p.route||sequence));
+ const follow=route&&(carry?previous.follow:p.follow===true);
+ const crowd=carry?previous.crowd:route?p.crowd:undefined;
+ if(crowd!==undefined&&(!Array.isArray(crowd)||crowd.length>6||crowd.some(n=>
+   !has(PEOPLE,n?.model)||!Number.isFinite(n.x)||n.x<0||n.x>960||!['look','point','wave','walk'].includes(n.action))))fail('Sai nhóm người ở chợ.');
+ if(carry&&p.crowd!==undefined)fail('Kế thừa nhóm người từ cảnh đầu.');
+ if(route&&initial.miles==null)initial.miles=0;
+ if(route&&!carry&&p.key17===true)initial.hasKey=true;
  // An arrival is a cut from an already departed car (off the right edge)
  // to the same occupied car entering the next location from the left edge.
- if(durations[0]?.action==='arrive_at'){
-  const target=durations[0]?.location;
+ const arrivalIndex=route&&durations[0]?.action==='cruise'?1:0;
+ if(durations[arrivalIndex]?.action==='arrive_at'){
+  const target=durations[arrivalIndex]?.location;
   if(!carry||initial.vehicleStatus!=='in_transit'||!initial.seat)fail('Cảnh xe đến nơi cần nối ngay sau khi xe đã rời và khách còn ngồi trong xe.');
   if(!LOCATIONS.includes(target)||target===initial.location)fail('Điểm đến phải là bối cảnh khác có trong kho.');
   if(camera!=='wide')fail('Dùng góc toàn cảnh cho lúc xe tới điểm mới.');
-  location=target;initial={...initial,location,vehicleX:VEHICLE_X.offLeft,vehicleStatus:'arriving'};
+  if(!arrivalIndex){location=target;initial={...initial,location,vehicleX:VEHICLE_X.offLeft,vehicleStatus:'arriving'};}
  }
  if(SHOP_CAMERAS.includes(camera)){
   if(!initial.shop)fail('Góc này cần chuỗi cửa tiệm.');
@@ -69,10 +79,18 @@ export function compileNative(p,previous=null){
   if(!op||!Object.hasOwn(initial.actors,op.actor)||(op.target!==vehicleId&&op.target!=='shop'))bad('Sai mã nhân vật hoặc mã phương tiện.');
   const w=op.weight??1;
   if(!Number.isFinite(w)||w<.5||w>5)bad('Trọng số thời gian phải từ 0,5 đến 5.');
+  if(op.action==='arrive_at'&&i===1&&arrivalIndex===1){
+   location=op.location;state={...state,location,vehicleStatus:'arriving',vehicleX:VEHICLE_X.offLeft};
+  }
   const from=state,to=copy(from), a=to.actors[op.actor];
+  let station;
   const handled=shopStep(op,a,to,bad);
   if(!handled&&op.target!==vehicleId)bad('Hành động xe cần đúng mã xe.');
-  if(handled){}else if(op.action==='run_to'){
+  if(from.harbor&&op.action!=='dispatch')bad('Không thể đổi cảnh khi trạm đang hoạt động.');
+  if(op.action==='dispatch'){
+   if(!route||!from.safe||a.position!=='walked_away'||durations.length!==1)bad('Điều phối cần nối sau khi sơ tán xong.');
+   station=harborStep(op,from,to,bad);
+  }else if(handled){}else if(op.action==='run_to'){
    if(a.position!=='curb'||to.vehicleStatus!=='parked')bad('Chỉ chạy tới xe đang đỗ từ lề đường.');
    a.position='door';
   }else if(op.action==='enter_vehicle'){
@@ -81,8 +99,12 @@ export function compileNative(p,previous=null){
   }else if(op.action==='drive_off'){
    if(a.position!=='driver'||!to.seat||to.vehicleStatus!=='parked')bad('Cần tài xế và khách đã vào xe trước khi đi.');
    to.vehicleX=VEHICLE_X.offRight;to.vehicleStatus='in_transit';
+  }else if(op.action==='cruise'){
+   if(!route||i!==0||(durations.length>1&&durations[1].action!=='arrive_at')||!carry||!to.seat||a.position!=='driver'||from.vehicleStatus!=='in_transit')bad('Cảnh chạy đêm cần nối sau khi xe rời bến và còn khách.');
+   if(!Number.isFinite(op.distance)||op.distance<100||op.distance>6000)bad('Quãng đường phải từ 100 đến 6000.');
+   to.miles=(from.miles||0)+op.distance;
   }else if(op.action==='arrive_at'){
-   if(i!==0||a.position!=='driver'||from.vehicleStatus!=='arriving'||!to.seat)bad('Xe chỉ được đến điểm mới ở đầu cảnh nối, có tài xế và khách.');
+   if(i!==arrivalIndex||a.position!=='driver'||from.vehicleStatus!=='arriving'||!to.seat)bad('Xe chỉ được đến điểm mới ở đầu cảnh nối, có tài xế và khách.');
    to.vehicleX=VEHICLE_X.parked;to.vehicleStatus='parked';
   }else if(op.action==='exit_vehicle'){
    if(a.position!=='passenger'||to.seat!==op.actor||to.vehicleStatus!=='parked')bad('Xe phải dừng hẳn và đúng khách đang ngồi mới xuống được.');
@@ -91,13 +113,29 @@ export function compileNative(p,previous=null){
    if(a.position!=='door'||to.vehicleStatus!=='parked')bad('Khách phải đứng cạnh cửa trước khi đi tiếp.');
    if(camera!=='wide')bad('Dùng góc toàn cảnh để nhìn thấy khách đi tiếp.');
    a.position='walked_away';
+  }else if(['blackout','start_beacon','evacuate'].includes(op.action)){
+   if(!follow||!crowd?.length||a.position!=='walked_away'||to.location!=='market_square'||to.vehicleStatus!=='parked')bad('Phải đến nhóm người ở chợ trước.');
+   if(op.action==='blackout'){
+    if(to.blackout)bad('Chợ đã mất điện.');
+    to.blackout=true;
+   }else if(op.action==='start_beacon'){
+    if(!to.blackout||to.lit||!from.hasKey)bad('Cần chìa khóa và chợ mất điện.');
+    to.lit=true;to.hasKey=false;
+   }else{
+    if(!to.lit||to.safe)bad('Cần đèn dẫn đường trước khi sơ tán.');
+    to.safe=true;
+   }
   }else if(op.action!=='hold')bad('Chưa hỗ trợ hành động '+String(op.action).slice(0,48)+'.');
-  state=to; const start=total; total+=w; return {op,start,end:total,from,to};
+  if(route&&['arrive_at','drive_off'].includes(op.action))to.miles=(from.miles||0)+to.vehicleX-from.vehicleX;
+  state=to; const start=total; total+=w; return {op,start,end:total,from,to,...(station?{station}:{})};
  });
- return {steps,total,initial,final:state,location,vehicle,vehicleId,sequence,camera};
+
+
+ if(route&&carry&&!previous.route)fail('Bật route ngay từ đầu tuyến.');
+ return {steps,total,initial,final:state,location,vehicle,vehicleId,sequence,camera,route,follow,crowd,variant:carry?previous.variant:p.variant};
 }
 export function sampleNative(plan,fraction){
- if(fraction<=0)return {...copy(plan.initial),door:0};
+ if(fraction<=0)return {...copy(plan.initial),door:0,...(plan.steps[0].station?{harbor:plan.steps[0].station}:{})};
  if(fraction>=1)return {...copy(plan.final),door:0};
  const t=clamp(fraction)*plan.total;
  const s=plan.steps.find(a=>t<a.end)||plan.steps.at(-1);
@@ -105,7 +143,12 @@ export function sampleNative(plan,fraction){
  const q=ease(u), a=s.op.actor;
  const state=copy(s.from);
  const actor=state.actors[a];
+ if(s.station)state.harbor=sampleHarbor(s,u,ease);
  let door=0;
+ if(s.op.action==='blackout')state.failure=q;
+ if(s.op.action==='start_beacon'){state.insert=ease(u/.56);state.turn=u}
+ if(s.op.action==='evacuate')state.exitProgress=u;
+ if(s.op.action==='cruise')state.miles=s.from.miles+u*s.op.distance;
  if(s.op.action==='run_to'){actor.running=u<1;actor.approach=q}
  if(s.op.action==='enter_vehicle'){
   door=ease(u/.24)*(1-ease((u-.74)/.26));
@@ -121,8 +164,9 @@ export function sampleNative(plan,fraction){
  }
  if(s.op.action==='walk_away'){actor.walkProgress=q;actor.walking=true;}
  if(s.op.action==='drive_off'||s.op.action==='arrive_at'){
-  const move=s.op.action==='arrive_at'?1-(1-u)**2:q;
+  const move=s.op.action==='arrive_at'?1-(1-u)**2:plan.route?u*u:q;
   state.vehicleX+=move*(s.to.vehicleX-s.from.vehicleX);
+  if(plan.route)state.miles=(s.from.miles||0)+state.vehicleX-s.from.vehicleX;
  }
  sampleShop(s.op,actor,state,u,ease);
  return {...state,door};
@@ -135,7 +179,18 @@ export function compileNativeBeats(beats){
  for(const b of beats){
   if(!isNative(b)){previous=null;continue;}
   try{
-   const prev=!!previous?.road===(b.scene===ROAD_SCENE)?previous:null;
+   let prev=!!previous?.road===(b.scene===ROAD_SCENE)?previous:null;
+   // A standalone Short can start mid-route. Recompile validated commands
+   // only; never trust a serialized final state or add frames to the cut.
+   const history=b.params?.routeHistory;
+   if(history!==undefined){
+    if(b!==beats[0]||b.scene!==SCENE_ID||!b.params.continue||!Array.isArray(history)||!history.length||history.length>256)throw Error('Lịch sử tuyến không hợp lệ.');
+    for(const [i,p] of history.entries()){
+     if(p?.routeHistory||!!p?.continue!==(i>0))throw Error('Đứt chuỗi tuyến.');
+     prev=compileNative(p,prev);
+     if(!prev.route)throw Error('Chỉ nối tuyến xe đêm.');
+    }
+   }
    const plan=b.scene===ROAD_SCENE?compileRoad(b.params,prev):compileNative(b.params,prev);
    frames.set(b,{plan});previous=plan;
   }catch(e){

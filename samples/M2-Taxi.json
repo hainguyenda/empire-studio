@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "episode_id": "m2_night_run",
+    "title": "Night Shift · Last taxi",
+    "title_vi": "Chuyến taxi cuối",
+    "format": "long",
+    "chapter_card": "none",
+    "preview_subtitles": false,
+    "fps": 30
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "JSON acting test: taxi",
+      "title_vi": "Mẫu JSON · Taxi"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "The last taxi was still waiting at the curb. I ran as fast as I could. Rain soaked my jacket. The car was about to leave. One hand on the handle. I pulled the door open, ducked under the roof, and slid into the back seat. As soon as the door closed, the driver took off into the night.",
+      "text_vi": "Chiếc taxi cuối vẫn đợi bên đường. Tôi chạy đến. Mưa thấm qua áo khoác. Chiếc xe sắp rời đi. Tôi nắm tay cửa, kéo cửa mở, cúi đầu ngồi vào ghế sau. Cửa vừa đóng, bác tài liền lái xe đi.",
+      "params": {
+        "location": "city_block",
+        "vehicle": {
+          "id": "ride",
+          "model": "taxi"
+        },
+        "actors": {
+          "guest": {
+            "model": "mina",
+            "start": "curb"
+          },
+          "driver": {
+            "model": "noah",
+            "start": "driver"
+          }
+        },
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "run_to",
+            "target": "ride",
+            "weight": 2.5
+          },
+          {
+            "actor": "guest",
+            "action": "enter_vehicle",
+            "seat": "passenger",
+            "target": "ride",
+            "weight": 4
+          },
+          {
+            "actor": "driver",
+            "action": "drive_off",
+            "target": "ride",
+            "weight": 2
+          }
+        ],
+        "rig": "night",
+        "variant": "courier"
+      }
+    }
+  ]
+}

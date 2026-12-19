@@ -1,3 +1,4 @@
+import {shiftAction,shiftFrame} from './shift.mjs';
 import {isWorldBlocking,TRANSFERS} from './world-blocking.mjs';
 const ownerOk=o=>o==='hero'||o==='visitor'||o==='ground'||o==='none';
 export function initialBlocking(meta){
@@ -15,6 +16,7 @@ function contactAt(b){
  return .57;
 }
 export function advanceBlocking(prev,b){
+ if(shiftAction(b.params))return shiftFrame(prev,b);
  const p=b.params||{};
  if(!isWorldBlocking(p.blocking))return null;
  const before={owners:{...prev.owners}},after={owners:{...prev.owners}},x=TRANSFERS[p.blocking];

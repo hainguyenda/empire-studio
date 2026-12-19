@@ -1,0 +1,528 @@
+{
+ "meta": {
+  "language": "en",
+  "fps": 30,
+  "size": [
+   1920,
+   1080
+  ],
+  "preview_subtitles": false,
+  "title": "Key seventeen",
+  "episode_id": "short_m7_channel17_1_7",
+  "title_vi": "",
+  "format": "short",
+  "chapter_card": "none",
+  "routeAudio": true,
+  "survival": {
+   "stats": {
+    "stamina": {
+     "start": 100,
+     "max": 100
+    }
+   },
+   "items": {
+    "key17": 0
+   }
+  },
+  "short_id": "cut_m7_channel17_1_7",
+  "hook_text": "Why did I wake up with a stranger’s key?",
+  "end_text": "My key matched the beacon.",
+  "end_sub": "",
+  "cut_source": {
+   "episode_id": "m7_channel17",
+   "start": 1,
+   "end": 7
+  },
+  "blockingInitial": {
+   "owners": {}
+  },
+  "short_layout": "fit"
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "Key seventeen",
+   "title_vi": "Chìa khóa",
+   "index": 1
+  }
+ ],
+ "beats": [
+  {
+   "id": "ch01_s001",
+   "chapter": "ch01",
+   "scene": "world_coast_shop",
+   "text": "Thunder woke me on the diner bench. My night shift was already starting.",
+   "text_vi": "Tiếng sấm đánh thức tôi trên ghế. Ca đêm đã bắt đầu.",
+   "params": {
+    "rig": "night",
+    "actorName": "Sam",
+    "blocking": "wake_bench",
+    "object": "jacket",
+    "location": "diner",
+    "shot": "wide"
+   },
+   "anchors": [
+    {
+     "at": [
+      "woke",
+      1
+     ],
+     "event": "wake"
+    }
+   ],
+   "characters": []
+  },
+  {
+   "id": "ch01_s002",
+   "chapter": "ch01",
+   "scene": "world_coast_shop",
+   "text": "I reached for my red jacket, slipped both arms inside and pulled it tight.",
+   "text_vi": "Tôi với áo khoác đỏ, xỏ hai tay và kéo áo sát người.",
+   "params": {
+    "rig": "night",
+    "actorName": "Sam",
+    "blocking": "wear_jacket",
+    "object": "jacket",
+    "location": "diner",
+    "shot": "wide",
+    "contactCue": [
+     "jacket",
+     1
+    ]
+   },
+   "anchors": [
+    {
+     "at": [
+      "jacket",
+      1
+     ],
+     "event": "grip"
+    }
+   ],
+   "characters": []
+  },
+  {
+   "id": "ch01_s003",
+   "chapter": "ch01",
+   "scene": "world_coast_shop",
+   "text": "Then I spotted a key. I picked it up. Number seventeen.",
+   "text_vi": "Tôi thấy một chiếc chìa khóa. Tôi nhấc lên. Số mười bảy.",
+   "params": {
+    "rig": "night",
+    "actorName": "Sam",
+    "action": "pick",
+    "object": "key",
+    "prop": "key",
+    "location": "diner",
+    "shot": "wide",
+    "contactCue": [
+     "picked",
+     1
+    ]
+   },
+   "anchors": [
+    {
+     "at": [
+      "picked",
+      1
+     ],
+     "event": "grip"
+    }
+   ],
+   "survival": {
+    "items": {
+     "key17": 1
+    }
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "before": "key on counter",
+    "after": "key in courier hand"
+   },
+   "characters": []
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I ran for the last taxi. My red scarf caught the rain. I pulled the door open, slid inside and we raced toward the market.",
+   "text_vi": "Tôi chạy theo taxi cuối. Khăn đỏ ướt sũng. Tôi kéo cửa, ngồi vào xe rồi chúng tôi lao về chợ.",
+   "params": {
+    "location": "city_block",
+    "vehicle": {
+     "id": "ride",
+     "model": "taxi"
+    },
+    "actors": {
+     "guest": {
+      "model": "mina",
+      "start": "curb"
+     },
+     "driver": {
+      "model": "noah",
+      "start": "driver"
+     }
+    },
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "run_to",
+      "target": "ride",
+      "weight": 2.5
+     },
+     {
+      "actor": "guest",
+      "action": "enter_vehicle",
+      "seat": "passenger",
+      "target": "ride",
+      "weight": 4
+     },
+     {
+      "actor": "driver",
+      "action": "drive_off",
+      "target": "ride",
+      "weight": 2
+     }
+    ],
+    "rig": "night",
+    "variant": "courier",
+    "route": true,
+    "sequence": "fare",
+    "follow": true,
+    "crowd": [
+     {
+      "x": 284,
+      "model": "mina",
+      "action": "wave"
+     },
+     {
+      "x": 728,
+      "model": "linh",
+      "action": "point"
+     },
+     {
+      "x": 455,
+      "model": "noah",
+      "action": "walk"
+     },
+     {
+      "x": 650,
+      "model": "noah",
+      "action": "look"
+     }
+    ],
+    "key17": true,
+    "shot": "wide"
+   },
+   "survival": {
+    "delta": {
+     "stamina": -15
+    }
+   },
+   "id": "ch01_s004",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "door",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "Rain blurred the windows. The power was failing across town. The driver braked beside four people stranded at the market.",
+   "text_vi": "Mưa làm nhòe kính. Điện chập chờn khắp phố. Bác tài phanh cạnh bốn người mắc kẹt ở chợ.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "camera": "wide",
+    "actions": [
+     {
+      "actor": "driver",
+      "action": "cruise",
+      "target": "ride",
+      "distance": 1511,
+      "weight": 5
+     },
+     {
+      "actor": "driver",
+      "action": "arrive_at",
+      "target": "ride",
+      "location": "market_square",
+      "weight": 4
+     },
+     {
+      "actor": "driver",
+      "action": "hold",
+      "target": "ride",
+      "weight": 2.3
+     }
+    ],
+    "shot": "wide"
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "before": "taxi in transit",
+    "after": "taxi stopped at the market"
+   },
+   "id": "ch01_s005",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "braked",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "The driver stayed at the wheel. I pushed the heavy door open and stepped into the rain.",
+   "text_vi": "Bác tài ở lại. Tôi đẩy cửa bước xuống mưa.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "exit_vehicle",
+      "target": "ride",
+      "weight": 5
+     }
+    ],
+    "shot": "close"
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "before": "sheltering inside the taxi",
+    "after": "stepping out to help"
+   },
+   "id": "ch01_s006",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "door",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I walked toward the woman in blue. A red beacon stood beside her. Seventeen. The number on my key.",
+   "text_vi": "Tôi đến gần người áo xanh. Bên cạnh cô là đèn đỏ số mười bảy, trùng số trên chìa khóa.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "walk_away",
+      "target": "ride",
+      "weight": 4
+     },
+     {
+      "actor": "guest",
+      "action": "hold",
+      "target": "ride",
+      "weight": 2
+     }
+    ],
+    "shot": "wide"
+   },
+   "id": "ch01_s007",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "beside",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  }
+ ],
+ "initial_stats": {
+  "gold": 100,
+  "food": 30,
+  "army": 500,
+  "morale": 50
+ },
+ "cast": {},
+ "map": {
+  "home": "home",
+  "regions": {
+   "home": {
+    "label": "HOME",
+    "color": "#888",
+    "poly": [
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.35,
+      0.48
+     ]
+    ]
+   },
+   "north": {
+    "label": "NORTH",
+    "color": "#888",
+    "poly": [
+     [
+      0.22,
+      0.08
+     ],
+     [
+      0.78,
+      0.06
+     ],
+     [
+      0.8,
+      0.28
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.25,
+      0.3
+     ]
+    ]
+   },
+   "west": {
+    "label": "WEST",
+    "color": "#888",
+    "poly": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.25,
+      0.3
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.35,
+      0.48
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.3,
+      0.78
+     ],
+     [
+      0.08,
+      0.72
+     ]
+    ]
+   },
+   "south": {
+    "label": "SOUTH",
+    "color": "#888",
+    "poly": [
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.74,
+      0.62
+     ],
+     [
+      0.8,
+      0.86
+     ],
+     [
+      0.42,
+      0.92
+     ],
+     [
+      0.3,
+      0.78
+     ]
+    ]
+   }
+  },
+  "capitals": {
+   "home": [
+    0.49,
+    0.5
+   ],
+   "north": [
+    0.52,
+    0.18
+   ],
+   "west": [
+    0.18,
+    0.52
+   ],
+   "south": [
+    0.58,
+    0.78
+   ]
+  }
+ }
+}

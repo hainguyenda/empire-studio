@@ -1,0 +1,10 @@
+{
+ "meta":{"title":"Night Shift · The Last Key","episode_id":"night_shift_m1","language":"en","format":"long","fps":30,"chapter_card":"none","preview_subtitles":false},
+ "chapters":[{"id":"ch01","title":"Last call"}],
+ "cast":{},
+ "beats":[
+  {"id":"ch01_s001","chapter":"ch01","scene":"world_coast_shop","text":"Thunder woke me on the diner bench. My night shift was already starting.","text_vi":"Tiếng sấm đánh thức tôi trên ghế. Ca đêm đã bắt đầu.","params":{"rig":"night","actorName":"Sam","blocking":"wake_bench","object":"jacket","location":"diner","shot":"wide"},"anchors":[{"at":["woke",1],"event":"wake"}]},
+  {"id":"ch01_s002","chapter":"ch01","scene":"world_coast_shop","text":"I reached for my red jacket, slipped both arms inside and pulled it tight.","text_vi":"Tôi với áo khoác đỏ, xỏ hai tay và kéo áo sát người.","params":{"rig":"night","actorName":"Sam","blocking":"wear_jacket","object":"jacket","location":"diner","shot":"wide","contactCue":["jacket",1]},"anchors":[{"at":["jacket",1],"event":"grip"}]},
+  {"id":"ch01_s003","chapter":"ch01","scene":"world_coast_shop","text":"Then I spotted a key. I picked it up. Number seventeen.","text_vi":"Tôi thấy một chiếc chìa khóa. Tôi nhấc lên. Số mười bảy.","params":{"rig":"night","actorName":"Sam","action":"pick","object":"key","prop":"key","location":"diner","shot":"wide","contactCue":["picked",1]},"anchors":[{"at":["picked",1],"event":"grip"}]}
+ ]
+}

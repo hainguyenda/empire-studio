@@ -16,6 +16,8 @@ export const HUB_NAMES = {royal_zoom_call: "Họp Zoom 4 Đế Chế", empire_st
 
 export function validate(ep, tl, keys = null) {
   const B = tl.beats, R = [], fps = tl.fps, gate = (id, ok, warn, msg) => R.push({ id, s: ok ? 'PASS' : warn ? 'WARN' : 'FAIL', msg });
+  const missingShift=B.filter(b=>b.params?.rig==='night'&&b.blockingFrame?.missingCue);
+  if(missingShift.length)gate('Mốc cầm đạo cụ',false,false,missingShift.map(b=>b.id).join(', '));
   const keys17=B.filter(b=>['receive_key','open_locker'].includes(b.params?.blocking));
   if(keys17.length){
     const bad=keys17.filter(b=>!b.blockingFrame?.result||b.blockingFrame.missingCue);

@@ -1,3 +1,5 @@
+import {shiftAction} from '../../core/shift.mjs';
+import {drawShift} from './shift-actions.mjs';
 import {drawStoryDressing} from "./story-dressing.mjs";
 import {drawBlocking} from './blocking.mjs';
 import {actor,item} from './actor.mjs';
@@ -22,6 +24,7 @@ function stage(id,background,c,t,p,info){
  try{
  c.scale(2,2);c.lineJoin='round';c.lineCap='round';
  const g=tools(c),{rect,line,txt,oval,poly,grad,at,star}=g;
+ if(shiftAction(p))return drawShift(g,p,info);
  if(p.blocking && drawBlocking(g,id,p,t,info))return;
  const u=info.u,v=smooth(u),a=p.action,d=p.dir==='left'?-1:1;
  const [top,mid,low,road,bottom,accent]=palettes[id];

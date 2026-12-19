@@ -915,6 +915,7 @@ function updateProductionStatus(){
    +' · giọng '+voiced+'/'+EP.beats.length+' · '+issues+' cảnh báo dựng'+(SHORT()?'':' · '+shortCandidates(EP,t).length+' đoạn Short');
 }
 workflow.ontoggle=updateProductionStatus;
+const m1Demo=worldsDemo('V11.2','M1 · Ca đêm','samples/M1-Night-Shift.json','Sam tỉnh dậy, mặc áo và nhặt chìa khóa.');
 const demo17=worldsDemo('V11','Chìa khóa · Tủ 17','samples/key17.json','Mốc chạm theo từ nhận và mở.');
 const demo92=worldsDemo('V9.2','Tập mẫu tái sinh · Hành động thật','samples/OutOfTime-V9-Visual.json','Mẫu hành động thật: ghế, áo, thẻ, cửa, phong bì và đồng hồ. Mở 🌍 trên từng câu để đối chiếu.','preview96r2');
 const demo96=worldsDemo('V9.6','Tái Sinh 1986 · Bản dài 7 phút','samples/OutOfTime-V9.6-Long.json','Mẫu 96 câu: kiểm tra cảnh trước, sau đó tạo giọng Kokoro hoặc tách Short.','preview96r3');
@@ -965,7 +966,7 @@ const extras=document.createElement('details');
 extras.className='panel studio-drawer';
 extras.innerHTML='<summary>Mẫu cũ và cài đặt</summary><div class="studio-extra-buttons"></div>';
 const extrasButtons=extras.querySelector('.studio-extra-buttons');
-extrasButtons.append(demo17,demo92,demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
+extrasButtons.append(m1Demo,demo17,demo92,demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
 local6.querySelector('summary').textContent='Giọng đọc trên máy';
 extras.append(local6,panel75,top5);
 const castLibrary=document.createElement('details');
@@ -1416,5 +1417,5 @@ function sliceTrack(buf,start,end,fps){
     if(projKey(EP)!==key&&!await switchProject(loadProjects()[key]||ep))throw Error('Không đổi được dự án. Hãy lưu JSON hiện tại.');
     stop();$('seek').value=0;await loadPlayer();draw(0);
   }});
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=demo17.disabled=demo92.disabled=demo96.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=m1Demo.disabled=demo17.disabled=demo92.disabled=demo96.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

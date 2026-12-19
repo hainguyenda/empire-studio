@@ -1,30 +1,31 @@
 import {smooth,clamp} from './tools.mjs';
-import {solveRig,drawBody,palettes,ink,cream,blend,between,curve} from './character-rig.mjs';
+import {solveRig,ink,cream,blend,between,curve} from './character-rig.mjs';
 
-const standing=[449,286],upright=[449,191],left=[382,309],right=[511,310];
+import {drawBody,palettes} from './chibi-skin.mjs';
+const standing=[449,369],upright=[449,281],left=[386,343],right=[512,343];
 const hook=[569,217],tray=[628,299];
 export function shiftPose(p,u,at=.4,time=0){
  const stage=p.blocking||p.action, wake=stage==='wake_bench',wear=stage==='wear_jacket';
  const before=clamp(u/Math.max(at,.001)),after=clamp((u-at)/Math.max(.001,1-at));
  const beat=(a,b)=>smooth((u-a)/(b-a)),phase=(a,b)=>smooth((after-a)/(b-a));
  const variant=p.variant==='pilot'?'pilot':'courier';
- const pose={variant,feet:[[414,445],[485,445]],hip:standing,neck:upright,hands:[left,right],
+ const pose={time,variant,feet:[[414,445],[485,445]],hip:standing,neck:upright,hands:[left,right],
   tilt:0,look:1,emotion:'alert',blink:(time+1.14)%3.35<.1,yaw:1.48,coat:0};
  if(wake){
-  pose.hip=curve(u,[0,[369,351]],[.54,[369,351]],[.71,[416,341]],[.91,standing]);
-  pose.neck=curve(u,[0,[308,292]],[.16,[308,295]],[.36,[370,260]],[.5,[370,260]],[.69,[452,248]],[.92,upright]);
+  pose.hip=curve(u,[0,[426,386]],[.54,[426,386]],[.72,[443,381]],[.94,standing]);
+  pose.neck=curve(u,[0,[356,324]],[.16,[356,328]],[.36,[424,297]],[.5,[424,297]],[.69,[486,304]],[.92,upright]);
   pose.tilt=blend(-.71,.08,beat(.12,.34))+.18*beat(.57,.7)-.26*beat(.7,.92);
   pose.emotion=u<.15?'sleep':u<.39?'shock':'alert';
   pose.yaw=1.1*(1-beat(.15,.31))+1.48*beat(.41,.59);
-  pose.hands=[curve(u,[0,[284,356]],[.27,[308,349]],[.65,[308,349]],[.93,left]),
-    curve(u,[0,[404,341]],[.12,[404,341]],[.32,[415,253]],[.48,[420,254]],[.63,[492,315]],[.9,right])];
+  pose.hands=[curve(u,[0,[326,376]],[.27,[354,376]],[.54,[375,373]],[.67,[390,342]],[.93,left]),
+    curve(u,[0,[431,378]],[.12,[431,378]],[.32,[492,280]],[.48,[497,263]],[.68,[512,349]],[.94,right])];
  }else if(wear){
-  pose.yaw=1.48+1.89*(phase(.04,.39)-phase(.64,.94));
-  pose.neck=curve(u,[0,upright],[at,[476,204]],[at+(1-at)*.44,[440,200]],[1,upright]);
+  pose.yaw=1.48+1.66*(phase(.04,.39)-phase(.64,.94));
+  pose.neck=curve(u,[0,upright],[at,[469,281]],[at+(1-at)*.44,[448,281]],[1,upright]);
   pose.hands=[
-   curve(after,[0,left],[.24,[359,265]],[.47,[336,164]],[.63,[325,212]],[.88,left]),
+   curve(after,[0,left],[.24,[379,308]],[.47,[356,237]],[.63,[345,288]],[.88,left]),
    u<at?between(right,hook,smooth(before)):
-    curve(after,[0,hook],[.15,[551,142]],[.38,[514,148]],[.57,[551,223]],[.8,[475,236]],[1,right])
+    curve(after,[0,hook],[.15,[559,222]],[.38,[540,219]],[.57,[557,284]],[.8,[480,304]],[1,right])
   ];
   pose.coat=phase(.32,.68);
   pose.drape=phase(.09,.23)*(1-phase(.48,.65));
@@ -33,8 +34,9 @@ export function shiftPose(p,u,at=.4,time=0){
   pose.tilt=.12*Math.sin(after*2*Math.PI);
  }else{
   const bend=smooth(before)-phase(.05,.54);
-  pose.neck=[449+44*bend,191+18*bend];
-  pose.hands=[left,u<at?between(right,tray,smooth(before)):curve(after,[0,tray],[.11,[628,288]],[.38,[554,206]],[.6,[542,155]],[.87,[522,194]])];
+  pose.hip=[449+8*bend,369+8*bend];
+  pose.neck=[449+95*bend,281+39*bend];
+  pose.hands=[[386+77*bend,343-25*bend],u<at?between(right,tray,smooth(before)):curve(after,[0,tray],[.11,[628,290]],[.38,[577,274]],[.6,[568,238]],[.87,[567,258]])];
   pose.coat=1;pose.tilt=.25*bend-.12*phase(.27,.53);
   pose.yaw=1.48-1.48*phase(.59,.88);
   pose.emotion=after>.8?'smile':after>.38?'shock':'alert';
@@ -66,9 +68,9 @@ function depot(g,t,p){
  for(let i=-6;i<7;i++)line('#26192c',2,480+100*i,411,480+164*i,540);
  for(const y of [423,454,506])line('#241b34',3,0,y,960,y);
  rect(110,80,143,63,ink,10,'#fa706a',3);txt(alt?'GARAGE':'DINER',181,112,28,'#ff9980');
- rect(110,257,291,103,'#6a2b49',17,ink,6);
- for(let j=0;j<7;j++)line('#a8475d',6,129+j*41,271,129+j*41,344);
- rect(106,351,299,31,'#d46262',11,ink,5);rect(124,383,264,35,ink,6);
+ rect(110,275,329,128,'#6a2b49',17,ink,6);
+ for(let j=0;j<7;j++)line('#a8475d',6,129+j*47,294,129+j*47,384);
+ rect(106,386,338,26,'#d46262',11,ink,5);rect(124,412,306,17,ink,6);
  rect(538,315,271,22,'#cc744e',5,ink,5);rect(547,318,255,4,'#ffc082');
  rect(559,338,234,87,'#59293d',5,ink,5);rect(568,346,216,40,'#903e44',4,ink,3);
  rect(646,355,62,8,'#e4a865',3);line(ink,6,561,401,786,401);

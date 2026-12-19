@@ -1,4 +1,5 @@
-import {drawBody,face,palettes,solveRig,between,ink} from './character-rig.mjs';
+import {solveRig,between,ink} from './character-rig.mjs';
+import {drawBody,paintHead,palettes} from './chibi-skin.mjs';
 import {smooth,clamp} from './tools.mjs';
 export function nightStreet(g,t){
  const {rect,grad,poly,line,txt,oval}=g;
@@ -42,32 +43,31 @@ export function boardingState(plan,u,s){
 }
 // A stance remains at the centre of its step. Only the swing foot moves.
 export function stride(distance,side){
- const period=92,offset=side*period/2;
+ const period=316/6,offset=(1-side)*period/2;
  const phase=(distance+offset+period)%period;
  const base=distance-phase+period*.25;
  const lift=clamp((phase-period/2)/(period/2));
- return [base+period*smooth(lift),-15*Math.sin(Math.PI*lift)];
+ return [base+period*smooth(lift),-11*Math.sin(Math.PI*lift)];
 }
 export function taxiPose(x,a,b,time,variant,rise=0){
  const q=b.board,r=b.reach,progress=a.position==='curb'?(a.approach??0):1;
  const distance=(x-124-124)*progress;
  const run=smooth(progress*12)*(1-smooth((progress-.88)/.12));
  const sit=smooth((q-.38)/.59);
- const z=.32-.102*sit,phase=distance*Math.PI/46;
- const duck=22*b.door+13*Math.sin(q*Math.PI);
+ const unit=68/41,z=(.79-.416*sit)/unit,phase=distance*Math.PI*12/316;
  const root=124+distance+q*72,ground=454-q*48;
  const feet=[0,1].map(i=>{
   const [anchor,h]=stride(distance,i);
-  return between([i?28:-28,0],[(anchor-distance)/z,h/z],run);
+  return [(anchor-distance)/z,h/z];
  });
- const arm=96*Math.sin(phase)*run;
+ const arm=24*Math.sin(phase)*run;
  const grip=[(b.handle[0]-root)/z,(b.handle[1]-ground)/z];
- // Ease the neck into the seated face anchor before the window occludes the body.
- const neck=between([20*run+27*r+32*q,-251+duck/z+run*(18+8*Math.cos(phase*2))],
-  [(x-52-root)/z,(360-rise*.6-ground)/z+68],sit);
- const hip=[0,-148+duck*.68/z+12*run];
- const hands=[[-52-arm,-113+arm*.4],between([68+arm,-121-arm*.4],grip,r)];
- const rig=solveRig({hip,neck,feet,hands,coat:1,variant,yaw:1.48-.08*sit,tilt:run*.19+q*.18*(1-sit),look:1,emotion:'alert',blink:time%3.2<.1});
+ const lean=.19*run+.20*r+.32*q;
+ const pelvis=between([0,(-23+4*run+11*b.door+9*Math.sin(q*Math.PI))/z],
+  [(x-52-root)/z,(360-rise*.6-ground)/z+81*unit],sit);
+ const neck=[pelvis[0]+lean*(1-sit)*60,pelvis[1]-65];
+ const hands=[[-34-arm,neck[1]+49+arm*.43],between([40+arm,neck[1]+49-arm*.43],grip,r)];
+ const rig=solveRig({unit,time,hip:pelvis,neck,feet,hands,coat:1,variant,yaw:1.48-.08*sit,tilt:run*.19+q*.18*(1-sit),emotion:'alert',blink:time%3.2<.1});
  return {root,ground,z,rig,grip:rig.arms[1][2].map((v,i)=>v*z+(i?ground:root))};
 }
 export function outside(g,pose){
@@ -75,5 +75,5 @@ export function outside(g,pose){
  g.at(root,ground,z,0,()=>drawBody(g,rig,palettes[rig.variant]));
 }
 export function seated(g,x,y,variant){
- g.at(x,y,.218,0,()=>face(g,{neck:[0,68],yaw:1.4,emotion:'alert',tilt:0,variant,look:1},palettes[variant]));
+ paintHead(g,{head:[x,y],unit:.374,time:0,yaw:1.4,tilt:0,variant});
 }

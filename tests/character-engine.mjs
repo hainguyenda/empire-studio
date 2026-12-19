@@ -34,7 +34,7 @@ for(const sample of ['M1-Night-Shift','M1-Garage']){
     near(r.legs[0][2],[414,445]);near(r.legs[1][2],[485,445]);
     for(const [i,chain] of [...r.arms,...r.legs].entries()){
      near(chain[2],[...r.hands,...r.feet][i]);
-     for(let j=1;j<3;j++)assert.ok(Math.abs(Math.hypot(chain[j][0]-chain[j-1][0],chain[j][1]-chain[j-1][1])-(i<2?78:83))<1e-5);
+     for(let j=1;j<3;j++)assert.ok(Math.abs(Math.hypot(chain[j][0]-chain[j-1][0],chain[j][1]-chain[j-1][1])-(i<2?52.8:41.8))<1e-5);
     }
     if(b===wear){
      if(f<hit)near(r.jacket,[569,217]);

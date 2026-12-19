@@ -1,0 +1,1633 @@
+{
+ "meta": {
+  "episode_id": "m7_channel17",
+  "title": "Night Shift · Channel 17",
+  "title_vi": "Ca đêm · Kênh 17",
+  "format": "long",
+  "chapter_card": "none",
+  "preview_subtitles": false,
+  "fps": 30,
+  "routeAudio": true,
+  "survival": {
+   "stats": {
+    "stamina": {
+     "start": 100,
+     "max": 100
+    }
+   },
+   "items": {
+    "key17": 0
+   }
+  },
+  "shortCuts": [
+   {
+    "from": 1,
+    "to": 7,
+    "title": "Key seventeen",
+    "hook": "Why did I wake up with a stranger’s key?",
+    "payoff": "My key matched the beacon."
+   },
+   {
+    "from": 14,
+    "to": 20,
+    "title": "One bridge",
+    "hook": "The ambulance or the boat?",
+    "payoff": "The ambulance stopped halfway."
+   },
+   {
+    "from": 53,
+    "to": 59,
+    "title": "The last wave",
+    "hook": "Three children. One chance to cross.",
+    "payoff": "All three made it home."
+   }
+  ]
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "The key",
+   "title_vi": "Chìa khóa"
+  },
+  {
+   "id": "ch02",
+   "index": 2,
+   "title": "The ambulance",
+   "title_vi": "Xe cứu thương"
+  },
+  {
+   "id": "ch03",
+   "index": 3,
+   "title": "A road over water",
+   "title_vi": "Con đường trên mặt nước"
+  },
+  {
+   "id": "ch04",
+   "index": 4,
+   "title": "Channel 17",
+   "title_vi": "Kênh mười bảy"
+  },
+  {
+   "id": "ch05",
+   "index": 5,
+   "title": "Three aboard",
+   "title_vi": "Ba hành khách"
+  },
+  {
+   "id": "ch06",
+   "index": 6,
+   "title": "The return",
+   "title_vi": "Đường về"
+  }
+ ],
+ "beats": [
+  {
+   "id": "ch01_s001",
+   "chapter": "ch01",
+   "scene": "world_coast_shop",
+   "text": "Thunder woke me on the diner bench. My night shift was already starting.",
+   "text_vi": "Tiếng sấm đánh thức tôi trên ghế. Ca đêm đã bắt đầu.",
+   "params": {
+    "rig": "night",
+    "actorName": "Sam",
+    "blocking": "wake_bench",
+    "object": "jacket",
+    "location": "diner",
+    "shot": "wide"
+   },
+   "anchors": [
+    {
+     "at": [
+      "woke",
+      1
+     ],
+     "event": "wake"
+    }
+   ]
+  },
+  {
+   "id": "ch01_s002",
+   "chapter": "ch01",
+   "scene": "world_coast_shop",
+   "text": "I reached for my red jacket, slipped both arms inside and pulled it tight.",
+   "text_vi": "Tôi với áo khoác đỏ, xỏ hai tay và kéo áo sát người.",
+   "params": {
+    "rig": "night",
+    "actorName": "Sam",
+    "blocking": "wear_jacket",
+    "object": "jacket",
+    "location": "diner",
+    "shot": "wide",
+    "contactCue": [
+     "jacket",
+     1
+    ]
+   },
+   "anchors": [
+    {
+     "at": [
+      "jacket",
+      1
+     ],
+     "event": "grip"
+    }
+   ]
+  },
+  {
+   "id": "ch01_s003",
+   "chapter": "ch01",
+   "scene": "world_coast_shop",
+   "text": "Then I spotted a key. I picked it up. Number seventeen.",
+   "text_vi": "Tôi thấy một chiếc chìa khóa. Tôi nhấc lên. Số mười bảy.",
+   "params": {
+    "rig": "night",
+    "actorName": "Sam",
+    "action": "pick",
+    "object": "key",
+    "prop": "key",
+    "location": "diner",
+    "shot": "wide",
+    "contactCue": [
+     "picked",
+     1
+    ]
+   },
+   "anchors": [
+    {
+     "at": [
+      "picked",
+      1
+     ],
+     "event": "grip"
+    }
+   ],
+   "survival": {
+    "items": {
+     "key17": 1
+    }
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "before": "key on counter",
+    "after": "key in courier hand"
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I ran for the last taxi. My red scarf caught the rain. I pulled the door open, slid inside and we raced toward the market.",
+   "text_vi": "Tôi chạy theo taxi cuối. Khăn đỏ ướt sũng. Tôi kéo cửa, ngồi vào xe rồi chúng tôi lao về chợ.",
+   "params": {
+    "location": "city_block",
+    "vehicle": {
+     "id": "ride",
+     "model": "taxi"
+    },
+    "actors": {
+     "guest": {
+      "model": "mina",
+      "start": "curb"
+     },
+     "driver": {
+      "model": "noah",
+      "start": "driver"
+     }
+    },
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "run_to",
+      "target": "ride",
+      "weight": 2.5
+     },
+     {
+      "actor": "guest",
+      "action": "enter_vehicle",
+      "seat": "passenger",
+      "target": "ride",
+      "weight": 4
+     },
+     {
+      "actor": "driver",
+      "action": "drive_off",
+      "target": "ride",
+      "weight": 2
+     }
+    ],
+    "rig": "night",
+    "variant": "courier",
+    "route": true,
+    "sequence": "fare",
+    "follow": true,
+    "crowd": [
+     {
+      "x": 284,
+      "model": "mina",
+      "action": "wave"
+     },
+     {
+      "x": 728,
+      "model": "linh",
+      "action": "point"
+     },
+     {
+      "x": 455,
+      "model": "noah",
+      "action": "walk"
+     },
+     {
+      "x": 650,
+      "model": "noah",
+      "action": "look"
+     }
+    ],
+    "key17": true,
+    "shot": "wide"
+   },
+   "survival": {
+    "delta": {
+     "stamina": -15
+    }
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "Rain blurred the windows. The power was failing across town. The driver braked beside four people stranded at the market.",
+   "text_vi": "Mưa làm nhòe kính. Điện chập chờn khắp phố. Bác tài phanh cạnh bốn người mắc kẹt ở chợ.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "camera": "wide",
+    "actions": [
+     {
+      "actor": "driver",
+      "action": "cruise",
+      "target": "ride",
+      "distance": 1511,
+      "weight": 5
+     },
+     {
+      "actor": "driver",
+      "action": "arrive_at",
+      "target": "ride",
+      "location": "market_square",
+      "weight": 4
+     },
+     {
+      "actor": "driver",
+      "action": "hold",
+      "target": "ride",
+      "weight": 2.3
+     }
+    ],
+    "shot": "wide"
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "before": "taxi in transit",
+    "after": "taxi stopped at the market"
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "The driver stayed at the wheel. I pushed the heavy door open and stepped into the rain.",
+   "text_vi": "Bác tài ở lại. Tôi đẩy cửa bước xuống mưa.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "exit_vehicle",
+      "target": "ride",
+      "weight": 5
+     }
+    ],
+    "shot": "close"
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "before": "sheltering inside the taxi",
+    "after": "stepping out to help"
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I walked toward the woman in blue. A red beacon stood beside her. Seventeen. The number on my key.",
+   "text_vi": "Tôi đến gần người áo xanh. Bên cạnh cô là đèn đỏ số mười bảy, trùng số trên chìa khóa.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "walk_away",
+      "target": "ride",
+      "weight": 4
+     },
+     {
+      "actor": "guest",
+      "action": "hold",
+      "target": "ride",
+      "weight": 2
+     }
+    ],
+    "shot": "wide"
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "Every light went out at once. The water reached our feet. We had one way out.",
+   "text_vi": "Cả khu chợ tối om. Nước dâng đến chân. Chỉ còn một đường thoát.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "blackout",
+      "target": "ride",
+      "weight": 4
+     }
+    ],
+    "shot": "wide"
+   },
+   "narrativeEvent": {
+    "kind": "warning",
+    "before": "market lit",
+    "after": "blackout and rising water"
+   },
+   "survival": {
+    "delta": {
+     "stamina": -20
+    }
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I pushed the key into the emergency switch and turned it. A green arrow lit up the exit.",
+   "text_vi": "Tôi tra chìa rồi xoay công tắc. Mũi tên xanh chỉ lối thoát.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "start_beacon",
+      "target": "ride",
+      "weight": 4
+     }
+    ],
+    "shot": "insert"
+   },
+   "survival": {
+    "items": {
+     "key17": -1
+    },
+    "at": 0.56
+   }
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "One by one, four people reached the exit. I had lost my only key. But nobody was left behind.",
+   "text_vi": "Từng người một đến lối thoát. Tôi đã mất chiếc chìa duy nhất, nhưng không ai bị bỏ lại.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "evacuate",
+      "target": "ride",
+      "weight": 5
+     },
+     {
+      "actor": "guest",
+      "action": "hold",
+      "target": "ride",
+      "weight": 1
+     }
+    ],
+    "shot": "wide"
+   },
+   "narrativeEvent": {
+    "kind": "evacuation",
+    "before": "four stranded",
+    "after": "four evacuated"
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "The woman took us upstairs. I found a battery switch beside the window and brought the old harbor radio back to life.",
+   "text_vi": "Cô ấy đưa chúng tôi lên lầu. Tôi tìm công tắc ắc quy và bật đài cảng.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "medium",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "power",
+      "value": 1.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "The woman took us upstairs. I found a battery switch beside the window and brought the old harbor radio back to life."
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "A voice was reading street names on channel three. Each one ended with the same word. Flooded.",
+   "text_vi": "Kênh ba đọc tên các phố. Sau mỗi tên chỉ là một từ. Ngập.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "insert",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 3.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "A voice was reading street names on channel three. Each one ended with the same word. Flooded."
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "From the window I could still make out one dry road. It ran right across the harbor bridge.",
+   "text_vi": "Từ cửa sổ tôi còn nhìn ra một con đường khô. Nó băng qua cầu cảng.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "fog",
+      "value": 0.35
+     }
+    ]
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "An ambulance rolled out of the mist. Its driver was trying to get a patient to the hospital on the other side.",
+   "text_vi": "Một chiếc xe cứu thương hiện ra trong sương. Tài xế cần đưa bệnh nhân đến viện bên kia cầu.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "van",
+      "value": 117.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "An ambulance rolled out of the mist. Its driver was trying to get a patient to the hospital on the other side."
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "I found the driver on channel six. He wanted to know if I could keep the bridge down for just a minute.",
+   "text_vi": "Tôi tìm thấy bác tài ở kênh sáu. Bác hỏi liệu tôi có thể giữ cầu đóng một phút không.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 6.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I found the driver on channel six. He wanted to know if I could keep the bridge down for just a minute."
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "He stopped short of the first joint. Down below, the red boat was waiting for me to lift that same bridge.",
+   "text_vi": "Xe dừng trước khớp cầu. Dưới nước, tàu đỏ đợi tôi nâng chính cây cầu ấy.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "bridge",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "van",
+      "value": 271.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "He stopped short of the first joint. Down below, the red boat was waiting for me to lift that same bridge."
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "The pilot eased forward. He had heard a distress call from the pier and wanted permission to cross.",
+   "text_vi": "Tàu nhích tới. Thuyền trưởng vừa nghe báo nạn ở bến và xin đi qua.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "boat",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 238.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "The pilot eased forward. He had heard a distress call from the pier and wanted permission to cross."
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "I told him to wait. If I lifted the bridge now, the ambulance would have nowhere to turn around.",
+   "text_vi": "Tôi bảo ông chờ. Nếu nâng cầu bây giờ, xe cứu thương không có chỗ quay đầu.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "insert",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 12.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I told him to wait. If I lifted the bridge now, the ambulance would have nowhere to turn around."
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "I sounded the crossing signal. The ambulance had the road. The boat had to stay clear until I called again.",
+   "text_vi": "Tôi bật tín hiệu. Xe cứu thương được đi trước. Tàu phải đợi lệnh.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "medium",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "siren",
+      "value": 1.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I sounded the crossing signal. The ambulance had the road. The boat had to stay clear until I called again."
+   }
+  },
+  {
+   "chapter": "ch02",
+   "scene": "world_interaction",
+   "text": "The ambulance made it halfway across and stopped. A wave hit the concrete and the headlights disappeared in spray.",
+   "text_vi": "Xe đến giữa cầu rồi dừng lại. Sóng đập vào bê tông, bọt nước che đèn pha.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "bridge",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "van",
+      "value": 482.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "The ambulance made it halfway across and stopped. A wave hit the concrete and the headlights disappeared in spray."
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "world_interaction",
+   "text": "Water broke against both piers. The driver asked if the road was still there. He could not see past his hood.",
+   "text_vi": "Nước đập vào hai trụ cầu. Bác tài không nhìn thấy đường trước mũi xe.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "tide",
+      "value": 0.93
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "Water broke against both piers. The driver asked if the road was still there. He could not see past his hood."
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "world_interaction",
+   "text": "I reached for the lamp control. If I could show him the far railing, he could follow it home.",
+   "text_vi": "Tôi với nút đèn. Nếu thấy được lan can phía trước, bác có thể đi tiếp.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "beam",
+      "value": 0.8
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I reached for the lamp control. If I could show him the far railing, he could follow it home."
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "world_interaction",
+   "text": "For a moment the spray cleared. A stripe of yellow paint appeared on the far side of the bridge.",
+   "text_vi": "Bụi nước tan trong chốc lát. Vạch sơn vàng hiện ra phía bên kia.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "bridge",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "fog",
+      "value": 0.18
+     }
+    ]
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "world_interaction",
+   "text": "The ambulance moved again. Both rear wheels cleared the hinge and touched the fixed part of the road.",
+   "text_vi": "Xe tiếp tục chạy. Hai bánh sau đã qua bản lề, chạm mặt đường cố định.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "van",
+      "value": 728.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "The ambulance moved again. Both rear wheels cleared the hinge and touched the fixed part of the road."
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "world_interaction",
+   "text": "The driver called back. Our patient is awake, he said. She wants to know who turned the light on.",
+   "text_vi": "Bác tài báo bệnh nhân đã tỉnh. Cô ấy muốn biết ai vừa bật đèn.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "insert",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 6.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "The driver called back. Our patient is awake, he said. She wants to know who turned the light on."
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "world_interaction",
+   "text": "I watched the ambulance disappear toward the hospital. I had no idea what name to give him.",
+   "text_vi": "Tôi nhìn chiếc xe khuất về phía bệnh viện. Tôi không biết nên nói tên mình là gì.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "van",
+      "value": 1100.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "I watched the ambulance disappear toward the hospital. I had no idea what name to give him."
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "world_interaction",
+   "text": "When I killed the signal, I heard another sound. Three short knocks were coming through the harbor radio.",
+   "text_vi": "Tôi tắt tín hiệu và nghe ba tiếng gõ ngắn trên đài cảng.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "medium",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "siren",
+      "value": 0.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "When I killed the signal, I heard another sound. Three short knocks were coming through the harbor radio."
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "world_interaction",
+   "text": "I switched off the lamp to save the battery. The tapping kept coming, always in groups of three.",
+   "text_vi": "Tôi tắt đèn tiết kiệm điện. Tiếng gõ vẫn vang lên theo từng nhóm ba tiếng.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "beam",
+      "value": 0.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I switched off the lamp to save the battery. The tapping kept coming, always in groups of three."
+   }
+  },
+  {
+   "chapter": "ch03",
+   "scene": "world_interaction",
+   "text": "The boat had waited through the worst of the waves. Now the pilot wanted to know who was knocking.",
+   "text_vi": "Tàu đã vượt qua đợt sóng lớn nhất. Thuyền trưởng muốn biết ai đang gõ.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "boat",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "tide",
+      "value": 0.27
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "The boat had waited through the worst of the waves. Now the pilot wanted to know who was knocking."
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "world_interaction",
+   "text": "I tried the emergency channel first. All I heard was a steady hiss and my own breathing.",
+   "text_vi": "Tôi thử kênh khẩn cấp. Chỉ có tiếng rè và hơi thở của chính mình.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "insert",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 9.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I tried the emergency channel first. All I heard was a steady hiss and my own breathing."
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "world_interaction",
+   "text": "Beyond the window, fog swallowed the far pier. Three tiny silhouettes stood on the very edge of it.",
+   "text_vi": "Ngoài cửa sổ, sương nuốt dần bến xa. Ba bóng người đứng sát mép bến.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "fog",
+      "value": 0.65
+     }
+    ]
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "world_interaction",
+   "text": "Seventeen had opened the exit. I tried it again. This time, a child answered the radio.",
+   "text_vi": "Số mười bảy từng mở lối thoát. Tôi thử lại. Lần này một đứa trẻ trả lời.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 17.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "Seventeen had opened the exit. I tried it again. This time, a child answered the radio."
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "world_interaction",
+   "text": "We can see your lamp, she said. I swung the beam across the water until it found them.",
+   "text_vi": "Cô bé nói đã thấy đèn. Tôi quét ánh sáng qua mặt nước cho tới khi tìm được họ.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "beam",
+      "value": 1.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "We can see your lamp, she said. I swung the beam across the water until it found them."
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "world_interaction",
+   "text": "I sounded the alarm. A little red boat below the tower flashed its light in reply.",
+   "text_vi": "Tôi kéo còi báo động. Chiếc tàu đỏ bên dưới nháy đèn đáp lại.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "medium",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "siren",
+      "value": 1.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I sounded the alarm. A little red boat below the tower flashed its light in reply."
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "world_interaction",
+   "text": "The boat pulled away from shore but the bridge was down. The pilot could not get underneath it.",
+   "text_vi": "Tàu rời bờ nhưng cầu chưa nâng. Thuyền trưởng không thể đi qua.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 312.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "The boat pulled away from shore but the bridge was down. The pilot could not get underneath it."
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "world_interaction",
+   "text": "I pressed the lift button. Halfway up, the old motor stalled and the radio went quiet.",
+   "text_vi": "Tôi nhấn nút nâng. Đi được nửa đường thì động cơ kẹt và radio im bặt.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "bridge",
+      "value": 0.48
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I pressed the lift button. Halfway up, the old motor stalled and the radio went quiet."
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "world_interaction",
+   "text": "The siren and bridge shared a battery. I cut the alarm and tried the lift again.",
+   "text_vi": "Còi và cầu dùng chung ắc quy. Tôi tắt còi rồi thử nâng lại.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "insert",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "siren",
+      "value": 0.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "The siren and bridge shared a battery. I cut the alarm and tried the lift again."
+   }
+  },
+  {
+   "chapter": "ch04",
+   "scene": "world_interaction",
+   "text": "The two leaves climbed clear of the mast. Now the pilot had a way through to the children.",
+   "text_vi": "Hai nhịp cầu nâng quá cột buồm. Thuyền trưởng đã có đường đến bọn trẻ.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "bridge",
+      "value": 1.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "The two leaves climbed clear of the mast. Now the pilot had a way through to the children."
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "world_interaction",
+   "text": "The little boat slipped through the gap. I counted three people on the pier, but only two were waving.",
+   "text_vi": "Tàu luồn qua khe cầu. Tôi đếm ba người trên bến, chỉ hai người vẫy tay.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 614.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "The little boat slipped through the gap. I counted three people on the pier, but only two were waving."
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "world_interaction",
+   "text": "I called the pilot directly. Check the end of the pier. Someone is standing behind the others.",
+   "text_vi": "Tôi gọi riêng thuyền trưởng. Hãy kiểm tra cuối bến, có người đứng phía sau.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "insert",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 18.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I called the pilot directly. Check the end of the pier. Someone is standing behind the others."
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "world_interaction",
+   "text": "He coasted alongside the pier and held the boat against the current while the first two climbed aboard.",
+   "text_vi": "Ông ghé sát bến, giữ tàu ngược dòng để đón người.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 793.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "He coasted alongside the pier and held the boat against the current while the first two climbed aboard."
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "world_interaction",
+   "text": "Two heads appeared above the railing. A third shadow stayed on the dock. We were still missing one.",
+   "text_vi": "Hai cái đầu ló lên trên lan can. Vẫn còn một bóng người trên bến.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "rescue",
+      "value": 0.67
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "Two heads appeared above the railing. A third shadow stayed on the dock. We were still missing one."
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "world_interaction",
+   "text": "I switched back to seventeen. The girl whispered that her brother could not hear the pilot calling.",
+   "text_vi": "Tôi chuyển về kênh mười bảy. Cô bé thì thầm rằng em trai không nghe tiếng gọi.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 17.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I switched back to seventeen. The girl whispered that her brother could not hear the pilot calling."
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "world_interaction",
+   "text": "So I moved the light instead. A narrow beam pointed the way from the dock to the boat.",
+   "text_vi": "Tôi đổi hướng đèn. Một dải sáng hẹp chỉ đường từ bến xuống tàu.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "medium",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "beam",
+      "value": 0.45
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "So I moved the light instead. A narrow beam pointed the way from the dock to the boat."
+   }
+  },
+  {
+   "chapter": "ch05",
+   "scene": "world_interaction",
+   "text": "At last he stepped aboard. Three passengers, three faces. This time I counted them twice.",
+   "text_vi": "Cuối cùng cậu bé lên tàu. Ba hành khách, ba gương mặt. Lần này tôi đếm hai lần.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "rescue",
+      "value": 1.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "At last he stepped aboard. Three passengers, three faces. This time I counted them twice."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "Before the boat could turn, the fog closed in again. I could barely see the outline of the bridge.",
+   "text_vi": "Trước khi tàu quay đầu, sương mù lại kéo đến. Tôi gần như không thấy cầu.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "fog",
+      "value": 0.9
+     }
+    ]
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "I called the pilot. He had three children aboard, a compass, and enough fuel for one crossing.",
+   "text_vi": "Thuyền trưởng báo có ba đứa trẻ, một la bàn và nhiên liệu cho một lượt đi.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "insert",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 18.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I called the pilot. He had three children aboard, a compass, and enough fuel for one crossing."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "He steered away from the pier at walking speed. Behind him, the last light on the dock went out.",
+   "text_vi": "Tàu rời bến rất chậm. Sau lưng họ, ánh sáng cuối cùng vụt tắt.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "boat",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 662.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "He steered away from the pier at walking speed. Behind him, the last light on the dock went out."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "The pilot could see a glow but could not tell which side it came from. I opened the beam all the way.",
+   "text_vi": "Ông thấy ánh sáng nhưng chưa biết từ hướng nào. Tôi mở hết chùm đèn.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "beam",
+      "value": 1.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "The pilot could see a glow but could not tell which side it came from. I opened the beam all the way."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "Another swell rolled under the bridge. The little boat needed to cross between waves or drift into the pilings.",
+   "text_vi": "Một đợt sóng khác cuộn dưới cầu. Tàu phải qua giữa hai đợt sóng để tránh trụ cầu.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "bridge",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "tide",
+      "value": 0.82
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "Another swell rolled under the bridge. The little boat needed to cross between waves or drift into the pilings."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "The pilot held just outside the gap. The youngest child counted the waves aloud over the radio.",
+   "text_vi": "Thuyền trưởng chờ ngoài khoảng trống. Em nhỏ nhất đếm từng đợt sóng qua radio.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "boat",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 581.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "The pilot held just outside the gap. The youngest child counted the waves aloud over the radio."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "I went back to the children's channel. On the third wave we would all count down together.",
+   "text_vi": "Tôi trở lại kênh của bọn trẻ. Đến đợt sóng thứ ba, tất cả sẽ đếm ngược.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "medium",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "channel",
+      "value": 17.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I went back to the children's channel. On the third wave we would all count down together."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "Three. Two. One. The water flattened into a dark sheet. I shouted for the pilot to go.",
+   "text_vi": "Ba. Hai. Một. Mặt nước phẳng lại. Tôi gọi thuyền trưởng đi ngay.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "tide",
+      "value": 0.04
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "Three. Two. One. The water flattened into a dark sheet. I shouted for the pilot to go."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "He cleared the opening with room to spare. I kept my hands away from the bridge controls until I saw his wake.",
+   "text_vi": "Ông đã qua cầu an toàn. Tôi tránh xa nút hạ cầu cho đến khi thấy vệt sóng phía sau.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "bridge",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 324.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "He cleared the opening with room to spare. I kept my hands away from the bridge controls until I saw his wake."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "As the fog lifted, the children could see the tower. They were all looking up at the same window.",
+   "text_vi": "Sương tan. Lũ trẻ nhìn thấy tháp và cùng ngước lên một cửa sổ.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "boat",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "fog",
+      "value": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "I kept the bridge open until the boat had crossed back to our side of the harbor.",
+   "text_vi": "Tôi giữ cầu mở đến khi tàu về tới bờ bên này.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 171.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "I kept the bridge open until the boat had crossed back to our side of the harbor."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "They stepped onto dry ground together. The child turned back to wave at the tower window.",
+   "text_vi": "Họ cùng bước lên đất khô. Cô bé quay lại vẫy tay về phía cửa sổ trạm.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "rescue",
+      "value": 0.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "They stepped onto dry ground together. The child turned back to wave at the tower window."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "I lowered the bridge. Only then did I let go of the button and breathe again.",
+   "text_vi": "Tôi hạ cầu. Đến lúc ấy tôi mới buông nút và thở phào.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "bridge",
+      "value": 0.0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I lowered the bridge. Only then did I let go of the button and breathe again."
+   }
+  },
+  {
+   "chapter": "ch06",
+   "scene": "world_interaction",
+   "text": "As the sun rose, seven people were safe. My first night as a courier was finally over.",
+   "text_vi": "Mặt trời lên, bảy người đã an toàn. Ca giao hàng đêm đầu tiên của tôi kết thúc.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "dawn",
+      "value": 1.0
+     }
+    ]
+   }
+  }
+ ]
+}

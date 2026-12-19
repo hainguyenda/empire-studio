@@ -1,3 +1,4 @@
+import {harborStep,sampleHarbor} from './harbor.mjs';
 import {ROAD_SCENE,compileRoad} from './native-road.mjs';
 import {initialNativeShop,SHOP_CAMERAS,shopStep,sampleShop} from './native-shop.mjs';
 // Pure fixed-order scene state. No clock, media, or DOM dependency: seek and export agree.
@@ -82,9 +83,14 @@ export function compileNative(p,previous=null){
    location=op.location;state={...state,location,vehicleStatus:'arriving',vehicleX:VEHICLE_X.offLeft};
   }
   const from=state,to=copy(from), a=to.actors[op.actor];
+  let station;
   const handled=shopStep(op,a,to,bad);
   if(!handled&&op.target!==vehicleId)bad('Hành động xe cần đúng mã xe.');
-  if(handled){}else if(op.action==='run_to'){
+  if(from.harbor&&op.action!=='dispatch')bad('Không thể đổi cảnh khi trạm đang hoạt động.');
+  if(op.action==='dispatch'){
+   if(!route||!from.safe||a.position!=='walked_away'||durations.length!==1)bad('Điều phối cần nối sau khi sơ tán xong.');
+   station=harborStep(op,from,to,bad);
+  }else if(handled){}else if(op.action==='run_to'){
    if(a.position!=='curb'||to.vehicleStatus!=='parked')bad('Chỉ chạy tới xe đang đỗ từ lề đường.');
    a.position='door';
   }else if(op.action==='enter_vehicle'){
@@ -121,7 +127,7 @@ export function compileNative(p,previous=null){
    }
   }else if(op.action!=='hold')bad('Chưa hỗ trợ hành động '+String(op.action).slice(0,48)+'.');
   if(route&&['arrive_at','drive_off'].includes(op.action))to.miles=(from.miles||0)+to.vehicleX-from.vehicleX;
-  state=to; const start=total; total+=w; return {op,start,end:total,from,to};
+  state=to; const start=total; total+=w; return {op,start,end:total,from,to,...(station?{station}:{})};
  });
 
 
@@ -129,7 +135,7 @@ export function compileNative(p,previous=null){
  return {steps,total,initial,final:state,location,vehicle,vehicleId,sequence,camera,route,follow,crowd,variant:carry?previous.variant:p.variant};
 }
 export function sampleNative(plan,fraction){
- if(fraction<=0)return {...copy(plan.initial),door:0};
+ if(fraction<=0)return {...copy(plan.initial),door:0,...(plan.steps[0].station?{harbor:plan.steps[0].station}:{})};
  if(fraction>=1)return {...copy(plan.final),door:0};
  const t=clamp(fraction)*plan.total;
  const s=plan.steps.find(a=>t<a.end)||plan.steps.at(-1);
@@ -137,6 +143,7 @@ export function sampleNative(plan,fraction){
  const q=ease(u), a=s.op.actor;
  const state=copy(s.from);
  const actor=state.actors[a];
+ if(s.station)state.harbor=sampleHarbor(s,u,ease);
  let door=0;
  if(s.op.action==='blackout')state.failure=q;
  if(s.op.action==='start_beacon'){state.insert=ease(u/.56);state.turn=u}
@@ -172,7 +179,18 @@ export function compileNativeBeats(beats){
  for(const b of beats){
   if(!isNative(b)){previous=null;continue;}
   try{
-   const prev=!!previous?.road===(b.scene===ROAD_SCENE)?previous:null;
+   let prev=!!previous?.road===(b.scene===ROAD_SCENE)?previous:null;
+   // A standalone Short can start mid-route. Recompile validated commands
+   // only; never trust a serialized final state or add frames to the cut.
+   const history=b.params?.routeHistory;
+   if(history!==undefined){
+    if(b!==beats[0]||b.scene!==SCENE_ID||!b.params.continue||!Array.isArray(history)||!history.length||history.length>256)throw Error('Lịch sử tuyến không hợp lệ.');
+    for(const [i,p] of history.entries()){
+     if(p?.routeHistory||!!p?.continue!==(i>0))throw Error('Đứt chuỗi tuyến.');
+     prev=compileNative(p,prev);
+     if(!prev.route)throw Error('Chỉ nối tuyến xe đêm.');
+    }
+   }
    const plan=b.scene===ROAD_SCENE?compileRoad(b.params,prev):compileNative(b.params,prev);
    frames.set(b,{plan});previous=plan;
   }catch(e){

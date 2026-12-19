@@ -1,0 +1,1275 @@
+{
+ "meta": {
+  "language": "en",
+  "fps": 30,
+  "size": [
+   1920,
+   1080
+  ],
+  "preview_subtitles": false,
+  "title": "The last wave",
+  "episode_id": "short_m7_channel17_53_59",
+  "title_vi": "",
+  "format": "short",
+  "chapter_card": "none",
+  "routeAudio": true,
+  "survival": {
+   "stats": {
+    "stamina": {
+     "start": 65,
+     "max": 100
+    }
+   },
+   "items": {
+    "key17": 0
+   }
+  },
+  "short_id": "cut_m7_channel17_53_59",
+  "hook_text": "Three children. One chance to cross.",
+  "end_text": "All three made it home.",
+  "end_sub": "",
+  "cut_source": {
+   "episode_id": "m7_channel17",
+   "start": 53,
+   "end": 59
+  },
+  "short_layout": "fit"
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "index": 1,
+   "title": "The last wave",
+   "title_vi": "Đường về"
+  }
+ ],
+ "beats": [
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "Three. Two. One. The water flattened into a dark sheet. I shouted for the pilot to go.",
+   "text_vi": "Ba. Hai. Một. Mặt nước phẳng lại. Tôi gọi thuyền trưởng đi ngay.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "tide",
+      "value": 0.04
+     }
+    ],
+    "routeHistory": [
+     {
+      "location": "city_block",
+      "vehicle": {
+       "id": "ride",
+       "model": "taxi"
+      },
+      "actors": {
+       "guest": {
+        "model": "mina",
+        "start": "curb"
+       },
+       "driver": {
+        "model": "noah",
+        "start": "driver"
+       }
+      },
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "run_to",
+        "target": "ride",
+        "weight": 2.5
+       },
+       {
+        "actor": "guest",
+        "action": "enter_vehicle",
+        "seat": "passenger",
+        "target": "ride",
+        "weight": 4
+       },
+       {
+        "actor": "driver",
+        "action": "drive_off",
+        "target": "ride",
+        "weight": 2
+       }
+      ],
+      "rig": "night",
+      "variant": "courier",
+      "route": true,
+      "sequence": "fare",
+      "follow": true,
+      "crowd": [
+       {
+        "x": 284,
+        "model": "mina",
+        "action": "wave"
+       },
+       {
+        "x": 728,
+        "model": "linh",
+        "action": "point"
+       },
+       {
+        "x": 455,
+        "model": "noah",
+        "action": "walk"
+       },
+       {
+        "x": 650,
+        "model": "noah",
+        "action": "look"
+       }
+      ],
+      "key17": true,
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "camera": "wide",
+      "actions": [
+       {
+        "actor": "driver",
+        "action": "cruise",
+        "target": "ride",
+        "distance": 1511,
+        "weight": 5
+       },
+       {
+        "actor": "driver",
+        "action": "arrive_at",
+        "target": "ride",
+        "location": "market_square",
+        "weight": 4
+       },
+       {
+        "actor": "driver",
+        "action": "hold",
+        "target": "ride",
+        "weight": 2.3
+       }
+      ],
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "exit_vehicle",
+        "target": "ride",
+        "weight": 5
+       }
+      ],
+      "shot": "close"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "walk_away",
+        "target": "ride",
+        "weight": 4
+       },
+       {
+        "actor": "guest",
+        "action": "hold",
+        "target": "ride",
+        "weight": 2
+       }
+      ],
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "blackout",
+        "target": "ride",
+        "weight": 4
+       }
+      ],
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "start_beacon",
+        "target": "ride",
+        "weight": 4
+       }
+      ],
+      "shot": "insert"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "evacuate",
+        "target": "ride",
+        "weight": 5
+       },
+       {
+        "actor": "guest",
+        "action": "hold",
+        "target": "ride",
+        "weight": 1
+       }
+      ],
+      "shot": "wide"
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "medium",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "power",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "insert",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 3
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "fog",
+        "value": 0.35
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "van",
+        "value": 117
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "close",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 6
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "bridge",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "van",
+        "value": 271
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "boat",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "boat",
+        "value": 238
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "insert",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 12
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "medium",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "siren",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "bridge",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "van",
+        "value": 482
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "tide",
+        "value": 0.93
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "close",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "beam",
+        "value": 0.8
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "bridge",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "fog",
+        "value": 0.18
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "van",
+        "value": 728
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "insert",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 6
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "van",
+        "value": 1100
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "medium",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "siren",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "close",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "beam",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "boat",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "tide",
+        "value": 0.27
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "insert",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 9
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "fog",
+        "value": 0.65
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "close",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 17
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "beam",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "medium",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "siren",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "boat",
+        "value": 312
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "close",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "bridge",
+        "value": 0.48
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "insert",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "siren",
+        "value": 0
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "bridge",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "boat",
+        "value": 614
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "insert",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 18
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "boat",
+        "value": 793
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "rescue",
+        "value": 0.67
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "close",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 17
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "medium",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "beam",
+        "value": 0.45
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "rescue",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "wide",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "fog",
+        "value": 0.9
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "insert",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 18
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "boat",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "boat",
+        "value": 662
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "close",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "beam",
+        "value": 1
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "bridge",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "tide",
+        "value": 0.82
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "boat",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "boat",
+        "value": 581
+       }
+      ]
+     },
+     {
+      "sequence": "fare",
+      "continue": true,
+      "rig": "night",
+      "shot": "medium",
+      "actions": [
+       {
+        "actor": "guest",
+        "action": "dispatch",
+        "target": "ride",
+        "control": "channel",
+        "value": 17
+       }
+      ]
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "Three. Two. One. The water flattened into a dark sheet. I shouted for the pilot to go."
+   },
+   "id": "ch01_s001",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "i",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "He cleared the opening with room to spare. I kept my hands away from the bridge controls until I saw his wake.",
+   "text_vi": "Ông đã qua cầu an toàn. Tôi tránh xa nút hạ cầu cho đến khi thấy vệt sóng phía sau.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "bridge",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 324
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "He cleared the opening with room to spare. I kept my hands away from the bridge controls until I saw his wake."
+   },
+   "id": "ch01_s002",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "from",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "As the fog lifted, the children could see the tower. They were all looking up at the same window.",
+   "text_vi": "Sương tan. Lũ trẻ nhìn thấy tháp và cùng ngước lên một cửa sổ.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "boat",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "fog",
+      "value": 0.05
+     }
+    ]
+   },
+   "id": "ch01_s003",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "were",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I kept the bridge open until the boat had crossed back to our side of the harbor.",
+   "text_vi": "Tôi giữ cầu mở đến khi tàu về tới bờ bên này.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "boat",
+      "value": 171
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "I kept the bridge open until the boat had crossed back to our side of the harbor."
+   },
+   "id": "ch01_s004",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "back",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "They stepped onto dry ground together. The child turned back to wave at the tower window.",
+   "text_vi": "Họ cùng bước lên đất khô. Cô bé quay lại vẫy tay về phía cửa sổ trạm.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "rescue",
+      "value": 0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "outcome",
+    "evidence": "They stepped onto dry ground together. The child turned back to wave at the tower window."
+   },
+   "id": "ch01_s005",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "back",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "I lowered the bridge. Only then did I let go of the button and breathe again.",
+   "text_vi": "Tôi hạ cầu. Đến lúc ấy tôi mới buông nút và thở phào.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "close",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "bridge",
+      "value": 0
+     }
+    ]
+   },
+   "narrativeEvent": {
+    "kind": "decision",
+    "evidence": "I lowered the bridge. Only then did I let go of the button and breathe again."
+   },
+   "id": "ch01_s006",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "go",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  },
+  {
+   "chapter": "ch01",
+   "scene": "world_interaction",
+   "text": "As the sun rose, seven people were safe. My first night as a courier was finally over.",
+   "text_vi": "Mặt trời lên, bảy người đã an toàn. Ca giao hàng đêm đầu tiên của tôi kết thúc.",
+   "params": {
+    "sequence": "fare",
+    "continue": true,
+    "rig": "night",
+    "shot": "wide",
+    "actions": [
+     {
+      "actor": "guest",
+      "action": "dispatch",
+      "target": "ride",
+      "control": "dawn",
+      "value": 1
+     }
+    ]
+   },
+   "id": "ch01_s007",
+   "characters": [],
+   "anchors": [
+    {
+     "at": [
+      "night",
+      1
+     ],
+     "event": "punch",
+     "auto": true
+    }
+   ]
+  }
+ ],
+ "initial_stats": {
+  "gold": 100,
+  "food": 30,
+  "army": 500,
+  "morale": 50
+ },
+ "cast": {},
+ "map": {
+  "home": "home",
+  "regions": {
+   "home": {
+    "label": "HOME",
+    "color": "#888",
+    "poly": [
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.35,
+      0.48
+     ]
+    ]
+   },
+   "north": {
+    "label": "NORTH",
+    "color": "#888",
+    "poly": [
+     [
+      0.22,
+      0.08
+     ],
+     [
+      0.78,
+      0.06
+     ],
+     [
+      0.8,
+      0.28
+     ],
+     [
+      0.61,
+      0.42
+     ],
+     [
+      0.52,
+      0.34
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.25,
+      0.3
+     ]
+    ]
+   },
+   "west": {
+    "label": "WEST",
+    "color": "#888",
+    "poly": [
+     [
+      0.06,
+      0.3
+     ],
+     [
+      0.25,
+      0.3
+     ],
+     [
+      0.4,
+      0.38
+     ],
+     [
+      0.35,
+      0.48
+     ],
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.3,
+      0.78
+     ],
+     [
+      0.08,
+      0.72
+     ]
+    ]
+   },
+   "south": {
+    "label": "SOUTH",
+    "color": "#888",
+    "poly": [
+     [
+      0.39,
+      0.6
+     ],
+     [
+      0.5,
+      0.66
+     ],
+     [
+      0.6,
+      0.58
+     ],
+     [
+      0.74,
+      0.62
+     ],
+     [
+      0.8,
+      0.86
+     ],
+     [
+      0.42,
+      0.92
+     ],
+     [
+      0.3,
+      0.78
+     ]
+    ]
+   }
+  },
+  "capitals": {
+   "home": [
+    0.49,
+    0.5
+   ],
+   "north": [
+    0.52,
+    0.18
+   ],
+   "west": [
+    0.18,
+    0.52
+   ],
+   "south": [
+    0.58,
+    0.78
+   ]
+  }
+ }
+}

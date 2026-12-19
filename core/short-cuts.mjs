@@ -128,6 +128,20 @@ export function makeShortProject(ep, candidate, titles={}, timeline){
  const beforeCut=timeline?.beats?.some(beat=>beat.id===slice[0].id)?timeline:bake(ep);
  const sourceBeat=beforeCut.beats.find(beat=>beat.id===slice[0].id);
  const owners=beforeCut.beats.find(beat=>ids.has(beat.id)&&beat.blockingFrame)?.blockingFrame.before.owners;
+ if(sourceBeat?.nativeSceneFrame?.plan?.route&&slice[0].params?.continue){
+  const history=[];
+  for(let i=a-1;i>=0;i--){
+   const prior=ep.beats[i];
+   if(prior.scene!=='world_interaction'||prior.footage!=null)break;
+   const p=structuredClone(prior.params);
+   const prefix=p.routeHistory; delete p.routeHistory;
+   history.unshift(p);
+   if(prefix){history.unshift(...prefix);break}
+   if(!p.continue)break;
+  }
+  if(history.length)copy.beats[0].params.routeHistory=history;
+  if(!copy.beats[0].params.routeHistory||copy.beats[0].params.routeHistory.length>256)throw Error('Không đủ lịch sử tuyến để cắt Short.');
+ }
  if(owners)copy.meta.blockingInitial={...copy.meta.blockingInitial,owners:{...owners}};
  if(copy.meta.survival && sourceBeat?.survivalFrame){
   const before=sourceBeat.survivalFrame.before;

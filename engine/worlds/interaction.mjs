@@ -1,3 +1,4 @@
+import {harbor} from './harbor.mjs';
 import {panel,flood,rescuePose} from './market-rescue.mjs';
 import {smooth} from './tools.mjs';
 import {routeFrame,boulevard} from './rain-route.mjs';
@@ -81,6 +82,7 @@ function render(ctx,t,p,info){
  ctx.save();
  try{
  ctx.scale(2,2);
+ if(s.harbor)return harbor(g,s.harbor,time,p.shot);
  const sh=s.shop,lead=sh&&s.actors[sh.lead];
  if(sh&&drawShopInsert(g,s,plan.camera,info.u))return;
  if(sh&&['shop_inside','note_insert'].includes(plan.camera)){drawInterior(g,s,plan.camera,t,info.u);return;}

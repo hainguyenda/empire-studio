@@ -70,6 +70,7 @@ function render(ctx,t,p,info){
  const x=ride?ride.x:s.vehicleX;
  const night=p.rig==='night'&&!s.shop&&plan.steps.every(step=>['run_to','enter_vehicle','drive_off'].includes(step.op.action));
  const boarding=(ride||night)&&boardingState(plan,info.u,s);
+ const boardingShot=boarding&&!boarding.exit;
  const variant=(plan.variant??p.variant)==='pilot'?'pilot':'courier';
  const door=boarding?boarding.door:s.door;
  const time=info.frame/info.fps;
@@ -87,12 +88,21 @@ function render(ctx,t,p,info){
   ctx.translate(480,270);ctx.scale(1.68,1.68);ctx.translate(-538,-344);
  }
  if(ride?.follow){
-  const scale=boarding?1.43:1.82;
-  ctx.translate(480,270);ctx.scale(scale,scale);ctx.translate(boarding?-410:-510,boarding?-330:-357);
+  const scale=boardingShot?1.43:plan.crowd?1.68:1.82;
+  ctx.translate(480,270);ctx.scale(scale,scale);ctx.translate(boardingShot?-410:-510,boardingShot?-330:-357);
   boulevard(g,ride,time,s.location==='market_square');
   if(s.location==='market_square'){
-   const mx=302+.72*(plan.final.miles-ride.distance);
-   actor(g,{...PEOPLE.mina,action:'look',outfit:'coast'},time,info.u,mx,403,.58,1,'civilian');
+   const travel=.72*(plan.final.miles-ride.distance);
+   const people=plan.crowd??[{model:'mina',action:'look',x:302}];
+   for(const [i,n] of people.entries()){
+    const walk=n.action==='walk',phase=time+i*.74;
+    const dx=walk?53*Math.sin(phase*.62):0;
+    const direction=walk?Math.sign(Math.cos(phase*.62))||1:n.x>440?-1:1;
+    const action=ride.speed>.25&&!walk?'look':n.action;
+    const z=walk?.41:i===0?.58:.49;
+    const px=n.x+travel+dx,py=walk?367:i===0?403:384;
+    actor(g,{...PEOPLE[n.model],action},phase,info.u,px,py,z,direction,'civilian');
+   }
   }
  }else if(ride&&(!boarding||ride.tracking)){
   if(ride.tracking){
@@ -133,12 +143,13 @@ function render(ctx,t,p,info){
  }
  for(const a of Object.values(s.actors)){
   if(a.position==='driver'||a.position==='passenger'||a.position==='inside')continue;
-  if(boarding){
-   if(boarding.board>=.97)continue;
-   const pose=taxiPose(x,a,boarding,time,variant,rise);
+  if(boarding||ride){
+   const transfer=boarding||{board:0,reach:0,door:0,handle:[x-91,402]};
+   if(transfer.board>=.97)continue;
+   const pose=taxiPose(x,a,transfer,time,variant,rise);
    ctx.save();
-   if(boarding.board>0){
-    ctx.beginPath();ctx.rect(0,0,x-101,540);ctx.rect(x-101,ground-100-rise,85,100+rise-68*Math.min(1,boarding.board/.8));ctx.clip();
+   if(transfer.board>0){
+    ctx.beginPath();ctx.rect(0,0,x-101,540);ctx.rect(x-101,ground-100-rise,85,100+rise-68*Math.min(1,transfer.board/.8));ctx.clip();
    }
    outside(g,pose);ctx.restore();continue;
   }

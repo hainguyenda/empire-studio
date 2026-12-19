@@ -34,13 +34,14 @@ export function nightStreet(g,t){
  for(let j=0;j<32;j++)line('#7ed5ee66',1,j*67%960,384+j*23%136,j*67%960+20,384+j*23%136);
 }
 export function boardingState(plan,u,s){
- const enter=plan.steps.find(st=>st.op.action==='enter_vehicle');
+ const exit=plan.route&&plan.steps.find(st=>st.op.action==='exit_vehicle');
+ const enter=exit||plan.steps.find(st=>st.op.action==='enter_vehicle');
  if(!enter)return;
- const pct=clamp((u*plan.total-enter.start)/(enter.end-enter.start));
+ const local=clamp((u*plan.total-enter.start)/(enter.end-enter.start)),pct=exit?1-local:local;
  const door=smooth((pct-.18)/.22)*(1-smooth((pct-.79)/.19));
  const board=smooth((pct-.43)/.34);
  const reach=smooth(pct/.18)*(1-smooth((pct-.4)/.12));
- return {door,board,reach,pct,handle:[s.vehicleX-91-32*door,402+29*door]};
+ return {door,board,reach,pct,exit:!!exit,handle:[s.vehicleX-91-32*door,402+29*door]};
 }
 // A stance remains at the centre of its step. Only the swing foot moves.
 export function stride(distance,side){
@@ -52,8 +53,9 @@ export function stride(distance,side){
 }
 export function taxiPose(x,a,b,time,variant,rise=0){
  const q=b.board,r=b.reach,progress=a.position==='curb'?(a.approach??0):1;
- const distance=(x-124-124)*progress;
- const run=smooth(progress*12)*(1-smooth((progress-.88)/.12));
+ const away=a.position==='walked_away'?1:(a.walkProgress||0);
+ const distance=(x-124-124)*progress-away*316/6;
+ const run=away? .55*smooth(away*12)*(1-smooth((away-.88)/.12)):smooth(progress*12)*(1-smooth((progress-.88)/.12));
  const sit=smooth((q-.38)/.59);
  const unit=68/41,z=(.79-.416*sit)/unit,phase=distance*Math.PI*12/316;
  const root=124+distance+q*72,ground=454-q*48;
@@ -63,12 +65,12 @@ export function taxiPose(x,a,b,time,variant,rise=0){
  });
  const arm=24*Math.sin(phase)*run;
  const grip=[(b.handle[0]-root)/z,(b.handle[1]-ground)/z];
- const lean=.19*run+.20*r+.32*q;
+ const lean=(away?-.19:.19)*run+.20*r+.32*q;
  const pelvis=between([0,(-23+4*run+11*b.door+9*Math.sin(q*Math.PI))/z],
   [(x-52-root)/z,(360-rise*.6-ground)/z+81*unit],sit);
  const neck=[pelvis[0]+lean*(1-sit)*60,pelvis[1]-65];
  const hands=[[-34-arm,neck[1]+49+arm*.43],between([40+arm,neck[1]+49-arm*.43],grip,r)];
- const rig=solveRig({unit,time,hip:pelvis,neck,feet,hands,coat:1,variant,yaw:1.48-.08*sit,tilt:run*.19+q*.18*(1-sit),emotion:'alert',blink:time%3.2<.1});
+ const rig=solveRig({unit,time,hip:pelvis,neck,feet,hands,coat:1,variant,yaw:1.48-.08*sit-1.48*smooth(away*6),tilt:(away?-.19:.19)*run+q*.18*(1-sit),emotion:'alert',blink:time%3.2<.1});
  return {root,ground,z,rig,grip:rig.arms[1][2].map((v,i)=>v*z+(i?ground:root))};
 }
 export function outside(g,pose){

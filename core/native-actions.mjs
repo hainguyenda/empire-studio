@@ -49,6 +49,10 @@ export function compileNative(p,previous=null){
  }
  const route=!initial.shop&&(carry?previous.route===true:p.rig==='night'&&!!(p.route||sequence));
  const follow=route&&(carry?previous.follow:p.follow===true);
+ const crowd=carry?previous.crowd:route?p.crowd:undefined;
+ if(crowd!==undefined&&(!Array.isArray(crowd)||crowd.length>6||crowd.some(n=>
+   !has(PEOPLE,n?.model)||!Number.isFinite(n.x)||n.x<0||n.x>960||!['look','point','wave','walk'].includes(n.action))))fail('Sai nhóm người ở chợ.');
+ if(carry&&p.crowd!==undefined)fail('Kế thừa nhóm người từ cảnh đầu.');
  if(route&&initial.miles==null)initial.miles=0;
  // An arrival is a cut from an already departed car (off the right edge)
  // to the same occupied car entering the next location from the left edge.
@@ -109,7 +113,7 @@ export function compileNative(p,previous=null){
 
 
  if(route&&carry&&!previous.route)fail('Bật route ngay từ đầu tuyến.');
- return {steps,total,initial,final:state,location,vehicle,vehicleId,sequence,camera,route,follow,variant:carry?previous.variant:p.variant};
+ return {steps,total,initial,final:state,location,vehicle,vehicleId,sequence,camera,route,follow,crowd,variant:carry?previous.variant:p.variant};
 }
 export function sampleNative(plan,fraction){
  if(fraction<=0)return {...copy(plan.initial),door:0};

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "episode_id": "native-taxi",
+    "title": "JSON acting test: taxi",
+    "title_vi": "Mẫu JSON · Taxi",
+    "format": "long",
+    "chapter_card": "none",
+    "preview_subtitles": false
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "JSON acting test: taxi",
+      "title_vi": "Mẫu JSON · Taxi"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "I ran to the waiting car, opened the door, took my seat, and the driver pulled away.",
+      "text_vi": "Tôi chạy tới chiếc xe đang đợi, mở cửa, ngồi vào ghế rồi tài xế lái đi.",
+      "params": {
+        "location": "city_block",
+        "vehicle": {
+          "id": "ride",
+          "model": "taxi"
+        },
+        "actors": {
+          "guest": {
+            "model": "mina",
+            "start": "curb"
+          },
+          "driver": {
+            "model": "noah",
+            "start": "driver"
+          }
+        },
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "run_to",
+            "target": "ride",
+            "weight": 2
+          },
+          {
+            "actor": "guest",
+            "action": "enter_vehicle",
+            "seat": "passenger",
+            "target": "ride",
+            "weight": 4
+          },
+          {
+            "actor": "driver",
+            "action": "drive_off",
+            "target": "ride",
+            "weight": 3
+          }
+        ]
+      }
+    }
+  ]
+}

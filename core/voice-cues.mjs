@@ -1,7 +1,7 @@
 // Verified SRT timing for a fixed audio recording. It refuses mismatched words/timecodes;
 // cue-level timing is known, timing of each word within a cue is still estimated.
 const words=text=>String(text??'').trim().split(/\s+/).filter(Boolean);
-const lexical=text=>String(text??'').normalize('NFKC').toLowerCase().replace(/[‘’]/g,"'").match(/[a-z0-9]+(?:'[a-z]+)?/g)||[];
+const lexical=text=>String(text??'').normalize('NFKC').toLowerCase().replace(/[‘’]/g,"'").match(/[\p{L}\p{M}\p{N}]+(?:'[\p{L}\p{M}]+)?/gu)||[];
 function seconds(h,m,s,ms){
  if(+m>=60||+s>=60||+h>9)return NaN;
  return +h*3600 + +m*60 + +s + +ms/1000;
@@ -38,7 +38,7 @@ export function timingsFromSrt(source,beats,duration){
   if(end<=pos)throw Error('Mốc SRT nằm ngoài tệp tiếng.');
   for(const token of c.tokens){
    const expected=script[k++];
-   if(!expected||expected.token!==token)throw Error('Lời trong SRT không khớp kịch bản ở mốc '+(i+1)+'. Chọn SRT tiếng Anh của đúng bản thu.');
+   if(!expected||expected.token!==token)throw Error('Lời trong SRT không khớp kịch bản ở mốc '+(i+1)+'. Chọn SRT của đúng bản thu.');
    const w=result[expected.ci],next=pos+(end-c.start)*(token.length+2)/total;
    if(w.start===null)w.start=pos;
    w.end=next;pos=next;

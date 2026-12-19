@@ -1,3 +1,6 @@
+import {roadReferenceSpans,roadReferenceWords} from './core/native-road.mjs';
+import {mountPlan} from './core/production-ui.mjs';
+import {missingParts} from './core/production.mjs';
 import {needsFootage,footageRef} from './core/footage.mjs';
 import { onScene } from './core/workspace-cast.mjs';
 import { WORLD_BLOCKING, WORLD_SETS, WORLD_OBJECTS } from './core/world-blocking.mjs';
@@ -12,6 +15,7 @@ import { finalMix } from './core/mix.mjs';
 import { bake } from './core/bake.mjs';
 import { align } from './core/align.mjs';
 import { validate, SCENES, HUB_NAMES } from './core/validate.mjs';
+import {compileNativeBeats,nativeBeatErrors} from './core/native-actions.mjs';
 import { writeEpisode, repair, mergePasted, normalizeEpisode, buildChatPrompt, buildSurvivalChatPrompt, deleteChapter, moveChapter, nextChapterId, NEW_CHAPTER } from './core/gemini.mjs';
 import { TONES, voiceSig } from './core/prosody.mjs';
 import { SPEAKERS, speakerVoice } from './core/speakers.mjs';
@@ -39,8 +43,9 @@ const saveCfg = () => LS.setItem('empire_voice_cfg', JSON.stringify(S));
 // after a paste or a text edit: lines whose voice no longer matches are read again by themselves (Edge / Kokoro)
 function autoVoice() { if (!EP || busy || S.engine === 'file') return; if (EP.beats.some(b => !(BUFS[b.id] && BUFS[b.id]._text === sigOf(b)))) setTimeout(() => !busy && $('gen-all').onclick(), 300); }
 function okBufs() { const o = {}; for (const b of EP.beats) { const v = BUFS[b.id]; if (v && v._text === sigOf(b)) o[b.id] = v; } return o; }
+const lineLayout = bufs => layout(EP.beats, bufs, {v2:V2(), short:SHORT(), minSpans:roadReferenceSpans(EP)});
 function timeline() {
-  if (!TL) { const words = FULL ? FULL.words : layout(EP.beats, okBufs(), { v2: V2(), short: SHORT() }).words; TL = bake(EP, { words }); }
+  if (!TL) { const bufs=okBufs(); const words = FULL?.words || (!Object.keys(bufs).length && roadReferenceWords(EP)) || lineLayout(bufs).words; TL = bake(EP, { words }); }
   return TL;
 }
 function changed({ voice = false } = {}) { if(scriptReader.open)readerController?.refresh(); TL = null; if (voice) { trackDirty = true; TRACK=RAW=null; MIXKEY=''; } refresh(); }
@@ -93,7 +98,7 @@ async function finish(raw) {
 async function track() {
   if (FULL) return finish(FULL.buffer);
   if (!Object.keys(BUFS).length) return null;
-  if (trackDirty || !RAW) { const VB = okBufs(); RAW = await mixTrack(EP.beats, VB, layout(EP.beats, VB, { v2: V2(), short: SHORT() }), { v2: V2(), fx: EP.meta.voice_fx || {} }); trackDirty = false; }
+  if (trackDirty || !RAW) { const VB = okBufs(); RAW = await mixTrack(EP.beats, VB, lineLayout(VB), { v2: V2(), fx: EP.meta.voice_fx || {} }); trackDirty = false; }
   return finish(RAW);
 }
 let refreshT = 0;
@@ -124,7 +129,7 @@ const persist = () => { try { LS.setItem('empire_ep', JSON.stringify(EP)); } cat
 const projKey = ep => (ep.meta.format === 'short' ? 'short:' + shortId(ep) : 'long:' + (ep.meta.episode_id || ep.meta.title || 'untitled'));
 const projName = ep => (ep.meta.format === 'short' ? '📱 Short · ' : '🎬 ') + (ep.meta.title || ep.meta.episode_id || 'Không tên');
 const loadProjects = () => { try { return JSON.parse(LS.getItem('empire_projects') || '{}'); } catch (e) { return {}; } };
-function saveProjects(P) { try { LS.setItem('empire_projects', JSON.stringify(P)); } catch (e) { vmsg('⚠ Bộ nhớ trình duyệt đầy, không lưu được danh sách dự án.'); } }
+function saveProjects(P) { try { LS.setItem('empire_projects', JSON.stringify(P)); return true; } catch (e) { vmsg('⚠ Bộ nhớ đầy. Lưu JSON trước khi chuyển dự án.');return false; } }
 function renderProjects() {   // only the projects of the open tab (long videos / Shorts)
   const P = loadProjects(), cur = projKey(EP), kind = cur.split(':')[0] + ':'; delete P[cur];
   $('proj').replaceChildren(new Option(projName(EP),cur,true,true),...Object.entries(P).filter(([k]) => k.startsWith(kind)).map(([k,e])=>new Option(projName(e),k)));
@@ -172,7 +177,7 @@ Rules: 5-9 beats; beat 1 is the hook (the strangest fact first), the last beat i
   $('short-log').textContent = '✓ Đã copy lệnh. Dán vào Claude hoặc Gemini chat (kèm packet nếu cần danh sách cảnh), copy khối JSON trả lời rồi dán vào ô trên → "Áp dụng Short".'; };
 async function switchProject(ep) {   // keep the current episode in the list, open another one with its own saved voices
   if(job){$('proj').value=projKey(EP);vmsg('Đang xuất video. Dừng xuất hoặc đợi xong rồi đổi dự án.');return false;}
-  stop(); const P = loadProjects(); P[projKey(EP)] = JSON.parse(JSON.stringify(EP)); delete P[projKey(ep)]; saveProjects(P);
+  stop(); const P = loadProjects(); P[projKey(EP)] = JSON.parse(JSON.stringify(EP)); delete P[projKey(ep)]; if(!saveProjects(P))return false;
   EP = normalizeEpisode(ep, assets); BUFS = {}; FULL = null;
   const n=await restore5();
   setEpisode(EP, { keepVoices: true }); renderProjects(); vmsg(`Đã mở dự án ${projName(EP)}${n ? ` · nạp lại giọng ${n}/${EP.beats.length} câu` : ''}.`); return true;
@@ -425,6 +430,7 @@ function prepareFiles(parts, current, assets) {
   for (const {x} of rest) ep = mergePasted(JSON.stringify(x),ep,assets).ep;
   return {ep,root};
 }
+let loadCalendar;
 const picker = $('open-file');
 picker.multiple = true;
 picker.parentElement.firstChild.textContent = 'Mở JSON';
@@ -441,9 +447,22 @@ picker.onchange = async e => {
   picker.disabled = true;
   try {
     const parts = await Promise.all(files.map(async file => {
-      try { return readScript(await file.text()); }
+      try {
+        const input=await file.text();
+        let data;
+        try { data=JSON.parse(input.replace(/^\uFEFF/,'')); } catch { /* readScript also handles fenced JSON */ }
+        if(Array.isArray(data?.items)&&!data.beats){
+          if(files.length!==1)throw Error('Mở riêng tệp lịch, không chọn chung với kịch bản.');
+          if(!loadCalendar)throw Error('Đang tải ứng dụng, vui lòng thử lại.');
+          const count=loadCalendar(data);
+          fileNote.textContent='Đã nạp lịch '+count+' video. Chọn video ở trên rồi bấm Mở dự án.';
+          return null;
+        }
+        return readScript(input);
+      }
       catch (err) { throw Error(file.name+' — '+err.message); }
     }));
+    if(parts[0]===null)return;
     const {ep,root} = prepareFiles(parts,EP,assets);
     const same = projKey(ep) === projKey(EP);
     const old = same ? EP : loadProjects()[projKey(ep)];
@@ -659,6 +678,8 @@ function notify(title, body) { try { if (window.Notification && Notification.per
 const askNotify = () => { try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} };
 let job = null;
 $('exp-go').onclick = async () => {
+  const gaps=missingParts(EP);
+  if(gaps.length){$('exp-msg').textContent=gaps.join(' · ');return}
   if(job||busy)return;
   if(S.engine==='file'&&fullInput?.ep===EP&&(fullInput.sub||fullInput.buffer)&&!FULL){
     $('exp-msg').textContent='Chưa xuất: file tiếng và mốc SRT chưa khớp. Sửa trong mục Giọng đọc trước.';
@@ -675,6 +696,8 @@ $('exp-go').onclick = async () => {
   $('exp-go').disabled = true; $('exp-stop').hidden = false; $('exp-link').hidden = true; const t0 = performance.now();
   try {
     const tl=structuredClone(timeline()),range=exportRange(tl,chapter,fps);
+    const interactionIssues=tl.beats.filter(b=>b.f1>range.start&&b.f0<range.end).flatMap(b=>nativeBeatErrors(b));
+    if(interactionIssues.length)throw Error(interactionIssues.join('; '));
     const mix=await track(),t=chapter&&mix?sliceTrack(mix,range.start,range.end,tl.fps):mix;
     if(preparingCancelled){$('exp-msg').textContent='Đã huỷ.';setTitle('');return;}
     const canvas=document.createElement('canvas');output=createPlayer(canvas,{subtitles});
@@ -892,6 +915,7 @@ function updateProductionStatus(){
    +' · giọng '+voiced+'/'+EP.beats.length+' · '+issues+' cảnh báo dựng'+(SHORT()?'':' · '+shortCandidates(EP,t).length+' đoạn Short');
 }
 workflow.ontoggle=updateProductionStatus;
+const demo17=worldsDemo('V11','Chìa khóa · Tủ 17','samples/key17.json','Mốc chạm theo từ nhận và mở.');
 const demo92=worldsDemo('V9.2','Tập mẫu tái sinh · Hành động thật','samples/OutOfTime-V9-Visual.json','Mẫu hành động thật: ghế, áo, thẻ, cửa, phong bì và đồng hồ. Mở 🌍 trên từng câu để đối chiếu.','preview96r2');
 const demo96=worldsDemo('V9.6','Tái Sinh 1986 · Bản dài 7 phút','samples/OutOfTime-V9.6-Long.json','Mẫu 96 câu: kiểm tra cảnh trước, sau đó tạo giọng Kokoro hoặc tách Short.','preview96r3');
 const survivalToggle=document.createElement('button');
@@ -941,7 +965,7 @@ const extras=document.createElement('details');
 extras.className='panel studio-drawer';
 extras.innerHTML='<summary>Mẫu cũ và cài đặt</summary><div class="studio-extra-buttons"></div>';
 const extrasButtons=extras.querySelector('.studio-extra-buttons');
-extrasButtons.append(demo92,demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
+extrasButtons.append(demo17,demo92,demo84,demo85,demo86,demo87,demo88,demo89,demo90,survivalToggle,$('reset-sample'));
 local6.querySelector('summary').textContent='Giọng đọc trên máy';
 extras.append(local6,panel75,top5);
 const castLibrary=document.createElement('details');
@@ -990,7 +1014,32 @@ demoFootage.onclick=async()=>{
  }catch(e){vmsg('Không mở được mẫu MP4 · '+e.message);}
  finally{demoFootage.disabled=false;}
 };
-studioToolbar.append(demo96,demoFootage);
+async function openNativeExample(file,button){
+  if(!EP||busy||job)return;
+  button.disabled=true;
+  try{
+   const response=await fetch('samples/'+file+'.json');
+   if(!response.ok)throw Error('Chưa tải được JSON mẫu.');
+   const ep=await response.json();
+   const native=compileNativeBeats(ep.beats);
+   const issues=ep.beats.flatMap(b=>nativeBeatErrors(b,native.get(b)));if(issues.length)throw Error(issues.join('; '));
+   if(busy||job)return;
+   if(projKey(EP)!==projKey(ep)&&!await switchProject(loadProjects()[projKey(ep)]||ep))return;
+   await loadPlayer();draw(0);
+   vmsg('Mẫu dựng từ JSON, không dùng clip quay sẵn. Bấm Phát để xem.');
+  }catch(e){vmsg('Không mở được mẫu · '+e.message);}
+  finally{button.disabled=false;}
+ }
+for(const [file,label] of [['native-taxi','Thử JSON · Taxi'],['native-van','Thử JSON · Xe van'],['native-continuity','Thử JSON · Cắt cảnh'],['native-arrival','Thử JSON · Xuống xe'],['key-17-native','Xem phim thử · Chìa khóa số 17']]){
+ const button=document.createElement('button');button.type='button';button.textContent=label;
+ button.onclick=()=>openNativeExample(file,button);studioToolbar.append(button);
+}
+const roadExamples=document.createElement('select');
+roadExamples.setAttribute('aria-label','Thử cảnh GTA');
+roadExamples.append(new Option('Thử cảnh GTA',''),new Option('S1 · Xe gặp rào chắn','g01-s1-native'),new Option('S2 · Taxi, giá cước','g01-s2-native'),new Option('S3 · Quay lại giúp bác tài','g01-s3-native'));
+roadExamples.onchange=async()=>{const file=roadExamples.value;if(file)await openNativeExample(file,roadExamples);roadExamples.value='';};
+studioToolbar.append(roadExamples);
+studioToolbar.prepend(demo96,demoFootage);
 for(const [label,panel,id] of [
  ['Quy trình',workflow,'studio-workflow'],['Soát lỗi',preflight,'studio-preflight'],
  ['Tách Short',shortWorkshop,'studio-shorts'],['Mẫu & cài đặt',extras,'studio-extras']
@@ -1360,5 +1409,12 @@ function sliceTrack(buf,start,end,fps){
   // restore saved voices whose text still matches
   const n=await restore5();
   if (n) vmsg(`✓ Đã nạp lại giọng đã lưu cho ${n}/${EP.beats.length} câu.`);
-  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=demo92.disabled=demo96.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
+  loadCalendar=mountPlan({current:()=>({ep:EP,tl:timeline()}),open:async raw=>{
+    if(job||busy||testing6||liveMic)throw Error('Đợi tác vụ hiện tại hoàn tất.');
+    const ep=normalizeEpisode(raw,assets),key=projKey(ep);
+    if(!ep.beats.length)throw Error('Dự án rỗng');
+    if(projKey(EP)!==key&&!await switchProject(loadProjects()[key]||ep))throw Error('Không đổi được dự án. Hãy lưu JSON hiện tại.');
+    stop();$('seek').value=0;await loadPlayer();draw(0);
+  }});
+  setEpisode(EP, { keepVoices: true }); renderProjects();demo84.disabled=demo85.disabled=demo86.disabled=demo87.disabled=demo88.disabled=demo89.disabled=demo90.disabled=demo17.disabled=demo92.disabled=demo96.disabled=survivalToggle.disabled=$('cut-review').disabled=false;$('pilot5').disabled=false;buttons75.forEach(b=>b.disabled=false);
 })();

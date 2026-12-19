@@ -91,7 +91,7 @@ export function actor(g,p,t,u,x,y,z,d=1,role='hero'){
   if(Array.isArray(q.arm)&&q.arm.length===2)arm=q.arm;
   if(Array.isArray(q.far)&&q.far.length===2)far=q.far;
  }
- const seated=is('ride brake sit'),skin=dead?'#b0d68c':white;
+ const seated=is('ride brake sit'),skin=dead?'#b0d68c':p.skin||white;
  at(x+dx,y,z,0,()=>{
  if(!is('ride brake warp'))oval(0,0,41,6,'#22152743');
  at(0,h,scale,tilt,()=>{

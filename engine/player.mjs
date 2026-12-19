@@ -37,7 +37,7 @@ function packScene(sc) {
     // A ruler can hand off the crown within a shot sequence. Never leak the override to another frame.
     const bare = bp.king_bareheaded === true, oldHat = globalThis.EMPIRE_KING_HAT, oldDraw = globalThis.EMPIRE_DRAW_BICORNE;
     if (bare) { globalThis.EMPIRE_KING_HAT = 'bicorne'; globalThis.EMPIRE_DRAW_BICORNE = () => {}; }
-    try { renderPack(sc.id,ctx, Math.min(0.999, S.u) * (sc.dur || 4), p, { line:S.beat.text, chapter:S.beat.chapter, u: S.u, frame: S.f, fps: S.fps, meta: S.tl.meta, map: S.tl.map, cast: S.tl.cast, characters: S.beat.characters || [], prev_params: S.prev && S.prev.scene === S.beat.scene ? S.prev.params || {} : null, blockingFrame:S.beat.blockingFrame, survivalFrame:S.beat.survivalFrame, events: (S.beat.events || []).map(e => ({ ...e, t: (e.f - S.beat.f0) / S.len * (sc.dur || 4) })) }); }
+    try { renderPack(sc.id,ctx, Math.min(0.999, S.u) * (sc.dur || 4), p, { line:S.beat.text, chapter:S.beat.chapter, u: S.u, frame: S.f, fps: S.fps, meta: S.tl.meta, map: S.tl.map, cast: S.tl.cast, characters: S.beat.characters || [], prev_params: S.prev && S.prev.scene === S.beat.scene ? S.prev.params || {} : null, blockingFrame:S.beat.blockingFrame, nativeSceneFrame:S.beat.nativeSceneFrame, survivalFrame:S.beat.survivalFrame, events: (S.beat.events || []).map(e => ({ ...e, t: (e.f - S.beat.f0) / S.len * (sc.dur || 4) })) }); }
     finally {
       if (bare) { globalThis.EMPIRE_KING_HAT = oldHat; globalThis.EMPIRE_DRAW_BICORNE = oldDraw; }
       ctx.restore(); globalThis.EMPIRE_TEXT_SWAP = null; if (map) { delete ctx.fillText; delete ctx.strokeText; delete ctx.measureText; } }
@@ -188,6 +188,15 @@ export function createPlayer(canvas, opts = {}) {
       const i=TL.beats.findIndex(b => f>=b.f0 && f<b.f1);
       return lastBeat=i<0?TL.beats.length-1:i;
     },
+    roadPortrait(target,beat,u){
+      try{renderPack('world_road_story',target,u*5,beat.params||{},{u,nativeSceneFrame:beat.nativeSceneFrame,portrait:true});}
+      catch(e){
+        console.error('Road scene:',e);
+        target.fillStyle='#400';target.fillRect(0,0,1080,1520);
+        target.fillStyle='#fff';target.font='bold 40px '+FONT;
+        target.fillText(String(e.message).slice(0,80),35,500,1000);
+      }
+    },
     dispose(){P.media?.clear();P.media=null;},
     preflightMedia(start,end){return P.media?.preflight(TL.beats,start,end,TL.fps);},
     async renderExact(f){
@@ -226,7 +235,7 @@ export function createPlayer(canvas, opts = {}) {
       S.u = clamp(S.d / S.len); S.img = c => IMG.get(keyOf(c.who, stateOf(c)));
       const scene = SCENES[beat.scene];
       c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1; c2.fillStyle = '#111'; c2.fillRect(0, 0, W, H);
-      const cam = cameraFx(S);
+      const cam = beat.scene === 'world_interaction' && beat.nativeSceneFrame?.plan?.sequence ? { z:1, dx:0, dy:0, rot:0 } : cameraFx(S);
       if(beat.params?.shot && beat.scene.startsWith('world_')){
         const shot=shotCamera(beat.params,S.u);
         if(shot){
@@ -244,7 +253,8 @@ export function createPlayer(canvas, opts = {}) {
       if (snow) snowFall(c2, f);
       // place change: 7-frame crossfade from the last frame of the previous line (the reference films almost never hard-cut)
       const XF = 7;
-      const cut = TL.meta && TL.meta.format === 'short';   // Shorts cut hard between lines
+      const sequence = beat.scene === 'world_interaction' && beat.nativeSceneFrame?.plan?.sequence;
+      const cut = TL.meta?.format === 'short' || (sequence && sequence === S.prev?.nativeSceneFrame?.plan?.sequence);
       if (cut) {} else if (S.prev && S.prev.footage==null && S.d < XF && S.prev.scene !== beat.scene && beat.f0 > 0 && typeof document !== 'undefined') {
         const xf = P._xf || (P._xf = Object.assign(document.createElement('canvas'), { width: W, height: H })), xc = xf.getContext('2d');
         const focus=globalThis.EMPIRE_FOCUS_BOUNDS; P.land(beat.f0 - 1, xc, true); globalThis.EMPIRE_FOCUS_BOUNDS=focus; c2.setTransform(1, 0, 0, 1, 0, 0); c2.globalAlpha = 1 - (S.d + 1) / (XF + 1); c2.drawImage(xf, 0, 0); c2.globalAlpha = 1;

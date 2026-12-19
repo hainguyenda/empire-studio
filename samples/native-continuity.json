@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "episode_id": "native-continuity",
+    "title": "JSON continuity test: a taxi ride",
+    "title_vi": "Mẫu JSON · Cắt cảnh không mất vai",
+    "format": "long",
+    "chapter_card": "none",
+    "preview_subtitles": false
+  },
+  "chapters": [
+    {"id": "ch01", "title": "Getting in", "title_vi": "Lên xe"},
+    {"id": "ch02", "title": "Leaving", "title_vi": "Xe rời đi"}
+  ],
+  "beats": [
+    {
+      "chapter": "ch01", "scene": "world_interaction",
+      "text": "I spot a taxi waiting across the street and run for the rear door.",
+      "text_vi": "Tôi thấy một chiếc taxi đang đợi bên kia đường và chạy tới cửa sau.",
+      "params": {
+        "sequence": "taxi_ride", "camera": "wide",
+        "location": "city_block", "vehicle": {"id": "ride", "model": "taxi"},
+        "actors": {"guest": {"model": "mina", "start": "curb"}, "driver": {"model": "noah", "start": "driver"}},
+        "actions": [{"actor": "guest", "action": "run_to", "target": "ride"}]
+      }
+    },
+    {
+      "chapter": "ch01", "scene": "world_interaction",
+      "text": "I open the door, duck into the back seat, and pull it shut.",
+      "text_vi": "Tôi mở cửa, cúi người ngồi vào ghế sau rồi đóng cửa lại.",
+      "params": {
+        "sequence": "taxi_ride", "continue": true, "camera": "door_detail",
+        "actions": [{"actor": "guest", "action": "enter_vehicle", "seat": "passenger", "target": "ride"}]
+      }
+    },
+    {
+      "chapter": "ch02", "scene": "world_interaction",
+      "text": "Now we are both inside. The driver waits a moment, then pulls away.",
+      "text_vi": "Cả hai đã ở trong xe. Tài xế chờ một nhịp rồi lái đi.",
+      "params": {
+        "sequence": "taxi_ride", "continue": true, "camera": "wide",
+        "actions": [
+          {"actor": "driver", "action": "hold", "target": "ride", "weight": 1.5},
+          {"actor": "driver", "action": "drive_off", "target": "ride", "weight": 3}
+        ]
+      }
+    }
+  ]
+}

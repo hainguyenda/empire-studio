@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "episode_id": "g01_s2_cinematic_canvas",
+    "title": "My Taxi Driver Stopped During a Police Chase",
+    "title_vi": "G01-S2 · Taxi dừng giữa đường",
+    "format": "short",
+    "short_layout": "adaptive",
+    "end_text": "CHECK YOUR POCKETS",
+    "fps": 30,
+    "chapter_card": "none",
+    "language": "en"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "Taxi dừng giữa đường",
+      "title_vi": "Taxi dừng giữa đường"
+    }
+  ],
+  "beats": [
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "My getaway car was a taxi.",
+      "text_vi": "Xe tẩu thoát của tôi là một chiếc taxi.",
+      "params": {
+        "sequence": "g01_s2_native",
+        "action": "ride_in_cab",
+        "setup": {
+          "layout": "cab_stop",
+          "area": "neon_coast",
+          "vehicle": "cream_cab",
+          "otherVehicle": "coral_coupe",
+          "lead": "coast_hero",
+          "npc": "cab_driver",
+          "fare": 12,
+          "look": "cinematic"
+        }
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "Blue lights filled the back window.",
+      "text_vi": "Ánh đèn xanh choán hết cửa kính sau.",
+      "params": {
+        "sequence": "g01_s2_native",
+        "action": "see_lights",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "empty rear window",
+        "after": "blue lights appear"
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "Then my driver slammed the brakes.",
+      "text_vi": "Rồi bác tài đạp phanh gấp.",
+      "params": {
+        "sequence": "g01_s2_native",
+        "action": "brake_cab",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "cab moving",
+        "after": "cab stopped"
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "He tapped the meter. I checked my pocket.",
+      "text_vi": "Bác ấy gõ vào đồng hồ. Tôi lục túi.",
+      "params": {
+        "sequence": "g01_s2_native",
+        "action": "tap_meter_check_pocket",
+        "continue": true
+      }
+    },
+    {
+      "chapter": "ch01",
+      "scene": "world_road_story",
+      "text": "The meter said twelve dollars. My pocket said good luck.",
+      "text_vi": "Đồng hồ báo mười hai đô. Cái túi chúc tôi may mắn.",
+      "params": {
+        "sequence": "g01_s2_native",
+        "action": "show_empty_pocket",
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "fare due",
+        "after": "no cash to pay"
+      }
+    }
+  ]
+}

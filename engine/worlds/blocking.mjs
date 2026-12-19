@@ -1,3 +1,4 @@
+import {lockerShot} from './locker.mjs';
 import {drawLoopBlocking} from './loop-blocking.mjs';
 import {clockDisplay} from '../../core/survival.mjs';
 import {drawStoryDressing} from "./story-dressing.mjs";
@@ -45,6 +46,9 @@ export function drawBlocking(g,world,p,t,info){
  };
  const letter=(...v)=>prop('letter',...v);
  const note=(x,y,z=1,angle=0,more={})=>prop('route',x,y,z,angle,more);
+ if(k==='receive_key'||k==='open_locker'){
+  lockerShot(g,p,u,info,{H,V,focus});return true;
+ }
  const lift=k==='lift_shutter'?27*hcue(.21,.53)-9*hcue(.63,.88):null;
  const backdrop={...p,...(lift==null?{}:{shutterLift:lift}),doorwayExterior:['show_at_door','count_people'].includes(k),
    doorOpen:k==='return_letter'?.56*hcue(.25,.44):['point_address','show_at_door','count_people'].includes(k)?.57:0};

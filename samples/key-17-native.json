@@ -1,0 +1,454 @@
+{
+  "meta": {
+    "episode_id": "key-17-native",
+    "title": "The Key to Number 17",
+    "title_vi": "Chìa khóa số 17",
+    "format": "long",
+    "chapter_card": "none",
+    "preview_subtitles": false,
+    "fps": 30,
+    "language": "en"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "The car that waited",
+      "title_vi": "Chiếc xe chờ sẵn"
+    },
+    {
+      "id": "ch02",
+      "title": "The market",
+      "title_vi": "Khu chợ"
+    },
+    {
+      "id": "ch03",
+      "title": "The note",
+      "title_vi": "Lời nhắn"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "The last thing I remember is falling asleep at my desk. I woke up on a bench, in a city I didn't recognize.",
+      "text_vi": "Điều cuối cùng tôi nhớ là ngủ gục ở bàn làm việc. Lúc tỉnh dậy, tôi đang nằm trên ghế dài ở một thành phố xa lạ.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "curb_detail",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "wake_up",
+            "target": "shop"
+          }
+        ],
+        "location": "city_block",
+        "vehicle": {
+          "id": "ride",
+          "model": "taxi"
+        },
+        "actors": {
+          "guest": {
+            "model": "mina",
+            "start": "asleep"
+          },
+          "driver": {
+            "model": "noah",
+            "start": "driver"
+          }
+        },
+        "shop": {
+          "number": "17",
+          "note": "IF YOU WAKE UP, OPEN THE SHOP.",
+          "sign": "OPEN"
+        }
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "asleep",
+        "after": "awake on the bench"
+      }
+    },
+    {
+      "id": "b02",
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "These weren't my sleeves. This wasn't even my jacket. And in its pocket was an old brass key with a number on the tag.",
+      "text_vi": "Tay áo này không phải của tôi. Cả chiếc áo khoác cũng vậy. Trong túi áo có một chìa khóa đồng cũ, trên thẻ ghi một con số.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "key_insert",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "inspect_key",
+            "target": "shop"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "transfer",
+        "before": "key in pocket",
+        "after": "key in hand"
+      }
+    },
+    {
+      "id": "b03",
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "Seventeen. No address, no explanation. I turned the key over in my palm. At least whoever put it there thought I would know where to go.",
+      "text_vi": "Số mười bảy. Không địa chỉ, không lời giải thích. Tôi lật chìa khóa trong lòng bàn tay. Người để nó ở đó hẳn nghĩ tôi biết phải đi đâu.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "key_insert",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "hold",
+            "target": "ride"
+          }
+        ],
+        "continue": true
+      }
+    },
+    {
+      "id": "b04",
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "A taxi was waiting right there. The driver made no move to leave, so I ran for the back door before I lost my nerve.",
+      "text_vi": "Một chiếc taxi đang đợi ngay đó. Tài xế vẫn chưa đi, nên tôi chạy tới cửa sau trước khi kịp đổi ý.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "wide",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "run_to",
+            "target": "ride"
+          }
+        ],
+        "continue": true
+      }
+    },
+    {
+      "id": "b05",
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "I opened the rear door and slid into the seat. The driver didn't ask my name. Somehow, that made the whole thing stranger.",
+      "text_vi": "Tôi mở cửa sau rồi ngồi vào ghế. Tài xế không hỏi tên tôi. Chẳng hiểu sao, chuyện đó lại khiến mọi thứ kỳ lạ hơn.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "door_detail",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "enter_vehicle",
+            "target": "ride",
+            "seat": "passenger"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "outside",
+        "after": "seated in taxi"
+      }
+    },
+    {
+      "id": "b06",
+      "chapter": "ch01",
+      "scene": "world_interaction",
+      "text": "The door clicked shut. He pulled away before I could think of what to say. I kept the key where I could find it.",
+      "text_vi": "Cửa đóng đánh cạch. Ông lái đi trước khi tôi nghĩ ra nên nói gì. Tôi giữ chìa khóa ở chỗ dễ lấy.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "wide",
+        "actions": [
+          {
+            "actor": "driver",
+            "action": "hold",
+            "target": "ride",
+            "weight": 0.65
+          },
+          {
+            "actor": "driver",
+            "action": "drive_off",
+            "target": "ride",
+            "weight": 2
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "parked",
+        "after": "leaves street"
+      }
+    },
+    {
+      "id": "b07",
+      "chapter": "ch02",
+      "scene": "world_interaction",
+      "text": "When we reached the market, the taxi slowed beside a row of shops. One of them was shut. The number above it looked familiar.",
+      "text_vi": "Đến chợ, taxi giảm tốc cạnh một dãy cửa tiệm. Một tiệm còn đóng cửa. Con số phía trên trông rất quen.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "wide",
+        "actions": [
+          {
+            "actor": "driver",
+            "action": "arrive_at",
+            "target": "ride",
+            "location": "market_square",
+            "weight": 2.8
+          },
+          {
+            "actor": "driver",
+            "action": "hold",
+            "target": "ride",
+            "weight": 1.5
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "in transit",
+        "after": "stops at market"
+      }
+    },
+    {
+      "id": "b08",
+      "chapter": "ch02",
+      "scene": "world_interaction",
+      "text": "I waited until the taxi stopped. Then I pushed the door open and stepped out. He stayed right where he was.",
+      "text_vi": "Tôi chờ đến khi taxi dừng hẳn, rồi đẩy cửa bước xuống. Tài xế vẫn ngồi nguyên chỗ.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "door_detail",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "exit_vehicle",
+            "target": "ride"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "in taxi",
+        "after": "standing outside"
+      }
+    },
+    {
+      "id": "b09",
+      "chapter": "ch02",
+      "scene": "world_interaction",
+      "text": "Number seventeen. Of all the doors in that market, this was the only one I had a reason to walk toward.",
+      "text_vi": "Tiệm số mười bảy. Trong tất cả các cửa ở khu chợ, đây là cửa duy nhất tôi có lý do để bước tới.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "wide",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "walk_away",
+            "target": "ride"
+          }
+        ],
+        "continue": true
+      }
+    },
+    {
+      "id": "b10",
+      "chapter": "ch02",
+      "scene": "world_interaction",
+      "text": "I gave the shutter a tug. It didn't budge. There was a padlock hanging low enough that I almost missed it.",
+      "text_vi": "Tôi thử kéo cửa cuốn. Nó không nhúc nhích. Ổ khóa treo thấp đến mức suýt nữa tôi không để ý.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "shop_detail",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "try_lock",
+            "target": "shop"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "warning",
+        "before": "shutter looks free",
+        "after": "padlock holds shutter"
+      }
+    },
+    {
+      "id": "b11",
+      "chapter": "ch02",
+      "scene": "world_interaction",
+      "text": "The brass key fit. I turned it and felt the lock give. For the first time that morning, something did exactly what I expected.",
+      "text_vi": "Chìa khóa đồng vừa khít. Tôi xoay nó và thấy ổ khóa bật ra. Lần đầu tiên trong buổi sáng đó, có chuyện diễn ra đúng như tôi nghĩ.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "lock_insert",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "unlock_shop",
+            "target": "shop"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "locked",
+        "after": "unlocked"
+      }
+    },
+    {
+      "id": "b12",
+      "chapter": "ch02",
+      "scene": "world_interaction",
+      "text": "The shutter was heavier than it looked. I lifted it until there was enough room to get through. Behind it, the shop was dark.",
+      "text_vi": "Cửa cuốn nặng hơn tôi tưởng. Tôi nâng lên đủ cao để bước qua. Bên trong cửa tiệm tối om.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "shop_detail",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "raise_shutter",
+            "target": "shop"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "shutter down",
+        "after": "shutter up"
+      }
+    },
+    {
+      "id": "b13",
+      "chapter": "ch03",
+      "scene": "world_interaction",
+      "text": "I stepped inside. Up to that point, I could still have gone back to the taxi and pretended none of this was mine.",
+      "text_vi": "Tôi bước vào. Cho đến lúc đó, tôi vẫn có thể quay lại taxi và giả vờ như mọi chuyện chẳng liên quan gì đến mình.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "shop_detail",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "enter_shop",
+            "target": "shop"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "on street",
+        "after": "inside shop"
+      }
+    },
+    {
+      "id": "b14",
+      "chapter": "ch03",
+      "scene": "world_interaction",
+      "text": "By the wall, my fingers found a switch. A lamp came on over the counter. Someone had left a note exactly where the light fell.",
+      "text_vi": "Tay tôi lần được công tắc trên tường. Đèn bật sáng phía trên quầy. Ai đó để một tờ giấy ngay chỗ ánh đèn chiếu xuống.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "shop_inside",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "switch_light",
+            "target": "shop"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "lamp off",
+        "after": "lamp on"
+      }
+    },
+    {
+      "id": "b15",
+      "chapter": "ch03",
+      "scene": "world_interaction",
+      "text": "I unfolded the note. It didn't say who I was, or where I'd come from. It said one thing: If you wake up, open the shop.",
+      "text_vi": "Tôi mở tờ giấy ra. Nó không nói tôi là ai hay đến từ đâu. Chỉ có một câu: Nếu tỉnh dậy, hãy mở cửa tiệm.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "note_insert",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "read_note",
+            "target": "shop"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "outcome",
+        "before": "note unopened",
+        "after": "instruction revealed"
+      }
+    },
+    {
+      "id": "b16",
+      "chapter": "ch03",
+      "scene": "world_interaction",
+      "text": "Who writes a note like that? I looked at the door. The sign still said closed. I put my hand on it and turned it around.",
+      "text_vi": "Ai lại để lời nhắn như thế? Tôi nhìn ra cửa. Tấm biển vẫn ghi đóng cửa. Tôi đặt tay lên rồi lật nó lại.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "shop_inside",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "turn_sign",
+            "target": "shop"
+          }
+        ],
+        "continue": true
+      },
+      "narrativeEvent": {
+        "kind": "decision",
+        "before": "shop closed",
+        "after": "shop open"
+      }
+    },
+    {
+      "id": "b17",
+      "chapter": "ch03",
+      "scene": "world_interaction",
+      "text": "I couldn't tell you whether this was my old life or someone else's. But this time, when the door opened, I was the one choosing to stay.",
+      "text_vi": "Tôi không biết đây là cuộc đời cũ của mình hay cuộc đời của ai khác. Nhưng lần này, khi cửa mở, chính tôi chọn ở lại.",
+      "params": {
+        "sequence": "keeper",
+        "camera": "street_sign",
+        "actions": [
+          {
+            "actor": "guest",
+            "action": "hold",
+            "target": "ride"
+          }
+        ],
+        "continue": true
+      }
+    }
+  ]
+}

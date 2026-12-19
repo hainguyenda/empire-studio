@@ -1,9 +1,11 @@
+import {compileNativeBeats,isNative} from './native-actions.mjs';
 import {initialBlocking,advanceBlocking} from './blocking-timeline.mjs';
 import {applySurvival,initialSurvival,survivalConfig} from './survival.mjs';
 // episode.json (+ optional word timings) -> timeline the player draws. Pure: runs in the browser and in node.
 // words: [{word, start, end}] in seconds for the whole episode (or the chosen chapter), e.g. from align.mjs.
 export const WPS = 2.55, PAUSE = 0.3, LEAD = 3;      // LEAD: events fire 3 frames before their word
-export const norm = w => String(w).toLowerCase().replace(/[^a-z0-9%']/g, '');
+import {cueWord as norm} from './cue.mjs';
+export {norm};
 export const splitWords = t => t.split(/\s+/).filter(Boolean);
 
 // chapter change: "corner" (default) = the next line starts at once and a small "CHAPTER 2 · title" strip slides in at the top left;
@@ -20,6 +22,7 @@ export function bake(ep, { words = null, chapter = null } = {}) {
     if(b.chapter===chapter)break;
     current=applySurvival(config,current,b.survival).after;
   }
+  const native=ep.beats.some(isNative)?compileNativeBeats(ep.beats):null;
   const out = [];
   for (const b of beats) {
     const ws = splitWords(b.text).map(w => ({ w, n: norm(w) }));
@@ -39,7 +42,8 @@ export function bake(ep, { words = null, chapter = null } = {}) {
       return { ...a, f: Math.max(0, Math.round((hit ? hit.s : t0) * fps) - LEAD), missing: !hit }; });
     const survivalFrame=config ? applySurvival(config,current,b.survival) : null;
     if(survivalFrame)current=survivalFrame.after;
-    out.push({ ...b, ...(survivalFrame ? {survivalFrame} : {}), before, after: { ...stats }, t0, t1, words: ws.map(x => ({ w: x.w, f0: Math.round(x.s * fps), f1: Math.round(x.e * fps) })), events });
+    const nativeFrame=native?.get(b);
+    out.push({ ...b, ...(nativeFrame?{nativeSceneFrame:nativeFrame}:{}), ...(survivalFrame ? {survivalFrame} : {}), before, after: { ...stats }, t0, t1, words: ws.map(x => ({ w: x.w, f0: Math.round(x.s * fps), f1: Math.round(x.e * fps) })), events });
   }
   out.forEach((b, i) => { b.f0 = i === 0 ? 0 : Math.round((b.t0 - (+(b.params && b.params.pre_black) || 0)) * fps) - 2; });   // a pre_black line starts with its black screen
   const short = ep.meta?.format === 'short', endF = out.length ? Math.round((out[out.length - 1].t1 + (short ? 0.4 : 0.9)) * fps) : fps;
@@ -48,7 +52,11 @@ export function bake(ep, { words = null, chapter = null } = {}) {
   if(ep.meta?.blockingInitial||ep.beats.some(b=>b.params?.blocking)){
     let state=initialBlocking(ep.meta);
     if(chapter) for(const b of ep.beats){if(b.chapter===chapter)break;const v=advanceBlocking(state,b); if(v)state=v.after;}
-    for(const b of out){const v=advanceBlocking(state,b);if(v){b.blockingFrame=v;state=v.after;}}
+    for(const b of out){const v=advanceBlocking(state,b);if(v){b.blockingFrame=v;state=v.after;
+      if(v.result&&v.contactFrame!=null&&!v.missingCue&&b.params.keySound!==false){
+        b.events=b.events.filter(e=>!e.auto&&e.event!=='key_click');
+        b.events.push({event:'key_click',f:v.contactFrame,at:b.params.contactCue||[]});
+      }}}
   }
   return { meta: ep.meta, fps, frames: end, chapter, chapter_list: (ep.chapters || []).map((c, i) => ({ id: c.id, n: c.index || i + 1, title: c.title || '' })), card_mode: chapterCardMode(ep), ...(short ? { short_end_f: endF } : {}), timing: words ? 'audio' : 'estimate', cast: ep.cast, map: ep.map, beats: out };
 }

@@ -55,3 +55,15 @@ const last=draw(240);
 for(const f of [0,32,33,34,190,191,192])assert.ok(draw(f).length>50);
 assert.deepEqual(draw(240),last);
 assert.notDeepEqual(draw(180),last);
+import {elbow} from '../engine/worlds/night-shift.mjs';
+for(const dir of [1,-1]){
+ const [x,y]=elbow(0,0,dir*130,10,dir);
+ assert.ok(Math.abs(Math.hypot(x,y)-86)<1e-6);
+ assert.ok(Math.abs(Math.hypot(x-dir*130,y-10)-86)<1e-6);
+}
+const contact=draw(33);
+assert.ok(contact.some(a=>a[0]==='fillText'&&a[1]==='NIGHT   •   DEPOT'));
+a.params.style='classic';
+assert.ok(!draw(33).some(a=>a[1]==='NIGHT   •   DEPOT'));
+delete a.params.style;
+assert.deepEqual(draw(33),contact);

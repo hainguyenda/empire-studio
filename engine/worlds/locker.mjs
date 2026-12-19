@@ -1,3 +1,4 @@
+import {nightShift} from './night-shift.mjs';
 import {smooth,ink,sun,white} from './tools.mjs';
 
 // Revolve each point around the hinge, then project into the 960x540 stage.
@@ -6,6 +7,7 @@ export function doorPoint(x,y,angle,depth=1){
  return [620-x*Math.cos(angle)*scale,275+(y-275)*scale];
 }
 export function lockerShot(g,p,u,info,{H,V,focus}){
+ if(p.style!=="classic"&&(p.outfit==null||p.outfit==="auto")&&p.perspective!==false)return nightShift(g,p,u,info,focus);
  const {rect,oval,txt,line,grad,at,poly,path,star}=g;
  const receive=p.blocking==='receive_key',state=info.blockingFrame;
  const cue=state?.at??.57;
